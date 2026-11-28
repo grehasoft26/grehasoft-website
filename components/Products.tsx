@@ -5,7 +5,7 @@ import { ArrowRight, Layers, Zap, Shield, BarChart, Sparkles } from 'lucide-reac
 import Link from 'next/link';
 import { toInternalHref } from '@/lib/internal-href';
 import PmsShowcaseSlider from '@/components/home/PmsShowcaseSlider';
-import PmsProductShowcase from '@/components/products/PmsProductShowcase';
+import ProductEcosystemIllustration from '@/components/products/ProductEcosystemIllustration';
 import { useEffect, useState } from 'react';
 
 // ICON MAP (important)
@@ -168,7 +168,9 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
   return (
     <section id="products" className="section-padding bg-dark text-white overflow-hidden">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        {/* Column gap 32px at 1024-1279px only (80px stacked and from 1280px): gives each column 464px at 1024, enough
+            for the 40px PMS H2 to wrap onto 3 lines instead of 4. */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-8 xl:gap-20 items-center">
 
           {/* IMAGE */}
           <motion.div
@@ -178,10 +180,12 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            {/* Laptop mockup with the real PMS Financial Dashboard plus floating Projects / Clients / Live Monitor
-                panels (local screenshot crops). Replaces the WordPress composite image (pms_image_url) on this page
-                only; the homepage branch above is unchanged. */}
-            <PmsProductShowcase />
+            {/* Connected software ecosystem SVG (dashboard + CRM / Projects / Analytics / Automation / mobile) in its
+                transparent variant: no card, frame or backdrop, so the panels float directly on the navy section.
+                Same scaling as before. /products only; the homepage branch above is unchanged. */}
+            <div className="relative mx-auto w-full max-w-[600px] lg:max-w-none">
+              <ProductEcosystemIllustration transparent className="block h-auto w-full" />
+            </div>
           </motion.div>
 
           {/* TEXT */}
@@ -202,8 +206,8 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
                 </span>
               </div>
 
-              {/* Sized per breakpoint so the title wraps to exactly two balanced lines in the desktop column. */}
-              <h2 className="mx-auto max-w-[36rem] text-[1.625rem] min-[380px]:text-[1.75rem] sm:text-4xl lg:text-[2rem] xl:text-[2.5rem] font-bold mb-8 lg:mb-9 text-white leading-tight text-balance">
+              {/* Site section-H2 typography (as on /services): 28 / 36 / 40px, weight 900, line height 1.12, tracking -0.02em. */}
+              <h2 className="mx-auto max-w-[36rem] text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black mb-8 lg:mb-9 text-white leading-[1.12] tracking-[-0.02em] text-balance">
                 {title}
               </h2>
             </div>

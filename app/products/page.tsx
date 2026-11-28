@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
 import ProductsSection from '@/components/Products';
 import CTABottomSection from '@/components/CTABottomSection';
@@ -17,6 +16,15 @@ import {
 import { getPage, getHome } from '@/lib/backend-api';
 
 export const revalidate = 60;
+
+// Grehasoft brand gradient text (navy -> blue -> green), used by the Product Philosophy H2.
+const BRAND_GRADIENT_TEXT = {
+  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  WebkitTextFillColor: 'transparent',
+} as const;
 
 export default async function ProductsPage() {
   const page = await getPage('products');
@@ -38,6 +46,7 @@ export default async function ProductsPage() {
           title="Our Products"
           description="From enterprise-grade ERPs to custom AI solutions, we build powerful tools that drive digital transformation."
           breadcrumb={[{ name: 'Products', href: '/products' }]}
+          titleSize="hub"
         />
         <div className="section-padding text-center bg-white border-b border-gray-100">
           <div className="container-custom">
@@ -69,6 +78,7 @@ export default async function ProductsPage() {
         title={data.hero_section.title}
         description={data.hero_section.description}
         breadcrumb={[{ name: 'Products', href: '/products' }]}
+        titleSize="hub"
       />
 
       {/* Core Solutions Section */}
@@ -174,7 +184,7 @@ export default async function ProductsPage() {
       {/* Brand gradient (navy -> blue -> green) across the whole heading. w-fit + mx-auto sizes the gradient to the
           text itself so all three colours show while centred; it wraps naturally on narrow screens. */}
       <h2
-        className="w-fit max-w-full mx-auto text-4xl md:text-5xl font-black mb-5 leading-tight text-balance bg-clip-text text-transparent"
+        className="w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black mb-5 leading-[1.12] tracking-[-0.02em] text-balance bg-clip-text text-transparent"
         style={{
           backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
           backgroundClip: 'text',
@@ -254,132 +264,76 @@ export default async function ProductsPage() {
   </div>
 </section>
 <ProductsSection data={productsData} />
-     {/* Why Choose Our Products Section */}
-<section className="section-padding bg-white overflow-hidden relative">
+     {/* Product Philosophy + Industry Expertise (WP advantage_section + industry_section) in one shared section.
+         From 1280px: Product Philosophy (left, about 63%, so each feature description fits on two lines) beside a solid
+         navy Industry Expertise panel (right, about 37%), both starting at the same top. Below 1280px they stack,
+         Product Philosophy first. No eyebrows. */}
+<section className="py-10 md:py-12 bg-white border-t border-gray-100">
   <div className="container-custom">
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-6 xl:gap-8">
 
-      {/* LEFT SIDE */}
-      <div className="relative">
-        <div className="relative rounded-box-lg overflow-hidden shadow-2xl aspect-[4/5]">
-
-       {imageUrl && (
-  <Image
-    src={imageUrl}
-    alt="Product Quality"
-    fill
-    sizes="(max-width: 1023px) 100vw, 600px"
-    className="w-full h-full object-cover"
-  />
-)}
-
-          <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
-
-          <div className="absolute bottom-12 left-12 right-12 text-white">
-            <p className="text-accent font-bold uppercase tracking-widest text-xs mb-4">
-              {adv?.small_text}
-            </p>
-            <h3 className="text-3xl font-black leading-tight text-accent">
-              {adv?.main_title}
-            </h3>
-          </div>
-
-        </div>
-
-        <div className="absolute -bottom-10 -right-10 p-10 bg-primary rounded-box-lg shadow-2xl text-white hidden md:block">
-          <p className="text-5xl font-black mb-2">
-            {adv?.experience}
-          </p>
-          <p className="text-sm font-bold uppercase tracking-widest text-white/70">
-            {adv?.experience_label}
-          </p>
-        </div>
-      </div>
-
-      {/* RIGHT SIDE */}
-      <div>
-
-        <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
-          {adv?.section_tag}
-        </span>
-
-        <h2 className="text-4xl font-black text-dark mb-8 leading-tight">
-          {adv?.title}{" "}
-          <span className="text-primary">{adv?.highlight_text}</span>
+      {/* LEFT: PRODUCT PHILOSOPHY (xl:pt-7 matches the navy panel padding so both headings sit on the same line) */}
+      <div className="flex flex-col xl:pt-7">
+        {/* Brand gradient; box-decoration-clone repeats it on each wrapped line. */}
+        <h2 className="mb-5 text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
+          <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+            {adv?.title}{" "}{adv?.highlight_text}
+          </span>
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-
+        {/* Four equal compact cards: 2 x 2 from 640px, single column on phones. */}
+        <div className="grid flex-1 grid-cols-1 sm:grid-cols-2 sm:auto-rows-fr gap-3">
           {[
             { title: adv?.feature1_title, desc: adv?.feature1_desc, icon: Zap },
             { title: adv?.feature2_title, desc: adv?.feature2_desc, icon: ShieldCheck },
             { title: adv?.feature3_title, desc: adv?.feature3_desc, icon: BarChart3 },
             { title: adv?.feature4_title, desc: adv?.feature4_desc, icon: MousePointer2 },
           ].map((reason, index) => (
-            <div key={index}>
-
-              <div className="w-12 h-12 rounded-box-sm bg-gray-50 flex items-center justify-center text-primary mb-5">
-                <reason.icon className="w-6 h-6" />
+            <div key={index} className="flex flex-col justify-center rounded-box-sm border border-gray-100 bg-[#F8FAFF] px-4 py-3.5 shadow-[0_8px_24px_-18px_rgba(5,4,74,0.3)]">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="w-9 h-9 shrink-0 rounded-box-sm bg-primary/5 ring-1 ring-primary/10 flex items-center justify-center text-primary">
+                  <reason.icon aria-hidden="true" className="w-[18px] h-[18px]" />
+                </div>
+                <h3 className="text-base sm:text-[17px] font-bold text-dark leading-snug">
+                  {reason.title}
+                </h3>
               </div>
-
-              <h4 className="text-lg font-bold text-dark mb-2">
-                {reason.title}
-              </h4>
-
-              <p className="text-gray-500 text-sm leading-relaxed">
+              <p className="text-gray-500 text-[13px] leading-normal">
                 {reason.desc}
               </p>
-
             </div>
           ))}
-
         </div>
+      </div>
 
+      {/* RIGHT: INDUSTRY EXPERTISE: one continuous navy panel; icon + name items in a 2 x 3 grid, no item cards. */}
+      <div className="flex flex-col rounded-box-lg bg-[#05044A] p-6 sm:p-7">
+        <h2 className="mb-5 text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-white text-balance">
+          {industry?.title}{" "}{industry?.highlight_text}
+        </h2>
+
+        <ul className="grid flex-1 grid-cols-2 content-center gap-x-4 gap-y-5">
+          {[
+            { name: industry?.industry1_name, icon: Building2 },
+            { name: industry?.industry2_name, icon: Stethoscope },
+            { name: industry?.industry3_name, icon: EduIcon },
+            { name: industry?.industry4_name, icon: ShoppingCart },
+            { name: industry?.industry5_name, icon: Truck },
+            { name: industry?.industry6_name, icon: Factory },
+          ].map((item, i) => (
+            <li key={i} className="flex flex-col items-center gap-2 text-center">
+              <span className="w-10 h-10 rounded-full bg-white/10 ring-1 ring-white/15 flex items-center justify-center text-[#9DBBFF]">
+                <item.icon aria-hidden="true" className="w-5 h-5" />
+              </span>
+              <span className="font-semibold text-white text-sm sm:text-[15px] leading-snug">
+                {item.name}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
     </div>
-  </div>
-</section>
-     {/* Industry Expertise Section */}
-<section className="section-padding bg-gray-50 border-t border-gray-100">
-  <div className="container-custom">
-
-    <div className="text-center max-w-3xl mx-auto mb-20">
-      <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
-        {industry?.small_title}
-      </span>
-
-      <h2 className="text-4xl md:text-5xl font-black mb-6 text-dark leading-tight">
-        {industry?.title}{" "}
-        <span className="text-primary">{industry?.highlight_text}</span>
-      </h2>
-    </div>
-
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-
-      {[
-        { name: industry?.industry1_name, icon: Building2 },
-        { name: industry?.industry2_name, icon: Stethoscope },
-        { name: industry?.industry3_name, icon: EduIcon },
-        { name: industry?.industry4_name, icon: ShoppingCart },
-        { name: industry?.industry5_name, icon: Truck },
-        { name: industry?.industry6_name, icon: Factory },
-      ].map((item, i) => (
-        <div key={i} className="flex flex-col items-center text-center group">
-
-          <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center text-gray-400 group-hover:text-primary group-hover:shadow-lg transition-all duration-300 mb-4 border border-gray-100">
-            <item.icon className="w-8 h-8" />
-          </div>
-
-          <p className="font-bold text-dark text-sm">
-            {item.name}
-          </p>
-
-        </div>
-      ))}
-
-    </div>
-
   </div>
 </section>
 

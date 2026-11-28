@@ -18,13 +18,17 @@ interface PageHeaderProps {
   /**
    * 'service': the service detail page scale (36px mobile, 48px from 768px, 52px from 1024px), used by
    * the WordPress service templates. Omitted, the title keeps the default site-wide size.
+   * 'hub': the /services hero H1 typography (ServicesHero): 36 / 48 / 52px, line height 1.06 (1.05 from 1024px),
+   * letter spacing -0.035em.
    */
-  titleSize?: 'default' | 'service';
+  titleSize?: 'default' | 'service' | 'hub';
 }
 
+// Size, line height and tracking per variant (the line height lives here so 'hub' can differ without affecting the others).
 const TITLE_SIZE = {
-  default: 'text-5xl md:text-6xl lg:text-[3.5rem]',
-  service: 'text-4xl md:text-5xl lg:text-[3.25rem]',
+  default: 'text-5xl md:text-6xl lg:text-[3.5rem] leading-tight',
+  service: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-tight',
+  hub: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]',
 } as const;
 
 export default function PageHeader({
@@ -79,7 +83,7 @@ export default function PageHeader({
             ))}
           </nav>
 
-          <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white mb-6 leading-tight text-balance`}>
+          <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white mb-6 text-balance`}>
             {title}
           </TitleTag>
           <p className="max-w-3xl text-xl text-white/70 leading-relaxed">
