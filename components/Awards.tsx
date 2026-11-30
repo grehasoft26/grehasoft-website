@@ -18,6 +18,15 @@ import {
 import { AwardsData } from '@/types/wordpress';
 import styles from './KochiIntroSection.module.css';
 
+// Awards page H2s: brand gradient (navy -> blue -> green), as on the other updated pages.
+const BRAND_GRADIENT_TEXT = {
+  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  WebkitTextFillColor: 'transparent',
+} as const;
+
 interface AwardsProps {
   data?: AwardsData | null;
   variant?: 'home' | 'page';
@@ -201,7 +210,7 @@ export default function Awards({
 
   return (
     <>
-    <section className="relative overflow-hidden bg-white pt-16 pb-24 md:pt-20 md:pb-32">
+    <section className="relative overflow-hidden bg-white py-10 md:py-12">
 
         {/* Background decoration */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -218,9 +227,9 @@ export default function Awards({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="max-w-4xl mb-20"
+            className="max-w-4xl lg:max-w-none mx-auto text-center mb-8 md:mb-10"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 border border-primary/10 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 border border-primary/10 rounded-full mb-3">
               <Sparkles className="w-4 h-4 text-primary" />
 
               <span className="text-xs font-bold text-accent uppercase tracking-[0.2em]">
@@ -228,35 +237,17 @@ export default function Awards({
               </span>
             </div>
 
-           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-dark leading-tight tracking-[-1.5px]">
-  {data.section_title}{' '}
-  <span className="text-primary">
-    {data.highlight_text}
-  </span>
-</h2>
+            {/* Centred intro: brand gradient H2 (the /services H2 typography) and the description below it. */}
+            <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
+              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+                {data.section_title}{' '}{data.highlight_text}
+              </span>
+            </h2>
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mt-8">
-              <p className="max-w-2xl text-lg md:text-xl text-text-gray leading-relaxed">
-                Celebrating the achievements, milestones and industry
-                recognition that continue to shape our journey.
-              </p>
-
-              <div className="flex items-center gap-4 shrink-0">
-                <div className="w-14 h-14 rounded-box-sm bg-primary/10 flex items-center justify-center text-primary">
-                  <Trophy className="w-7 h-7" />
-                </div>
-
-                <div>
-                  <p className="text-3xl font-black text-dark">
-                    {data.awards_count}
-                  </p>
-
-                  <p className="text-sm text-text-gray">
-                    {data.awards_label}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <p className="mx-auto mt-3 max-w-2xl text-lg md:text-xl text-text-gray leading-relaxed text-balance">
+              Celebrating the achievements, milestones and industry
+              recognition that continue to shape our journey.
+            </p>
           </motion.div>
 
 
@@ -267,13 +258,13 @@ export default function Awards({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="relative mb-24"
+              className="relative mb-12 md:mb-14"
             >
               <div className="grid lg:grid-cols-[1.15fr_0.85fr] bg-dark rounded-box-lg overflow-hidden shadow-2xl">
 
                 {/* IMAGE */}
                 <div
-                  className="relative min-h-[420px] lg:min-h-[560px] cursor-pointer overflow-hidden"
+                  className="relative min-h-[300px] md:min-h-[380px] lg:min-h-[460px] cursor-pointer overflow-hidden"
                   onClick={() =>
                     setSelectedVideo(awards[0].videoUrl || null)
                   }
@@ -308,13 +299,13 @@ export default function Awards({
 
 
                 {/* CONTENT */}
-                <div className="relative p-10 md:p-14 lg:p-16 flex flex-col justify-center">
+                <div className="relative p-7 md:p-10 lg:p-12 flex flex-col justify-center">
 
                   <div className="absolute top-8 right-8 w-20 h-20 rounded-full bg-primary/10 blur-xl" />
 
                   <div className="relative">
 
-                    <div className="w-14 h-14 rounded-box-sm bg-primary flex items-center justify-center text-white mb-8">
+                    <div className="w-14 h-14 rounded-box-sm bg-primary flex items-center justify-center text-white mb-6">
                       {FeaturedIcon && <FeaturedIcon className="w-7 h-7" />}
                     </div>
 
@@ -322,10 +313,10 @@ export default function Awards({
                       Featured Recognition
                     </p>
 
-                   <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight mb-5">
+                   <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight mb-4">
   {awards[0].title}
 </h3>
-                    <p className="text-white/60 text-lg leading-relaxed mb-10">
+                    <p className="text-white/60 text-lg leading-relaxed mb-7">
                       A milestone that reflects our commitment to excellence,
                       innovation and meaningful impact.
                     </p>
@@ -354,23 +345,23 @@ export default function Awards({
           {/* OTHER AWARDS */}
           <div>
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
 
               <div>
-                <p className="text-accent text-sm font-bold uppercase tracking-[0.2em] mb-3">
+                <p className="text-accent text-sm font-bold uppercase tracking-[0.2em] mb-2">
                   More Recognition
                 </p>
 
-                <h3 className="text-4xl md:text-5xl font-black text-dark">
-                  Awards that mark our journey
-                </h3>
+                <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
+                  <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Awards that mark our journey</span>
+                </h2>
               </div>
 
               <div className="hidden md:block w-32 h-[2px] bg-gradient-to-r from-primary to-accent" />
             </div>
 
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-6">
 
               {awards.slice(1).map((award, index) => {
                 const Icon = award.icon;
@@ -423,7 +414,7 @@ export default function Awards({
                     </div>
 
 
-                    <div className="pt-6">
+                    <div className="pt-5">
 
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-10 h-10 rounded-box-sm bg-primary/10 flex items-center justify-center text-primary">
@@ -435,16 +426,16 @@ export default function Awards({
                         </span>
                       </div>
 
-                      <h4 className="text-xl md:text-2xl font-bold text-dark leading-tight group-hover:text-primary transition-colors">
+                      <h3 className="text-xl md:text-2xl font-bold text-dark leading-tight group-hover:text-primary transition-colors">
                         {award.title}
-                      </h4>
+                      </h3>
 
                       {award.videoUrl && (
                         <button
                           onClick={() =>
                             setSelectedVideo(award.videoUrl || null)
                           }
-                          className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-dark hover:text-primary transition-colors"
+                          className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-dark hover:text-primary transition-colors"
                         >
                           Watch Video
 

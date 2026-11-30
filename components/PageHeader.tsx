@@ -22,6 +22,8 @@ interface PageHeaderProps {
    * letter spacing -0.035em.
    */
   titleSize?: 'default' | 'service' | 'hub';
+  /** Shorter hero padding (128 / 56px instead of 160 / 80px) and a smaller title-to-description gap. Off by default. */
+  compact?: boolean;
 }
 
 // Size, line height and tracking per variant (the line height lives here so 'hub' can differ without affecting the others).
@@ -38,6 +40,7 @@ export default function PageHeader({
   titleTag: TitleTag = 'h1',
   breadcrumbSchema = true,
   titleSize = 'default',
+  compact = false,
 }: PageHeaderProps) {
   const pathname = usePathname();
 
@@ -50,7 +53,7 @@ export default function PageHeader({
     .filter((item) => item.name && item.path?.startsWith('/'));
 
   return (
-    <section className="relative pt-40 pb-20 bg-dark overflow-hidden">
+    <section className={`relative ${compact ? 'pt-32 pb-14' : 'pt-40 pb-20'} bg-dark overflow-hidden`}>
       {breadcrumbSchema && schemaItems.length > 1 && (
         <script
           type="application/ld+json"
@@ -83,7 +86,7 @@ export default function PageHeader({
             ))}
           </nav>
 
-          <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white mb-6 text-balance`}>
+          <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white ${compact ? 'mb-4' : 'mb-6'} text-balance`}>
             {title}
           </TitleTag>
           <p className="max-w-3xl text-xl text-white/70 leading-relaxed">
