@@ -18,6 +18,14 @@ const iconMap: any = {
 
 import { ProductsData } from '@/types/wordpress';
 
+// Homepage-only shorter wording for the two PMS feature descriptions that wrapped to three lines in the 231px desktop
+// text column (by feature index). Same meaning as the WordPress text; features 3 and 4 already fit two lines and keep
+// the WordPress wording. /products keeps the full WordPress descriptions.
+const HOME_FEATURE_DESCRIPTIONS: Partial<Record<number, string>> = {
+  0: 'Real-time dashboards and reports for informed decisions.',
+  1: 'Enterprise-grade security for your sensitive business data.',
+};
+
 interface ProductsProps {
   data?: ProductsData | null;
   /** 'home': the homepage section heading scale (28 / 36 / 40px). Other pages keep the default. */
@@ -96,9 +104,11 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
             )}
           </motion.div>
 
-          {/* SLIDESHOW (left) + FEATURES 2 x 2 (right) from xl, the slideshow taking about 46% of the content width
-              (0.95 : 1.05). Below xl they stack, so the screenshots stay large: the slideshow up to 760px, the features below. */}
-          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-10 xl:gap-12 items-center">
+          {/* SLIDESHOW (left) + FEATURES 2 x 2 and CTAs (right) from xl, the slideshow taking about 46% of the content width
+              (0.95 : 1.05). From xl both columns stretch to the same height (the slideshow with its counter and controls),
+              and the right column puts the features at the top and the CTAs at the bottom, so both columns share top and
+              bottom edges. Below xl they stack: slideshow (up to 760px), features, then the CTAs centred. */}
+          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-10 xl:gap-12 items-center xl:items-stretch">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -121,44 +131,49 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="mx-auto grid w-full max-w-3xl xl:max-w-none grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6"
+              className="mx-auto flex w-full max-w-3xl xl:max-w-none flex-col gap-8 xl:justify-between xl:pt-[9px] xl:pb-5"
             >
-              {features.map((feature, index) => {
-                const Icon = feature.icon;
-                return (
-                  <div key={index} className="flex gap-4">
-                    <div className="w-12 h-12 rounded-box-sm bg-white/10 flex items-center justify-center text-accent flex-shrink-0">
-                      <Icon aria-hidden="true" className="w-6 h-6" />
+              {/* From xl: pt-[9px] starts the features level with the slideshow image (inside its 9px frame); pb-5 lifts the
+                  CTA row 20px so its top lines up with the slide title row and its bottom sits within the controls row. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 xl:gap-y-10">
+                {features.map((feature, index) => {
+                  const Icon = feature.icon;
+                  return (
+                    <div key={index} className="flex gap-4">
+                      <div className="w-12 h-12 rounded-box-sm bg-white/10 flex items-center justify-center text-accent flex-shrink-0">
+                        <Icon aria-hidden="true" className="w-6 h-6" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-lg font-bold text-white leading-snug mb-1">
+                          {feature.title}
+                        </h3>
+                        <p className="text-sm text-white/60 leading-normal text-balance">
+                          {HOME_FEATURE_DESCRIPTIONS[index] ?? feature.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-bold text-white leading-snug mb-1">
-                        {feature.title}
-                      </h3>
-                      <p className="text-sm text-white/60 leading-normal">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+
+              {/* BUTTONS: under the features (centred when stacked, left-aligned with the features from xl). The secondary
+                  CTA is an outlined pill (same height and radius as the primary, thin white border on a faint white tint)
+                  so the solid green primary stays dominant. */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center xl:justify-start items-stretch sm:items-center gap-3 sm:gap-4">
+                <Link href={toInternalHref(pms.pms_btn1_link || '#')} className="btn-accent w-full sm:w-auto whitespace-nowrap">
+                  {pms.pms_btn1_text?.trim()}
+                  <ArrowRight aria-hidden="true" className="ml-2 w-5 h-5" />
+                </Link>
+
+                <Link
+                  href={toInternalHref(pms.pms_btn2_link || '/contact-us')}
+                  className="group inline-flex w-full sm:w-auto whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-[11px] font-medium text-white transition-all duration-300 hover:border-white/55 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {pms.pms_btn2_text?.trim()}
+                  <ArrowRight aria-hidden="true" className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </motion.div>
-          </div>
-
-          {/* BUTTONS: centred under both columns. The secondary CTA is an outlined pill (same height and radius as the
-              primary, thin white border on a faint white tint) so the solid green primary stays dominant. */}
-          <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch sm:items-center gap-3 sm:gap-4">
-            <Link href={toInternalHref(pms.pms_btn1_link || '#')} className="btn-accent w-full sm:w-auto whitespace-nowrap">
-              {pms.pms_btn1_text?.trim()}
-              <ArrowRight aria-hidden="true" className="ml-2 w-5 h-5" />
-            </Link>
-
-            <Link
-              href={toInternalHref(pms.pms_btn2_link || '/contact-us')}
-              className="group inline-flex w-full sm:w-auto whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-[11px] font-medium text-white transition-all duration-300 hover:border-white/55 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {pms.pms_btn2_text?.trim()}
-              <ArrowRight aria-hidden="true" className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Link>
           </div>
         </div>
       </section>
