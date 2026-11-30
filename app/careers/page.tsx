@@ -4,6 +4,16 @@ import Footer from '@/components/Footer';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getPage } from '@/lib/backend-api';
 
+// Grehasoft brand gradient text (navy -> blue -> green), as on the /products section H2s. Section H2s use the /services
+// typography: 28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em.
+const BRAND_GRADIENT_TEXT = {
+  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  WebkitTextFillColor: 'transparent',
+} as const;
+
 const DEFAULT_CAREERS = {
   career_title: "Careers",
   career_desc: "Join our team of passionate professionals and build the future of software.",
@@ -52,24 +62,27 @@ export default async function CareersPage() {
         title={data.career_title}
         description={data.career_desc}
         breadcrumb={[{ name: data.breadcrumb, href: '/careers' }]}
+        titleSize="hub"
       />
 
       {/* Why Join Us Section */}
-      <section className="section-padding bg-white">
+      {/* Compact spacing for this page (48 / 56px instead of section-padding). */}
+      <section className="py-12 md:py-14 bg-white">
         <div className="container-custom">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <span className="text-accent font-semibold uppercase tracking-wider text-sm mb-4 block">
+          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+            <span className="text-accent font-semibold uppercase tracking-wider text-sm mb-3 block">
               {data.why_tag}
             </span>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-dark">
-              {data.why_title}{' '}
-              <span className="text-primary">{data.why_highlight}</span>
+            <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
+              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+                {data.why_title}{' '}{data.why_highlight}
+              </span>
             </h2>
           </div>
 
           {/* SAME DESIGN */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 title: data.feature1_title,
@@ -86,9 +99,9 @@ export default async function CareersPage() {
             ].map((value, index) => (
               <div
                 key={index}
-                className="p-10 bg-gray-50 rounded-box-lg shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-500"
+                className="p-8 bg-gray-50 rounded-box-lg shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-500"
               >
-                <h3 className="text-2xl font-bold mb-4 text-dark">
+                <h3 className="text-2xl font-bold mb-3 text-dark">
                   {value.title}
                 </h3>
                 <p className="text-text-gray leading-relaxed">
@@ -101,21 +114,22 @@ export default async function CareersPage() {
       </section>
 
       {/* Open Positions Section */}
-      <section className="section-padding bg-gray-50">
+      <section className="py-12 md:py-14 bg-gray-50">
         <div className="container-custom">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <span className="text-accent font-semibold uppercase tracking-wider text-sm mb-4 block">
+          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+            <span className="text-accent font-semibold uppercase tracking-wider text-sm mb-3 block">
               {data.jobs_tag}
             </span>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-dark">
-              {data.jobs_title}{' '}
-              <span className="text-primary">{data.jobs_highlight}</span>
+            <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
+              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+                {data.jobs_title}{' '}{data.jobs_highlight}
+              </span>
             </h2>
           </div>
 
           {/* SAME CARD DESIGN */}
-          <div className="grid grid-cols-1 gap-8">
+          <div className="grid grid-cols-1 gap-5">
             {[
               {
                 title: data.job1_title,
@@ -146,7 +160,7 @@ export default async function CareersPage() {
               .map((position, index) => (
                 <div
                   key={index}
-                  className="p-10 bg-white rounded-box-lg shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-8 hover:shadow-xl transition-all duration-500"
+                  className="p-6 md:p-8 bg-white rounded-box-lg shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-5 hover:shadow-xl transition-all duration-500"
                 >
                   <div>
                     <h3 className="text-2xl font-bold mb-2 text-dark">
