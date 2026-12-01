@@ -1,0 +1,407 @@
+import type { MediaFeaturesSection, TitledItem } from '@/lib/service-sections/types';
+import SectionShell from '../SectionShell';
+import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
+import CtaLink from '../CtaLink';
+import { getIcon, ItemIcon, RichTextBlock, Visual } from '../parts';
+
+type Tone = 'light' | 'dark';
+
+/** Heading on the left half, body copy on the right half (stacked below 1024px). */
+function WideHeader({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  const { settings, body } = section;
+  return (
+    <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
+      <div className="lg:col-span-6">
+        <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+        <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
+      </div>
+      <div className="lg:col-span-6 lg:pt-9">
+        {settings.intro && <p className="mb-4 text-lg leading-relaxed text-dark">{settings.intro}</p>}
+        <RichTextBlock text={body} tone={tone} />
+        {settings.cta && <div className="mt-6"><CtaLink link={settings.cta} variant="text" tone={tone} /></div>}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Centred header for `annotated`: eyebrow and H2 centred; from 1280px the H2 sits on one line (about 1150px at 40px
+ * inside the 1216px container), below that it wraps in balanced lines. Then the body paragraphs side by side in equal
+ * columns from 768px (left aligned, 16px / 1.6, #444444, `text-wrap: pretty` against orphans), stacked below. From
+ * 1280px the columns are 544px (1136px including the 48px gap), a width at which the first paragraph ends on a full
+ * line. HTML bodies render as one column.
+ */
+function CenteredHeader({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  const { settings, body } = section;
+  const dark = tone === 'dark';
+  const paragraphs = body?.kind === 'paragraphs' ? body.paragraphs : null;
+  const text = `text-base font-normal leading-[1.6] text-pretty ${dark ? 'text-white/75' : 'text-[#444444]'}`;
+  return (
+    <div className="mx-auto max-w-[71rem]">
+      <div className="text-center">
+        <Eyebrow tone={tone} className="justify-center">{settings.eyebrow}</Eyebrow>
+        <SectionHeading id={headingId} tone={tone} className="mx-auto max-w-[42rem] xl:max-w-none xl:whitespace-nowrap">{settings.heading}</SectionHeading>
+        {settings.intro && <p className={`mx-auto mt-4 max-w-[48rem] ${text}`}>{settings.intro}</p>}
+      </div>
+      {paragraphs && paragraphs.length > 0 ? (
+        <div className={`mt-6 grid gap-5 md:mt-7 md:gap-10 xl:gap-12 ${paragraphs.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-[48rem]'}`}>
+          {paragraphs.map((p, i) => (
+            <p key={i} className={text}>{p}</p>
+          ))}
+        </div>
+      ) : (
+        body && <RichTextBlock text={body} tone={tone} className="mx-auto mt-6 max-w-[48rem] md:mt-7" />
+      )}
+      {settings.cta && <div className="mt-6 text-center"><CtaLink link={settings.cta} variant="text" tone={tone} /></div>}
+    </div>
+  );
+}
+
+/**
+ * One feature: icon, title and text, all left aligned. `side` is the column it sits in; the connector always points
+ * towards the visual. Left-column blocks: from 1024px the description is indented by the icon + gap (48px) so its
+ * left edge lines up with the title text; from 1280px the text box extends 24px into the gap beside the visual so the
+ * longest title ("Mobile-Friendly Website Design") stays on one line at 17px; the connector is shifted by the same
+ * amount, so it keeps its on-screen position. The visual and the right column are unchanged.
+ */
+function Annotation({ item, side = 'right' }: { item: TitledItem; side?: 'left' | 'right' }) {
+  const left = side === 'left';
+  return (
+    <li className={`relative ${left ? 'xl:-mr-6' : ''}`}>
+      <div className="flex items-center gap-3">
+        <ItemIcon name={item.icon} size="sm" />
+        <h3 className={`text-[17px] font-bold leading-snug text-dark ${left ? 'xl:whitespace-nowrap' : ''}`}>{item.title}</h3>
+      </div>
+      <p className={`mt-2.5 text-[15px] leading-relaxed text-text-gray ${left ? 'lg:pl-12' : ''}`}>{item.text}</p>
+      {/* connector towards the visual (desktop only) */}
+      <span aria-hidden="true" className={`absolute top-[18px] hidden h-px bg-primary/30 lg:block ${left ? '-right-12 w-8 xl:-right-6 xl:w-[18px]' : '-left-12 w-8'}`}>
+        <span className={`absolute -top-[3px] h-[7px] w-[7px] rounded-full border-[1.5px] border-primary bg-white ${left ? 'right-0' : 'left-0'}`} />
+      </span>
+    </li>
+  );
+}
+
+/**
+ * `annotated`: centred header and two-column body, then the visual centre stage with the features placed either side
+ * of it like design annotations.
+ */
+function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  const half = Math.ceil(section.items.length / 2);
+  const left = section.items.slice(0, half);
+  const right = section.items.slice(half);
+  return (
+    <>
+      <CenteredHeader section={section} headingId={headingId} tone={tone} />
+      <div className="mt-8 grid items-center gap-10 md:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="mx-auto w-full max-w-[600px] lg:order-2 lg:max-w-none"><Visual visual={section.visual} /></div>
+        <ul className="grid gap-8 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-12">
+          {left.map((item) => <Annotation key={item.title} item={item} side="left" />)}
+        </ul>
+        <ul className="grid gap-8 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 lg:gap-12">
+          {right.map((item) => <Annotation key={item.title} item={item} side="right" />)}
+        </ul>
+      </div>
+    </>
+  );
+}
+
+/** Split: copy, CTA and a hairline feature list on one side; the visual on a grid-paper panel (sticky) on the other. */
+function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  const { settings, body, visual, items, variant } = section;
+  const dark = tone === 'dark';
+  return (
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className={`lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
+        <SectionHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} />
+        <RichTextBlock text={body} tone={tone} className="mt-4" />
+        <ul className={`mt-6 border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+          {items.map((item) => (
+            <li key={item.title} className={`flex gap-4 border-b py-5 ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+              <ItemIcon name={item.icon} tone={tone} plain />
+              <div>
+                <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+                <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {(settings.cta || settings.ctaSecondary) && (
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <CtaLink link={settings.cta} tone={tone} />
+            <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+          </div>
+        )}
+      </div>
+      {visual && (
+        <div className={`lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
+          <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8">
+            <Visual visual={visual} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Compact feature card: white, light border, 16px radius; icon tile beside the bold title, description below. */
+function FeatureCard({ item, tone, className = '' }: { item: TitledItem; tone: Tone; className?: string }) {
+  const dark = tone === 'dark';
+  return (
+    <li className={`rounded-[16px] p-5 ${dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white shadow-[0_12px_28px_-24px_rgba(5,4,74,0.35)]'} ${className}`}>
+      <div className="flex items-center gap-3">
+        <ItemIcon name={item.icon} tone={tone} size="sm" />
+        <h3 className="text-[17px] font-bold leading-snug text-accent">{item.title}</h3>
+      </div>
+      <p className={`mt-2.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+    </li>
+  );
+}
+
+/**
+ * `panel` (UI/UX): full-width header (eyebrow, H2 on one line from 1280px, body paragraphs below it), then a balanced
+ * three-column composition on desktop: two cards stacked on the left, the visual at the top of the centre column with
+ * the fifth card directly below it, and two cards stacked on the right. Top edges of all three columns align.
+ * On tablet and mobile, the visual sits cleanly at the top followed by the cards in a responsive two- or one-column flow.
+ */
+function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  const { settings, body, items } = section;
+  const dark = tone === 'dark';
+  const paragraphs = body?.kind === 'paragraphs' ? body.paragraphs : null;
+  const leftItems = items.slice(0, 2);
+  const rightItems = items.slice(2, 4);
+  const centerItems = items.slice(4);
+  return (
+    <>
+      <div>
+        <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+        <SectionHeading id={headingId} tone={tone} className="xl:whitespace-nowrap">{settings.heading}</SectionHeading>
+        {settings.intro && <p className={`mt-4 text-lg leading-relaxed ${dark ? 'text-white/80' : 'text-dark'}`}>{settings.intro}</p>}
+        {paragraphs ? (
+          <div className={`mt-4 space-y-3 text-base leading-relaxed ${dark ? 'text-white/75' : 'text-text-gray'}`}>
+            {paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        ) : (
+          body && <RichTextBlock text={body} tone={tone} className="mt-4" />
+        )}
+        {settings.cta && <div className="mt-6"><CtaLink link={settings.cta} variant="text" tone={tone} /></div>}
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 gap-5 md:mt-9 lg:grid-cols-[minmax(0,30fr)_minmax(0,40fr)_minmax(0,30fr)] lg:items-start lg:gap-5 xl:grid-cols-[minmax(0,28fr)_minmax(0,44fr)_minmax(0,28fr)] xl:gap-7">
+        {/* Centre column: illustration at top, fifth card directly below it (appears first on mobile/tablet) */}
+        <div className="flex flex-col items-center gap-5 lg:order-2 xl:gap-6">
+          <div className="mx-auto w-full max-w-[420px] xl:max-w-[410px]">
+            <Visual visual={section.visual} sizes="(max-width: 1023px) 420px, 410px" />
+          </div>
+          {centerItems.length > 0 && (
+            <ul className="w-full max-w-[420px] space-y-5 xl:max-w-[410px] xl:space-y-6">
+              {centerItems.map((item) => (
+                <FeatureCard key={item.title} item={item} tone={tone} />
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Left column: two cards stacked vertically */}
+        {leftItems.length > 0 && (
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 xl:gap-6">
+            {leftItems.map((item) => (
+              <FeatureCard key={item.title} item={item} tone={tone} />
+            ))}
+          </ul>
+        )}
+
+        {/* Right column: two cards stacked vertically */}
+        {rightItems.length > 0 && (
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 xl:gap-6">
+            {rightItems.map((item) => (
+              <FeatureCard key={item.title} item={item} tone={tone} />
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Desktop 3 + 2 grid slots (6-column grid so row 2's two cards sit centred beneath row 1 at identical card width). */
+const COMPARE_SLOTS_5 = [
+  'lg:col-span-2 lg:col-start-1',
+  'lg:col-span-2 lg:col-start-3',
+  'lg:col-span-2 lg:col-start-5',
+  'lg:col-span-2 lg:col-start-2',
+  'lg:col-span-2 lg:col-start-4',
+];
+
+/** `compare`: 3-column top-aligned header (heading, para 1, para 2) above compact white cards (3 + 2 on desktop). */
+function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  const { settings, body, items } = section;
+  const n = items.length;
+  const fiveCardLayout = n === 5;
+  const paragraphs = body?.kind === 'paragraphs' ? body.paragraphs : null;
+
+  return (
+    <>
+      {/* Three Equal Columns (Top-Aligned) */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-0">
+        {/* Column 1 – Eyebrow & Heading */}
+        <div className="text-left md:col-span-2 lg:col-span-1 lg:pr-8">
+          <div className="mb-3 flex items-center gap-3">
+            <Eyebrow tone={tone} className="!mb-0">
+              {settings.eyebrow}
+            </Eyebrow>
+            <span
+              aria-hidden="true"
+              className="hidden h-[1.5px] w-14 bg-gradient-to-r from-[#0753F6]/45 to-transparent sm:inline-block"
+            />
+          </div>
+
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS} text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+
+          {/* Subtle curved green accent stroke */}
+          <svg aria-hidden="true" viewBox="0 0 130 10" fill="none" className="mt-3 h-2.5 w-32">
+            <path d="M 2 7 Q 58 1 128 5" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
+          </svg>
+        </div>
+
+        {/* Column 2 – First Paragraph */}
+        <div className="border-t border-[#1AB728]/25 pt-4 md:border-t-0 md:pt-0 lg:border-l lg:border-[#1AB728]/35 lg:px-8">
+          {settings.intro && (
+            <p className="mb-3 text-base font-medium leading-relaxed text-[#05044A]">
+              {settings.intro}
+            </p>
+          )}
+          {paragraphs && paragraphs[0] ? (
+            <p className="text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
+              {paragraphs[0]}
+            </p>
+          ) : (
+            body && <RichTextBlock text={body} tone={tone} />
+          )}
+        </div>
+
+        {/* Column 3 – Second Paragraph */}
+        <div className="border-t border-[#1AB728]/25 pt-4 md:border-t-0 md:border-l md:border-[#1AB728]/35 md:pl-6 md:pt-0 lg:border-l lg:border-[#1AB728]/35 lg:pl-8">
+          {paragraphs && paragraphs.length > 1 && (
+            <div className="space-y-4 text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
+              {paragraphs.slice(1).map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          )}
+          {settings.cta && (
+            <div className="mt-5">
+              <CtaLink link={settings.cta} variant="text" tone={tone} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Compact Service Cards (3 + 2 Centred on Desktop, 2-col Tablet, 1-col Mobile) */}
+      <ul
+        className={`mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:mt-10 ${
+          fiveCardLayout ? 'lg:grid-cols-6 lg:gap-5 xl:gap-6' : 'lg:grid-cols-4 lg:gap-6'
+        }`}
+      >
+        {items.map((item, i) => {
+          const loneLastTablet = n % 2 === 1 && i === n - 1;
+          const desktopSlot = fiveCardLayout ? COMPARE_SLOTS_5[i] : '';
+          const Icon = getIcon(item.icon);
+          const isGreen = i % 2 === 1;
+          return (
+            <li
+              key={item.title}
+              className={`flex h-full items-start gap-3.5 rounded-[20px] border border-dark/[0.07] bg-white p-5 shadow-[0_12px_30px_-22px_rgba(5,4,74,0.2)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+                loneLastTablet ? 'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.625rem)] lg:mx-0 lg:w-full' : ''
+              } ${desktopSlot}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                  isGreen ? 'bg-[#1AB728]/12 text-[#1AB728]' : 'bg-[#0753F6]/10 text-[#0753F6]'
+                }`}
+              >
+                <Icon className="h-5 w-5" strokeWidth={1.9} />
+              </span>
+
+              <span aria-hidden="true" className="mt-1 hidden h-6 w-px shrink-0 bg-dark/10 sm:inline-block" />
+
+              <div className="min-w-0 flex-1">
+                <h3 className="text-[16.5px] font-bold leading-snug text-[#1AB728]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[14.5px] leading-[1.62] text-[#444444]">
+                  {item.text}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+/**
+ * Copy + visual + features, in one of several compositions so consecutive sections never look alike:
+ * `annotated`, `panel`, `compare`, or a `visual-left` / `visual-right` split.
+ */
+export default function MediaFeatures({ section, headingId }: { section: MediaFeaturesSection; headingId: string }) {
+  const tone: Tone = section.settings.background === 'navy' ? 'dark' : 'light';
+  const { variant } = section;
+  const hasVisual = !!section.visual;
+
+  if (variant === 'compare') {
+    return (
+      <SectionShell
+        id={section.settings.id}
+        background={section.settings.background}
+        labelledBy={headingId}
+        className="relative overflow-hidden !bg-[#F7FAFF] bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F7FF_100%)] py-12 md:py-16"
+      >
+        {/* Subtle bottom-left green & bottom-right blue decorative corner waves */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 90"
+          fill="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-20 w-64 opacity-70"
+        >
+          <path d="M 0 90 V 18 C 72 34, 148 66, 280 90 H 0 Z" fill="#1AB728" fillOpacity="0.14" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 90"
+          fill="none"
+          className="pointer-events-none absolute bottom-0 right-0 h-20 w-64 opacity-75"
+        >
+          <path d="M 280 90 V 14 C 204 34, 128 64, 0 90 H 280 Z" fill="#0753F6" fillOpacity="0.14" />
+        </svg>
+
+        <Compare section={section} headingId={headingId} tone={tone} />
+      </SectionShell>
+    );
+  }
+
+  return (
+    <SectionShell id={section.settings.id} background={section.settings.background} labelledBy={headingId}>
+      {variant === 'annotated' && hasVisual ? (
+        <Annotated section={section} headingId={headingId} tone={tone} />
+      ) : variant === 'panel' && hasVisual ? (
+        <Panel section={section} headingId={headingId} tone={tone} />
+      ) : (
+        <Split section={section} headingId={headingId} tone={tone} />
+      )}
+    </SectionShell>
+  );
+}
+

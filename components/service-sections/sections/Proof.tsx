@@ -1,0 +1,200 @@
+import { BadgeCheck, Folder } from 'lucide-react';
+import type { ProofSection } from '@/lib/service-sections/types';
+import SectionShell from '../SectionShell';
+import { BRAND_GRADIENT_TEXT, Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS } from '../SectionHeader';
+import CtaLink from '../CtaLink';
+import { getIcon, RichTextBlock } from '../parts';
+
+/** Generic stat highlight card driven entirely by ACF `statValue` and `statLabel`. */
+function StatHighlight({ statValue, statLabel }: { statValue?: string; statLabel?: string }) {
+  if (!statValue && !statLabel) return null;
+  return (
+    <div className="relative mt-6 overflow-hidden rounded-[22px] border border-[#0753F6]/12 bg-[linear-gradient(145deg,#F6FAFF_0%,#EDF4FF_60%,#EFFBF2_100%)] p-5 shadow-[0_14px_34px_-22px_rgba(5,4,74,0.2)] sm:p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.2)_0%,rgba(7,83,246,0.1)_60%,transparent_75%)]"
+      />
+      <div className="relative z-10 flex flex-wrap items-center gap-4 sm:gap-5">
+        {statValue && (
+          <span
+            className="text-[3rem] font-black leading-none tracking-[-0.04em] sm:text-[3.5rem]"
+            style={BRAND_GRADIENT_TEXT}
+          >
+            {statValue}
+          </span>
+        )}
+        {statLabel && (
+          <p className="min-w-[10rem] flex-1 border-l-2 border-[#1AB728]/40 pl-4 text-[14.5px] font-semibold leading-snug text-[#05044A] sm:text-[15px]">
+            {statLabel}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Experience & Proof section: 3-column desktop layout (left: eyebrow, gradient H2, intro + dynamic stat highlight;
+ * middle: supporting body paragraphs with vertical divider; right: softly tinted evidence card with CTA) above
+ * equal-width white feature cards driven by ACF `points` and `point.icon`.
+ */
+export default function Proof({ section, headingId }: { section: ProofSection; headingId: string }) {
+  const { settings, statValue, statLabel, body, points } = section;
+  const paragraphs = body.kind === 'paragraphs' ? body.paragraphs : null;
+
+  const introParagraph = paragraphs?.[0];
+  const middleParagraphs = paragraphs ? paragraphs.slice(1, Math.max(1, paragraphs.length - 1)) : [];
+  const evidenceParagraph = paragraphs && paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
+
+  return (
+    <SectionShell
+      id={settings.id}
+      background={settings.background}
+      labelledBy={headingId}
+      className="relative overflow-hidden bg-white py-14 md:py-20"
+    >
+      {/* Subtle decorative top-right light wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.12)_0%,rgba(7,83,246,0.08)_55%,transparent_75%)] blur-2xl"
+      />
+
+      {/* Main 3-Column Top Layout */}
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 xl:items-stretch xl:gap-8">
+        {/* Left Column – Heading, Lead Copy & Dynamic Stat Highlight */}
+        <div className="md:col-span-12 xl:col-span-5">
+          {settings.eyebrow && (
+            <div className="mb-3 flex items-center gap-3">
+              <Eyebrow tone="light" className="!mb-0">
+                {settings.eyebrow}
+              </Eyebrow>
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-16 bg-gradient-to-r from-[#1AB728]/55 to-transparent sm:inline-block"
+              />
+            </div>
+          )}
+
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS} text-[1.875rem] sm:text-[2.125rem] md:text-[2.25rem] xl:text-[2.5rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+
+          {introParagraph ? (
+            <p className="mt-4 text-[15px] font-medium leading-[1.68] text-[#05044A]/90 md:text-[15.5px]">
+              {introParagraph}
+            </p>
+          ) : (
+            <RichTextBlock text={body} tone="light" className="mt-4" />
+          )}
+
+          <StatHighlight statValue={statValue} statLabel={statLabel} />
+        </div>
+
+        {/* Middle Column – Supporting Content */}
+        {middleParagraphs.length > 0 && (
+          <div className="flex flex-col justify-center space-y-5 text-[15px] leading-[1.72] text-[#444444] md:col-span-6 xl:col-span-4 xl:border-l xl:border-dark/10 xl:pl-8 xl:pt-6">
+            {middleParagraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+        )}
+
+        {/* Right Column – Evidence / CTA Card */}
+        {(evidenceParagraph || settings.cta || settings.ctaSecondary) && (
+          <div className="md:col-span-6 xl:col-span-3 xl:flex xl:items-center">
+            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#0753F6]/12 bg-[linear-gradient(165deg,#F5F9FF_0%,#EDF4FF_100%)] p-6 shadow-[0_12px_30px_-22px_rgba(5,4,74,0.22)]">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 72"
+                fill="none"
+                className="pointer-events-none absolute bottom-0 right-0 h-16 w-28"
+              >
+                <path d="M 120 72 H 16 C 46 56, 78 32, 120 12 V 72 Z" fill="#0753F6" fillOpacity="0.09" />
+                <path d="M 120 72 H 54 C 76 60, 96 44, 120 30 V 72 Z" fill="#02A8FA" fillOpacity="0.14" />
+              </svg>
+
+              <div className="relative z-10">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1AB728]/14 text-[#1AB728]">
+                  <Folder aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                </span>
+                {evidenceParagraph && (
+                  <p className="mt-4 text-[15px] leading-[1.68] text-[#333B52]">
+                    {evidenceParagraph}
+                  </p>
+                )}
+              </div>
+
+              {(settings.cta || settings.ctaSecondary) && (
+                <div className="relative z-10 mt-6 flex flex-col items-start gap-3">
+                  <CtaLink link={settings.cta} tone="dark" className="focus-visible:outline-primary" />
+                  <CtaLink link={settings.ctaSecondary} variant="secondary" tone="light" />
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Feature Cards driven by ACF points & point.icon */}
+      {points.length > 0 && (
+        <ul className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 xl:grid-cols-3">
+          {points.map((point, i) => {
+            const Icon = getIcon(point.icon, BadgeCheck);
+            const isGreen = i % 2 === 1;
+            const isCenteredLastTablet = points.length === 3 && i === 2;
+            return (
+              <li
+                key={point.title}
+                className={`relative flex items-start gap-4 overflow-hidden rounded-[22px] border border-dark/[0.08] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(5,4,74,0.18)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+                  isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full' : ''
+                }`}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 110 56"
+                  fill="none"
+                  className="pointer-events-none absolute bottom-0 right-0 h-12 w-24"
+                >
+                  <path
+                    d="M 110 56 H 16 C 48 44, 78 24, 110 6 V 56 Z"
+                    fill={isGreen ? '#1AB728' : '#0753F6'}
+                    fillOpacity="0.1"
+                  />
+                  <path
+                    d="M 110 56 H 54 C 76 46, 94 34, 110 22 V 56 Z"
+                    fill={isGreen ? '#4ADE80' : '#02A8FA'}
+                    fillOpacity="0.15"
+                  />
+                </svg>
+
+                <span
+                  className={`relative z-10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+                    isGreen ? 'bg-[#1AB728]/12 text-[#1AB728]' : 'bg-[#0753F6]/10 text-[#0753F6]'
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                </span>
+
+                <div className="relative z-10 min-w-0 flex-1">
+                  <h3 className="text-[17px] font-bold leading-snug text-[#1AB728]">
+                    {point.title}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.62] text-[#444444]">
+                    {point.text}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </SectionShell>
+  );
+}

@@ -1,0 +1,288 @@
+import { CheckCircle2, Sparkles } from 'lucide-react';
+import type { CardGridSection, TitledItem } from '@/lib/service-sections/types';
+import SectionShell from '../SectionShell';
+import SectionHeader, { Eyebrow, SECTION_H2_CLASS, SectionHeading, SplitHeader } from '../SectionHeader';
+import CtaLink from '../CtaLink';
+import { getIcon, ItemIcon, Visual } from '../parts';
+import LayoutThumb from './LayoutThumb';
+import ShowcaseCarousel from './ShowcaseCarousel';
+
+/** Bento: the first two items are wide feature cards (from 1024px), the rest share the next row. */
+function Bento({ items }: { items: TitledItem[] }) {
+  const featured = items.length >= 5 ? 2 : 0;
+  return (
+    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+      {items.map((item, i) => {
+        const wide = i < featured;
+        const lastOdd = i === items.length - 1 && (items.length - featured) % 2 === 1;
+        return (
+          <li
+            key={item.title}
+            className={`group flex rounded-[20px] border border-dark/[0.08] bg-white p-6 transition-colors hover:border-primary/30 md:p-7 ${wide ? 'flex-col gap-6 lg:col-span-3 lg:flex-row lg:items-center' : 'flex-col gap-5 lg:col-span-2'} ${lastOdd ? 'md:col-span-2 md:flex-row md:items-center md:gap-8 lg:col-span-2 lg:flex-col lg:items-stretch lg:gap-5' : ''}`}
+          >
+            <div className={`min-w-0 ${wide ? 'lg:flex-1' : ''} ${wide ? 'order-2 lg:order-1' : 'order-2'}`}>
+              <div className="flex items-center gap-3">
+                <ItemIcon name={item.icon} size="sm" />
+                <h3 className="text-lg font-bold leading-snug tracking-[-0.01em] text-dark">{item.title}</h3>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-text-gray">{item.text}</p>
+            </div>
+            <LayoutThumb index={i} className={`order-1 h-auto shrink-0 ${wide ? 'w-full max-w-[220px] lg:order-2 lg:w-[38%] lg:max-w-none' : 'w-full max-w-[190px]'} ${lastOdd ? 'md:w-[190px] lg:w-full' : ''}`} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Compact check cards in a grid: 3 columns from 1280px, 2 from 768px, 1 below. Each card: blue outlined check (28px)
+ * beside the green title (17 / 18px, line height 1.3), description about 6px below (15px, line height 1.55, #444444).
+ * White card, light border, 16px radius, 16 / 18 / 20px padding; rows share a height; hover tints the border.
+ */
+function Checklist({ items }: { items: TitledItem[] }) {
+  return (
+    <ul className="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
+      {items.map((item) => (
+        <li
+          key={item.title}
+          className="rounded-[16px] border border-dark/[0.09] bg-white p-4 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_14px_30px_-22px_rgba(5,4,74,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-[18px] lg:p-5"
+        >
+          <div className="flex items-start gap-2.5">
+            <CheckCircle2 aria-hidden="true" strokeWidth={1.75} className="h-7 w-7 shrink-0 text-primary" />
+            <h3 className="pt-[3px] text-[17px] font-bold leading-[1.3] text-accent md:text-lg">{item.title}</h3>
+          </div>
+          <p className="mt-1 text-[15px] font-normal leading-[1.55] text-[#444444]">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const DARK_HEADING_GRADIENT = {
+  backgroundImage: 'linear-gradient(90deg, #1E7BFF 0%, #02A8FA 58%, #22D3EE 100%)',
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  WebkitTextFillColor: 'transparent',
+} as const;
+
+/** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl, 2+2+1 centred on tablet, 1 col on mobile). */
+function DarkGlassCards({ items }: { items: TitledItem[] }) {
+  const odd = items.length % 2 === 1;
+  const xlCols = items.length >= 5 ? 'xl:grid-cols-5' : items.length === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-3';
+  return (
+    <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 ${xlCols} xl:gap-4`}>
+      {items.map((item, i) => {
+        const isGreen = i % 2 === 1;
+        const Icon = getIcon(item.icon, Sparkles);
+        const isCenteredLastTablet = odd && i === items.length - 1;
+        return (
+          <li
+            key={item.title}
+            className={`group relative flex flex-col overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+              isGreen
+                ? 'border-[#1AB728]/40 bg-[linear-gradient(160deg,rgba(26,183,40,0.14)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(26,183,40,0.45),inset_0_1px_0_rgba(134,239,172,0.22)] hover:border-[#1AB728]/70'
+                : 'border-[#2563EB]/45 bg-[linear-gradient(160deg,rgba(7,83,246,0.18)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(7,83,246,0.5),inset_0_1px_0_rgba(147,197,253,0.22)] hover:border-[#38BDF8]/70'
+            } ${isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full' : ''}`}
+          >
+            {/* Subtle bottom edge glow line */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-x-5 bottom-0 h-[2px] rounded-full opacity-75 ${
+                isGreen
+                  ? 'bg-gradient-to-r from-transparent via-[#1AB728] to-transparent'
+                  : 'bg-gradient-to-r from-transparent via-[#02A8FA] to-transparent'
+              }`}
+            />
+
+            {/* Prominent glowing icon badge resolved from item.icon */}
+            <span
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border text-white ${
+                isGreen
+                  ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_18px_rgba(26,183,40,0.45)]'
+                  : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_18px_rgba(7,83,246,0.45)]'
+              }`}
+            >
+              <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+            </span>
+
+            <h3 className="mt-4 text-[16px] font-bold leading-snug text-white xl:text-[17px]">
+              {item.title}
+            </h3>
+            <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/75 xl:text-[14px]">
+              {item.text}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Generic cards (variants icon / numbered / list), kept for other service pages. */
+function Cards({ items, variant, tone }: { items: TitledItem[]; variant: 'icon' | 'numbered' | 'list'; tone: 'light' | 'dark' }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {items.map((item, i) => (
+        <li key={item.title} className={`rounded-[18px] p-6 ${tone === 'dark' ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
+          {variant === 'numbered' ? (
+            <span aria-hidden="true" className="text-sm font-bold text-primary">{String(i + 1).padStart(2, '0')}</span>
+          ) : variant === 'icon' ? (
+            <ItemIcon name={item.icon} tone={tone} size="sm" />
+          ) : null}
+          <h3 className={`mt-4 text-lg font-bold leading-snug ${tone === 'dark' ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+          <p className={`mt-2 text-[15px] leading-relaxed ${tone === 'dark' ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Card-style item collections. Each variant is its own composition so neighbouring sections never repeat:
+ * `showcase` (intro + visual above an infinite carousel of illustrated cards), `bento` (feature cards with layout thumbnails),
+ * `checklist` (centred heading above a grid of check cards), `dark` (navy brand columns), plus
+ * generic `icon` / `numbered` / `list` cards.
+ */
+export default function CardGrid({ section, headingId }: { section: CardGridSection; headingId: string }) {
+  const { settings, items, variant = 'icon' } = section;
+  const tone = settings.background === 'navy' || variant === 'dark' ? 'dark' : 'light';
+  const ctas = (settings.cta || settings.ctaSecondary) && (
+    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+      <CtaLink link={settings.cta} tone={tone} />
+      <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+    </div>
+  );
+
+  if (variant === 'showcase') {
+    return (
+      // overflow-x-clip: the carousel runs edge to edge of the viewport; clip (not hidden) adds no scroll container.
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="overflow-x-clip">
+        <div className={`grid items-center gap-10 ${section.visual ? 'lg:grid-cols-2 lg:gap-12' : ''}`}>
+          <div>
+            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
+            {settings.intro && (
+              <p className={`mt-4 max-w-[40rem] text-base md:text-[17px] lg:text-lg leading-[1.7] ${tone === 'dark' ? 'text-white/75' : 'text-[#444444]'}`}>{settings.intro}</p>
+            )}
+            {ctas}
+          </div>
+          {section.visual && (
+            <div className="mx-auto w-full max-w-[600px] lg:max-w-none">
+              <Visual visual={section.visual} sizes="(max-width: 1023px) 92vw, 600px" />
+            </div>
+          )}
+        </div>
+        <div className="mt-8 md:mt-10"><ShowcaseCarousel items={items} label={settings.heading} /></div>
+      </SectionShell>
+    );
+  }
+
+  if (variant === 'checklist') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+        {/* Centred heading and intro, then the check cards; normal document flow. The H2 is capped at 40rem so it
+            sets in two balanced lines on desktop; the intro is capped at 1060px so it fits two lines there. */}
+        <div className="mx-auto max-w-[1060px] text-center">
+          <Eyebrow tone={tone} className="justify-center">{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="mx-auto max-w-[40rem]">{settings.heading}</SectionHeading>
+          {settings.intro && (
+            <p className={`mx-auto mt-4 max-w-[1060px] text-base leading-[1.6] ${tone === 'dark' ? 'text-white/75' : 'text-[#444444]'}`}>{settings.intro}</p>
+          )}
+          {ctas && <div className="flex justify-center [&>div]:justify-center">{ctas}</div>}
+        </div>
+        <div className="mt-8 md:mt-10"><Checklist items={items} /></div>
+      </SectionShell>
+    );
+  }
+
+  if (variant === 'dark') {
+    const hasVisual = Boolean(section.visual);
+    return (
+      <SectionShell
+        id={settings.id}
+        background="navy"
+        labelledBy={headingId}
+        guides={false}
+        className="!bg-[#040B29] bg-[radial-gradient(ellipse_at_75%_26%,#0D2468_0%,#050C35_50%,#030620_100%)] py-14 md:py-20"
+      >
+        {/* Scoped ambient glowing corner accents */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.45)_0%,rgba(7,83,246,0.22)_50%,transparent_75%)] blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.32)_0%,rgba(7,83,246,0.2)_55%,transparent_75%)] blur-2xl"
+        />
+
+        {/* Top Area: Heading + Intro (or Heading/Intro + optional ACF visual) */}
+        <div className={`grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 ${hasVisual ? 'items-center' : 'lg:items-end'}`}>
+          <div className={hasVisual ? 'lg:col-span-6' : 'lg:col-span-6'}>
+            {settings.eyebrow && (
+              <div className="mb-3 flex items-center gap-3">
+                <Eyebrow tone="dark" className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
+
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS} text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+
+            {/* Subtle curved green accent stroke below H2 */}
+            <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-3 h-2.5 w-24">
+              <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
+            </svg>
+
+            {hasVisual && settings.intro && (
+              <p className="mt-5 text-[15px] leading-[1.7] text-white/80 md:text-base">
+                {settings.intro}
+              </p>
+            )}
+          </div>
+
+          {hasVisual ? (
+            <div className="lg:col-span-6">
+              <Visual visual={section.visual} sizes="(max-width: 1023px) 92vw, 520px" />
+            </div>
+          ) : (
+            settings.intro && (
+              <p className="text-[15px] leading-[1.7] text-white/80 md:text-base lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-8">
+                {settings.intro}
+              </p>
+            )
+          )}
+        </div>
+
+        {/* Glassmorphism Feature Cards */}
+        <div className="mt-10 md:mt-12">
+          <DarkGlassCards items={items} />
+        </div>
+
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  return (
+    <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+      <SplitHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} className="mb-8 md:mb-10" />
+      {variant === 'bento' ? <Bento items={items} /> : <Cards items={items} variant={variant} tone={tone} />}
+      {ctas}
+    </SectionShell>
+  );
+}

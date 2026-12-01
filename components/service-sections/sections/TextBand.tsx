@@ -1,0 +1,440 @@
+import { Code2, Layers, Monitor, Rocket } from 'lucide-react';
+import type { TextBandSection } from '@/lib/service-sections/types';
+import SectionShell from '../SectionShell';
+import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
+import CtaLink from '../CtaLink';
+import { RichTextBlock, Visual } from '../parts';
+
+const DARK_HEADING_GRADIENT = {
+  backgroundImage: 'linear-gradient(90deg, #1E7BFF 0%, #0753F6 32%, #02A8FA 100%)',
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  WebkitTextFillColor: 'transparent',
+} as const;
+
+const WORKFLOW_STEPS = [
+  { label: 'UI/UX Design', Icon: Monitor },
+  { label: 'Development', Icon: Code2 },
+  { label: 'Integration', Icon: Layers },
+  { label: 'Deployment', Icon: Rocket },
+] as const;
+
+/** Built-in visual for the `design-development` illustration key only. */
+function DesignDevelopmentVisual({ label }: { label?: string }) {
+  return (
+    <div className="relative mx-auto w-full max-w-[360px] md:max-w-[420px] lg:max-w-[520px]">
+      <svg
+        viewBox="0 0 540 340"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label={label || 'Website design and web development working together'}
+        className="h-auto w-full select-none drop-shadow-[0_18px_40px_rgba(2,10,40,0.65)]"
+      >
+        <defs>
+          <radialGradient id="dd-ambient-blue" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#0753F6" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#0753F6" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="dd-ambient-green" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#1AB728" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#1AB728" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="dd-orbit-back" x1="120" y1="60" x2="495" y2="210" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1AB728" stopOpacity="0.1" />
+            <stop offset="35%" stopColor="#1AB728" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#02A8FA" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#0753F6" stopOpacity="0.35" />
+          </linearGradient>
+          <linearGradient id="dd-orbit-front" x1="255" y1="295" x2="505" y2="145" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1AB728" stopOpacity="0.1" />
+            <stop offset="35%" stopColor="#1AB728" stopOpacity="1" />
+            <stop offset="72%" stopColor="#02A8FA" stopOpacity="1" />
+            <stop offset="100%" stopColor="#0753F6" stopOpacity="0.25" />
+          </linearGradient>
+          <linearGradient id="dd-dev-bg" x1="225" y1="32" x2="485" y2="258" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0B1B4A" stopOpacity="0.96" />
+            <stop offset="100%" stopColor="#040B29" stopOpacity="0.94" />
+          </linearGradient>
+          <linearGradient id="dd-dev-border" x1="225" y1="32" x2="490" y2="258" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.85" />
+            <stop offset="50%" stopColor="#1D4ED8" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#02A8FA" stopOpacity="0.7" />
+          </linearGradient>
+          <linearGradient id="dd-design-bg" x1="42" y1="86" x2="296" y2="306" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#EBF2FF" />
+          </linearGradient>
+          <linearGradient id="dd-design-bar" x1="42" y1="86" x2="296" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#60A5FA" />
+          </linearGradient>
+          <linearGradient id="dd-img-bg" x1="62" y1="154" x2="178" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#DBEAFE" />
+            <stop offset="100%" stopColor="#BFDBFE" />
+          </linearGradient>
+          <linearGradient id="dd-sync-bg" x1="262" y1="170" x2="320" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1AB728" />
+            <stop offset="58%" stopColor="#0D9488" />
+            <stop offset="100%" stopColor="#0753F6" />
+          </linearGradient>
+          <filter id="dd-glow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="dd-soft-shadow" x="-15%" y="-15%" width="135%" height="140%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#020617" floodOpacity="0.55" />
+          </filter>
+        </defs>
+
+        <ellipse cx="295" cy="175" rx="195" ry="125" fill="url(#dd-ambient-blue)" />
+        <ellipse cx="365" cy="215" rx="135" ry="85" fill="url(#dd-ambient-green)" />
+
+        <path
+          d="M 118 118 C 165 44, 340 28, 468 96"
+          stroke="url(#dd-orbit-back)"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          filter="url(#dd-glow)"
+        />
+        <circle cx="212" cy="64" r="4" fill="#86EFAC" filter="url(#dd-glow)" />
+
+        <g transform="rotate(3.5 358 148)" filter="url(#dd-soft-shadow)">
+          <rect
+            x="228"
+            y="34"
+            width="256"
+            height="218"
+            rx="16"
+            fill="url(#dd-dev-bg)"
+            stroke="url(#dd-dev-border)"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M 229 50 C 229 41.7 235.7 35 244 35 H 468 C 476.3 35 483 41.7 483 50 V 62 H 229 V 50 Z"
+            fill="#1D4ED8"
+            fillOpacity="0.28"
+          />
+          <circle cx="246" cy="48.5" r="3" fill="#93C5FD" fillOpacity="0.8" />
+          <circle cx="258" cy="48.5" r="3" fill="#93C5FD" fillOpacity="0.55" />
+          <circle cx="270" cy="48.5" r="3" fill="#93C5FD" fillOpacity="0.35" />
+
+          <text x="252" y="92" fill="#38BDF8" fontSize="15" fontWeight="700" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">
+            &lt;/&gt;
+          </text>
+          <text x="290" y="92" fill="#FFFFFF" fontSize="15.5" fontWeight="700" fontFamily="system-ui, -apple-system, sans-serif">
+            Development
+          </text>
+
+          <rect x="252" y="114" width="22" height="5.5" rx="2.75" fill="#3B82F6" fillOpacity="0.7" />
+          <rect x="282" y="114" width="46" height="5.5" rx="2.75" fill="#38BDF8" />
+          <rect x="336" y="114" width="62" height="5.5" rx="2.75" fill="#4ADE80" fillOpacity="0.9" />
+
+          <rect x="268" y="130" width="18" height="5.5" rx="2.75" fill="#64748B" />
+          <rect x="294" y="130" width="52" height="5.5" rx="2.75" fill="#60A5FA" />
+          <rect x="354" y="130" width="84" height="5.5" rx="2.75" fill="#1AB728" />
+
+          <rect x="282" y="146" width="38" height="5.5" rx="2.75" fill="#3B82F6" />
+          <rect x="328" y="146" width="70" height="5.5" rx="2.75" fill="#93C5FD" fillOpacity="0.65" />
+
+          <rect x="282" y="162" width="26" height="5.5" rx="2.75" fill="#60A5FA" />
+          <rect x="316" y="162" width="58" height="5.5" rx="2.75" fill="#4ADE80" />
+          <rect x="382" y="162" width="44" height="5.5" rx="2.75" fill="#38BDF8" fillOpacity="0.75" />
+
+          <rect x="268" y="178" width="48" height="5.5" rx="2.75" fill="#3B82F6" fillOpacity="0.8" />
+          <rect x="324" y="178" width="92" height="5.5" rx="2.75" fill="#1AB728" fillOpacity="0.85" />
+
+          <rect x="268" y="194" width="34" height="5.5" rx="2.75" fill="#64748B" />
+          <rect x="310" y="194" width="64" height="5.5" rx="2.75" fill="#60A5FA" fillOpacity="0.85" />
+          <rect x="382" y="194" width="48" height="5.5" rx="2.75" fill="#4ADE80" fillOpacity="0.8" />
+
+          <rect x="252" y="210" width="54" height="5.5" rx="2.75" fill="#38BDF8" fillOpacity="0.7" />
+          <rect x="314" y="210" width="32" height="5.5" rx="2.75" fill="#64748B" />
+
+          <rect x="252" y="226" width="38" height="5.5" rx="2.75" fill="#475569" />
+          <rect x="298" y="226" width="46" height="5.5" rx="2.75" fill="#3B82F6" fillOpacity="0.6" />
+        </g>
+
+        <path
+          d="M 476 112 C 522 162, 472 268, 250 288"
+          stroke="url(#dd-orbit-front)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          filter="url(#dd-glow)"
+        />
+        <circle cx="484" cy="186" r="4.5" fill="#38BDF8" filter="url(#dd-glow)" />
+        <circle cx="386" cy="264" r="4" fill="#4ADE80" filter="url(#dd-glow)" />
+
+        <g transform="rotate(6.5 168 196)" filter="url(#dd-soft-shadow)">
+          <rect
+            x="44"
+            y="84"
+            width="244"
+            height="220"
+            rx="16"
+            fill="url(#dd-design-bg)"
+            stroke="#93C5FD"
+            strokeOpacity="0.55"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M 44 100 C 44 91.2 51.2 84 60 84 H 272 C 280.8 84 288 91.2 288 100 V 112 H 44 V 100 Z"
+            fill="url(#dd-design-bar)"
+          />
+          <circle cx="62" cy="98" r="3.2" fill="#FFFFFF" fillOpacity="0.92" />
+          <circle cx="74" cy="98" r="3.2" fill="#FFFFFF" fillOpacity="0.68" />
+          <circle cx="86" cy="98" r="3.2" fill="#FFFFFF" fillOpacity="0.45" />
+
+          <g transform="translate(64 126)">
+            <path
+              d="M 10.5 1.5 L 15.5 6.5 L 7 15 L 1 16 L 2 10 L 10.5 1.5 Z"
+              stroke="#0753F6"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              fill="#DBEAFE"
+            />
+            <circle cx="8.5" cy="8.5" r="1.2" fill="#0753F6" />
+          </g>
+          <text x="90" y="140" fill="#05044A" fontSize="16" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif">
+            Design
+          </text>
+
+          <rect x="64" y="156" width="104" height="78" rx="10" fill="url(#dd-img-bg)" />
+          <circle cx="144" cy="176" r="7.5" fill="#60A5FA" />
+          <path d="M 70 226 L 102 192 L 128 216 L 146 198 L 164 226 Z" fill="#60A5FA" fillOpacity="0.72" />
+          <path d="M 104 226 L 134 196 L 164 226 Z" fill="#3B82F6" fillOpacity="0.8" />
+
+          <rect x="64" y="248" width="26" height="26" rx="6" fill="#0753F6" />
+          <rect x="98" y="248" width="26" height="26" rx="6" fill="#1AB728" />
+          <rect x="132" y="248" width="36" height="26" rx="6" fill="#CBD5E1" />
+
+          <rect x="184" y="160" width="80" height="7" rx="3.5" fill="#CBD5E1" />
+          <rect x="184" y="175" width="66" height="7" rx="3.5" fill="#CBD5E1" />
+          <rect x="184" y="190" width="74" height="7" rx="3.5" fill="#CBD5E1" />
+
+          <text x="184" y="242" fill="#1E3A8A" fontSize="34" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif">
+            Aa
+          </text>
+
+          <rect x="184" y="256" width="76" height="6" rx="3" fill="#CBD5E1" />
+          <rect x="184" y="269" width="54" height="6" rx="3" fill="#CBD5E1" />
+        </g>
+
+        <g filter="url(#dd-soft-shadow)">
+          <circle cx="290" cy="200" r="32" fill="url(#dd-sync-bg)" stroke="#E0F2FE" strokeWidth="2.5" />
+          <path
+            d="M 277 197 A 13 13 0 0 1 299 191"
+            stroke="#FFFFFF"
+            strokeWidth="3"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path d="M 299 185 L 301.5 192.5 L 293.5 193" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path
+            d="M 303 203 A 13 13 0 0 1 281 209"
+            stroke="#FFFFFF"
+            strokeWidth="3"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path d="M 281 215 L 278.5 207.5 L 286.5 207" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </g>
+      </svg>
+
+      <ol
+        aria-label="Design to deployment workflow"
+        className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-7 sm:grid-cols-4 sm:gap-2"
+      >
+        {WORKFLOW_STEPS.map(({ label: stepLabel, Icon }, index) => (
+          <li key={stepLabel} className="relative flex flex-col items-center text-center">
+            {index < WORKFLOW_STEPS.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block sm:absolute sm:left-[calc(50%+28px)] sm:top-[22px] sm:w-[calc(100%-48px)] sm:h-px bg-gradient-to-r from-[#38BDF8]/55 via-[#0753F6]/50 to-[#38BDF8]/55"
+              />
+            )}
+            <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-[#3B82F6]/40 bg-[#0A1845]/90 text-[#93C5FD] shadow-[0_0_18px_rgba(7,83,246,0.28)]">
+              <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.85} />
+            </span>
+            <span className="mt-2.5 text-xs font-medium leading-snug text-white/90 md:text-[13px]">
+              {stepLabel}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/**
+ * Long-form prose with a CTA. `split` with a visual renders a balanced two-column layout respecting
+ * `settings.background` (`navy`, `tint`, or `white`), rendering `<Visual visual={visual} />` for uploaded ACF images
+ * and illustrations, or `DesignDevelopmentVisual` when the `design-development` illustration is explicitly requested.
+ * `centred`: one readable column.
+ */
+export default function TextBand({ section, headingId }: { section: TextBandSection; headingId: string }) {
+  const { settings, body, visual, variant = 'split' } = section;
+  const dark = settings.background === 'navy';
+  const tone = dark ? 'dark' : 'light';
+  const ctas = (settings.cta || settings.ctaSecondary) && (
+    <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <CtaLink link={settings.cta} tone={tone} />
+      <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+    </div>
+  );
+
+  if (variant === 'centred') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
+        <div className="mx-auto max-w-3xl">
+          <SectionHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} />
+          <RichTextBlock text={body} tone={tone} className="mt-6" />
+          {ctas}
+        </div>
+      </SectionShell>
+    );
+  }
+
+  if (visual) {
+    const isDesignDevIllustration =
+      visual.kind === 'illustration' && visual.name === 'design-development';
+
+    const combinedParagraphs =
+      body.kind === 'paragraphs'
+        ? (() => {
+            const all = [settings.intro, ...body.paragraphs].filter((p): p is string => Boolean(p));
+            if (isDesignDevIllustration && all.length === 4) {
+              return [`${all[0]} ${all[1]}`, `${all[2]} ${all[3]}`];
+            }
+            return all;
+          })()
+        : null;
+
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        guides={false}
+        className={
+          dark
+            ? '!bg-[#040B29] bg-[radial-gradient(ellipse_at_72%_44%,#0C205E_0%,#050C34_50%,#030721_100%)] py-14 md:py-20'
+            : 'py-14 md:py-20'
+        }
+      >
+        {dark && (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.28)_0%,rgba(7,83,246,0.16)_52%,transparent_75%)] blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-80 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.42)_0%,rgba(7,83,246,0.22)_55%,transparent_75%)] blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-72 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.24)_0%,transparent_70%)] blur-2xl"
+            />
+          </>
+        )}
+
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+          {/* Left Column: Eyebrow, Heading, Copy, CTA */}
+          <div className="text-left md:col-span-6 lg:col-span-6">
+            {settings.eyebrow && (
+              <div className="mb-3 flex items-center gap-3">
+                <Eyebrow tone={tone} className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
+
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS} text-[1.875rem] sm:text-[2.125rem] md:text-[2rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+              >
+                <span
+                  className="box-decoration-slice bg-clip-text text-transparent"
+                  style={dark ? DARK_HEADING_GRADIENT : LOGO_GRADIENT_TEXT}
+                >
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+
+            {combinedParagraphs ? (
+              <div
+                className={`mt-5 space-y-4 text-[15px] leading-[1.7] md:text-base ${
+                  dark ? 'text-white/80' : 'text-text-gray'
+                }`}
+              >
+                {combinedParagraphs.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
+            ) : (
+              <>
+                {settings.intro && (
+                  <p
+                    className={`mt-5 text-lg font-medium leading-relaxed lg:text-[19px] ${
+                      dark ? 'text-white' : 'text-dark'
+                    }`}
+                  >
+                    {settings.intro}
+                  </p>
+                )}
+                <RichTextBlock text={body} tone={tone} className={settings.intro ? 'mt-4' : 'mt-5'} />
+              </>
+            )}
+
+            {(settings.cta || settings.ctaSecondary) && (
+              <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row">
+                <CtaLink link={settings.cta} tone={tone} />
+                <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Explicit `design-development` visual or generic shared Visual (ACF image / illustration) */}
+          <div className="md:col-span-6 lg:col-span-6">
+            {isDesignDevIllustration ? (
+              <DesignDevelopmentVisual label={visual.label} />
+            ) : (
+              <div className="relative mx-auto w-full max-w-[520px]">
+                <Visual visual={visual} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 520px" />
+              </div>
+            )}
+          </div>
+        </div>
+      </SectionShell>
+    );
+  }
+
+  return (
+    <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
+          {settings.intro && <p className={`mt-4 text-lg md:text-xl font-medium leading-relaxed ${dark ? 'text-white' : 'text-dark'}`}>{settings.intro}</p>}
+          {ctas}
+        </div>
+        <div className="relative lg:col-span-7">
+          <div className={`rounded-[22px] p-6 md:p-8 ${dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
+            <RichTextBlock text={body} tone={tone} />
+          </div>
+        </div>
+      </div>
+    </SectionShell>
+  );
+}
