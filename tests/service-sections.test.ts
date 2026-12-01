@@ -9,6 +9,11 @@ import { createRequire } from 'node:module';
 import React from 'react';
 import { Check, Layers, Rocket, ShieldCheck } from 'lucide-react';
 import { adaptSection, adaptSections, parseServiceSectionsJson, toLink, toRichText, toVisual } from '../lib/service-sections/adapters';
+import {
+  fetchWordPressServiceSectionsById,
+  resolveFlexibleLayoutForService,
+  resolveServiceSectionsFromRecord,
+} from '../lib/service-sections/wordpress';
 import { sanitizeRichTextHtml } from '../lib/service-sections/sanitize';
 import { websiteDesignSections } from '../lib/service-sections/data/website-design';
 import { getIcon, RichTextBlock, Visual } from '../components/service-sections/parts';
@@ -232,14 +237,15 @@ test('TextBand renders uploaded ACF image visual via Visual and respects light b
   assert.ok(!nonDesignDevHtml.includes('Design to deployment workflow'));
 });
 
-test('ProcessSteps respects stepper and vertical variants, ACF step icons, and removes index highlights', () => {
+test('ProcessSteps respects stepper and vertical variants, ACF step icons, fallback icons, and blue/green accent highlights', () => {
   const baseSection = {
     layout: 'process_steps' as const,
     settings: { background: 'white' as const, heading: 'Delivery Steps' },
     steps: [
       { icon: 'Rocket', title: 'Kickoff', text: 'Start' },
-      { title: 'Build', text: 'No icon fallback' },
+      { title: 'Strategy', text: 'Fallback icon step' },
       { icon: 'ShieldCheck', title: 'Verify', text: 'Check' },
+      { title: 'Support', text: 'Final green highlight step' },
     ],
   };
 
@@ -248,10 +254,10 @@ test('ProcessSteps respects stepper and vertical variants, ACF step icons, and r
   );
   assert.ok(stepperHtml.includes('lg:grid-cols-4'));
   assert.ok(stepperHtml.includes('lucide-rocket'));
+  assert.ok(stepperHtml.includes('lucide-target'));
   assert.ok(stepperHtml.includes('lucide-shield-check'));
-  assert.ok(stepperHtml.includes('02'));
-  assert.ok(!stepperHtml.includes('bg-[#EFF5FF]'));
-  assert.ok(!stepperHtml.includes('bg-[#EEFCF1]'));
+  assert.ok(stepperHtml.includes('bg-[#EFF5FF]'));
+  assert.ok(stepperHtml.includes('bg-[#EEFCF1]'));
 
   const verticalHtml = renderToStaticMarkup(
     React.createElement(ProcessSteps, { headingId: 'ps-v', section: { ...baseSection, variant: 'vertical' } }),
@@ -436,6 +442,136 @@ test('WordPress builder plugin supports all 13 frontend section layouts', () => 
   for (const layout of expectedLayouts) {
     assert.ok(src.includes(`${layout}:`), `builder.js missing layout ${layout}`);
   }
+});
+
+test('Phase D: fetchWordPressServiceSectionsById fetches and parses all 17 sections from WordPress REST response', async () => {
+  const importPath = path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json');
+  const rawImportStr = fs.readFileSync(importPath, 'utf8');
+  const wpRows = JSON.parse(rawImportStr) as Array<Record<string, unknown>>;
+  // Mutate hero H1 in mocked WP response to prove live WP content is used instead of local data
+  wpRows[0] = { ...wpRows[0], h1: 'Live WordPress Hero Heading 4737' };
+
+  let requestedUrl = '';
+  const mockFetch = (async (input: string | URL | Request) => {
+    requestedUrl = String(input);
+    return new Response(
+      JSON.stringify({
+        id: 4737,
+        slug: 'website-design',
+        acf: {
+          layout_type: 'technology',
+          service_sections_json: JSON.stringify(wpRows),
+          legacy_field: 'untouched',
+        },
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  }) as typeof fetch;
+
+  const result = await fetchWordPressServiceSectionsById(4737, {
+    baseUrl: 'https://cms.grehasoft.com',
+    fetchImpl: mockFetch,
+  });
+
+  assert.equal(requestedUrl, 'https://cms.grehasoft.com/wp-json/wp/v2/services/4737?_fields=id,slug,acf');
+  assert.equal(result.source, 'wordpress');
+  assert.equal(result.serviceId, 4737);
+  assert.equal(result.slug, 'website-design');
+  assert.equal(result.layoutType, 'technology');
+  assert.equal(result.issues.length, 0);
+  assert.equal(result.sections.length, 17);
+  assert.equal(result.sections[0].layout, 'service_hero');
+  if (result.sections[0].layout === 'service_hero') {
+    assert.equal(result.sections[0].h1, 'Live WordPress Hero Heading 4737');
+  }
+});
+
+test('Phase D: resolveServiceSectionsFromRecord handles missing, empty, malformed, and unsupported JSON safely', () => {
+  const missing = resolveServiceSectionsFromRecord({ id: 4737, slug: 'website-design', acf: { layout_type: 'technology' } });
+  assert.equal(missing.source, 'error');
+  assert.equal(missing.sections.length, 0);
+  assert.ok(missing.error);
+
+  const empty = resolveServiceSectionsFromRecord({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'technology', service_sections_json: '   ' },
+  });
+  assert.equal(empty.source, 'error');
+  assert.equal(empty.sections.length, 0);
+
+  const malformed = resolveServiceSectionsFromRecord({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'technology', service_sections_json: '{bad json' },
+  });
+  assert.equal(malformed.source, 'error');
+  assert.equal(malformed.sections.length, 0);
+  assert.ok(malformed.issues[0]?.includes('JSON parse error'));
+
+  const unsupportedOnly = resolveServiceSectionsFromRecord({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'technology', service_sections_json: JSON.stringify([{ acf_fc_layout: 'unknown_layout' }]) },
+  });
+  assert.equal(unsupportedOnly.source, 'error');
+  assert.equal(unsupportedOnly.sections.length, 0);
+  assert.ok(unsupportedOnly.issues[0]?.includes('unknown layout'));
+});
+
+test('Phase D: fetchWordPressServiceSectionsById handles HTTP errors and network failures safely', async () => {
+  const httpFail = await fetchWordPressServiceSectionsById(4737, {
+    fetchImpl: (async () => new Response('Server Error', { status: 503 })) as typeof fetch,
+  });
+  assert.equal(httpFail.source, 'error');
+  assert.equal(httpFail.sections.length, 0);
+  assert.ok(httpFail.error?.includes('HTTP 503'));
+
+  const netFail = await fetchWordPressServiceSectionsById(4737, {
+    fetchImpl: (async () => {
+      throw new Error('ECONNREFUSED');
+    }) as typeof fetch,
+  });
+  assert.equal(netFail.source, 'error');
+  assert.equal(netFail.sections.length, 0);
+  assert.ok(netFail.error?.includes('ECONNREFUSED'));
+});
+
+test('Phase D: resolveFlexibleLayoutForService keeps legacy layout_type on legacy templates and only enables flexible when valid', () => {
+  const validJson = JSON.stringify([
+    { acf_fc_layout: 'rich_text', section_settings: { heading: 'Flexible', background: 'white' }, body: 'Content' },
+  ]);
+
+  const legacyPilot = resolveFlexibleLayoutForService({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'technology', service_sections_json: validJson },
+  });
+  assert.equal(legacyPilot.useFlexible, false);
+
+  const flexibleInvalid = resolveFlexibleLayoutForService({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'flexible', service_sections_json: '{bad' },
+  });
+  assert.equal(flexibleInvalid.useFlexible, false);
+
+  const flexibleValid = resolveFlexibleLayoutForService({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'flexible', service_sections_json: validJson },
+  });
+  assert.equal(flexibleValid.useFlexible, true);
+  assert.equal(flexibleValid.sections.length, 1);
+});
+
+test('Phase D: /website-design-new preview uses WordPress fetcher, never local preview data, and stays noindex/nofollow', () => {
+  const previewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/website-design-new/page.tsx'), 'utf8');
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(!previewSrc.includes('websiteDesignSections'));
+  assert.ok(previewSrc.includes('index: false'));
+  assert.ok(previewSrc.includes('follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/website-design')"));
 });
 
 test('Builder plugin: Service Hero WordPress Media Image picker stays selected, opens wp.media, syncs JSON, and switches modes safely', () => {
