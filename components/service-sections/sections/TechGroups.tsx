@@ -34,12 +34,13 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         {groups.map((group, i) => {
           const isGreen = i % 2 === 1;
+          const isOddLast = groups.length % 2 === 1 && i === groups.length - 1;
           const Icon = getIcon(group.icon, Layers);
 
           return (
             <li
               key={group.title}
-              className="relative flex flex-col overflow-hidden rounded-[24px] border border-[#05044A]/[0.08] bg-white p-5 shadow-[0_14px_36px_-24px_rgba(5,4,74,0.22)] transition-shadow duration-300 hover:shadow-[0_18px_42px_-22px_rgba(5,4,74,0.28)] xl:p-6"
+              className={`relative flex flex-col overflow-hidden rounded-[24px] border border-[#05044A]/[0.08] bg-white p-5 shadow-[0_14px_36px_-24px_rgba(5,4,74,0.22)] transition-shadow duration-300 hover:shadow-[0_18px_42px_-22px_rgba(5,4,74,0.28)] xl:p-6 ${isOddLast ? 'md:col-span-2' : ''}`}
             >
               {/* Subtle decorative bottom-right corner accent */}
               <span

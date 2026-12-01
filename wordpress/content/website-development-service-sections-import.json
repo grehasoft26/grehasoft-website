@@ -1,0 +1,631 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Discuss Your Website Project",
+        "url": "/contact-us"
+      }
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Website Development",
+        "url": "/website-development"
+      }
+    ],
+    "h1": "Website Development Company in Kochi for Business Growth",
+    "subtitle": "Custom, high-performance websites built around your business goals, customers, and long-term growth.",
+    "visual": {
+      "illustration": "design-development",
+      "label": "Illustration of modern custom website architecture and responsive development"
+    }
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "custom-website-development",
+      "eyebrow": "Website Development",
+      "heading": "Custom Website Development Solutions for Businesses",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a website development company in Kochi that builds custom, responsive and scalable websites for businesses with different digital requirements. From corporate and business websites to ecommerce platforms, content-managed websites, portals and custom web applications, each project is planned around its users, functionality, content structure, technical requirements and future growth.",
+      "A website should do more than display information. It should help customers understand a business, explore its products or services, find relevant information and take the next step. The development approach therefore brings together user experience, technical architecture, performance, content structure and maintainability.",
+      "Whether the requirement is a new website, a complete redevelopment or an expansion of an existing platform, the development process begins by understanding what the website needs to achieve."
+    ],
+    "visual": {
+      "illustration": "website-workspace",
+      "label": "Illustration of custom website development planning and architecture"
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "why-grehasoft-website-development",
+      "eyebrow": "Experience & Development Approach",
+      "heading": "Why Businesses Choose Grehasoft for Website Development",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "Website development involves much more than frontend design or backend programming. The final platform needs to support business objectives while remaining usable, responsive, maintainable and technically sound. Grehasoft approaches development by connecting business requirements with information architecture, interface design, functionality, integrations, performance and long-term scalability."
+    },
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Business-Focused Development",
+        "text": "Every business has different goals, audiences, content requirements and workflows. Website architecture is therefore planned around the specific requirements of the project rather than forcing every business into the same structure."
+      },
+      {
+        "icon": "Layers",
+        "title": "Experience Across Website Requirements",
+        "text": "Different projects require different development approaches. A business website may need a clear service structure and enquiry journey, while an ecommerce platform may require product management, checkout functionality and payment integrations. A custom application may need databases, authentication, dashboards and business workflows."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "SEO-Ready Foundations",
+        "text": "Search considerations can be incorporated during development through semantic HTML, logical heading structures, crawlable navigation, descriptive URLs, metadata, internal linking, structured data and performance-focused implementation."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Scalable Technical Architecture",
+        "text": "A website should be able to evolve as the business grows. The architecture can account for future pages, additional features, integrations, content expansion and changing technical requirements."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Structured Development Process",
+        "text": "A defined workflow helps connect strategy, architecture, design, development, testing, deployment and ongoing maintenance."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "website-development-experience",
+      "eyebrow": "Experience at a Glance",
+      "heading": "Website Development Experience Backed by Real Project Work",
+      "background": "white",
+      "cta": {
+        "title": "Explore Our Portfolio",
+        "url": "/portfolio"
+      }
+    },
+    "stat_value": "10+",
+    "stat_label": "Years of Experience",
+    "body": [
+      "Grehasoft combines digital and technology experience with website development capabilities for businesses with different requirements."
+    ],
+    "points": [
+      {
+        "icon": "BadgeCheck",
+        "title": "10+ Years of Experience",
+        "text": "Development experience spanning business websites, digital platforms and technology-led projects."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Kochi-Based Development Team",
+        "text": "Based in Kochi, Kerala, with a local understanding of the business environment and requirements of organizations in the region."
+      },
+      {
+        "icon": "Globe",
+        "title": "Experience Across Multiple Markets",
+        "text": "Website design and development projects have been delivered for businesses across India, the Middle East, Europe and the USA."
+      },
+      {
+        "icon": "LayoutGrid",
+        "title": "Different Business Requirements",
+        "text": "Experience across business websites, corporate platforms, ecommerce solutions, portals, CMS-based websites and custom web applications."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "website-development-services",
+      "eyebrow": "Website Development Services",
+      "heading": "Website Development Services for Different Business Requirements",
+      "background": "tint",
+      "variant": "showcase",
+      "intro": "Different businesses need different website capabilities. Grehasoft provides development services that can be adapted to the content, functionality and technical requirements of each project."
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "Custom Website Development",
+        "text": "Custom website development is suitable for businesses with specific layouts, workflows, functionality or integration requirements that cannot be effectively handled through a standard setup. The website architecture, functionality and content model can be planned around the project rather than adapting the business to a fixed template."
+      },
+      {
+        "icon": "Building2",
+        "title": "Corporate Website Development",
+        "text": "Corporate websites bring together company information, services, capabilities, locations, team information, resources and enquiry pathways through a structured digital experience. The development approach can support larger information structures while keeping navigation clear and usable."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Business Website Development",
+        "text": "A business website should communicate what a company does, who it serves and how customers can take the next step. Development can focus on clear service presentation, responsive layouts, intuitive navigation, enquiry pathways and a structure that can expand as the business grows."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Ecommerce Website Development",
+        "text": "Ecommerce development can support product discovery, category navigation, product pages, shopping carts, checkout experiences, payment gateway integrations, customer accounts and other business requirements. The architecture can also be planned around product scale, content management and future ecommerce expansion."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "CMS Website Development",
+        "text": "A content management system allows internal teams to update website content without depending on developers for every routine change. CMS architecture can be selected according to the website’s content model, publishing requirements, user roles and maintenance needs."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "WordPress Website Development",
+        "text": "Grehasoft develops WordPress websites for businesses that need flexible content management and a manageable publishing environment. Development can include custom themes, structured content, selected plugin integrations, ecommerce functionality and project-specific technical configurations."
+      },
+      {
+        "icon": "Layers",
+        "title": "Headless WordPress Development",
+        "text": "Headless WordPress separates content management from the frontend presentation layer. This approach can be useful when WordPress is needed for content administration while a modern frontend architecture is preferred for flexibility or a customized digital experience."
+      },
+      {
+        "icon": "Monitor",
+        "title": "Web Application Development",
+        "text": "Custom web applications can support functions beyond a conventional marketing website. Depending on the project, applications can include dashboards, customer portals, SaaS products, internal systems, business workflows and other browser-based platforms."
+      },
+      {
+        "icon": "Users",
+        "title": "Web Portal Development",
+        "text": "Web portals can provide secure access to information and functionality for customers, employees, vendors, partners or other user groups. Depending on requirements, a portal may include authentication, role-based access, dashboards, user-specific information, forms and workflow functionality."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Website Redesign & Redevelopment",
+        "text": "An existing website may need more than a visual refresh. Outdated technology, poor mobile usability, slow performance, difficult content management or changing business requirements can make redevelopment necessary. A redesign or rebuild can address both the user experience and the underlying technical architecture."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "digital-platform-solutions",
+      "eyebrow": "Digital Platform Solutions",
+      "heading": "Website Solutions for Different Business Needs",
+      "background": "white",
+      "variant": "checklist",
+      "intro": "The right digital platform depends on the way a business operates and what users need to accomplish."
+    },
+    "items": [
+      {
+        "icon": "Briefcase",
+        "title": "Business Websites",
+        "text": "Structured websites for companies that need a clear digital presence, service information, enquiry pathways and a foundation for future content growth."
+      },
+      {
+        "icon": "Building2",
+        "title": "Corporate Websites",
+        "text": "Information-rich websites that organize company information, services, capabilities, resources, locations and other corporate content."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Ecommerce Websites",
+        "text": "Online stores with product structures, catalogues, category navigation, shopping journeys, checkout functionality and payment integrations."
+      },
+      {
+        "icon": "Users",
+        "title": "Customer Portals",
+        "text": "Secure customer-facing areas that can provide access to accounts, information, documents, dashboards, forms or other services."
+      },
+      {
+        "icon": "Building",
+        "title": "Enterprise Web Platforms",
+        "text": "Larger digital platforms that may require user roles, integrations, structured data, complex workflows and scalable architecture."
+      },
+      {
+        "icon": "Code2",
+        "title": "Custom Web Applications",
+        "text": "Purpose-built browser-based applications developed around specific business processes, product requirements or operational workflows."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "seo-ready-website-development",
+      "eyebrow": "SEO-Ready Development",
+      "heading": "SEO-Ready Website Development From the Start",
+      "background": "tint",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Search visibility is easier to support when technical SEO and content architecture are considered during development instead of added only after the website is finished.",
+      "The development structure can help users and search systems understand the relationships between pages, services, content and the business entity represented by the website."
+    ],
+    "visual": {
+      "illustration": "seo-structure",
+      "label": "Illustration of semantic HTML, crawlable architecture, and technical SEO foundations"
+    },
+    "items": [
+      {
+        "icon": "Heading",
+        "title": "Semantic Website Structure",
+        "text": "Semantic HTML and a logical heading hierarchy help organize content into clear sections and relationships."
+      },
+      {
+        "icon": "Network",
+        "title": "Crawlable Website Architecture",
+        "text": "Important pages should be accessible through logical navigation and internal links so users and search engines can move through the website efficiently."
+      },
+      {
+        "icon": "Link2",
+        "title": "Clean URL Structure",
+        "text": "Descriptive and stable URLs help communicate page topics and make the site easier to maintain during future updates."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "Technical SEO Foundations",
+        "text": "The development architecture can account for unique title tags, meta descriptions, canonical URLs, XML sitemaps, robots directives, structured data, internal linking, redirect handling, crawlable navigation and mobile-responsive implementation."
+      },
+      {
+        "icon": "Zap",
+        "title": "Performance Optimization",
+        "text": "Development can address resource loading, image optimization, caching, JavaScript execution, server response and other factors that influence website performance."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Core Web Vitals Considerations",
+        "text": "The development process can consider loading performance, interaction responsiveness and visual stability across real user environments."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Mobile-First Experience",
+        "text": "Layouts and functionality should remain usable across desktop, tablet and mobile devices rather than treating mobile as a secondary version of the website."
+      },
+      {
+        "icon": "FolderTree",
+        "title": "Search-Friendly Content Architecture",
+        "text": "Page hierarchy can be organized so that service pages, supporting resources and related topics have clear relationships instead of competing for the same search intent."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "website-development-technologies",
+      "eyebrow": "Technology Stack",
+      "heading": "Website Development Technologies We Use",
+      "background": "white",
+      "intro": "Technology selection should follow the requirements of the project. A business website, ecommerce platform, customer portal and custom application may require completely different technical approaches. The technology stack is therefore selected according to functionality, performance, scalability, integrations and maintenance requirements."
+    },
+    "groups": [
+      {
+        "icon": "Code2",
+        "title": "Frontend Technologies",
+        "text": "Modern frontend frameworks and standards selected according to interface complexity, responsiveness and maintainability.",
+        "chips": "React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3, Bootstrap"
+      },
+      {
+        "icon": "Wrench",
+        "title": "Backend Technologies",
+        "text": "Server-side runtimes and frameworks supporting APIs, business logic, authentication and integrations.",
+        "chips": "Node.js, Express.js, PHP, Laravel, Python, Django"
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "CMS & Ecommerce Platforms",
+        "text": "Content management and commerce platforms chosen around publishing workflows, product scale and editing needs.",
+        "chips": "WordPress, Headless WordPress, Shopify"
+      },
+      {
+        "icon": "Layers",
+        "title": "Databases",
+        "text": "Relational and document databases structured for application data, performance and long-term scalability.",
+        "chips": "MySQL, PostgreSQL, MongoDB"
+      },
+      {
+        "icon": "Rocket",
+        "title": "Cloud & Deployment",
+        "text": "The technology used for a project should solve its actual requirements rather than simply follow a trend. The architecture can be selected according to the website’s functionality, expected growth, integrations and maintenance needs.",
+        "chips": "AWS, Google Cloud, DigitalOcean, CI/CD deployment environments"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "website-development-process",
+      "eyebrow": "Website Development Process",
+      "heading": "Our Website Development Process",
+      "background": "white",
+      "variant": "stepper",
+      "intro": "A structured development process helps keep business objectives, design decisions and technical implementation aligned from the beginning."
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Discovery & Requirement Analysis",
+        "text": "The project begins with an understanding of the business model, target audience, website objectives, content requirements, functionality, integrations and technical expectations."
+      },
+      {
+        "icon": "Target",
+        "title": "Information Architecture & Planning",
+        "text": "The website structure, navigation, page hierarchy, content relationships, required functionality, integrations and technical architecture are planned before development."
+      },
+      {
+        "icon": "PenTool",
+        "title": "UI/UX Design",
+        "text": "Interfaces are designed around usability, responsive behaviour, content clarity, navigation and conversion paths across different devices."
+      },
+      {
+        "icon": "Code2",
+        "title": "Development & Integration",
+        "text": "Frontend and backend functionality are developed according to the approved architecture. Where required, the website can be connected with APIs, databases, payment systems, CRM platforms and other third-party business tools."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Testing & Quality Assurance",
+        "text": "The website is reviewed for functionality, responsiveness, navigation, forms, integrations, browser compatibility, performance and technical requirements."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Deployment & Launch",
+        "text": "The production environment is configured and the website is deployed after the required technical checks are completed. Launch preparation can include metadata validation, redirects, sitemap configuration, robots directives, analytics and other search-related requirements."
+      },
+      {
+        "icon": "Headset",
+        "title": "Maintenance & Continuous Improvement",
+        "text": "Post-launch support can include technical updates, security maintenance, bug fixing, performance improvements, content-related technical changes and feature enhancements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "location_band",
+    "section_settings": {
+      "section_id": "website-development-kochi-kerala",
+      "eyebrow": "Local Website Development",
+      "heading": "Website Development Company in Kochi Serving Businesses Across Kerala",
+      "background": "tint"
+    },
+    "body": [
+      "Grehasoft is based in Kochi and provides website development services for businesses in Kochi and across Kerala.",
+      "Local businesses can have very different digital requirements depending on their industry, audience and growth model. A professional service company may need clear enquiry journeys and local search considerations, while an ecommerce business may require product discovery, customer accounts and payment functionality.",
+      "For businesses targeting audiences beyond Kerala, the website architecture can also support broader Indian markets and selected international audiences where the project requires it.",
+      "The focus is on building the right website for the business rather than creating separate, substantially similar pages for every location."
+    ],
+    "address": "Infopark Phase 1, Kakkanad, Kochi, Kerala",
+    "areas": "Kochi, Kerala, India, International Markets"
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "website-development-industries",
+      "eyebrow": "Industry Experience",
+      "heading": "Website Development for Different Industries",
+      "background": "white",
+      "variant": "index",
+      "intro": "Website architecture should reflect how customers search, evaluate information and interact with each type of business."
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "IT & Software Companies",
+        "text": "Service-led websites with solution pages, technical information, case studies, resources and lead-generation journeys."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare Organizations",
+        "text": "Structured information architecture for services, practitioners, locations, patient-facing information and enquiry pathways."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Educational Institutions",
+        "text": "Websites supporting institutional information, courses, programmes, admissions, enquiries and content management."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Ecommerce Businesses",
+        "text": "Product catalogues, category structures, product discovery, checkout journeys and ecommerce integrations."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Financial Services",
+        "text": "Structured service information, customer enquiry pathways and business-focused information architecture."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Companies",
+        "text": "Property information, project pages, listings, enquiry journeys and lead-focused website structures."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing Businesses",
+        "text": "Product information, capabilities, company details, enquiry pathways and distributor or partner information."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Destination information, accommodation or service details, enquiries, booking pathways and mobile-friendly customer journeys."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & SMEs",
+        "text": "Websites that can begin with essential business requirements and expand as the company, content and functionality grow."
+      },
+      {
+        "icon": "Building",
+        "title": "Enterprise Organizations",
+        "text": "Larger digital environments requiring structured content, integrations, permissions, workflows and scalable architecture."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "website-development-projects",
+      "eyebrow": "Project Experience",
+      "heading": "Website Development Projects & Experience",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "A development company's capabilities are easier to understand through the websites and platforms it has actually worked on. Grehasoft's portfolio demonstrates different website types, business requirements, industries and technical approaches. Where project details can be disclosed, each portfolio case study shows the business requirement, project scope, technology used, development challenge, solution delivered and documented outcome.",
+      "cta": {
+        "title": "View Website Development Projects",
+        "url": "/portfolio"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Portfolio",
+        "url": "/portfolio"
+      }
+    },
+    "items": [
+      {
+        "icon": "Briefcase",
+        "title": "Business Website Projects",
+        "text": "Websites built around service presentation, information architecture, responsive experiences and enquiry journeys."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Ecommerce Projects",
+        "text": "Projects involving product structures, ecommerce functionality, shopping experiences and relevant integrations."
+      },
+      {
+        "icon": "Monitor",
+        "title": "Custom Web Platforms",
+        "text": "Projects requiring custom functionality, dashboards, portals, APIs, databases or business workflows beyond a standard website."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Website Redesign & Modernization",
+        "text": "Projects where existing websites required improvements to technology, structure, usability, performance or scalability."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "website-redesign-support",
+      "eyebrow": "Redesign & Support",
+      "heading": "Website Redesign, Redevelopment & Ongoing Support",
+      "background": "white",
+      "variant": "compare"
+    },
+    "body": [
+      "An existing website may continue to function while becoming difficult to maintain, slow to use or unsuitable for current business requirements. Grehasoft can support website redevelopment projects where a website needs a modern interface, improved architecture, better performance or additional functionality.",
+      "The objective of redevelopment is not simply to create a newer-looking website. It is to create a platform that is easier to use, maintain and expand."
+    ],
+    "items": [
+      {
+        "icon": "RefreshCw",
+        "title": "Website Modernization",
+        "text": "Update an outdated website structure, frontend experience or technical environment according to current business requirements."
+      },
+      {
+        "icon": "ArrowRightLeft",
+        "title": "SEO-Safe Website Migration",
+        "text": "A redesign or rebuild should account for existing URLs, metadata, internal links, redirects, canonical signals and other search-related elements so important pathways are not unnecessarily lost."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Performance Improvements",
+        "text": "Technical improvements can target resource loading, JavaScript execution, image delivery, caching and other areas that influence website responsiveness."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Security & Maintenance",
+        "text": "Ongoing support can include technical updates, maintenance, issue resolution, security-related changes and future feature development."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "website-development-faq",
+      "eyebrow": "Common Questions",
+      "heading": "Frequently Asked Questions About Website Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "Do you provide website development services in Kochi?",
+        "answer": "Yes. Grehasoft provides website development services for businesses in Kochi and across Kerala, with solutions adapted to different business, design, content and technical requirements."
+      },
+      {
+        "question": "What types of websites does Grehasoft develop?",
+        "answer": "Grehasoft develops business websites, corporate websites, ecommerce websites, CMS websites, WordPress websites, customer portals, enterprise platforms and custom web applications."
+      },
+      {
+        "question": "Do you develop WordPress websites?",
+        "answer": "Yes. WordPress development can include custom themes, structured content, selected integrations, ecommerce functionality and other project-specific requirements."
+      },
+      {
+        "question": "Do you provide custom web application development?",
+        "answer": "Yes. Custom web application development can support dashboards, customer portals, SaaS products, internal workflows, business systems and other browser-based applications."
+      },
+      {
+        "question": "Can you redesign an existing website?",
+        "answer": "Yes. Existing websites can be redesigned or redeveloped to address outdated technology, usability issues, mobile experience, performance, content structure, scalability and changing business requirements."
+      },
+      {
+        "question": "Will the website work on mobile devices?",
+        "answer": "Yes. Responsive development is used so website layouts and functionality can adapt across desktop, tablet and mobile devices."
+      },
+      {
+        "question": "Can website development include SEO requirements?",
+        "answer": "Yes. SEO considerations can be incorporated into development through semantic page structures, crawlable navigation, descriptive URLs, metadata, internal linking, canonical handling, structured data and performance-focused implementation."
+      },
+      {
+        "question": "Which technologies are used for website development?",
+        "answer": "The technology stack depends on the project. Grehasoft works with technologies and platforms including React.js, Next.js, JavaScript, TypeScript, Node.js, Express.js, PHP, Laravel, Python, Django, WordPress, Shopify, MySQL, PostgreSQL, MongoDB and cloud platforms."
+      },
+      {
+        "question": "How long does website development take?",
+        "answer": "The timeline depends on the number of pages, design requirements, functionality, content availability, integrations and technical complexity of the project. A project timeline can be defined after the requirements are reviewed."
+      },
+      {
+        "question": "How much does website development cost in Kochi?",
+        "answer": "Website development cost depends on the project scope, number of pages, design requirements, functionality, integrations, CMS, ecommerce features and technical complexity. A project-specific estimate can be provided after the requirements are understood."
+      },
+      {
+        "question": "How do I choose a website development company in Kochi?",
+        "answer": "Consider the company’s relevant portfolio, development experience, technology capabilities, project process, communication approach, post-launch support and evidence from projects similar to yours. The right development partner should also be able to explain why a particular architecture and technology fit your requirements."
+      },
+      {
+        "question": "What is the difference between a custom website and a template website?",
+        "answer": "A template-based website starts from a predefined design and structure, while custom development allows the architecture, interface and functionality to be planned around the business’s specific requirements. The appropriate approach depends on the project’s budget, functionality, content and scalability needs."
+      },
+      {
+        "question": "Can a website be developed for customers outside Kerala?",
+        "answer": "Yes. A website can be structured for audiences across India or selected international markets depending on the business model, target audience, content, location and functional requirements."
+      },
+      {
+        "question": "Do you provide website maintenance after launch?",
+        "answer": "Yes. Post-launch support can include technical maintenance, updates, security-related changes, bug fixing, performance improvements and future feature development."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-your-website-project",
+      "eyebrow": "Start Your Project",
+      "heading": "Let's Build a Website Around Your Business",
+      "background": "navy",
+      "intro": "A successful website starts with the right structure.",
+      "cta": {
+        "title": "Discuss Your Website Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "View Our Portfolio",
+        "url": "/portfolio"
+      }
+    },
+    "body": "Whether the requirement is a business website, corporate platform, ecommerce store, WordPress website, customer portal or custom web application, the development approach should reflect what the business needs today and where it is expected to grow. Share your business requirements, existing website or project goals with Grehasoft to discuss the appropriate development approach."
+  }
+]

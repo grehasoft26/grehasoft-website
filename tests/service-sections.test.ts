@@ -814,3 +814,110 @@ test('Production routing: app/[slug]/page.tsx uses layout_type flexible branch w
   const faqSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/Faq.tsx'), 'utf8');
   assert.ok(!faqSrc.includes('application/ld+json'), 'Faq must not emit duplicate JSON-LD script');
 });
+
+test('Website Development Phase B: 15-section JSON parses cleanly with exact counts, CTAs, and builder-supported settings', () => {
+  const jsonPath = path.resolve(process.cwd(), 'wordpress/content/website-development-service-sections-import.json');
+  const rawStr = fs.readFileSync(jsonPath, 'utf8');
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+
+  assert.deepEqual(issues, []);
+  assert.equal(rawRows.length, 15);
+  assert.equal(sections.length, 15);
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'intro_split',
+      'card_grid',
+      'proof',
+      'card_grid',
+      'card_grid',
+      'media_features',
+      'tech_groups',
+      'process_steps',
+      'location_band',
+      'icon_grid',
+      'card_grid',
+      'media_features',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // Content counts
+  assert.equal(sections[0].layout === 'service_hero' ? sections[0].h1 : '', 'Website Development Company in Kochi for Business Growth');
+  assert.equal(sections[2].layout === 'card_grid' ? sections[2].items.length : 0, 5); // Why Choose Grehasoft
+  assert.equal(sections[3].layout === 'proof' ? sections[3].points.length : 0, 4); // Experience at a Glance
+  assert.equal(sections[4].layout === 'card_grid' ? sections[4].items.length : 0, 10); // Website Development Services
+  assert.equal(sections[5].layout === 'card_grid' ? sections[5].items.length : 0, 6); // Digital Platform Solutions
+  assert.equal(sections[6].layout === 'media_features' ? sections[6].items.length : 0, 8); // SEO-Ready Development
+  assert.equal(sections[7].layout === 'tech_groups' ? sections[7].groups.length : 0, 5); // Technology Stack
+  assert.equal(sections[8].layout === 'process_steps' ? sections[8].steps.length : 0, 7); // Development Process
+  assert.equal(sections[10].layout === 'icon_grid' ? sections[10].items.length : 0, 10); // Industries
+  assert.equal(sections[11].layout === 'card_grid' ? sections[11].items.length : 0, 4); // Project Experience
+  assert.equal(sections[12].layout === 'media_features' ? sections[12].items.length : 0, 4); // Redesign & Support
+  assert.equal(sections[13].layout === 'faq' ? sections[13].items.length : 0, 14); // FAQs
+
+  // CTA labels & destinations
+  assert.deepEqual(sections[0].settings.cta, { label: 'Discuss Your Website Project', href: '/contact-us' });
+  assert.deepEqual(sections[3].settings.cta, { label: 'Explore Our Portfolio', href: '/portfolio' });
+  assert.deepEqual(sections[11].settings.cta, { label: 'View Website Development Projects', href: '/portfolio' });
+  assert.deepEqual(sections[11].settings.ctaSecondary, { label: 'Explore Our Portfolio', href: '/portfolio' });
+  assert.deepEqual(sections[14].settings.cta, { label: 'Discuss Your Website Project', href: '/contact-us' });
+  assert.deepEqual(sections[14].settings.ctaSecondary, { label: 'View Our Portfolio', href: '/portfolio' });
+
+  // Verify no unsupported section_settings keys or icons relative to builder.js
+  const allowedSettingKeys = new Set([
+    'section_id',
+    'eyebrow',
+    'heading',
+    'intro',
+    'background',
+    'variant',
+    'cta',
+    'cta_secondary',
+  ]);
+  const builderJs = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/plugins/grehasoft-service-sections-builder/assets/builder.js'),
+    'utf8',
+  );
+  for (const row of rawRows) {
+    const settings = (row.section_settings || {}) as Record<string, unknown>;
+    for (const key of Object.keys(settings)) {
+      assert.ok(allowedSettingKeys.has(key), `Unsupported section_settings key: ${key}`);
+    }
+    for (const listKey of ['items', 'steps', 'groups', 'points']) {
+      const list = row[listKey];
+      if (Array.isArray(list)) {
+        for (const entry of list as Array<Record<string, unknown>>) {
+          if (typeof entry.icon === 'string' && entry.icon) {
+            assert.ok(builderJs.includes(`'${entry.icon}'`), `Unsupported builder icon: ${entry.icon}`);
+          }
+        }
+      }
+    }
+  }
+
+  // Verify TechGroups handles 5 groups cleanly with md:col-span-2 on the 5th card
+  if (sections[7].layout === 'tech_groups') {
+    const techTree = TechGroups({ headingId: 'wd-tech', section: sections[7] });
+    const liNodes = findElementsByType(techTree, 'li');
+    assert.ok(
+      liNodes.some((node) => typeof (node.props as { className?: string }).className === 'string' && (node.props as { className: string }).className.includes('md:col-span-2')),
+      '5th TechGroups card should span 2 columns on md+ desktop'
+    );
+  }
+});
+
+test('Website Development Phase B: /website-development-new preview fetches post 4750 and stays noindex/nofollow with canonical /website-development', () => {
+  const previewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/website-development-new/page.tsx'), 'utf8');
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('4750'));
+  assert.ok(previewSrc.includes('export const revalidate = 300;'));
+  assert.ok(previewSrc.includes('index: false'));
+  assert.ok(previewSrc.includes('follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/website-development')"));
+  assert.ok(!previewSrc.includes('websiteDesignSections'));
+});
