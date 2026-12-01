@@ -2,13 +2,17 @@
 // Run: npx tsx --test tests/service-sections.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import React from 'react';
 import { Check, Layers, Rocket, ShieldCheck } from 'lucide-react';
-import { adaptSection, adaptSections, toLink, toRichText, toVisual } from '../lib/service-sections/adapters';
+import { adaptSection, adaptSections, parseServiceSectionsJson, toLink, toRichText, toVisual } from '../lib/service-sections/adapters';
 import { sanitizeRichTextHtml } from '../lib/service-sections/sanitize';
 import { websiteDesignSections } from '../lib/service-sections/data/website-design';
 import { getIcon, RichTextBlock, Visual } from '../components/service-sections/parts';
+import ServiceHero from '../components/service-sections/sections/ServiceHero';
 import CardGrid from '../components/service-sections/sections/CardGrid';
 import MediaFeatures from '../components/service-sections/sections/MediaFeatures';
 import TextBand from '../components/service-sections/sections/TextBand';
@@ -350,4 +354,268 @@ test('Faq renders arbitrary headings directly without Website Design-specific sp
   );
   assert.ok(html.includes('Questions About SEO Audits'));
   assert.ok(html.includes('How long does an audit take?'));
+});
+
+test('parseServiceSectionsJson safely parses valid JSON and handles empty, malformed, or non-array inputs', () => {
+  assert.deepEqual(parseServiceSectionsJson(null), { sections: [], issues: [] });
+  assert.deepEqual(parseServiceSectionsJson('   '), { sections: [], issues: [] });
+
+  const badJson = parseServiceSectionsJson('{not valid json');
+  assert.equal(badJson.sections.length, 0);
+  assert.equal(badJson.issues.length, 1);
+  assert.ok(badJson.issues[0].includes('JSON parse error'));
+
+  const notArray = parseServiceSectionsJson('{"acf_fc_layout":"rich_text"}');
+  assert.equal(notArray.sections.length, 0);
+  assert.ok(notArray.issues[0].includes('JSON array'));
+
+  const valid = parseServiceSectionsJson(
+    JSON.stringify([
+      { acf_fc_layout: 'rich_text', section_settings: { heading: 'Hello', background: 'white' }, body: 'World' },
+      { acf_fc_layout: 'unknown_layout' },
+    ]),
+  );
+  assert.equal(valid.sections.length, 1);
+  assert.equal(valid.sections[0].layout, 'rich_text');
+  assert.equal(valid.issues.length, 1);
+});
+
+test('ACF Free field group JSON (group_service_sections.json) is valid, REST-enabled, and ACF Free compatible', () => {
+  const filePath = path.resolve(process.cwd(), 'wordpress/acf-json/group_service_sections.json');
+  const group = JSON.parse(fs.readFileSync(filePath, 'utf8')) as {
+    key: string;
+    title: string;
+    show_in_rest: number;
+    location: { param: string; operator: string; value: string }[][];
+    fields: { name: string; type: string; new_lines: string }[];
+  };
+  assert.equal(group.key, 'group_service_sections');
+  assert.equal(group.title, 'Service Sections');
+  assert.equal(group.show_in_rest, 1);
+  assert.deepEqual(group.location, [[{ param: 'post_type', operator: '==', value: 'services' }]]);
+  assert.equal(group.fields.length, 1);
+  assert.equal(group.fields[0].name, 'service_sections_json');
+  assert.equal(group.fields[0].type, 'textarea');
+  assert.equal(group.fields[0].new_lines, '');
+});
+
+test('Website Design pilot JSON (website-design-service-sections.json) matches all 17 frontend sections exactly', () => {
+  const filePath = path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections.json');
+  const payload = JSON.parse(fs.readFileSync(filePath, 'utf8')) as { acf?: { service_sections_json?: string } };
+  assert.ok(payload.acf && typeof payload.acf.service_sections_json === 'string');
+
+  const fromPilotJson = parseServiceSectionsJson(payload.acf.service_sections_json);
+  const fromLocalData = adaptSections(websiteDesignSections);
+
+  assert.deepEqual(fromPilotJson.issues, []);
+  assert.equal(fromPilotJson.sections.length, 17);
+  assert.deepEqual(fromPilotJson.sections, fromLocalData.sections);
+});
+
+test('WordPress builder plugin supports all 13 frontend section layouts', () => {
+  const jsPath = path.resolve(
+    process.cwd(),
+    'wordpress/plugins/grehasoft-service-sections-builder/assets/builder.js',
+  );
+  const src = fs.readFileSync(jsPath, 'utf8');
+  const expectedLayouts = [
+    'service_hero',
+    'intro_split',
+    'card_grid',
+    'media_features',
+    'text_band',
+    'icon_grid',
+    'process_steps',
+    'tech_groups',
+    'proof',
+    'location_band',
+    'faq',
+    'final_cta',
+    'rich_text',
+  ];
+  for (const layout of expectedLayouts) {
+    assert.ok(src.includes(`${layout}:`), `builder.js missing layout ${layout}`);
+  }
+});
+
+test('Builder plugin: Service Hero WordPress Media Image picker stays selected, opens wp.media, syncs JSON, and switches modes safely', () => {
+  const builderCode = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/plugins/grehasoft-service-sections-builder/assets/builder.js'),
+    'utf8',
+  );
+
+  class MockNode {
+    tagName: string;
+    children: unknown[] = [];
+    attrs: Record<string, string> = {};
+    listeners: Record<string, Array<(e?: unknown) => void>> = {};
+    className = '';
+    textContent = '';
+    value = '';
+    checked = false;
+    selected = false;
+    classList = { add() {}, remove() {} };
+    constructor(tag: string) {
+      this.tagName = tag.toUpperCase();
+    }
+    setAttribute(k: string, v: string) {
+      this.attrs[k] = v;
+    }
+    appendChild(child: unknown) {
+      this.children.push(child);
+      return child;
+    }
+    addEventListener(type: string, fn: (e?: unknown) => void) {
+      (this.listeners[type] ||= []).push(fn);
+    }
+    dispatch(type: string, eventObj: Record<string, unknown> = {}) {
+      eventObj.target = eventObj.target || this;
+      (this.listeners[type] || []).forEach((fn) => fn(eventObj));
+    }
+    click() {
+      this.dispatch('click', {});
+    }
+    set innerHTML(val: string) {
+      if (val === '') this.children = [];
+    }
+  }
+
+  const findNodes = (node: unknown, pred: (n: MockNode) => boolean, out: MockNode[] = []): MockNode[] => {
+    if (!node || typeof node !== 'object') return out;
+    const n = node as MockNode;
+    if (pred(n)) out.push(n);
+    (n.children || []).forEach((c) => findNodes(c, pred, out));
+    return out;
+  };
+
+  const root = new MockNode('div');
+  const storage = new MockNode('textarea');
+  const acfTextarea = new MockNode('textarea');
+  storage.value = JSON.stringify([
+    {
+      acf_fc_layout: 'service_hero',
+      h1: 'Website Design Company in Kochi, Kerala',
+      section_settings: { background: 'navy', variant: 'split-visual' },
+      visual: { illustration: 'website-design-hero', label: 'Hero illustration' },
+    },
+  ]);
+
+  let mediaOpenCount = 0;
+  let lastMediaType = '';
+  const mediaHook: { onSelect: (() => void) | null } = { onSelect: null };
+  const mockAttachment = {
+    url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/hero-banner.webp',
+    alt: 'Grehasoft Hero Banner',
+    width: 1200,
+    height: 800,
+  };
+
+  const mockWindow = {
+    wp: {
+      media(opts: { library?: { type?: string } }) {
+        lastMediaType = opts?.library?.type || '';
+        return {
+          on(evt: string, cb: () => void) {
+            if (evt === 'select') mediaHook.onSelect = cb;
+          },
+          state() {
+            return {
+              get() {
+                return {
+                  first() {
+                    return { toJSON: () => mockAttachment };
+                  },
+                };
+              },
+            };
+          },
+          open() {
+            mediaOpenCount += 1;
+          },
+        };
+      },
+    },
+    alert() {},
+    confirm: () => true,
+  };
+
+  const mockDocument = {
+    readyState: 'complete',
+    getElementById: (id: string) => (id === 'gs-ssb-root' ? root : id === 'gs-ssb-storage' ? storage : null),
+    querySelector: (sel: string) => (sel.includes('gs-service-sections-json-field') ? acfTextarea : null),
+    createElement: (tag: string) => new MockNode(tag),
+    createTextNode: (t: string) => t,
+    createDocumentFragment: () => new MockNode('#fragment'),
+    addEventListener() {},
+  };
+
+  vm.runInNewContext(builderCode, { window: mockWindow, document: mockDocument, console });
+
+  const findVisualSelect = () =>
+    findNodes(root, (n) => n.tagName === 'SELECT' && findNodes(n, (o) => o.tagName === 'OPTION' && o.value === 'image').length > 0)[0];
+
+  // 1. Switch Visual Type from Built-In Illustration to WordPress Media Image
+  const visualSelect = findVisualSelect();
+  assert.ok(visualSelect, 'Visual Type select should exist');
+  visualSelect.value = 'image';
+  visualSelect.dispatch('change');
+
+  // Dropdown must remain on 'image' (regression guard) and render Select Image button
+  const afterSwitchSelect = findVisualSelect();
+  const selectedOpt = findNodes(afterSwitchSelect, (o) => o.tagName === 'OPTION' && o.selected)[0];
+  assert.equal(selectedOpt?.value, 'image');
+
+  const selectBtn = findNodes(root, (n) => n.tagName === 'BUTTON' && n.textContent === 'Select Image from Media Library')[0];
+  assert.ok(selectBtn, 'Select Image from Media Library button should render');
+
+  // 2. Click Select Image -> opens wp.media -> select image -> preview + Change/Remove + synced JSON
+  selectBtn.click();
+  assert.equal(mediaOpenCount, 1);
+  assert.equal(lastMediaType, 'image');
+  assert.ok(mediaHook.onSelect, 'wp.media select handler should be registered');
+  mediaHook.onSelect();
+
+  const previewImg = findNodes(root, (n) => n.tagName === 'IMG' && n.attrs.src === mockAttachment.url)[0];
+  assert.ok(previewImg, 'Selected image preview should render');
+  assert.ok(findNodes(root, (n) => n.tagName === 'BUTTON' && n.textContent === 'Change Image').length === 1);
+  assert.ok(findNodes(root, (n) => n.tagName === 'BUTTON' && n.textContent === 'Remove Image').length === 1);
+
+  const savedFromStorage = JSON.parse(storage.value) as Array<{ visual?: Record<string, unknown> }>;
+  const savedFromAcf = JSON.parse(acfTextarea.value) as Array<{ visual?: Record<string, unknown> }>;
+  assert.deepEqual(savedFromStorage[0].visual, mockAttachment);
+  assert.deepEqual(savedFromAcf[0].visual, mockAttachment);
+
+  // 3. Frontend adapter + ServiceHero render the uploaded WordPress image cleanly
+  const adapted = parseServiceSectionsJson(storage.value);
+  assert.equal(adapted.issues.length, 0);
+  assert.equal(adapted.sections.length, 1);
+  assert.equal(adapted.sections[0].layout, 'service_hero');
+  if (adapted.sections[0].layout === 'service_hero') {
+    const tree = ServiceHero({ section: adapted.sections[0] });
+    const visualEls = findElementsByType(tree, Visual);
+    assert.equal(visualEls.length, 1);
+    assert.deepEqual((visualEls[0].props as { visual?: unknown }).visual, {
+      kind: 'image',
+      url: mockAttachment.url,
+      alt: mockAttachment.alt,
+      width: 1200,
+      height: 800,
+    });
+  }
+
+  // 4. Remove Image clears url while keeping image mode; switching to None removes visual cleanly
+  const removeBtn = findNodes(root, (n) => n.tagName === 'BUTTON' && n.textContent === 'Remove Image')[0];
+  removeBtn.click();
+  assert.equal(findNodes(root, (n) => n.tagName === 'BUTTON' && n.textContent === 'Select Image from Media Library').length, 1);
+
+  const selectForNone = findVisualSelect();
+  selectForNone.value = 'none';
+  selectForNone.dispatch('change');
+  assert.equal((JSON.parse(storage.value) as Array<{ visual?: unknown }>)[0].visual, undefined);
+
+  const selectForIllust = findVisualSelect();
+  selectForIllust.value = 'illustration';
+  selectForIllust.dispatch('change');
+  const illustVisual = (JSON.parse(storage.value) as Array<{ visual?: Record<string, unknown> }>)[0].visual;
+  assert.ok(illustVisual && typeof illustVisual.illustration === 'string' && !('url' in illustVisual));
 });

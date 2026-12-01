@@ -183,3 +183,29 @@ export function adaptSections(rows: unknown): { sections: ServiceSection[]; issu
   });
   return { sections, issues };
 }
+
+/**
+ * Safely parse and adapt the ACF Free `service_sections_json` textarea string (or an already-parsed array).
+ * Never throws on empty, missing, malformed, or non-array JSON; returns any parse/validation problems in `issues`.
+ */
+export function parseServiceSectionsJson(raw: unknown): { sections: ServiceSection[]; issues: string[] } {
+  if (raw === null || raw === undefined) return { sections: [], issues: [] };
+  if (Array.isArray(raw)) return adaptSections(raw);
+  if (typeof raw !== 'string') return { sections: [], issues: ['service_sections_json is not a string or array'] };
+
+  const trimmed = raw.trim();
+  if (!trimmed) return { sections: [], issues: [] };
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'invalid JSON';
+    return { sections: [], issues: [`service_sections_json: JSON parse error (${message})`] };
+  }
+
+  if (!Array.isArray(parsed)) {
+    return { sections: [], issues: ['service_sections_json: root value must be a JSON array'] };
+  }
+  return adaptSections(parsed);
+}
