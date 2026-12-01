@@ -755,3 +755,62 @@ test('Builder plugin: Service Hero WordPress Media Image picker stays selected, 
   const illustVisual = (JSON.parse(storage.value) as Array<{ visual?: Record<string, unknown> }>)[0].visual;
   assert.ok(illustVisual && typeof illustVisual.illustration === 'string' && !('url' in illustVisual));
 });
+
+test('Production routing: Website Design 17-section flexible payload activates flexible branch and all legacy layout_types stay on legacy templates', () => {
+  const importPath = path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json');
+  const seventeenSectionJson = fs.readFileSync(importPath, 'utf8');
+
+  // 1. Valid Website Design 17-section flexible service
+  const flexibleRes = resolveFlexibleLayoutForService({
+    id: 4737,
+    slug: 'website-design',
+    acf: { layout_type: 'flexible', service_sections_json: seventeenSectionJson },
+  });
+  assert.equal(flexibleRes.useFlexible, true);
+  assert.equal(flexibleRes.sections.length, 17);
+  assert.deepEqual(flexibleRes.issues, []);
+
+  // 2. Missing, empty, malformed, empty-array, and invalid-only JSON fall back safely
+  for (const badPayload of [
+    undefined,
+    '',
+    '   ',
+    '{malformed',
+    '[]',
+    JSON.stringify([{ acf_fc_layout: 'unknown_layout' }]),
+  ]) {
+    const res = resolveFlexibleLayoutForService({
+      id: 4737,
+      slug: 'website-design',
+      acf: { layout_type: 'flexible', service_sections_json: badPayload },
+    });
+    assert.equal(res.useFlexible, false);
+    assert.equal(res.sections.length, 0);
+  }
+
+  // 3. Every legacy layout_type remains unchanged even if service_sections_json exists
+  for (const legacyLayout of ['technology', 'digital-marketing', 'branding', 'main', 'web-design', 'mobile-app', undefined]) {
+    const res = resolveFlexibleLayoutForService({
+      id: 4737,
+      slug: 'website-design',
+      acf: { layout_type: legacyLayout, service_sections_json: seventeenSectionJson },
+    });
+    assert.equal(res.useFlexible, false);
+    assert.equal(res.sections.length, 0);
+  }
+});
+
+test('Production routing: app/[slug]/page.tsx uses layout_type flexible branch without hardcoded slug, preserves SEO/schema, and avoids duplicate FAQ JSON-LD', () => {
+  const routeSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/[slug]/page.tsx'), 'utf8');
+  assert.ok(routeSrc.includes('resolveFlexibleLayoutForService(service)'));
+  assert.ok(routeSrc.includes('<ServiceSections sections={flexible.sections} />'));
+  assert.ok(!routeSrc.includes('website-design'), 'must not hardcode website-design slug');
+  assert.ok(!routeSrc.includes('fetchWordPressServiceSectionsById'), 'must not add direct WP fallback fetch');
+  assert.ok(routeSrc.includes('export const revalidate = 300;'));
+  assert.ok(routeSrc.includes('export async function generateMetadata'));
+  assert.ok(routeSrc.includes('buildPageMetadata'));
+  assert.ok(routeSrc.includes('{schemaScript}'));
+
+  const faqSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/Faq.tsx'), 'utf8');
+  assert.ok(!faqSrc.includes('application/ld+json'), 'Faq must not emit duplicate JSON-LD script');
+});

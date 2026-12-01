@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getService } from '@/lib/backend-api';
 import { buildPageMetadata } from '@/lib/seo';
+import { resolveFlexibleLayoutForService } from '@/lib/service-sections/wordpress';
+import ServiceSections from '@/components/service-sections/ServiceSections';
 
 import WebDesignTemplate from '@/components/templates/WebDesignTemplate';
 import DigitalMarketingTemplate from '@/components/templates/DigitalMarketingTemplate';
@@ -86,6 +88,27 @@ export default async function Page({
       }}
     />
   ) : null;
+
+  const flexible = resolveFlexibleLayoutForService(service);
+  if (flexible.useFlexible) {
+    if (flexible.issues.length > 0) {
+      console.warn(`[service/${slug}] skipped flexible section rows:`, flexible.issues);
+    }
+    return (
+      <>
+        {schemaScript}
+        <main className="min-h-screen bg-white">
+          <ServiceSections sections={flexible.sections} />
+        </main>
+      </>
+    );
+  }
+  if (acf.layout_type === 'flexible') {
+    console.warn(
+      `[service/${slug}] layout_type is "flexible" but no valid sections were parsed; falling back to legacy template.`,
+      flexible.issues
+    );
+  }
 
   switch (acf.layout_type) {
     case 'web-design':
