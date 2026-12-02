@@ -1,7 +1,7 @@
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import type { CardGridSection, TitledItem } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
-import SectionHeader, { Eyebrow, SECTION_H2_CLASS, SectionHeading, SplitHeader } from '../SectionHeader';
+import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading, SplitHeader } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { getIcon, ItemIcon, Visual } from '../parts';
 import LayoutThumb from './LayoutThumb';
@@ -80,19 +80,19 @@ const DARK_DENSE_SLOTS_5 = [
 const DARK_DENSE_CHAR_THRESHOLD = 180;
 
 /** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl for concise copy, or balanced 3+2 centered for dense copy). */
-function DarkGlassCards({ items }: { items: TitledItem[] }) {
+function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compact?: boolean }) {
   const odd = items.length % 2 === 1;
   const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
   const useBalanced3Plus2 = hasDenseCopy && items.length === 5;
   const xlCols = useBalanced3Plus2
-    ? 'lg:grid-cols-6 lg:gap-5'
+    ? 'lg:grid-cols-6 lg:gap-4'
     : items.length >= 5
       ? 'xl:grid-cols-5 xl:gap-4'
       : items.length === 4
         ? 'xl:grid-cols-4 xl:gap-4'
         : 'xl:grid-cols-3 xl:gap-4';
   return (
-    <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 ${xlCols}`}>
+    <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-4 ${xlCols}`}>
       {items.map((item, i) => {
         const isGreen = i % 2 === 1;
         const Icon = getIcon(item.icon, Sparkles);
@@ -101,7 +101,9 @@ function DarkGlassCards({ items }: { items: TitledItem[] }) {
         return (
           <li
             key={item.title}
-            className={`group relative flex flex-col overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+            className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border ${
+              compact ? 'p-4 md:p-5' : 'p-5'
+            } backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
               isGreen
                 ? 'border-[#1AB728]/40 bg-[linear-gradient(160deg,rgba(26,183,40,0.14)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(26,183,40,0.45),inset_0_1px_0_rgba(134,239,172,0.22)] hover:border-[#1AB728]/70'
                 : 'border-[#2563EB]/45 bg-[linear-gradient(160deg,rgba(7,83,246,0.18)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(7,83,246,0.5),inset_0_1px_0_rgba(147,197,253,0.22)] hover:border-[#38BDF8]/70'
@@ -123,23 +125,47 @@ function DarkGlassCards({ items }: { items: TitledItem[] }) {
               }`}
             />
 
-            {/* Prominent glowing icon badge resolved from item.icon */}
-            <span
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border text-white ${
-                isGreen
-                  ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_18px_rgba(26,183,40,0.45)]'
-                  : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_18px_rgba(7,83,246,0.45)]'
-              }`}
-            >
-              <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
-            </span>
+            {compact ? (
+              <>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-white ${
+                      isGreen
+                        ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_14px_rgba(26,183,40,0.42)]'
+                        : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_14px_rgba(7,83,246,0.42)]'
+                    }`}
+                  >
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+                  </span>
+                  <h3 className="text-[15.5px] font-bold leading-snug text-[#1AB728] xl:text-[16.5px]">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/80 xl:text-[14px]">
+                  {item.text}
+                </p>
+              </>
+            ) : (
+              <>
+                {/* Prominent glowing icon badge resolved from item.icon */}
+                <span
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border text-white ${
+                    isGreen
+                      ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_18px_rgba(26,183,40,0.45)]'
+                      : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_18px_rgba(7,83,246,0.45)]'
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                </span>
 
-            <h3 className="mt-4 text-[16px] font-bold leading-snug text-white xl:text-[17px]">
-              {item.title}
-            </h3>
-            <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/75 xl:text-[14px]">
-              {item.text}
-            </p>
+                <h3 className="mt-4 text-[16px] font-bold leading-snug text-white xl:text-[17px]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/75 xl:text-[14px]">
+                  {item.text}
+                </p>
+              </>
+            )}
           </li>
         );
       })}
@@ -230,6 +256,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
   }
 
   if (variant === 'dark') {
+    const isStaticHtmlSeo = settings.id === 'static-html-seo-foundations';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -237,7 +264,9 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         background="navy"
         labelledBy={headingId}
         guides={false}
-        className="!bg-[#040B29] bg-[radial-gradient(ellipse_at_75%_26%,#0D2468_0%,#050C35_50%,#030620_100%)] py-14 md:py-20"
+        className={`!bg-[#040B29] bg-[radial-gradient(ellipse_at_75%_26%,#0D2468_0%,#050C35_50%,#030620_100%)] ${
+          isStaticHtmlSeo ? '!py-10 md:!py-14' : 'py-14 md:py-20'
+        }`}
       >
         {/* Scoped ambient glowing corner accents */}
         <div
@@ -249,11 +278,10 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.32)_0%,rgba(7,83,246,0.2)_55%,transparent_75%)] blur-2xl"
         />
 
-        {/* Top Area: Heading + Intro (or Heading/Intro + optional ACF visual) */}
-        <div className={`grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 ${hasVisual ? 'items-center' : 'lg:items-end'}`}>
-          <div className={hasVisual ? 'lg:col-span-6' : 'lg:col-span-6'}>
+        {isStaticHtmlSeo ? (
+          <header className="w-full max-w-none text-left">
             {settings.eyebrow && (
-              <div className="mb-3 flex items-center gap-3">
+              <div className="mb-2.5 flex items-center gap-3">
                 <Eyebrow tone="dark" className="!mb-0">
                   {settings.eyebrow}
                 </Eyebrow>
@@ -267,7 +295,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS} text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] text-[1.7rem] sm:text-[2rem] md:text-[2.15rem] lg:text-[2.25rem] xl:text-[2.4rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
                   {settings.heading}
@@ -276,33 +304,72 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             )}
 
             {/* Subtle curved green accent stroke below H2 */}
-            <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-3 h-2.5 w-24">
+            <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-2.5 h-2.5 w-24">
               <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
             </svg>
 
-            {hasVisual && settings.intro && (
-              <p className="mt-5 text-[15px] leading-[1.7] text-white/80 md:text-base">
+            {settings.intro && (
+              <p className="mt-3.5 max-w-5xl text-[15px] leading-[1.68] text-white/80 md:text-base">
                 {settings.intro}
               </p>
             )}
-          </div>
+          </header>
+        ) : (
+          /* Top Area: Heading + Intro (or Heading/Intro + optional ACF visual) */
+          <div className={`grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 ${hasVisual ? 'items-center' : 'lg:items-end'}`}>
+            <div className={hasVisual ? 'lg:col-span-6' : 'lg:col-span-6'}>
+              {settings.eyebrow && (
+                <div className="mb-3 flex items-center gap-3">
+                  <Eyebrow tone="dark" className="!mb-0">
+                    {settings.eyebrow}
+                  </Eyebrow>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                  />
+                </div>
+              )}
 
-          {hasVisual ? (
-            <div className="lg:col-span-6">
-              <Visual visual={section.visual} sizes="(max-width: 1023px) 92vw, 520px" />
+              {settings.heading && (
+                <h2
+                  id={headingId}
+                  className={`${SECTION_H2_CLASS} text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+                >
+                  <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
+                    {settings.heading}
+                  </span>
+                </h2>
+              )}
+
+              {/* Subtle curved green accent stroke below H2 */}
+              <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-3 h-2.5 w-24">
+                <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
+              </svg>
+
+              {hasVisual && settings.intro && (
+                <p className="mt-5 text-[15px] leading-[1.7] text-white/80 md:text-base">
+                  {settings.intro}
+                </p>
+              )}
             </div>
-          ) : (
-            settings.intro && (
-              <p className="text-[15px] leading-[1.7] text-white/80 md:text-base lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-8">
-                {settings.intro}
-              </p>
-            )
-          )}
-        </div>
+
+            {hasVisual ? (
+              <div className="lg:col-span-6">
+                <Visual visual={section.visual} sizes="(max-width: 1023px) 92vw, 520px" />
+              </div>
+            ) : (
+              settings.intro && (
+                <p className="text-[15px] leading-[1.7] text-white/80 md:text-base lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-8">
+                  {settings.intro}
+                </p>
+              )
+            )}
+          </div>
+        )}
 
         {/* Glassmorphism Feature Cards */}
-        <div className="mt-10 md:mt-12">
-          <DarkGlassCards items={items} />
+        <div className={isStaticHtmlSeo ? 'mt-6 md:mt-8' : 'mt-10 md:mt-12'}>
+          <DarkGlassCards items={items} compact={isStaticHtmlSeo} />
         </div>
 
         {ctas}
@@ -341,9 +408,75 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
+  if (settings.id === 'wordpress-project-experience' || settings.id === 'static-html-technologies') {
+    const isStaticHtmlTech = settings.id === 'static-html-technologies';
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className={isStaticHtmlTech ? '!py-10 md:!py-14' : undefined}
+      >
+        <header className={`${isStaticHtmlTech ? 'mb-6 md:mb-7' : 'mb-7 md:mb-8'} w-full max-w-none text-left`}>
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] ${
+                isStaticHtmlTech
+                  ? '!text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]'
+                  : '!text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]'
+              }`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          {isStaticHtmlTech && (
+            <span
+              aria-hidden="true"
+              className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]"
+            />
+          )}
+          {settings.intro && (
+            <p className={`mt-3 max-w-5xl text-[15px] leading-[1.68] md:text-base ${tone === 'dark' ? 'text-white/75' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <AnimatedFeatureGrid items={items} tone={tone} className="mt-0" />
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  const isFullWidthHeader = settings.id === 'wordpress-development-services';
+
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
-      <SplitHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} className="mb-8 md:mb-10" />
+      {isFullWidthHeader ? (
+        <header className="mb-8 w-full max-w-none md:mb-10">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          {settings.intro && (
+            <p className={`mt-3 text-base leading-relaxed md:text-lg ${tone === 'dark' ? 'text-white/70' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+      ) : (
+        <SplitHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} className="mb-8 md:mb-10" />
+      )}
       {variant === 'bento' ? <Bento items={items} /> : <Cards items={items} variant={variant} tone={tone} />}
       {ctas}
     </SectionShell>

@@ -202,9 +202,60 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // When no visual is configured OR when the section has >5 dense feature cards (e.g. 8 SEO items),
   // omit the center illustration and render a clean, balanced animated card grid across the full width.
   const showCenterVisual = Boolean(section.visual) && items.length <= 5;
+  const isEcommerceRealProject = settings.id === 'ecommerce-project-experience';
   const leftItems = items.slice(0, 2);
   const rightItems = items.slice(2, 4);
   const centerItems = items.slice(4);
+
+  if (isEcommerceRealProject && !showCenterVisual) {
+    // Combine split intro paragraphs and split subsection paragraphs into single continuous paragraphs
+    // if WordPress still serves them as separate <p> elements.
+    const normalizedBody =
+      body?.kind === 'html'
+        ? {
+            kind: 'html' as const,
+            html: body.html
+              .replace(
+                /(<p>Effective eCommerce development[\s\S]*?<\/p>)\s*<p>(Grehasoft brings together[\s\S]*?<\/p>)/i,
+                (_, first: string, second: string) => `${first.replace(/<\/p>$/i, '')} ${second}`,
+              )
+              .replace(
+                /<p>Where project details can be publicly shared, each case study can highlight:?\s*<\/p>\s*<p>(Real project details provide[\s\S]*?<\/p>)/i,
+                (_, second: string) =>
+                  `<p>Where project details can be publicly shared, each case study can highlight. ${second}`,
+              ),
+          }
+        : body;
+
+    return (
+      <>
+        <div className="w-full max-w-none">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.625rem] !leading-[1.18] sm:!text-[1.9rem] md:!text-[2.125rem] lg:!text-[2.25rem] xl:!text-[2.45rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          {normalizedBody && (
+            <RichTextBlock
+              text={normalizedBody}
+              tone={tone}
+              className="mt-4 !space-y-3.5 !text-[15px] !leading-[1.68] md:!text-base [&>p:first-of-type]:max-w-5xl [&>p:nth-of-type(2)]:pt-1 [&>p:nth-of-type(2)]:font-semibold [&>p:nth-of-type(2)]:text-[#05044A] [&_ul]:!mt-2.5 [&_ul]:grid [&_ul]:grid-cols-1 [&_ul]:gap-x-6 [&_ul]:gap-y-2.5 [&_ul]:rounded-2xl [&_ul]:border [&_ul]:border-[#0753F6]/10 [&_ul]:bg-[#F6FAFF]/80 [&_ul]:p-4 sm:[&_ul]:grid-cols-2 sm:[&_ul]:p-5 lg:[&_ul]:grid-cols-3 [&_li]:relative [&_li]:pl-4 [&_li]:text-[14.5px] [&_li]:font-medium [&_li]:leading-[1.45] [&_li]:text-[#05044A]/90 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.45rem] [&_li]:before:h-2 [&_li]:before:w-2 [&_li]:before:rounded-full [&_li]:before:bg-[#1AB728] [&_li]:before:content-[''] [&_h3]:!mt-7 [&_h3]:border-t [&_h3]:border-[#05044A]/10 [&_h3]:pt-6 [&_h3]:text-[1.2rem] [&_h3]:font-bold [&_h3]:tracking-[-0.01em] [&_h3]:text-[#05044A] md:[&_h3]:text-[1.35rem]"
+            />
+          )}
+          {settings.cta && <div className="mt-6"><CtaLink link={settings.cta} variant="text" tone={tone} /></div>}
+        </div>
+
+        <AnimatedFeatureGrid items={items} tone={tone} columns={2} centerOddLast className="mt-6 md:mt-7" />
+      </>
+    );
+  }
+
   return (
     <>
       <div>

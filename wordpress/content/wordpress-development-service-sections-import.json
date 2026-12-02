@@ -1,0 +1,424 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "WordPress Development",
+        "url": "/wordpress-development"
+      }
+    ],
+    "h1": "WordPress Development Company in Kochi, Kerala",
+    "subtitle": "Custom WordPress websites, WooCommerce stores and scalable web solutions built around your business goals."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "wordpress-expertise",
+      "eyebrow": "WORDPRESS EXPERTISE",
+      "heading": "Custom WordPress Web Development Services in Kochi",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft provides custom WordPress development services in Kochi for businesses that need a website that is easy to manage, technically well structured and adaptable to changing requirements. Projects can range from business and corporate websites to WooCommerce stores, custom WordPress solutions and content-driven platforms.",
+      "The development approach starts with the business, audience, content and functionality rather than a fixed template. Website architecture, responsive design, custom functionality, performance considerations and technical SEO foundations are considered together so the finished website can support everyday content management as well as future content, features and digital marketing activity."
+    ],
+    "visual": {
+      "id": 5342,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/wordpress_website.webp",
+      "alt": "",
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "custom-wordpress-website-development",
+      "eyebrow": "BUILT AROUND YOUR BUSINESS",
+      "heading": "Custom WordPress Website Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": [
+      "A business website needs to explain what a company offers, help visitors find relevant information and make it easy to take the next step. Grehasoft develops custom WordPress websites with flexible page structures, responsive layouts, manageable content, and functionality aligned with each business's requirements.",
+      "The website structure can also be planned for future expansion. As the business grows, you can add new service pages, landing pages, blog content, integrations, product sections, and marketing campaigns. This makes WordPress a practical platform for startups, SMEs, professional service firms and established businesses."
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "seo-friendly-wordpress-development",
+      "eyebrow": "SEARCH & PERFORMANCE",
+      "heading": "SEO-Friendly WordPress Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": [
+      "SEO is easier to support when important requirements are considered during website development. Grehasoft structures WordPress websites with logical navigation, clear heading hierarchy, descriptive URLs, internal linking opportunities, mobile-friendly layouts and content structures that are accessible to both visitors and search engines.",
+      "Performance is also considered as part of the development process. Responsive implementation, optimized media, efficient page structures, mobile usability and Core Web Vitals considerations can help create a better website experience while providing a stronger technical foundation for ongoing organic search optimization."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "wordpress-development-services",
+      "eyebrow": "COMPLETE SOLUTIONS",
+      "heading": "WordPress Development Services",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "Custom WordPress Website Development",
+        "text": "Develop a website around the business model, brand, content requirements, user journeys and future expansion plans instead of depending entirely on a standard theme."
+      },
+      {
+        "icon": "Building2",
+        "title": "Business & Corporate WordPress Websites",
+        "text": "Create structured websites that present company information, services, capabilities, locations, projects and enquiry paths clearly across desktop, tablet and mobile devices."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "WooCommerce Development",
+        "text": "Build WooCommerce stores with product catalogues, categories, product pages, payment configuration, shipping options and product-management functionality suited to the business."
+      },
+      {
+        "icon": "Palette",
+        "title": "Custom WordPress Theme Development",
+        "text": "Develop a theme around the brand identity, content model and layout requirements of the website for greater control over presentation and functionality."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Custom WordPress Plugin Development",
+        "text": "Extend WordPress with custom plugins for business-specific functionality, workflows, integrations and requirements that standard plugins do not fully address."
+      },
+      {
+        "icon": "Layers",
+        "title": "Headless WordPress Development",
+        "text": "Use WordPress as the content management system with a separate frontend such as Next.js or React when a project requires a decoupled architecture or a more customized frontend experience."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "WordPress Migration & Redesign",
+        "text": "Migrate or modernize an existing website while considering content, URLs, redirects, metadata, page structure, functionality and important technical SEO elements."
+      },
+      {
+        "icon": "Headset",
+        "title": "WordPress Maintenance & Support",
+        "text": "Support an existing WordPress website through updates, backups, plugin management, security checks, troubleshooting, performance improvements and technical maintenance."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "why-businesses-use-wordpress",
+      "eyebrow": "CONTENT CONTROL",
+      "heading": "Why Businesses Use WordPress",
+      "background": "white",
+      "variant": "centred"
+    },
+    "body": [
+      "WordPress gives businesses control over their website content without requiring a complete rebuild whenever information needs to be updated. Service pages, blogs, landing pages, portfolios, product catalogues and other content can be managed within the same content management system.",
+      "The platform can also evolve as business requirements change. New services, products, campaigns, locations and content categories can be added over time. The value of WordPress comes from combining that flexibility with appropriate architecture, design, development, performance and ongoing website management."
+    ]
+  },
+  {
+    "acf_fc_layout": "location_band",
+    "section_settings": {
+      "section_id": "wordpress-developers-kochi-kerala",
+      "eyebrow": "KOCHI TO KERALA",
+      "heading": "WordPress Developers in Kochi for Businesses Across Kerala",
+      "background": "tint"
+    },
+    "body": [
+      "Grehasoft operates from Kakkanad, Infopark, Kochi and provides WordPress development for businesses in Kochi and across Kerala. Projects can also support organizations serving wider Indian and international markets, depending on their business and technical requirements.",
+      "A local business website may require a different structure from a corporate, educational, healthcare or eCommerce platform. Grehasoft plans the website around the audience, content, functionality and business objectives instead of applying the same structure to every project."
+    ],
+    "address": "Kakkanad, Infopark, Kochi, Kerala",
+    "areas": "Kochi, Kerala, India, International Markets"
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "wordpress-industries",
+      "eyebrow": "INDUSTRY APPLICATIONS",
+      "heading": "WordPress Websites for Different Industries",
+      "background": "white",
+      "variant": "4-col",
+      "intro": "WordPress can support different business models because its content structure, functionality and interface can be adapted to the requirements of each organization. Depending on the project, the website may function as a corporate information platform, lead-generation website, educational resource, property platform, catalogue or online store. Grehasoft develops WordPress solutions for businesses and organizations across several sectors, with the website architecture shaped around the information customers need and the actions the business wants visitors to take."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT & Software",
+        "text": "Service pages, solution information, technology content and lead-generation journeys."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare",
+        "text": "Structured service information, professional profiles, enquiry pathways and location-focused content."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education",
+        "text": "Institution information, programmes, branch details, admissions content and enquiry functionality."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate",
+        "text": "Property information, listing structures, location-based browsing and lead-generation features."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-Commerce",
+        "text": "Product catalogues, categories, product pages and WooCommerce shopping functionality."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing",
+        "text": "Business profiles, products, capabilities, industry information and enquiry pathways."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Destination information, accommodation content, service pages and enquiry-focused experiences."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & SMEs",
+        "text": "Flexible business websites that can expand as services, content and customer requirements evolve."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "wordpress-technologies",
+      "eyebrow": "TECHNICAL FOUNDATION",
+      "heading": "WordPress Technologies & Integrations",
+      "background": "tint",
+      "intro": "Different WordPress projects require different technical approaches. Depending on the project scope, Grehasoft can work with WordPress, WooCommerce, custom themes, custom plugins, REST APIs and modern frontend technologies where they are appropriate for the website requirements. For advanced implementations, technologies such as PHP, MySQL, JavaScript, React and Next.js can work alongside WordPress where a project requires additional flexibility or a decoupled frontend. Technology choices should follow the actual project requirements rather than adding unnecessary complexity."
+    },
+    "groups": [
+      {
+        "icon": "LayoutDashboard",
+        "title": "WordPress",
+        "text": "",
+        "chips": "Custom WordPress Development, WooCommerce, Custom Themes, Custom Plugins, WordPress Multisite, Headless WordPress"
+      },
+      {
+        "icon": "Code2",
+        "title": "Frontend",
+        "text": "",
+        "chips": "JavaScript, React, Next.js, TypeScript, HTML, CSS"
+      },
+      {
+        "icon": "Wrench",
+        "title": "Backend & Integration",
+        "text": "",
+        "chips": "PHP, MySQL, WordPress REST API, Third-Party API Integrations, Custom Business Integrations"
+      },
+      {
+        "icon": "Gauge",
+        "title": "Technical Optimization",
+        "text": "",
+        "chips": "Responsive Implementation, Image Optimization, Core Web Vitals Considerations, Technical SEO Foundations, Search-Friendly Website Architecture"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "wordpress-development-process",
+      "eyebrow": "DEVELOPMENT METHOD",
+      "heading": "How WordPress Website Development Works",
+      "background": "white",
+      "variant": "stepper",
+      "intro": "A successful website starts with understanding the business before development begins. The process considers the website goals, target audience, content requirements, functionality, integrations and technical scope before implementation starts. The project then moves through architecture, design, development, testing and deployment. A structured workflow helps keep the website aligned with the original requirements while leaving room for future improvements and additional functionality."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "01 — Discovery & Planning",
+        "text": "Business goals, target audience, content requirements, functionality and project scope are identified before development starts."
+      },
+      {
+        "icon": "FolderTree",
+        "title": "02 — Website Architecture",
+        "text": "Navigation, page hierarchy, content relationships and technical structure are planned to create a clear and scalable foundation."
+      },
+      {
+        "icon": "Palette",
+        "title": "03 — UI/UX Design",
+        "text": "The interface is designed around usability, responsive behaviour, information hierarchy and the visual requirements of the business."
+      },
+      {
+        "icon": "Code2",
+        "title": "04 — WordPress Development",
+        "text": "The approved structure is implemented using WordPress, custom themes, plugins, integrations and functionality relevant to the project."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "05 — Testing & Optimization",
+        "text": "Pages and features are reviewed across devices and browsers, including forms, navigation, responsiveness, performance and important technical elements."
+      },
+      {
+        "icon": "Rocket",
+        "title": "06 — Launch & Deployment",
+        "text": "The website is prepared for production with the required hosting, domain, redirects, analytics and technical configurations."
+      },
+      {
+        "icon": "Headset",
+        "title": "07 — Maintenance & Support",
+        "text": "Post-launch support can include updates, backups, plugin management, security checks, troubleshooting and future technical enhancements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "wordpress-experience",
+      "eyebrow": "10+ YEARS OF EXPERIENCE",
+      "heading": "Experienced WordPress Development Team",
+      "background": "tint"
+    },
+    "stat_value": "10+",
+    "stat_label": "Years of Experience",
+    "body": [
+      "Grehasoft brings more than 10 years of experience in delivering digital and technology solutions for businesses. The company's broader capabilities include website development, digital marketing, SEO and other technology services, allowing WordPress projects to connect with wider digital requirements where appropriate.",
+      "The team works with businesses across Kerala and also supports projects in India and international markets. Real project examples and portfolio work provide a practical view of the industries, website structures and business requirements handled by the company."
+    ],
+    "points": []
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "wordpress-project-experience",
+      "eyebrow": "REAL PROJECT EXPERIENCE",
+      "heading": "WordPress Websites Developed for Different Business Requirements",
+      "background": "white",
+      "variant": "icon",
+      "intro": "Grehasoft's WordPress development experience spans different industries, business models and markets. The portfolio includes websites developed for manufacturing, healthcare and industrial safety businesses, each requiring a different approach to content structure, navigation, functionality and user experience. Selected projects include RAFAL GARMENTS COMPANY LLC in Ajman, UAE, DLC Digestive & Liver Care Clinic in Kochi, Kerala, and Neoflex Safety Products serving the Qatar market. These projects demonstrate how WordPress websites can be structured around different audiences, services, locations and business objectives.",
+      "cta": {
+        "title": "View WordPress Projects",
+        "url": "/portfolio"
+      }
+    },
+    "items": [
+      {
+        "icon": "Factory",
+        "title": "RAFAL GARMENTS COMPANY LLC — Ajman, UAE",
+        "text": "A business website developed for a UAE-based garments and workwear company, presenting its tailoring, embroidery, uniforms and industrial workwear services through a structured business-focused website."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "DLC Digestive & Liver Care Clinic — Kochi, Kerala",
+        "text": "A healthcare website developed for Digestive & Liver Care (DLC), presenting gastroenterology, hepatology and liver-transplant-related services, specialist information, patient resources and appointment pathways in a clear, service-focused structure."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Neoflex Safety Products — Qatar",
+        "text": "A product-focused website developed for Neoflex Safety Products, presenting personal protective equipment and industrial safety products across categories such as hand protection, eye protection, ear protection, respiratory protection and protective clothing for the Qatar market."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "wordpress-business-value",
+      "eyebrow": "BUSINESS VALUE",
+      "heading": "What a Well-Structured WordPress Website Should Deliver",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": [
+      "A WordPress website should make it easy for visitors to understand the business, find relevant information and complete the actions that matter to the organization. Clear navigation, useful content, responsive design and appropriately implemented functionality all contribute to that experience.",
+      "The website should also remain manageable after launch. A well-planned WordPress structure gives a business room to publish new content, add services, update information, introduce products and improve the website over time without replacing the entire foundation."
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "wordpress-development-faq",
+      "heading": "Frequently Asked Questions About WordPress Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does a WordPress development company do?",
+        "answer": "A WordPress development company creates, customizes and maintains websites using WordPress as the content management system. Services can include custom website development, WooCommerce, theme and plugin development, migration, integrations and technical support."
+      },
+      {
+        "question": "Does Grehasoft provide WordPress development in Kochi?",
+        "answer": "Yes. Grehasoft provides WordPress development services from Kakkanad, Infopark, Kochi, for businesses in Kochi and across Kerala, as well as selected projects in other Indian and international markets."
+      },
+      {
+        "question": "Can Grehasoft build a business website using WordPress?",
+        "answer": "Yes. A business website can include service pages, company information, landing pages, blogs, enquiry forms, portfolios, integrations and other functionality based on the business requirements."
+      },
+      {
+        "question": "Can Grehasoft develop a WooCommerce store?",
+        "answer": "Yes. WooCommerce can support product catalogues, categories, product pages, shopping functionality, payment configuration, shipping settings and other eCommerce requirements within the project scope."
+      },
+      {
+        "question": "Can an existing website be migrated to WordPress?",
+        "answer": "Yes. Existing websites can be migrated or redesigned with attention to content, page structure, URLs, redirects, metadata, functionality and other important technical assets."
+      },
+      {
+        "question": "What is the difference between a custom WordPress website and a ready-made theme?",
+        "answer": "A ready-made theme provides a predefined design and functionality structure. A custom WordPress website can be designed and developed around the business's specific content, user journeys, brand requirements and technical needs."
+      },
+      {
+        "question": "What is Headless WordPress?",
+        "answer": "Headless WordPress uses WordPress for content management while a separate frontend such as Next.js or React handles the website interface. This approach can suit projects that require a decoupled architecture or a customized frontend experience."
+      },
+      {
+        "question": "How much does a WordPress website cost in Kochi?",
+        "answer": "The cost depends on factors such as page count, design requirements, custom functionality, integrations, eCommerce features, content requirements and ongoing support. An accurate estimate requires a clear project scope."
+      },
+      {
+        "question": "How long does WordPress website development take?",
+        "answer": "The timeline depends on website size, design complexity, functionality, integrations, content readiness and the approval process. A project-specific timeline can be defined after the requirements are understood."
+      },
+      {
+        "question": "Does WordPress development include SEO?",
+        "answer": "SEO foundations can be considered during development through website architecture, headings, URLs, internal linking, mobile usability, performance and technically accessible content. Ongoing SEO services are a separate digital marketing requirement."
+      },
+      {
+        "question": "Does Grehasoft provide WordPress maintenance?",
+        "answer": "Yes. Post-launch support can include updates, backups, plugin management, security checks, troubleshooting, performance improvements and future technical changes."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-wordpress-project",
+      "eyebrow": "READY TO GET STARTED?",
+      "heading": "Let's Build Your WordPress Website",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "/contact-us"
+      }
+    },
+    "body": "Tell Grehasoft what the business needs from the website, and the development scope can be planned around the required pages, functionality, integrations and future growth."
+  }
+]

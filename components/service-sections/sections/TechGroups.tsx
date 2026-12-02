@@ -1,7 +1,7 @@
 import { Layers } from 'lucide-react';
 import type { TechGroupsSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
-import { Eyebrow, SectionHeading } from '../SectionHeader';
+import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { getIcon } from '../parts';
 
@@ -14,22 +14,44 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
   const { settings, groups } = section;
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const dark = tone === 'dark';
+  const isLeftAlignedHeader = settings.id === 'wordpress-technologies';
 
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
-      <header className="mx-auto mb-7 max-w-4xl text-center md:mb-9">
-        <Eyebrow tone={tone} className="justify-center">
-          {settings.eyebrow}
-        </Eyebrow>
-        <SectionHeading id={headingId} tone={tone} className="mx-auto max-w-4xl">
-          {settings.heading}
-        </SectionHeading>
-        {settings.intro && (
-          <p className={`mx-auto mt-3 max-w-3xl text-[15px] leading-relaxed md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
-            {settings.intro}
-          </p>
-        )}
-      </header>
+      {isLeftAlignedHeader ? (
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          {settings.intro && (
+            <p className={`mt-2.5 max-w-5xl text-[15px] leading-[1.68] md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+      ) : (
+        <header className="mx-auto mb-7 max-w-4xl text-center md:mb-9">
+          <Eyebrow tone={tone} className="justify-center">
+            {settings.eyebrow}
+          </Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="mx-auto max-w-4xl">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className={`mx-auto mt-3 max-w-3xl text-[15px] leading-relaxed md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+      )}
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         {groups.map((group, i) => {

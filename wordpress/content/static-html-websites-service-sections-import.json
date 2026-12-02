@@ -1,0 +1,338 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Static HTML Website Development",
+        "url": "/static-html-websites"
+      }
+    ],
+    "h1": "Static HTML Website Development in Kochi, Kerala",
+    "subtitle": "Build a responsive business website with custom HTML and CSS, clear navigation and the functionality your business needs."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "static-html-website-solutions",
+      "eyebrow": "WEBSITE SOLUTIONS FOR YOUR BUSINESS",
+      "heading": "Static HTML Website Development in Kochi, Kerala for Businesses",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>A well-structured business website helps customers understand your services, find relevant information and connect with your team. For businesses looking to establish a clear online presence, static HTML <a href=\"/website-development\">website development</a> in Kochi, Kerala offers an approach that combines responsive layouts, organized service pages and functionality tailored to their requirements. Grehasoft develops static websites using HTML, CSS and JavaScript where needed, based on business goals and target audience needs.</p><p>From company profile websites and professional service pages to business portfolios and focused landing pages, each project is planned around its purpose, content and functionality. Based in Kochi, Kerala, Grehasoft works with businesses across Kerala and India and supports suitable international projects. The development approach focuses on user-friendly navigation, accessible content and a well-organized website structure that supports <a href=\"/seo\">search engine</a> understanding and future maintenance.</p>",
+    "visual": {
+      "id": 5341,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/static_html.webp",
+      "alt": "",
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "why-choose-static-html",
+      "eyebrow": "CHOOSE THE RIGHT WEBSITE APPROACH",
+      "heading": "Why Choose a Static HTML Website for Your Business?",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Static websites can be a suitable choice for businesses that need straightforward information pages without the overhead of a full content management system or complex database-driven application. Pages can be prepared in advance and delivered as files, although actual performance depends on the hosting environment, page assets and implementation."
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "What Is a Static HTML Website?",
+        "text": "A static HTML website serves prebuilt page files to visitors rather than generating every page dynamically from a database. HTML structures the content, CSS controls its presentation and JavaScript can add interactive features when needed."
+      },
+      {
+        "icon": "Zap",
+        "title": "Potential Benefits for Business Websites",
+        "text": "Static websites can offer a straightforward delivery architecture, a clearly organized page structure and reduced dependence on a traditional CMS. For websites with relatively stable content, they may also simplify some hosting and maintenance requirements."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "When Is a Static Website the Right Fit?",
+        "text": "It can suit company profile websites, service websites, portfolios, informational websites and campaign landing pages. Suitability depends on the number of pages, expected content changes and required functions."
+      },
+      {
+        "icon": "Layers",
+        "title": "When Should You Consider a Dynamic Website?",
+        "text": "Businesses needing frequent self-service publishing, customer accounts, extensive product catalogues or complex booking workflows may benefit from WordPress or another CMS, a backend service or a more dynamic application architecture. The technology should be chosen according to the work the website needs to perform."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "static-html-services",
+      "eyebrow": "SERVICES TAILORED TO YOUR REQUIREMENTS",
+      "heading": "Our Static HTML Website Development Services",
+      "background": "white",
+      "variant": "panel"
+    },
+    "body": "<p>Grehasoft provides static <a href=\"/website-development\">website development</a> options for businesses that need a focused online presence. The right solution depends on the purpose of the website, its page structure, required functionality and how its content will be managed after launch.</p>",
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "Custom HTML and CSS Website Development",
+        "text": "Build a website around your business requirements, brand presentation and intended audience using custom HTML, CSS and the JavaScript functionality required for the project."
+      },
+      {
+        "icon": "Building2",
+        "title": "Corporate and Small Business Websites",
+        "text": "Present company information, services, capabilities and contact details through a structured website designed for customers, partners and other business audiences."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Responsive HTML Website Design",
+        "text": "Develop page layouts that adapt to relevant screen sizes, with readable content, practical navigation and appropriately sized visual assets."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Static Landing Page Development",
+        "text": "Create a focused page for a specific service, campaign, product introduction or enquiry objective. The content and calls to action should support the purpose of the campaign."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Portfolio and Professional Websites",
+        "text": "Organize work samples, project details, professional services and contact options in a website tailored to individuals, consultants or creative businesses."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Existing Static Website Redesign and Updates",
+        "text": "Update an existing static website’s layout, content structure, styles and front-end implementation according to the agreed redesign or maintenance scope."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "static-html-seo-foundations",
+      "eyebrow": "CONTENT STRUCTURE AND TECHNICAL SEO",
+      "heading": "SEO Foundations for Static HTML Websites",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "A static website still needs useful content and sound technical implementation to compete in search. We plan the content structure and relevant SEO foundations alongside the page design, with technical work determined by the project scope. These foundations support search engine understanding, but no development approach can guarantee indexing or specific rankings."
+    },
+    "items": [
+      {
+        "icon": "Heading",
+        "title": "Semantic HTML and Heading Structure",
+        "text": "Use meaningful HTML elements and a logical heading hierarchy so visitors and search engines can understand each page’s main subject and supporting sections."
+      },
+      {
+        "icon": "Type",
+        "title": "Page Titles and Meta Descriptions",
+        "text": "Provide descriptive title tags and relevant meta descriptions that reflect each page’s purpose. These help communicate what the page offers, although Google may generate a different search snippet."
+      },
+      {
+        "icon": "Link2",
+        "title": "Crawlable Navigation and Internal Links",
+        "text": "Use descriptive links to connect related pages and help users navigate the site. Important destinations should be discoverable through ordinary HTML links."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Image and Resource Optimization",
+        "text": "Use appropriate image dimensions, optimized assets and descriptive alternative text for meaningful images. Review fonts, CSS and JavaScript resources for unnecessary loading overhead."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "Technical SEO Checks",
+        "text": "Where included in the project scope, review canonical URLs, indexability, page status codes, sitemap inclusion, structured data, mobile rendering and relevant performance metrics before launch."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "static-html-development-process",
+      "eyebrow": "FROM PLANNING TO LAUNCH",
+      "heading": "Our Static Website Development Process",
+      "background": "white",
+      "variant": "vertical",
+      "intro": "Every website project has its own requirements. The development process establishes what needs to be built, how the pages will be organized, which features are needed and what must be checked before launch."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "1. Requirement Analysis",
+        "text": "Identify the business goals, intended audience, required pages, content needs and website functionality."
+      },
+      {
+        "icon": "FolderTree",
+        "title": "2. Website Structure and Content Planning",
+        "text": "Organize the page hierarchy, navigation, headings and calls to action so visitors can find relevant information logically."
+      },
+      {
+        "icon": "Palette",
+        "title": "3. Design and User Experience",
+        "text": "Plan the layouts, typography, imagery and responsive behavior around the brand and the needs of the intended audience."
+      },
+      {
+        "icon": "Code2",
+        "title": "4. HTML, CSS and JavaScript Development",
+        "text": "Implement the approved layouts and features using the front-end technologies appropriate to the project."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "5. Functional and Technical Testing",
+        "text": "Check relevant page rendering, navigation, responsive behavior, images, forms and browser compatibility. Review technical SEO requirements included in the project scope."
+      },
+      {
+        "icon": "Rocket",
+        "title": "6. Deployment and Handover",
+        "text": "Deploy the approved website to the agreed environment and clarify hosting, update and maintenance arrangements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "static-html-technologies",
+      "eyebrow": "TECHNOLOGY SELECTED FOR YOUR PROJECT",
+      "heading": "Technologies Used for Static Website Development",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "The technologies used depend on the website’s requirements, design, functionality and deployment needs. A straightforward static website may use core front-end technologies, while a larger project may benefit from a static-site generation tool or other supporting services."
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "HTML5, CSS and JavaScript",
+        "text": "HTML provides the page structure, CSS handles presentation and JavaScript supports interactive elements where needed. The implementation should match the required functionality without introducing unnecessary complexity."
+      },
+      {
+        "icon": "Layers",
+        "title": "Front-End Frameworks and Static-Site Generation",
+        "text": "Where appropriate, static-site generation tools and front-end frameworks can help organize reusable components and prepare pages for deployment. The choice depends on the project scope and the team’s supported technology stack."
+      },
+      {
+        "icon": "Globe",
+        "title": "Hosting, Deployment and Asset Delivery",
+        "text": "Select a hosting and deployment setup appropriate to the site’s requirements. Image optimization, caching and a suitable content delivery network may help improve how assets reach users."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "static-html-business-types",
+      "eyebrow": "WEBSITE SOLUTIONS FOR DIFFERENT NEEDS",
+      "heading": "Business Types That Can Benefit from Static Websites",
+      "background": "white",
+      "variant": "index",
+      "intro": "A static website can suit businesses that primarily need to present information, explain their services and provide clear ways to get in touch. Its suitability depends on the information, visitor actions and functionality the organization requires."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT and Professional Services",
+        "text": "Present company capabilities, services, expertise and contact information through a structured business website."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups and Small Businesses",
+        "text": "Introduce the business, explain its offer and provide an accessible destination for prospective customers."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing and B2B Companies",
+        "text": "Organize company details, capabilities, product or service categories and enquiry pathways."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education and Training Providers",
+        "text": "Present institutional information, courses, programmes and enquiry options when a static structure meets the organization’s requirements."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Consultants and Creative Professionals",
+        "text": "Showcase services, portfolios, case studies and relevant professional information."
+      },
+      {
+        "icon": "Plane",
+        "title": "Hospitality and Local Service Businesses",
+        "text": "Provide service descriptions, location information and contact options. Booking systems or other advanced functionality may require additional integrations."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "static-html-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Frequently Asked Questions About Static HTML Website Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is a static HTML website?",
+        "answer": "A static HTML website serves prepared page files to visitors instead of generating every page dynamically from a database. HTML structures the content, CSS controls the design and JavaScript can add interactive features when required."
+      },
+      {
+        "question": "Is static HTML website development good for SEO?",
+        "answer": "Static websites can support SEO when they have useful content, descriptive titles, logical headings, crawlable links and sound technical implementation. The technology alone does not determine rankings; content relevance, competition, site quality and other factors also matter."
+      },
+      {
+        "question": "Are static websites mobile-friendly?",
+        "answer": "They can be. Mobile usability depends on responsive layouts, readable text, practical navigation, suitable image handling and testing across relevant screen sizes."
+      },
+      {
+        "question": "Can a static website include an enquiry form?",
+        "answer": "Yes. It can use an appropriate form-processing service, serverless endpoint or backend integration. The submission mechanism must be configured and tested; HTML alone does not process and deliver enquiries."
+      },
+      {
+        "question": "Can I update a static website after launch?",
+        "answer": "Yes. The website files can be updated. However, the workflow depends on how the website is built and deployed. If your team needs frequent self-service updates, discuss a suitable CMS or editing workflow before development."
+      },
+      {
+        "question": "Is a static website better than WordPress?",
+        "answer": "Neither is best for every business. Static websites can suit relatively stable content and straightforward functionality. WordPress may be more suitable for teams that need to publish articles frequently or edit website pages through an administration dashboard."
+      },
+      {
+        "question": "How much does static HTML website development cost in Kochi?",
+        "answer": "The cost depends on page count, design complexity, content preparation, functionality, integrations and post-launch support. Grehasoft can provide a project-specific quote after reviewing the requirements and agreed scope."
+      },
+      {
+        "question": "How long does static website development take?",
+        "answer": "The schedule depends on the number of pages, design requirements, content readiness, functionality and approval process. A realistic timeline should be agreed after the scope is understood."
+      },
+      {
+        "question": "Does Grehasoft provide static website development outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and supports suitable projects across Kerala and India. International projects can also be discussed, with delivery and communication arrangements agreed according to the requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "plan-static-website",
+      "eyebrow": "LET’S DISCUSS YOUR PROJECT",
+      "heading": "Plan Your Static Website with Grehasoft",
+      "background": "navy",
+      "cta": {
+        "title": "Request a Website Quote",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Contact Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "body": "Whether you need a company website, a service-focused website, a professional portfolio or a landing page, start with your business goals and the functionality your visitors need. Grehasoft can discuss your requirements, recommend a suitable development approach and define the scope for your project."
+  }
+]

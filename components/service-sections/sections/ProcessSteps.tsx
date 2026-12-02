@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import type { ProcessStepsSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
-import { Eyebrow, SectionHeading } from '../SectionHeader';
+import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { getIcon } from '../parts';
 
@@ -42,6 +42,9 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const dark = tone === 'dark';
   const n = steps.length;
+  const isWordPressProcess = settings.id === 'wordpress-development-process';
+  const isStaticHtmlProcess = settings.id === 'static-html-development-process';
+  const useLeftHeader = isWordPressProcess || isStaticHtmlProcess;
 
   return (
     <SectionShell
@@ -50,8 +53,12 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
       labelledBy={headingId}
       className={
         dark
-          ? undefined
-          : 'relative overflow-hidden bg-gradient-to-br from-[#F7FAFF] via-[#FBFEFF] to-[#F2FCF5]'
+          ? isStaticHtmlProcess
+            ? '!py-10 md:!py-14'
+            : undefined
+          : `relative overflow-hidden bg-gradient-to-br from-[#F7FAFF] via-[#FBFEFF] to-[#F2FCF5]${
+              isStaticHtmlProcess ? ' !py-10 md:!py-14' : ''
+            }`
       }
     >
       {/* Subtle top-right & bottom-left ambient washes matching approved design */}
@@ -69,28 +76,63 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
       )}
 
       {/* Section header */}
-      <div className="mb-10 grid gap-4 md:mb-12 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="lg:col-span-6">
+      {useLeftHeader ? (
+        <header className={`${isStaticHtmlProcess ? 'mb-7 md:mb-8' : 'mb-8 md:mb-9'} w-full max-w-none text-left`}>
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
-          <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
           <span
             aria-hidden="true"
-            className="mt-3 block h-[3px] w-12 rounded-full bg-[#16C64F]"
+            className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]"
           />
+          {settings.intro && (
+            <p
+              className={`mt-3 max-w-5xl text-[15px] leading-[1.68] md:text-base ${
+                dark ? 'text-white/75' : 'text-[#444444]'
+              }`}
+            >
+              {settings.intro}
+            </p>
+          )}
+        </header>
+      ) : (
+        <div className="mb-10 grid gap-4 md:mb-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="lg:col-span-6">
+            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
+            <span
+              aria-hidden="true"
+              className="mt-3 block h-[3px] w-12 rounded-full bg-[#16C64F]"
+            />
+          </div>
+          {settings.intro && (
+            <p
+              className={`text-[15px] leading-relaxed md:text-base lg:col-span-6 lg:border-l lg:pl-8 ${
+                dark ? 'border-white/15 text-white/75' : 'border-[#05044A]/10 text-[#444444]'
+              }`}
+            >
+              {settings.intro}
+            </p>
+          )}
         </div>
-        {settings.intro && (
-          <p
-            className={`text-[15px] leading-relaxed md:text-base lg:col-span-6 lg:border-l lg:pl-8 ${
-              dark ? 'border-white/15 text-white/75' : 'border-[#05044A]/10 text-[#444444]'
-            }`}
-          >
-            {settings.intro}
-          </p>
-        )}
-      </div>
+      )}
 
       {variant === 'vertical' ? (
-        <ol className="relative mx-auto max-w-4xl space-y-5">
+        <ol
+          className={
+            isStaticHtmlProcess
+              ? 'grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5'
+              : 'relative mx-auto max-w-4xl space-y-5'
+          }
+        >
           {steps.map((step, i) => {
             const stepNum = String(i + 1).padStart(2, '0');
             const Icon = getIcon(step.icon || DEFAULT_STEP_ICONS[i % DEFAULT_STEP_ICONS.length]);
@@ -101,17 +143,19 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
             const cardClasses = dark
               ? 'border-white/12 bg-white/[0.05]'
               : isGreenHighlight
-                ? 'border-[#1CC955]/55 bg-[#EEFCF1] shadow-[0_12px_28px_-20px_rgba(16,201,75,0.24)]'
+                ? 'border-[#1CC955]/55 bg-[#EEFCF1] shadow-[0_12px_28px_-20px_rgba(16,201,75,0.24)] hover:border-[#16C64F]'
                 : isBlueHighlight
-                  ? 'border-[#2E77FA]/55 bg-[#EFF5FF] shadow-[0_12px_28px_-20px_rgba(7,83,246,0.24)]'
-                  : 'border-[#05044A]/[0.08] bg-white shadow-[0_12px_28px_-20px_rgba(5,4,74,0.18)]';
+                  ? 'border-[#2E77FA]/55 bg-[#EFF5FF] shadow-[0_12px_28px_-20px_rgba(7,83,246,0.24)] hover:border-[#0B63F6]'
+                  : 'border-[#05044A]/[0.08] bg-white shadow-[0_12px_28px_-20px_rgba(5,4,74,0.18)] hover:border-[#0753F6]/30 hover:shadow-[0_14px_30px_-18px_rgba(7,83,246,0.22)]';
 
             return (
               <li
                 key={step.title}
-                className={`relative flex items-start gap-4 rounded-[20px] border p-5 sm:gap-5 sm:p-6 ${cardClasses}`}
+                className={`relative flex items-start rounded-[20px] border transition-[border-color,box-shadow] duration-200 ${
+                  isStaticHtmlProcess ? 'h-full gap-3.5 p-4 sm:gap-4 sm:p-5' : 'gap-4 p-5 sm:gap-5 sm:p-6'
+                } ${cardClasses}`}
               >
-                {!isLast && (
+                {!isLast && !isStaticHtmlProcess && (
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute left-[38px] top-[64px] -bottom-6 w-px bg-[#0753F6]/20 sm:left-[44px]"
@@ -140,7 +184,7 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
                       {stepNum}
                     </span>
                     <h3
-                      className={`text-[17px] font-bold leading-snug ${
+                      className={`text-[16.5px] font-bold leading-snug sm:text-[17px] ${
                         dark ? 'text-white' : isGreenHighlight ? 'text-[#14B547]' : 'text-[#05044A]'
                       }`}
                     >
@@ -148,7 +192,11 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
                     </h3>
                   </div>
                   {step.text && (
-                    <p className={`mt-2 text-[14.5px] leading-relaxed ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
+                    <p
+                      className={`${isStaticHtmlProcess ? 'mt-1.5' : 'mt-2'} text-[14.5px] leading-relaxed ${
+                        dark ? 'text-white/75' : 'text-[#444444]'
+                      }`}
+                    >
                       {step.text}
                     </p>
                   )}
@@ -204,14 +252,18 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
             return (
               <li
                 key={step.title}
-                className={`relative flex flex-col rounded-[20px] border px-5 pt-7 pb-5 transition-[border-color,box-shadow] duration-300 xl:px-6 xl:pt-7 xl:pb-6 ${cardClasses} ${sevenStepSlot}`}
+                className={`relative flex flex-col rounded-[20px] border transition-[border-color,box-shadow] duration-300 ${
+                  isWordPressProcess ? 'px-5 py-5 xl:px-6 xl:py-6' : 'px-5 pt-7 pb-5 xl:px-6 xl:pt-7 xl:pb-6'
+                } ${cardClasses} ${sevenStepSlot}`}
               >
-                {/* Floating top-edge number badge */}
-                <span
-                  className={`absolute -top-3.5 left-5 inline-flex h-7 min-w-[44px] items-center justify-center rounded-lg px-2.5 text-xs font-bold tabular-nums tracking-wide ${badgeClasses}`}
-                >
-                  {stepNum}
-                </span>
+                {/* Floating top-edge number badge (omitted when step titles already carry internal numbering) */}
+                {!isWordPressProcess && (
+                  <span
+                    className={`absolute -top-3.5 left-5 inline-flex h-7 min-w-[44px] items-center justify-center rounded-lg px-2.5 text-xs font-bold tabular-nums tracking-wide ${badgeClasses}`}
+                  >
+                    {stepNum}
+                  </span>
+                )}
 
                 {/* Icon tile + step title */}
                 <div className="flex items-center gap-3.5">

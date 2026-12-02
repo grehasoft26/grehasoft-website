@@ -1,6 +1,6 @@
 import type { IntroSplitSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
-import { Eyebrow, SectionHeading } from '../SectionHeader';
+import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { RichTextBlock, Visual } from '../parts';
 
@@ -56,25 +56,44 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
   const isImage = visual.kind === 'image';
 
   return (
-    <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="relative overflow-hidden">
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-12 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-14">
-        {/* Content Column (~60%) */}
+    <SectionShell
+      id={settings.id}
+      background={settings.background}
+      labelledBy={headingId}
+      className="relative overflow-hidden !py-10 md:!py-14"
+    >
+      {/* Level 1: Global full-width section header spanning across both columns */}
+      <header className="mb-6 w-full max-w-none md:mb-8">
+        <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+        {settings.heading && (
+          <h2
+            id={headingId}
+            className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.625rem] !leading-[1.18] sm:!text-[1.9rem] md:!text-[2.125rem] lg:!text-[2.25rem] xl:!text-[2.45rem]`}
+          >
+            <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+              {settings.heading}
+            </span>
+          </h2>
+        )}
+        <span
+          aria-hidden="true"
+          className="mt-3 block h-[3px] w-12 rounded-full bg-[#1AB728]"
+        />
+      </header>
+
+      {/* Level 2: Two-column content + dynamic-height visual row */}
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:items-stretch lg:gap-10 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-12">
+        {/* Content Column (~58–60%): determines the desktop row height */}
         <div className={variant === 'visual-left' ? 'lg:order-2' : ''}>
-          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
-          <SectionHeading id={headingId} tone={tone} className="xl:max-w-[42rem] xl:text-wrap">{settings.heading}</SectionHeading>
-          <span
-            aria-hidden="true"
-            className="mt-3.5 block h-[3px] w-12 rounded-full bg-[#1AB728]"
-          />
           {settings.intro && (
-            <p className={`mt-5 max-w-[42rem] text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
+            <p className={`mb-4 text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
               {settings.intro}
             </p>
           )}
           {paragraphs ? (
-            <div className="mt-5 max-w-[42rem]">
+            <div>
               <p
-                className={`text-[17px] font-medium leading-[1.62] tracking-[-0.01em] md:text-[18.5px] ${
+                className={`text-[16.5px] font-medium leading-[1.62] tracking-[-0.01em] md:text-[18px] ${
                   dark ? 'text-white' : 'text-[#05044A]'
                 }`}
               >
@@ -82,7 +101,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               </p>
               {paragraphs.length > 1 && (
                 <div
-                  className={`mt-4 space-y-4 text-[15.5px] leading-[1.72] md:text-base ${
+                  className={`mt-3.5 space-y-3.5 text-[15px] leading-[1.7] md:text-base ${
                     dark ? 'text-white/75' : 'text-[#444444]'
                   }`}
                 >
@@ -93,20 +112,34 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               )}
             </div>
           ) : (
-            <RichTextBlock text={body} tone={tone} className="mt-5 max-w-[42rem]" />
+            <RichTextBlock
+              text={body}
+              tone={tone}
+              className={`!space-y-3 !text-[15px] !leading-[1.65] md:!text-[15.5px] ${
+                dark
+                  ? '[&>p:first-of-type]:font-medium [&>p:first-of-type]:text-white'
+                  : '[&>p:first-of-type]:font-medium [&>p:first-of-type]:text-[#05044A]'
+              } [&_ul]:!mt-2.5 [&_ul]:grid [&_ul]:grid-cols-1 [&_ul]:gap-x-5 [&_ul]:gap-y-2.5 [&_ul]:rounded-2xl [&_ul]:border [&_ul]:border-[#0753F6]/10 [&_ul]:bg-[#F6FAFF]/80 [&_ul]:p-4 sm:[&_ul]:grid-cols-2 sm:[&_ul]:px-5 sm:[&_ul]:py-4 [&_li]:relative [&_li]:pl-4 [&_li]:text-[14px] [&_li]:font-medium [&_li]:leading-[1.42] [&_li]:text-[#05044A]/90 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.42rem] [&_li]:before:h-2 [&_li]:before:w-2 [&_li]:before:rounded-full [&_li]:before:bg-[#1AB728] [&_li]:before:content-['']`}
+            />
           )}
           {(settings.cta || settings.ctaSecondary) && (
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <CtaLink link={settings.cta} variant="accent" tone={tone} />
               <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
             </div>
           )}
         </div>
 
-        {/* Framed Editorial Visual Card (~40%) */}
-        <div className={`mx-auto w-full max-w-[560px] lg:max-w-none ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
+        {/* Framed Editorial Visual Card (~40–42%): stretches dynamically to match left content height on desktop */}
+        <div
+          className={`relative mx-auto w-full max-w-[560px] lg:max-w-none ${
+            variant === 'visual-left' ? 'lg:order-1' : ''
+          }`}
+        >
           <div
-            className={`relative overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
+            className={`overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
+              isImage ? 'relative lg:absolute lg:inset-0' : 'relative flex h-full items-center justify-center'
+            } ${
               dark
                 ? 'border-white/15 bg-white/[0.06] ring-1 ring-[#1AB728]/20'
                 : 'border-[#0753F6]/12 bg-[linear-gradient(150deg,#F6FAFF_0%,#FFFFFF_55%,#F2FCF5_100%)] ring-1 ring-[#1AB728]/12'
@@ -121,11 +154,15 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
             />
-            <div className={`relative overflow-hidden rounded-[18px] ${isImage ? 'aspect-[16/11]' : ''}`}>
+            <div className={`relative overflow-hidden rounded-[18px] ${isImage ? 'lg:h-full lg:w-full' : 'w-full'}`}>
               <Visual
                 visual={visual}
-                sizes="(max-width: 1023px) 92vw, 480px"
-                className={isImage ? '!h-full !w-full !rounded-[18px] object-cover' : 'block h-auto w-full'}
+                sizes="(max-width: 1023px) 92vw, 520px"
+                className={
+                  isImage
+                    ? 'block h-auto w-full !rounded-[18px] lg:!h-full lg:!w-full lg:object-cover lg:object-center'
+                    : 'block h-auto w-full'
+                }
               />
             </div>
           </div>

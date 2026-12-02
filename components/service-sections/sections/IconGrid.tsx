@@ -1,6 +1,6 @@
 import type { IconGridSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
-import SectionHeader from '../SectionHeader';
+import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { ItemIcon } from '../parts';
 
@@ -12,6 +12,66 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
   const { settings, items, variant = '5-col' } = section;
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const dark = tone === 'dark';
+
+  const cols = variant === '4-col' ? 'lg:grid-cols-4' : 'lg:grid-cols-5';
+  const isStaticHtmlBusinessTypes = settings.id === 'static-html-business-types';
+  const isLeftAlignedHorizontalCards = settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes;
+
+  if (isLeftAlignedHorizontalCards) {
+    const gridClasses = isStaticHtmlBusinessTypes
+      ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'
+      : `grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`;
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className={isStaticHtmlBusinessTypes ? '!py-10 md:!py-14' : undefined}
+      >
+        <header className={`${isStaticHtmlBusinessTypes ? 'mb-6 md:mb-7' : 'mb-7 md:mb-8'} w-full max-w-none text-left`}>
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]${
+                isStaticHtmlBusinessTypes
+                  ? ' !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.1rem] xl:!text-[2.25rem]'
+                  : ''
+              }`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          {settings.intro && (
+            <p className={`mt-3 max-w-5xl text-[15px] leading-[1.68] md:text-base ${dark ? 'text-white/75' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className={gridClasses}>
+          {items.map((item) => (
+            <li
+              key={item.title}
+              className={`h-full rounded-[18px] p-5 ${
+                dark
+                  ? 'bg-white/[0.05] ring-1 ring-white/10'
+                  : 'border border-dark/[0.08] bg-white shadow-[0_6px_22px_-16px_rgba(5,4,74,0.16)]'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <ItemIcon name={item.icon} tone={tone} size="sm" />
+                <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+              </div>
+              <p className={`mt-2.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        {settings.cta && <div className="mt-7"><CtaLink link={settings.cta} tone={tone} /></div>}
+      </SectionShell>
+    );
+  }
 
   if (variant === 'index') {
     return (
@@ -37,7 +97,6 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     );
   }
 
-  const cols = variant === '4-col' ? 'lg:grid-cols-4' : 'lg:grid-cols-5';
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
       <SectionHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} align="center" className="mb-8" />

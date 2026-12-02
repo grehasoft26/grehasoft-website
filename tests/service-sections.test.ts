@@ -28,6 +28,8 @@ import Proof from '../components/service-sections/sections/Proof';
 import LocationBand from '../components/service-sections/sections/LocationBand';
 import Faq from '../components/service-sections/sections/Faq';
 import FinalCta from '../components/service-sections/sections/FinalCta';
+import ServiceSections from '../components/service-sections/ServiceSections';
+import IconGrid from '../components/service-sections/sections/IconGrid';
 
 const require = createRequire(import.meta.url);
 const { renderToStaticMarkup } = require('react-dom/server') as {
@@ -1132,7 +1134,7 @@ test('Image & illustration refinement: IntroSplit framed card, MediaFeatures no-
     return acc.join(' ');
   };
 
-  // 1. IntroSplit with uploaded WP image (visual-left) -> framed card + 16/11 aspect + 60/40 grid
+  // 1. IntroSplit with uploaded WP image (visual-left) -> global full-width header + dynamic stretch-height framed card
   const introWithImg = IntroSplit({
     headingId: 'intro-img',
     section: {
@@ -1144,8 +1146,12 @@ test('Image & illustration refinement: IntroSplit framed card, MediaFeatures no-
     },
   });
   const introImgCls = collectClasses(introWithImg);
+  assert.ok(introImgCls.includes('w-full max-w-none [text-wrap:wrap]'));
+  assert.ok(!introImgCls.includes('text-balance'));
+  assert.ok(introImgCls.includes('lg:items-stretch'));
+  assert.ok(introImgCls.includes('lg:absolute lg:inset-0'));
   assert.ok(introImgCls.includes('rounded-[24px]'));
-  assert.ok(introImgCls.includes('aspect-[16/11]'));
+  assert.ok(!introImgCls.includes('aspect-[16/11]'));
   assert.ok(introImgCls.includes('lg:order-1'));
   assert.ok(introImgCls.includes('lg:order-2'));
   assert.equal(findElementsByType(introWithImg, Visual).length, 1);
@@ -1203,52 +1209,39 @@ test('Image & illustration refinement: IntroSplit framed card, MediaFeatures no-
     assert.ok(panelHtml.includes('lg:grid-cols-[minmax(0,30fr)_minmax(0,40fr)_minmax(0,30fr)]'));
   }
 
-  // 5. FinalCta -> centered content-focused navy card without FinalCtaVisual illustration
-  const ctaTree = FinalCta({
-    headingId: 'final-cta-h',
-    section: {
-      layout: 'final_cta',
-      settings: {
-        id: 'website-consultation',
-        background: 'navy',
-        eyebrow: 'Start Your Project',
-        heading: "Ready to Build a Website for Your Business?",
-        intro: 'A successful website starts with the right structure.',
-        cta: { label: 'Get a Website Consultation', href: '/contact-us' },
+  // 5. FinalCta -> global wide, compact navy card without FinalCtaVisual illustration across all service pages
+  for (const ctaCase of [
+    { id: 'website-consultation', heading: 'Ready to Build a Website for Your Business?' },
+    { id: 'start-your-website-project', heading: "Let's Build a Website Around Your Business" },
+    { id: 'plan-your-online-store', heading: 'Build an eCommerce Website Around the Way Your Business Sells' },
+  ]) {
+    const ctaTree = FinalCta({
+      headingId: `${ctaCase.id}-h`,
+      section: {
+        layout: 'final_cta',
+        settings: {
+          id: ctaCase.id,
+          background: 'navy',
+          eyebrow: 'Start Your Project',
+          heading: ctaCase.heading,
+          intro: 'A successful website starts with the right structure.',
+          cta: { label: 'Discuss Your Project', href: '/contact-us' },
+          ctaSecondary: { label: 'View Our Portfolio', href: '/portfolio' },
+        },
+        body: 'Share your business requirements with Grehasoft.',
       },
-      body: 'Share your requirements with Grehasoft.',
-    },
-  });
-  const ctaCls = collectClasses(ctaTree);
-  assert.ok(ctaCls.includes('max-w-3xl'));
-  assert.ok(ctaCls.includes('py-16 md:py-24'));
-  assert.ok(!ctaCls.includes('lg:col-span-5'));
+    });
+    const ctaCls = collectClasses(ctaTree);
+    assert.ok(ctaCls.includes('py-10 md:py-14'));
+    assert.ok(ctaCls.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!ctaCls.includes('xl:whitespace-nowrap'));
+    assert.ok(!ctaCls.includes('max-w-3xl'));
+    assert.ok(!ctaCls.includes('block text-white'));
+    assert.ok(!ctaCls.includes('lg:col-span-5'));
+  }
   const finalCtaSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/FinalCta.tsx'), 'utf8');
   assert.ok(!finalCtaSrc.includes('FinalCtaVisual'));
-
-  // 5b. Website Development FinalCta (start-your-website-project) -> compact, single-line desktop heading, full-width copy
-  const wdFinalCtaTree = FinalCta({
-    headingId: 'wd-final-cta-h',
-    section: {
-      layout: 'final_cta',
-      settings: {
-        id: 'start-your-website-project',
-        background: 'navy',
-        eyebrow: 'Start Your Project',
-        heading: "Let's Build a Website Around Your Business",
-        intro: 'A successful website starts with the right structure.',
-        cta: { label: 'Discuss Your Website Project', href: '/contact-us' },
-        ctaSecondary: { label: 'View Our Portfolio', href: '/portfolio' },
-      },
-      body: 'Share your business requirements with Grehasoft.',
-    },
-  });
-  const wdCtaCls = collectClasses(wdFinalCtaTree);
-  assert.ok(wdCtaCls.includes('py-10 md:py-14'));
-  assert.ok(wdCtaCls.includes('xl:whitespace-nowrap'));
-  assert.ok(!wdCtaCls.includes('max-w-3xl'));
-  assert.ok(!wdCtaCls.includes('max-w-2xl'));
-  assert.ok(!wdCtaCls.includes('block text-white'));
+  assert.ok(!finalCtaSrc.includes('start-your-website-project'));
 
   // 6. FAQ & LocationBand SVGs remain untouched
   const faqSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/Faq.tsx'), 'utf8');
@@ -1305,4 +1298,676 @@ test('Section 07 SEO-Ready Panel redesign: 8-item panel omits center visual, use
   );
   assert.ok(animSrc.includes('useReducedMotion'));
   assert.ok(animSrc.includes('whileInView'));
+});
+
+test('WordPress Development Phase 2: 15-section import JSON parses cleanly with exact order, counts, CTAs, Proof empty-points safety, and no staging/invented URLs', () => {
+  const rawText = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/wordpress-development-service-sections-import.json'),
+    'utf8',
+  );
+
+  // Must be an unwrapped JSON array with no legacy Hostinger staging URLs
+  const rawArr = JSON.parse(rawText);
+  assert.ok(Array.isArray(rawArr), 'Import JSON must be an unwrapped JSON array');
+  assert.ok(!rawText.includes('hostingersite.com'), 'Must not contain legacy Hostinger staging URLs');
+
+  const { sections, issues } = parseServiceSectionsJson(rawText);
+  assert.deepEqual(issues, [], `Unexpected parse issues: ${issues.join('; ')}`);
+  assert.equal(sections.length, 15, 'WordPress Development must have exactly 15 sections');
+
+  // Exact layout order
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'intro_split',
+      'text_band',
+      'text_band',
+      'card_grid',
+      'text_band',
+      'location_band',
+      'icon_grid',
+      'tech_groups',
+      'process_steps',
+      'proof',
+      'card_grid',
+      'text_band',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // Section 01: Hero (no visual, exact H1 & 3-item breadcrumb)
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'WordPress Development Company in Kochi, Kerala');
+    assert.equal(hero.visual, undefined);
+    assert.equal(hero.breadcrumb.length, 3);
+    assert.equal(hero.breadcrumb[2].label, 'WordPress Development');
+  }
+
+  // Section 02: Intro Split uses only verified WP Media ID 5342 URL (no invented external URLs)
+  const intro = sections[1];
+  assert.equal(intro.layout, 'intro_split');
+  if (intro.layout === 'intro_split') {
+    assert.equal(intro.settings.heading, 'Custom WordPress Web Development Services in Kochi');
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(intro.visual.url, 'https://cms.grehasoft.com/wp-content/uploads/2026/06/wordpress_website.webp');
+      assert.equal(intro.visual.width, 1086);
+      assert.equal(intro.visual.height, 1448);
+    }
+  }
+  const externalUrls = rawText.match(/https?:\/\/[^"\s]+/g) || [];
+  assert.deepEqual(externalUrls, ['https://cms.grehasoft.com/wp-content/uploads/2026/06/wordpress_website.webp']);
+
+  // Sections 03 & 04: rendered side-by-side in a single compact two-column band by ServiceSections
+  const pairedTree = ServiceSections({
+    sections: [
+      { ...sections[2], settings: { ...sections[2].settings, eyebrow: undefined } },
+      { ...sections[3], settings: { ...sections[3].settings, eyebrow: undefined } },
+    ],
+  });
+  const pairedHtml = renderToStaticMarkup(pairedTree);
+  assert.ok(pairedHtml.includes('lg:grid-cols-2 lg:items-stretch'));
+  assert.ok(pairedHtml.includes('lg:flex-1'));
+  assert.ok(pairedHtml.includes('Custom WordPress Website Development'));
+  assert.ok(pairedHtml.includes('SEO-Friendly WordPress Development'));
+  assert.equal((pairedHtml.match(/<section/g) || []).length, 1);
+
+  // Section 05: 8 WordPress Development Service cards (full-width unwrapped heading)
+  const services = sections[4];
+  assert.equal(services.layout, 'card_grid');
+  if (services.layout === 'card_grid') {
+    assert.equal(services.settings.heading, 'WordPress Development Services');
+    assert.equal(services.items.length, 8);
+    const svcHtml = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'wp-svc-h',
+        section: { ...services, settings: { ...services.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(svcHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!svcHtml.includes('lg:col-span-6'));
+    assert.ok(!svcHtml.includes('text-balance'));
+  }
+
+  // Section 06: Why Businesses Use WordPress -> full-width heading + 2-column paragraphs without card chrome
+  const whyWp = sections[5];
+  assert.equal(whyWp.layout, 'text_band');
+  if (whyWp.layout === 'text_band') {
+    const whyWpHtml = renderToStaticMarkup(
+      React.createElement(TextBand, {
+        headingId: 'wp-why-h',
+        section: { ...whyWp, settings: { ...whyWp.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(whyWpHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(whyWpHtml.includes('md:grid-cols-2'));
+    assert.ok(!whyWpHtml.includes('max-w-3xl'));
+  }
+
+  // Section 08: 8 Industry cards (4-col, left-aligned full-width heading + horizontal icon/#1AB728 heading cards)
+  const industries = sections[7];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.variant, '4-col');
+    assert.equal(industries.settings.heading, 'WordPress Websites for Different Industries');
+    assert.equal(industries.items.length, 8);
+    const indHtml = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'wp-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(indHtml.includes('text-left'));
+    assert.ok(!indHtml.includes('text-center'));
+    assert.ok(indHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(indHtml.includes('lg:grid-cols-4'));
+    assert.ok(indHtml.includes('flex items-center gap-3'));
+    assert.ok(indHtml.includes('text-[#1AB728]'));
+  }
+
+  // Section 09: 4 Tech Groups & 22 chips total (left-aligned full-width heading & intro)
+  const tech = sections[8];
+  assert.equal(tech.layout, 'tech_groups');
+  if (tech.layout === 'tech_groups') {
+    assert.equal(tech.settings.heading, 'WordPress Technologies & Integrations');
+    assert.equal(tech.groups.length, 4);
+    const totalChips = tech.groups.reduce((sum, g) => sum + g.chips.length, 0);
+    assert.equal(totalChips, 22);
+    const techHtml = renderToStaticMarkup(
+      React.createElement(TechGroups, {
+        headingId: 'wp-tech-h',
+        section: { ...tech, settings: { ...tech.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(techHtml.includes('text-left'));
+    assert.ok(!techHtml.includes('text-center'));
+    assert.ok(techHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+  }
+
+  // Section 10: 7 Process Steps (stepper, full-width left-aligned header, internal titles only without floating badges)
+  const processSection = sections[9];
+  assert.equal(processSection.layout, 'process_steps');
+  if (processSection.layout === 'process_steps') {
+    assert.equal(processSection.variant, 'stepper');
+    assert.equal(processSection.settings.heading, 'How WordPress Website Development Works');
+    assert.equal(processSection.steps.length, 7);
+    const procHtml = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'wp-proc-h',
+        section: { ...processSection, settings: { ...processSection.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(procHtml.includes('text-left'));
+    assert.ok(procHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!procHtml.includes('-top-3.5'));
+    assert.ok(procHtml.includes('01 — Discovery &amp; Planning'));
+  }
+
+  // Section 11: Proof with 10+ stat and empty points renders cleanly without bottom grid
+  const proof = sections[10];
+  assert.equal(proof.layout, 'proof');
+  if (proof.layout === 'proof') {
+    assert.equal(proof.settings.heading, 'Experienced WordPress Development Team');
+    assert.equal(proof.statValue, '10+');
+    assert.equal(proof.statLabel, 'Years of Experience');
+    assert.deepEqual(proof.points, []);
+    const proofHtml = renderToStaticMarkup(
+      React.createElement(Proof, {
+        headingId: 'wp-proof-h',
+        section: { ...proof, settings: { ...proof.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(!proofHtml.includes('Years of Experience'));
+    assert.ok(proofHtml.includes('lg:items-stretch'));
+    assert.ok(proofHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!proofHtml.includes('<ul'));
+  }
+
+  // Section 12: 3 Real Project cards + /portfolio CTA (single-line desktop heading, left intro below, 3-col horizontal icon/#1AB728 cards)
+  const projects = sections[11];
+  assert.equal(projects.layout, 'card_grid');
+  if (projects.layout === 'card_grid') {
+    assert.equal(projects.settings.heading, 'WordPress Websites Developed for Different Business Requirements');
+    assert.equal(projects.items.length, 3);
+    assert.equal(projects.settings.cta?.label, 'View WordPress Projects');
+    assert.equal(projects.settings.cta?.href, '/portfolio');
+    const wpProjHtml = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'wp-proj-h',
+        section: { ...projects, settings: { ...projects.settings, eyebrow: undefined, cta: undefined } },
+      }),
+    );
+    assert.ok(wpProjHtml.includes('text-left'));
+    assert.ok(wpProjHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(wpProjHtml.includes('xl:!text-[2.1rem]'));
+    assert.ok(wpProjHtml.includes('lg:grid-cols-3'));
+    assert.ok(wpProjHtml.includes('flex items-center gap-3'));
+    assert.ok(wpProjHtml.includes('text-[#1AB728]'));
+  }
+
+  // Section 13: What a Well-Structured WordPress Website Should Deliver (full-width single-line heading + 2-col editorial paragraphs, no card wrapper)
+  const businessValue = sections[12];
+  assert.equal(businessValue.layout, 'text_band');
+  if (businessValue.layout === 'text_band') {
+    assert.equal(businessValue.settings.id, 'wordpress-business-value');
+    assert.equal(businessValue.settings.heading, 'What a Well-Structured WordPress Website Should Deliver');
+    assert.equal(businessValue.body.kind, 'paragraphs');
+    if (businessValue.body.kind === 'paragraphs') {
+      assert.equal(businessValue.body.paragraphs.length, 2);
+    }
+    const bvHtml = renderToStaticMarkup(
+      React.createElement(TextBand, {
+        headingId: 'wp-bv-h',
+        section: { ...businessValue, settings: { ...businessValue.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(bvHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(bvHtml.includes('xl:!text-[2.25rem]'));
+    assert.ok(bvHtml.includes('md:grid-cols-2'));
+    assert.ok(!bvHtml.includes('rounded-[22px]'));
+    assert.ok(!bvHtml.includes('lg:col-span-7'));
+    assert.ok(bvHtml.includes('A WordPress website should make it easy for visitors'));
+    assert.ok(bvHtml.includes('The website should also remain manageable after launch.'));
+  }
+
+  // Section 14: 11 FAQs with includeInSchema=false
+  const faq = sections[13];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.settings.heading, 'Frequently Asked Questions About WordPress Development');
+    assert.equal(faq.items.length, 11);
+    assert.equal(faq.includeInSchema, false);
+  }
+
+  // Section 15: Final CTA with Get Started -> /contact-us
+  const finalCta = sections[14];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.equal(finalCta.settings.heading, "Let's Build Your WordPress Website");
+    assert.equal(finalCta.settings.cta?.label, 'Get Started');
+    assert.equal(finalCta.settings.cta?.href, '/contact-us');
+  }
+});
+
+test('WordPress Development Phase 2: /wordpress-development-new preview targets post 5333 and stays noindex/nofollow with canonical /wordpress-development', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/wordpress-development-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('WORDPRESS_DEVELOPMENT_SERVICE_ID = 5333'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("canonical: absoluteUrl('/wordpress-development')"));
+  assert.ok(!previewSrc.includes('websiteDesignSections'));
+});
+
+test('eCommerce Development Phase 3: 12-section import JSON parses cleanly with exact order, counts, HTML lists, 14 verbatim FAQs, CTAs, and no staging/invented URLs', () => {
+  const rawText = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/ecommerce-development-service-sections-import.json'),
+    'utf8',
+  );
+
+  const rawArr = JSON.parse(rawText);
+  assert.ok(Array.isArray(rawArr), 'eCommerce import JSON must be an unwrapped JSON array');
+  assert.ok(!rawText.includes('hostingersite.com'), 'Must not contain legacy Hostinger staging URLs');
+
+  const { sections, issues } = parseServiceSectionsJson(rawText);
+  assert.deepEqual(issues, [], `Unexpected parse issues: ${issues.join('; ')}`);
+  assert.equal(sections.length, 12, 'eCommerce Development must have exactly 12 sections');
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'intro_split',
+      'media_features',
+      'card_grid',
+      'card_grid',
+      'icon_grid',
+      'media_features',
+      'process_steps',
+      'tech_groups',
+      'media_features',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // Only verified WP Media ID 5344 URL is allowed as an external URL
+  const externalUrls = rawText.match(/https?:\/\/[^"\s]+/g) || [];
+  assert.deepEqual(externalUrls, ['https://cms.grehasoft.com/wp-content/uploads/2026/06/ecommerce.webp']);
+
+  // Section 01: Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'eCommerce Website Development Company in Kochi, Kerala');
+    assert.equal(hero.visual, undefined);
+    assert.equal(hero.breadcrumb.length, 3);
+    assert.equal(hero.breadcrumb[2].label, 'eCommerce Development');
+  }
+
+  // Section 02: IntroSplit with 10-item HTML list & Media ID 5344 (compact 2-col checklist presentation)
+  const intro = sections[1];
+  assert.equal(intro.layout, 'intro_split');
+  if (intro.layout === 'intro_split') {
+    assert.equal(intro.settings.heading, 'Custom eCommerce Development in Kochi for Real Business Operations');
+    assert.equal(intro.body.kind, 'html');
+    if (intro.body.kind === 'html') {
+      const liCount = (intro.body.html.match(/<li>/g) || []).length;
+      assert.equal(liCount, 10);
+    }
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(intro.visual.url, 'https://cms.grehasoft.com/wp-content/uploads/2026/06/ecommerce.webp');
+      assert.equal(intro.visual.width, 1086);
+      assert.equal(intro.visual.height, 1448);
+    }
+    const introTree = IntroSplit({ headingId: 'ec-intro-h', section: intro });
+    const introStr = JSON.stringify(introTree);
+    assert.ok(introStr.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!introStr.includes('text-balance'));
+    assert.ok(introStr.includes('lg:items-stretch'));
+    assert.ok(introStr.includes('lg:absolute lg:inset-0'));
+    assert.ok(!introStr.includes('aspect-[16/11]'));
+    assert.ok(introStr.includes('sm:[&_ul]:grid-cols-2'));
+    assert.ok(introStr.includes('[&_li]:before:bg-[#1AB728]'));
+  }
+
+  // Section 03: Shopping Experience (6 items, image-free panel -> 3x2 grid)
+  const shopping = sections[2];
+  assert.equal(shopping.layout, 'media_features');
+  if (shopping.layout === 'media_features') {
+    assert.equal(shopping.variant, 'panel');
+    assert.equal(shopping.visual, undefined);
+    assert.equal(shopping.items.length, 6);
+    const html = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: 'ec-shop-h',
+        section: { ...shopping, settings: { ...shopping.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-3'));
+  }
+
+  // Section 04: eCommerce Solutions (8 items, icon grid -> 4x2)
+  const solutions = sections[3];
+  assert.equal(solutions.layout, 'card_grid');
+  if (solutions.layout === 'card_grid') {
+    assert.equal(solutions.variant, 'icon');
+    assert.equal(solutions.items.length, 8);
+  }
+
+  // Section 05: Performance, Scale & Flexibility (5 items, dark)
+  const perf = sections[4];
+  assert.equal(perf.layout, 'card_grid');
+  if (perf.layout === 'card_grid') {
+    assert.equal(perf.variant, 'dark');
+    assert.equal(perf.items.length, 5);
+  }
+
+  // Section 06: Industry-Specific Commerce (7 items, index)
+  const industries = sections[5];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.variant, 'index');
+    assert.equal(industries.items.length, 7);
+  }
+
+  // Section 07: SEO-Ready Architecture (8 items, image-free panel -> 4x2)
+  const seoSec = sections[6];
+  assert.equal(seoSec.layout, 'media_features');
+  if (seoSec.layout === 'media_features') {
+    assert.equal(seoSec.variant, 'panel');
+    assert.equal(seoSec.visual, undefined);
+    assert.equal(seoSec.items.length, 8);
+    const html = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: 'ec-seo-h',
+        section: { ...seoSec, settings: { ...seoSec.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-2'));
+    assert.ok(!html.includes('lg:grid-cols-[minmax(0,30fr)'));
+  }
+
+  // Section 08: Development Process (7 steps, stepper)
+  const proc = sections[7];
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.variant, 'stepper');
+    assert.equal(proc.steps.length, 7);
+  }
+
+  // Section 09: Technology Stack (5 groups, 20 chips total)
+  const tech = sections[8];
+  assert.equal(tech.layout, 'tech_groups');
+  if (tech.layout === 'tech_groups') {
+    assert.equal(tech.groups.length, 5);
+    const totalChips = tech.groups.reduce((sum, g) => sum + g.chips.length, 0);
+    assert.equal(totalChips, 20);
+  }
+
+  // Section 10: Real Project Experience (combined intro + 9 HTML bullets in 3-col grid + H3 + 5 pillars with centered 5th card)
+  const realProj = sections[9];
+  assert.equal(realProj.layout, 'media_features');
+  if (realProj.layout === 'media_features') {
+    assert.equal(realProj.variant, 'panel');
+    assert.equal(realProj.visual, undefined);
+    assert.equal(realProj.items.length, 5);
+    assert.equal(realProj.body?.kind, 'html');
+    if (realProj.body?.kind === 'html') {
+      assert.equal((realProj.body.html.match(/<li>/g) || []).length, 9);
+      assert.ok(realProj.body.html.includes('<h3>See How eCommerce Projects Are Built</h3>'));
+    }
+    const projHtml = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: 'ec-real-proj-h',
+        section: { ...realProj, settings: { ...realProj.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(!projHtml.includes('xl:whitespace-nowrap'));
+    assert.ok(projHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(projHtml.includes('lg:[&amp;_ul]:grid-cols-3'));
+    assert.ok(projHtml.includes('sm:[&amp;_ul]:grid-cols-2'));
+    assert.ok(
+      projHtml.includes(
+        '<p>Where project details can be publicly shared, each case study can highlight. Real project details provide a clearer view of how Grehasoft approaches eCommerce development in practice.</p>',
+      ),
+    );
+    assert.ok(projHtml.includes('md:col-span-2 md:mx-auto md:w-full md:max-w-[calc(50%-0.625rem)]'));
+  }
+
+  // Section 11: 14 verbatim FAQs including both Q10 & Q14, includeInSchema=false
+  const faq = sections[10];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.items.length, 14);
+    assert.equal(faq.items[9].question, 'Can you redesign or migrate an existing eCommerce website?');
+    assert.equal(faq.items[13].question, 'Can you migrate an existing eCommerce website?');
+    assert.equal(faq.includeInSchema, false);
+  }
+
+  // Section 12: Final CTA with both CTAs
+  const finalCta = sections[11];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.equal(finalCta.settings.heading, 'Build an eCommerce Website Around the Way Your Business Sells');
+    assert.equal(finalCta.settings.cta?.label, 'Discuss Your eCommerce Project');
+    assert.equal(finalCta.settings.cta?.href, '/contact-us');
+    assert.equal(finalCta.settings.ctaSecondary?.label, 'View Our Projects');
+    assert.equal(finalCta.settings.ctaSecondary?.href, '/portfolio');
+  }
+});
+
+test('eCommerce Development Phase 3: /ecommerce-development-new preview targets post 5343 and stays noindex/nofollow with canonical /ecommerce-development', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/ecommerce-development-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('ECOMMERCE_DEVELOPMENT_SERVICE_ID = 5343'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("canonical: absoluteUrl('/ecommerce-development')"));
+  assert.ok(!previewSrc.includes('websiteDesignSections'));
+});
+
+test('Static HTML Website Development: 10-section import JSON parses cleanly with exact order, counts, SEO disclaimer, vertical 6-step process, 9 FAQs, CTAs, and no staging/invented URLs', () => {
+  const rawText = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/static-html-websites-service-sections-import.json'),
+    'utf8',
+  );
+
+  const rawArr = JSON.parse(rawText);
+  assert.ok(Array.isArray(rawArr), 'Static HTML import JSON must be an unwrapped JSON array');
+  assert.ok(!rawText.includes('hostingersite.com'), 'Must not contain legacy Hostinger staging URLs');
+
+  const { sections, issues } = parseServiceSectionsJson(rawText);
+  assert.deepEqual(issues, [], `Unexpected parse issues: ${issues.join('; ')}`);
+  assert.equal(sections.length, 10, 'Static HTML Website Development must have exactly 10 sections');
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'intro_split',
+      'card_grid',
+      'media_features',
+      'card_grid',
+      'process_steps',
+      'card_grid',
+      'icon_grid',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // Only verified WP Media ID 5341 URL is allowed as an external URL
+  const externalUrls = rawText.match(/https?:\/\/[^"\s]+/g) || [];
+  assert.deepEqual(externalUrls, ['https://cms.grehasoft.com/wp-content/uploads/2026/06/static_html.webp']);
+
+  // Section 01: Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Static HTML Website Development in Kochi, Kerala');
+    assert.equal(hero.visual, undefined);
+    assert.equal(hero.breadcrumb.length, 3);
+    assert.equal(hero.breadcrumb[2].label, 'Static HTML Website Development');
+  }
+
+  // Section 02: IntroSplit with verified Media ID 5341
+  const intro = sections[1];
+  assert.equal(intro.layout, 'intro_split');
+  if (intro.layout === 'intro_split') {
+    assert.equal(intro.variant, 'visual-right');
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(intro.visual.url, 'https://cms.grehasoft.com/wp-content/uploads/2026/06/static_html.webp');
+      assert.equal(intro.visual.width, 1086);
+      assert.equal(intro.visual.height, 1448);
+    }
+  }
+
+  // Section 03: 4 items (card_grid, icon)
+  const whyStatic = sections[2];
+  assert.equal(whyStatic.layout, 'card_grid');
+  if (whyStatic.layout === 'card_grid') {
+    assert.equal(whyStatic.variant, 'icon');
+    assert.equal(whyStatic.items.length, 4);
+  }
+
+  // Section 04: 6 services (media_features, panel, no visual)
+  const services = sections[3];
+  assert.equal(services.layout, 'media_features');
+  if (services.layout === 'media_features') {
+    assert.equal(services.variant, 'panel');
+    assert.equal(services.visual, undefined);
+    assert.equal(services.items.length, 6);
+  }
+
+  // Section 05: 5 SEO items (card_grid, dark) + closing disclaimer retained verbatim, compact left-aligned header + inline-icon green-heading cards
+  const seoSec = sections[4];
+  assert.equal(seoSec.layout, 'card_grid');
+  if (seoSec.layout === 'card_grid') {
+    assert.equal(seoSec.variant, 'dark');
+    assert.equal(seoSec.items.length, 5);
+    assert.ok(
+      seoSec.settings.intro?.includes(
+        'These foundations support search engine understanding, but no development approach can guarantee indexing or specific rankings.',
+      ),
+    );
+    const seoHtml = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'static-seo-h',
+        section: { ...seoSec, settings: { ...seoSec.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(seoHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!seoHtml.includes('lg:border-l'));
+    assert.ok(seoHtml.includes('flex items-center gap-3'));
+    assert.ok(seoHtml.includes('text-[#1AB728]'));
+    assert.ok(seoHtml.includes('!py-10 md:!py-14'));
+  }
+
+  // Section 06: 6 steps (process_steps, vertical -> 2-col x 3-row grid, left-aligned header, no timeline line)
+  const proc = sections[5];
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.variant, 'vertical');
+    assert.equal(proc.steps.length, 6);
+    const procHtml = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'static-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(procHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(!procHtml.includes('lg:border-l'));
+    assert.ok(procHtml.includes('grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5'));
+    assert.ok(!procHtml.includes('top-[64px] -bottom-6'));
+    assert.ok(procHtml.includes('1. Requirement Analysis'));
+    assert.ok(procHtml.includes('6. Deployment and Handover'));
+    assert.ok(procHtml.includes('bg-[#EEFCF1]'));
+  }
+
+  // Section 07: 3 technology prose cards (card_grid, icon -> left-aligned header + 3-col inline-icon #1AB728 cards)
+  const tech = sections[6];
+  assert.equal(tech.layout, 'card_grid');
+  if (tech.layout === 'card_grid') {
+    assert.equal(tech.variant, 'icon');
+    assert.equal(tech.items.length, 3);
+    const techHtml = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'static-tech-h',
+        section: { ...tech, settings: { ...tech.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(techHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(techHtml.includes('text-left'));
+    assert.ok(techHtml.includes('lg:grid-cols-3'));
+    assert.ok(techHtml.includes('flex items-center gap-3'));
+    assert.ok(techHtml.includes('text-[#1AB728]'));
+    assert.ok(techHtml.includes('HTML5, CSS and JavaScript'));
+    assert.ok(techHtml.includes('Front-End Frameworks and Static-Site Generation'));
+    assert.ok(techHtml.includes('Hosting, Deployment and Asset Delivery'));
+  }
+
+  // Section 08: 6 business categories (icon_grid, index -> left-aligned top header + 3-col x 2-row inline-icon #1AB728 cards)
+  const biz = sections[7];
+  assert.equal(biz.layout, 'icon_grid');
+  if (biz.layout === 'icon_grid') {
+    assert.equal(biz.variant, 'index');
+    assert.equal(biz.items.length, 6);
+    const bizHtml = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'static-biz-h',
+        section: { ...biz, settings: { ...biz.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(bizHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(bizHtml.includes('text-left'));
+    assert.ok(!bizHtml.includes('lg:sticky'));
+    assert.ok(bizHtml.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'));
+    assert.ok(bizHtml.includes('flex items-center gap-3'));
+    assert.ok(bizHtml.includes('text-[#1AB728]'));
+    assert.ok(bizHtml.includes('IT and Professional Services'));
+    assert.ok(bizHtml.includes('Hospitality and Local Service Businesses'));
+  }
+
+  // Section 09: 9 FAQs, includeInSchema=false
+  const faq = sections[8];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.variant, 'split');
+    assert.equal(faq.items.length, 9);
+    assert.equal(faq.includeInSchema, false);
+  }
+
+  // Section 10: Final CTA with both CTAs -> /contact-us
+  const finalCta = sections[9];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.equal(finalCta.settings.heading, 'Plan Your Static Website with Grehasoft');
+    assert.equal(finalCta.settings.cta?.label, 'Request a Website Quote');
+    assert.equal(finalCta.settings.cta?.href, '/contact-us');
+    assert.equal(finalCta.settings.ctaSecondary?.label, 'Contact Grehasoft');
+    assert.equal(finalCta.settings.ctaSecondary?.href, '/contact-us');
+  }
+});
+
+test('Static HTML Website Development: /static-html-websites-new preview targets post 5332 and stays noindex/nofollow with canonical /static-html-websites', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/static-html-websites-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('STATIC_HTML_WEBSITES_SERVICE_ID = 5332'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("canonical: absoluteUrl('/static-html-websites')"));
+  assert.ok(!previewSrc.includes('websiteDesignSections'));
 });

@@ -288,6 +288,49 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
   );
 
   if (variant === 'centred') {
+    if (
+      settings.id === 'why-businesses-use-wordpress' &&
+      body.kind === 'paragraphs' &&
+      body.paragraphs.length === 2
+    ) {
+      return (
+        <SectionShell
+          id={settings.id}
+          background={settings.background}
+          labelledBy={headingId}
+          guides={false}
+          className="!py-10 md:!py-14"
+        >
+          <header className="mb-6 w-full max-w-none md:mb-7">
+            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+          </header>
+          <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-8 lg:gap-12">
+            {body.paragraphs.map((paragraph, i) => (
+              <p
+                key={i}
+                className={`text-[15.5px] leading-[1.72] md:text-base ${
+                  dark ? 'text-white/75' : 'text-text-gray'
+                }`}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          {ctas}
+        </SectionShell>
+      );
+    }
+
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
         <div className="mx-auto max-w-3xl">
@@ -416,6 +459,49 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
             )}
           </div>
         </div>
+      </SectionShell>
+    );
+  }
+
+  if (
+    settings.id === 'wordpress-business-value' &&
+    body.kind === 'paragraphs' &&
+    body.paragraphs.length === 2
+  ) {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        guides={false}
+        className="!py-10 md:!py-14"
+      >
+        <header className="mb-6 w-full max-w-none text-left md:mb-7">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.85rem] md:!text-[2rem] lg:!text-[2.1rem] xl:!text-[2.25rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+        </header>
+        <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-8 lg:gap-12">
+          {body.paragraphs.map((paragraph, i) => (
+            <p
+              key={i}
+              className={`text-left text-[15.5px] leading-[1.72] md:text-base ${
+                dark ? 'text-white/75' : 'text-text-gray'
+              }`}
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        {ctas}
       </SectionShell>
     );
   }

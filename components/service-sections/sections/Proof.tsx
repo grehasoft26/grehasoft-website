@@ -69,7 +69,95 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
   const evidenceParagraph = paragraphs && paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
   const hasMiddle = middleParagraphs.length > 0;
   const useCompactHeader = !hasMiddle && !evidenceParagraph;
+  const isWordPressExperience = settings.id === 'wordpress-experience';
   const pointsGridCols = points.length === 4 ? 'md:grid-cols-2 xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3';
+
+  if (isWordPressExperience) {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="relative overflow-hidden bg-white !py-10 md:!py-14"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.12)_0%,rgba(7,83,246,0.08)_55%,transparent_75%)] blur-2xl"
+        />
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+          {/* Left Column: Eyebrow, single-line desktop heading & lead paragraph */}
+          <div className="flex h-full flex-col justify-center lg:col-span-7">
+            {settings.eyebrow && (
+              <div className="mb-2.5 flex items-center gap-3">
+                <Eyebrow tone="light" className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-16 bg-gradient-to-r from-[#1AB728]/55 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
+
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.55rem] !leading-[1.18] !tracking-[-0.025em] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.6rem] xl:!text-[1.8rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+
+            {introParagraph ? (
+              <p className="mt-3 text-[15px] font-medium leading-[1.66] text-[#05044A]/90 md:text-[15.5px]">
+                {introParagraph}
+              </p>
+            ) : (
+              <RichTextBlock text={body} tone="light" className="mt-3" />
+            )}
+          </div>
+
+          {/* Right Column: Compact equal-height evidence card */}
+          {(evidenceParagraph || settings.cta || settings.ctaSecondary) && (
+            <div className="flex h-full lg:col-span-5">
+              <div className="relative flex h-full w-full flex-col justify-center overflow-hidden rounded-[22px] border border-[#0753F6]/12 bg-[linear-gradient(165deg,#F5F9FF_0%,#EDF4FF_100%)] p-5 shadow-[0_12px_30px_-22px_rgba(5,4,74,0.22)]">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 120 72"
+                  fill="none"
+                  className="pointer-events-none absolute bottom-0 right-0 h-14 w-24"
+                >
+                  <path d="M 120 72 H 16 C 46 56, 78 32, 120 12 V 72 Z" fill="#0753F6" fillOpacity="0.09" />
+                  <path d="M 120 72 H 54 C 76 60, 96 44, 120 30 V 72 Z" fill="#02A8FA" fillOpacity="0.14" />
+                </svg>
+
+                <div className="relative z-10">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#1AB728]/14 text-[#1AB728]">
+                    <Folder aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+                  </span>
+                  {evidenceParagraph && (
+                    <p className="mt-2.5 text-[15px] leading-[1.64] text-[#333B52]">
+                      {evidenceParagraph}
+                    </p>
+                  )}
+                </div>
+
+                {(settings.cta || settings.ctaSecondary) && (
+                  <div className="relative z-10 mt-4 flex flex-col items-start gap-3">
+                    <CtaLink link={settings.cta} tone="dark" className="focus-visible:outline-primary" />
+                    <CtaLink link={settings.ctaSecondary} variant="secondary" tone="light" />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </SectionShell>
+    );
+  }
 
   return (
     <SectionShell

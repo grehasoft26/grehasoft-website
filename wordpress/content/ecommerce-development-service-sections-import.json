@@ -1,0 +1,498 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "eCommerce Development",
+        "url": "/ecommerce-development"
+      }
+    ],
+    "h1": "eCommerce Website Development Company in Kochi, Kerala",
+    "subtitle": "Build a scalable online store around your products, customers and business operations—from discovery to checkout and beyond."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "custom-ecommerce-development",
+      "eyebrow": "CUSTOM ECOMMERCE DEVELOPMENT",
+      "heading": "Custom eCommerce Development in Kochi for Real Business Operations",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>Want an online store that does more than display products? Grehasoft provides eCommerce website development in Kochi to turn product discovery into a smoother path from browsing to checkout, with structured product catalogues, intuitive navigation, customer-focused shopping journeys, payment integration, inventory workflows and the flexibility to support changing business requirements.</p><p>Based in Kochi, Kerala, Grehasoft brings 10+ years of experience in web development and digital technology to eCommerce projects. We work with businesses in Kochi and across Kerala, India and international markets, adapting the commerce architecture to each business model, target audience, operational workflow and growth plan.</p><p>The right solution depends on how your business sells. A retailer may need fast product discovery and streamlined checkout, while a manufacturer or wholesaler may need B2B catalogues, business accounts, enquiries and bulk ordering.</p><p>We consider the complete journey before development begins:</p><ul><li>Product and category structure</li><li>Customer navigation</li><li>Product information and variations</li><li>Shopping cart and checkout</li><li>Payment processing</li><li>Inventory and order workflows</li><li>Shipping and third-party integrations</li><li>Customer accounts</li><li>Analytics and supporting systems</li><li>Future expansion requirements</li></ul><p>The goal is to create an online store that is practical for customers to use and manageable for the business team behind it.</p>",
+    "visual": {
+      "id": 5344,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/ecommerce.webp",
+      "alt": "",
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "shopping-experience",
+      "eyebrow": "SHOPPING EXPERIENCE",
+      "heading": "Turn Product Discovery Into a Smoother Buying Journey",
+      "background": "tint",
+      "variant": "panel"
+    },
+    "body": [
+      "An eCommerce website connects multiple stages of the customer journey. Product discovery, navigation, product information, cart and checkout all need to work together without creating unnecessary friction."
+    ],
+    "items": [
+      {
+        "icon": "FolderTree",
+        "title": "Product & Category Structure",
+        "text": "Organise products into clear categories, subcategories, collections, attributes and filters so customers can reach relevant products efficiently."
+      },
+      {
+        "icon": "Tag",
+        "title": "Product Information",
+        "text": "Present pricing, specifications, variations, availability, imagery and supporting information in a way that helps customers understand what they are buying."
+      },
+      {
+        "icon": "Search",
+        "title": "Site Search & Navigation",
+        "text": "Make it easier to browse larger catalogues with clear menus, search functionality, filters and logical pathways between related products and categories."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Cart & Checkout",
+        "text": "Create a clear purchasing path from product selection through cart review, customer details, payment and order confirmation."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Mobile Shopping",
+        "text": "Keep the browsing, product and checkout experience usable across smartphones, tablets and desktop screens."
+      },
+      {
+        "icon": "Users",
+        "title": "Customer Accounts & Orders",
+        "text": "Support account creation, order information and post-purchase interactions where the business model requires them."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ecommerce-solutions",
+      "eyebrow": "ECOMMERCE SOLUTIONS",
+      "heading": "Choose the Right Commerce Model for Your Business",
+      "background": "white",
+      "variant": "icon",
+      "intro": "Different businesses need different commerce architectures. Platform selection should consider product complexity, catalogue size, customer type, integrations, internal workflows and long-term requirements."
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "Custom eCommerce Websites",
+        "text": "Develop a commerce platform around unique business processes, customer roles, product structures or integrations that require more than standard platform functionality."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Shopify Development",
+        "text": "Create and customise Shopify stores around storefront presentation, product organisation, selected integrations and day-to-day commerce requirements."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "WooCommerce Development",
+        "text": "Build WooCommerce stores for businesses that need WordPress-based content management combined with flexible product and eCommerce functionality."
+      },
+      {
+        "icon": "Building2",
+        "title": "B2B eCommerce Development",
+        "text": "Support manufacturers, distributors and wholesalers with business accounts, catalogues, enquiry workflows, bulk ordering and other business purchasing requirements."
+      },
+      {
+        "icon": "Network",
+        "title": "Multi-Vendor Marketplace Development",
+        "text": "Create marketplaces where multiple vendors can manage products and orders while customers browse and purchase through one central platform."
+      },
+      {
+        "icon": "Layers",
+        "title": "Headless eCommerce Development",
+        "text": "Use a decoupled architecture when greater control over the frontend, integration layer or digital customer experience is required."
+      },
+      {
+        "icon": "Wallet",
+        "title": "Payment Gateway Integration",
+        "text": "Connect the store with suitable payment services and APIs based on the target market, business model and technical requirements."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Inventory & Order Management",
+        "text": "Structure products, stock information and order workflows so everyday commerce operations can be managed more efficiently."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ecommerce-performance-scale",
+      "eyebrow": "PERFORMANCE • SCALE • FLEXIBILITY",
+      "heading": "Build an eCommerce Platform That Can Grow With Your Business",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "Launching the store is only the beginning. Product ranges, customer volume, integrations and operational requirements can change as the business grows."
+    },
+    "items": [
+      {
+        "icon": "FolderTree",
+        "title": "Scalable Product Architecture",
+        "text": "Create catalogue structures that can accommodate additional products, categories, attributes and variations without making the store difficult to manage."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Performance-Aware Development",
+        "text": "Consider images, scripts, frontend code, integrations and server behaviour together when improving the shopping experience."
+      },
+      {
+        "icon": "Link2",
+        "title": "Integration Readiness",
+        "text": "Prepare the store for connections with payment providers, shipping systems, CRM, ERP, analytics, accounting or other business APIs where required."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Flexible Business Workflows",
+        "text": "Build functionality around actual business processes rather than forcing unique operations into a generic storefront model."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Future Expansion",
+        "text": "Design the technical foundation so new products, functionality, integrations or market requirements can be introduced without rebuilding the entire platform."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "ecommerce-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC COMMERCE",
+      "heading": "eCommerce Solutions Built Around Different Industry Requirements",
+      "background": "white",
+      "variant": "index",
+      "intro": "An apparel store, electronics business and wholesale operation do not have the same catalogue structure, purchasing journey or operational requirements. The commerce experience should reflect those differences."
+    },
+    "items": [
+      {
+        "icon": "Tag",
+        "title": "Fashion & Apparel",
+        "text": "Support size and colour variants, collections, categories, filters and mobile shopping journeys."
+      },
+      {
+        "icon": "Monitor",
+        "title": "Electronics",
+        "text": "Present specifications, attributes, categories and detailed product information in a structured way."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Grocery & Retail",
+        "text": "Support large product catalogues, stock visibility, categories, repeat purchasing and delivery-related requirements."
+      },
+      {
+        "icon": "Home",
+        "title": "Furniture & Home",
+        "text": "Present dimensions, specifications, variations, visuals and product information clearly."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Beauty & Lifestyle",
+        "text": "Organise product collections, categories and promotional content around how customers browse and purchase."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing & Wholesale",
+        "text": "Support B2B product catalogues, account-based purchasing, enquiries, bulk ordering and operational integrations."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & Growing Brands",
+        "text": "Build an initial commerce foundation that can expand as products, customers and business requirements increase."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "ecommerce-seo-architecture",
+      "eyebrow": "SEO-READY ARCHITECTURE",
+      "heading": "Build Your eCommerce Website With Search in Mind From the Start",
+      "background": "tint",
+      "variant": "panel"
+    },
+    "body": [
+      "Search visibility should be considered during development because the site architecture influences how users and search systems discover and understand important pages."
+    ],
+    "items": [
+      {
+        "icon": "Route",
+        "title": "Crawlable Site Architecture",
+        "text": "Important product, category and supporting pages should be accessible through logical internal links."
+      },
+      {
+        "icon": "FolderTree",
+        "title": "Category & Product Relationships",
+        "text": "Build clear relationships between categories, subcategories and products instead of creating disconnected or unnecessary URL variations."
+      },
+      {
+        "icon": "Heading",
+        "title": "Search-Friendly Metadata",
+        "text": "Use page titles and descriptions that accurately reflect the content and intent of individual pages."
+      },
+      {
+        "icon": "Link2",
+        "title": "Internal Linking",
+        "text": "Connect related products, categories and supporting content where the relationship is useful to users."
+      },
+      {
+        "icon": "Type",
+        "title": "Useful Commercial Content",
+        "text": "Give customers meaningful product and category information rather than relying on thin or repetitive descriptions."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Mobile Usability",
+        "text": "Keep the core shopping journey accessible and usable across mobile devices."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Technical Performance",
+        "text": "Review assets, scripts, rendering, integrations and other technical elements that can influence the overall experience."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "Structured Data",
+        "text": "Use relevant structured data only where it accurately represents visible page and entity information."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "ecommerce-development-process",
+      "eyebrow": "DEVELOPMENT PROCESS",
+      "heading": "From Business Discovery to eCommerce Launch",
+      "background": "white",
+      "variant": "stepper",
+      "intro": "A structured development process connects business requirements with architecture, design, development, testing and deployment."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "01. Discovery & Requirements",
+        "text": "Understand the business model, products, customers, sales channels, operational workflows, integrations and project objectives."
+      },
+      {
+        "icon": "FolderTree",
+        "title": "02. Store Architecture",
+        "text": "Define product hierarchy, category structure, navigation, URL relationships and customer pathways."
+      },
+      {
+        "icon": "Palette",
+        "title": "03. UX & Interface Planning",
+        "text": "Plan the shopping experience across product discovery, product pages, search, cart, checkout and account areas."
+      },
+      {
+        "icon": "Code2",
+        "title": "04. eCommerce Development",
+        "text": "Implement the selected platform and technology stack with the required commerce functionality and integrations."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "05. Testing & Integration",
+        "text": "Test product workflows, checkout, payments, forms, APIs, responsive layouts, browser compatibility and other core functionality."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "06. SEO & Performance Review",
+        "text": "Review page structure, crawlability, internal linking, metadata, mobile usability and technical performance before launch."
+      },
+      {
+        "icon": "Rocket",
+        "title": "07. Launch & Support",
+        "text": "Deploy the store and continue with maintenance, updates, bug fixes, performance improvements and additional functionality as required."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "ecommerce-technology-stack",
+      "eyebrow": "TECHNOLOGY STACK",
+      "heading": "Technology That Fits Your eCommerce Requirements",
+      "background": "tint",
+      "intro": "Select the platform and technology stack based on functionality, integrations, maintainability, and future direction."
+    },
+    "groups": [
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce Platforms",
+        "text": "",
+        "chips": "Shopify, WooCommerce, Headless Commerce, Custom eCommerce Solutions"
+      },
+      {
+        "icon": "Code2",
+        "title": "Frontend Technologies",
+        "text": "",
+        "chips": "React.js, Next.js, JavaScript, TypeScript"
+      },
+      {
+        "icon": "Wrench",
+        "title": "Backend Technologies",
+        "text": "",
+        "chips": "Node.js, Express.js, Python, Django"
+      },
+      {
+        "icon": "Layers",
+        "title": "Databases",
+        "text": "",
+        "chips": "MySQL, PostgreSQL, MongoDB"
+      },
+      {
+        "icon": "Banknote",
+        "title": "Payment & Business Integrations",
+        "text": "",
+        "chips": "Razorpay, Stripe, PayPal, Payment APIs, Third-party business APIs"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "ecommerce-project-experience",
+      "eyebrow": "REAL PROJECT EXPERIENCE",
+      "heading": "eCommerce Development Shaped by Real Business Requirements",
+      "background": "white",
+      "variant": "panel"
+    },
+    "body": "<p>Effective eCommerce development requires more than creating an attractive storefront. It involves understanding how products, customers, payments, orders, integrations and internal workflows work together. Grehasoft brings together experience in web development, technology implementation and SEO, allowing eCommerce projects to be approached from both the technical and search perspectives. Each project is considered around its business model, customer journey, platform requirements and long-term development needs.</p><p>Our eCommerce work can include:</p><ul><li>New eCommerce website development</li><li>Existing store redesign and enhancement</li><li>Platform migration and restructuring</li><li>Product catalogue organisation</li><li>Payment gateway integration</li><li>API and third-party integrations</li><li>Technical SEO implementation</li><li>Performance improvements</li><li>Ongoing development and maintenance</li></ul><h3>See How eCommerce Projects Are Built</h3><p>Where project details can be publicly shared, each case study can highlight. Real project details provide a clearer view of how Grehasoft approaches eCommerce development in practice.</p>",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Business Requirement",
+        "text": "The business challenge, operational need or customer experience the project was intended to address."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Development Approach",
+        "text": "How Grehasoft planned and implemented the solution based on the project's requirements."
+      },
+      {
+        "icon": "Layers",
+        "title": "Technology & Platform",
+        "text": "The actual eCommerce platform, framework, database, integration or technology used."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Implemented Functionality",
+        "text": "Relevant capabilities such as product catalogues, payments, inventory, orders, customer accounts, APIs or other commerce workflows."
+      },
+      {
+        "icon": "BadgeCheck",
+        "title": "Project Outcome",
+        "text": "Measurable results, improvements or delivery outcomes supported by verifiable project information."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "ecommerce-development-faq",
+      "eyebrow": "COMMON ECOMMERCE QUESTIONS",
+      "heading": "Frequently Asked Questions About eCommerce Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does an eCommerce development company in Kochi provide?",
+        "answer": "An eCommerce development company plans and builds online stores, including storefronts, product catalogues, shopping carts, checkout, payment integration, order workflows, business integrations and the supporting technical architecture."
+      },
+      {
+        "question": "Does Grehasoft provide eCommerce website development in Kochi?",
+        "answer": "Yes. Grehasoft provides eCommerce website development for businesses in Kochi, Kakkanad, Infopark, Ernakulam and other locations across Kerala."
+      },
+      {
+        "question": "Can Grehasoft build a custom eCommerce website?",
+        "answer": "Yes. Custom development is suitable when a business needs specific functionality, workflows or integrations that standard platform features cannot fully support."
+      },
+      {
+        "question": "Do you develop Shopify stores?",
+        "answer": "Yes. Shopify projects can include storefront customisation, product structures, integrations and commerce functionality based on the project’s requirements."
+      },
+      {
+        "question": "Do you provide WooCommerce development?",
+        "answer": "Yes. Grehasoft develops WooCommerce stores for businesses that need WordPress-based content management combined with flexible eCommerce functionality."
+      },
+      {
+        "question": "Can you develop B2B eCommerce platforms?",
+        "answer": "Yes. B2B solutions can support business accounts, catalogues, enquiries, bulk ordering and other business-specific purchasing requirements."
+      },
+      {
+        "question": "Can you build a multi-vendor marketplace?",
+        "answer": "Yes. Multi-vendor development can support multiple sellers, product management, customer accounts, order workflows and marketplace administration."
+      },
+      {
+        "question": "Which payment gateways can be integrated?",
+        "answer": "The appropriate payment solution depends on the business model, target market and technical requirements. Supported integrations can include suitable providers such as Razorpay, Stripe, PayPal and other compatible payment services."
+      },
+      {
+        "question": "How long does eCommerce development take?",
+        "answer": "The timeline depends on product volume, platform, integrations, design requirements, custom features and testing scope. A realistic estimate can be provided after the project requirements are defined."
+      },
+      {
+        "question": "Can you redesign or migrate an existing eCommerce website?",
+        "answer": "Yes. We can redesign, restructure, or migrate existing stores when the current platform, customer experience, performance, or operational workflow no longer meets business requirements."
+      },
+      {
+        "question": "Does an eCommerce website need SEO during development?",
+        "answer": "Yes. Information architecture, page hierarchy, internal linking, metadata, mobile usability and technical performance are more effectively addressed when SEO is considered during development."
+      },
+      {
+        "question": "Do you provide eCommerce maintenance and support?",
+        "answer": "Yes. Ongoing support can include technical maintenance, updates, bug fixes, performance improvements, integrations and future development."
+      },
+      {
+        "question": "How much does eCommerce website development cost in Kochi?",
+        "answer": "The cost depends on the platform, number of products, design requirements, custom functionality, payment and shipping integrations, third-party systems and ongoing support requirements. A defined project scope is needed to provide an accurate estimate rather than applying the same price to every eCommerce build."
+      },
+      {
+        "question": "Can you migrate an existing eCommerce website?",
+        "answer": "Yes. An existing store can be migrated or rebuilt when the current platform, performance, user experience or business workflow no longer meets requirements. Migration planning should cover product data, categories, customer information, URLs, redirects, integrations, SEO considerations and testing before launch."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "plan-your-online-store",
+      "eyebrow": "PLAN YOUR ONLINE STORE",
+      "heading": "Build an eCommerce Website Around the Way Your Business Sells",
+      "background": "navy",
+      "intro": "Whether you are launching a new online store, moving an established business online or rebuilding an existing platform, the right solution starts with your products, customers, operational workflows and technical requirements.",
+      "cta": {
+        "title": "Discuss Your eCommerce Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "View Our Projects",
+        "url": "/portfolio"
+      }
+    },
+    "body": "Grehasoft can help develop custom eCommerce websites, Shopify stores, WooCommerce stores, B2B platforms, marketplaces and other commerce solutions for businesses in Kochi and across Kerala."
+  }
+]
