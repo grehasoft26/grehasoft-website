@@ -20,6 +20,17 @@ const DEFAULT_STEP_ICONS = [
   'Headset',
 ] as const;
 
+/** 8-column desktop slots for 7 steps: 4 equal cards on row 1, 3 equal centered cards on row 2. */
+const SEVEN_STEP_SLOTS = [
+  'lg:col-span-2 lg:col-start-1',
+  'lg:col-span-2 lg:col-start-3',
+  'lg:col-span-2 lg:col-start-5',
+  'lg:col-span-2 lg:col-start-7',
+  'lg:col-span-2 lg:col-start-2',
+  'lg:col-span-2 lg:col-start-4',
+  'lg:col-span-2 lg:col-start-6',
+];
+
 /**
  * Process steps section driven by ACF `steps` and `variant`:
  * - `stepper` (default): 4-column desktop / 2-column tablet / 1-column mobile numbered step cards
@@ -147,13 +158,18 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
           })}
         </ol>
       ) : (
-        /* Stepper: 4-col desktop (2 rows for 8 steps), 2-col tablet, 1-col mobile */
-        <ol className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-7 md:gap-y-9 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10">
+        /* Stepper: 4-col desktop (or 8-col centered 4+3 when n === 7), 2-col tablet, 1-col mobile */
+        <ol
+          className={`grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-7 md:gap-y-9 lg:gap-x-7 lg:gap-y-10 ${
+            n === 7 ? 'lg:grid-cols-8' : 'lg:grid-cols-4'
+          }`}
+        >
           {steps.map((step, i) => {
             const stepNum = String(i + 1).padStart(2, '0');
             const isLast = i === n - 1;
             const endOfTabletRow = (i + 1) % 2 === 0 || isLast;
             const endOfDesktopRow = (i + 1) % 4 === 0 || isLast;
+            const sevenStepSlot = n === 7 ? SEVEN_STEP_SLOTS[i] : '';
             const Icon = getIcon(step.icon || DEFAULT_STEP_ICONS[i % DEFAULT_STEP_ICONS.length]);
 
             const isBlueHighlight = !dark && n >= 3 && i === 1;
@@ -188,7 +204,7 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
             return (
               <li
                 key={step.title}
-                className={`relative flex flex-col rounded-[20px] border px-5 pt-7 pb-5 transition-[border-color,box-shadow] duration-300 xl:px-6 xl:pt-7 xl:pb-6 ${cardClasses}`}
+                className={`relative flex flex-col rounded-[20px] border px-5 pt-7 pb-5 transition-[border-color,box-shadow] duration-300 xl:px-6 xl:pt-7 xl:pb-6 ${cardClasses} ${sevenStepSlot}`}
               >
                 {/* Floating top-edge number badge */}
                 <span

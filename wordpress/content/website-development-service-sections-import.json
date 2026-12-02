@@ -134,7 +134,7 @@
       "eyebrow": "Website Development Services",
       "heading": "Website Development Services for Different Business Requirements",
       "background": "tint",
-      "variant": "showcase",
+      "variant": "icon",
       "intro": "Different businesses need different website capabilities. Grehasoft provides development services that can be adapted to the content, functionality and technical requirements of each project."
     },
     "items": [
@@ -240,11 +240,10 @@
       "eyebrow": "SEO-Ready Development",
       "heading": "SEO-Ready Website Development From the Start",
       "background": "tint",
-      "variant": "visual-right"
+      "variant": "panel"
     },
     "body": [
-      "Search visibility is easier to support when technical SEO and content architecture are considered during development instead of added only after the website is finished.",
-      "The development structure can help users and search systems understand the relationships between pages, services, content and the business entity represented by the website."
+      "Search visibility is easier to support when technical SEO and content architecture are considered during development rather than added after launch, creating a clear structure that helps both users and search systems understand the relationships between pages, services, content and the business entity represented by the website."
     ],
     "visual": {
       "illustration": "seo-structure",

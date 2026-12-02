@@ -18,6 +18,7 @@ import { sanitizeRichTextHtml } from '../lib/service-sections/sanitize';
 import { websiteDesignSections } from '../lib/service-sections/data/website-design';
 import { getIcon, RichTextBlock, Visual } from '../components/service-sections/parts';
 import ServiceHero from '../components/service-sections/sections/ServiceHero';
+import IntroSplit from '../components/service-sections/sections/IntroSplit';
 import CardGrid from '../components/service-sections/sections/CardGrid';
 import MediaFeatures from '../components/service-sections/sections/MediaFeatures';
 import TextBand from '../components/service-sections/sections/TextBand';
@@ -26,6 +27,7 @@ import TechGroups from '../components/service-sections/sections/TechGroups';
 import Proof from '../components/service-sections/sections/Proof';
 import LocationBand from '../components/service-sections/sections/LocationBand';
 import Faq from '../components/service-sections/sections/Faq';
+import FinalCta from '../components/service-sections/sections/FinalCta';
 
 const require = createRequire(import.meta.url);
 const { renderToStaticMarkup } = require('react-dom/server') as {
@@ -909,6 +911,106 @@ test('Website Development Phase B: 15-section JSON parses cleanly with exact cou
       '5th TechGroups card should span 2 columns on md+ desktop'
     );
   }
+
+  // Verify Phase 2 JSON variant updates (Section 05 -> icon, Section 07 -> panel)
+  assert.equal(sections[4].layout === 'card_grid' ? sections[4].variant : '', 'icon');
+  assert.equal(sections[6].layout === 'media_features' ? sections[6].variant : '', 'panel');
+});
+
+test('Phase 1 adaptive layouts: Proof, CardGrid, and ProcessSteps optimize Website Development while keeping Website Design unchanged', () => {
+  const wdJson = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-development-service-sections-import.json'),
+    'utf8',
+  );
+  const wdSections = parseServiceSectionsJson(wdJson).sections;
+  const wdesSections = adaptSections(websiteDesignSections).sections;
+
+  // 1. Proof: Website Development (1 para + 4 points -> compact stat + inline CTA without oversized right card & 2x2 bottom) vs Website Design (4 paras + 3 points -> 5+4+3 & 3-col)
+  const wdProof = wdSections[3];
+  const wdesProof = wdesSections[13];
+  if (wdProof.layout === 'proof' && wdesProof.layout === 'proof') {
+    const wdProofHtml = renderToStaticMarkup(React.createElement(Proof, { headingId: 'wd-p', section: { ...wdProof, settings: { ...wdProof.settings, eyebrow: undefined } } }));
+    assert.ok(wdProofHtml.includes('10+'));
+    assert.ok(wdProofHtml.includes('Years of Experience'));
+    assert.ok(wdProofHtml.includes('Explore Our Portfolio'));
+    assert.ok(!wdProofHtml.includes('lucide-folder'), 'Compact Proof header must not render oversized folder CTA card');
+    assert.ok(wdProofHtml.includes('xl:grid-cols-2'));
+
+    const wdesProofHtml = renderToStaticMarkup(React.createElement(Proof, { headingId: 'wdes-p', section: { ...wdesProof, settings: { ...wdesProof.settings, eyebrow: undefined } } }));
+    assert.ok(wdesProofHtml.includes('xl:col-span-4'));
+    assert.ok(wdesProofHtml.includes('xl:col-span-3'));
+    assert.ok(wdesProofHtml.includes('xl:grid-cols-3'));
+  }
+
+  // 2. CardGrid DarkGlassCards: dense 5 items (WD -> lg:grid-cols-6 3+2 centered) vs concise 5 items (WDes -> xl:grid-cols-5)
+  const wdDark = wdSections[2];
+  const wdesDark = wdesSections[12];
+  if (wdDark.layout === 'card_grid' && wdesDark.layout === 'card_grid') {
+    const wdDarkHtml = renderToStaticMarkup(React.createElement(CardGrid, { headingId: 'wd-d', section: { ...wdDark, settings: { ...wdDark.settings, eyebrow: undefined } } }));
+    assert.ok(wdDarkHtml.includes('lg:grid-cols-6'));
+    assert.ok(wdDarkHtml.includes('lg:col-start-2'));
+    assert.ok(wdDarkHtml.includes('lg:col-start-4'));
+
+    const wdesDarkHtml = renderToStaticMarkup(React.createElement(CardGrid, { headingId: 'wdes-d', section: { ...wdesDark, settings: { ...wdesDark.settings, eyebrow: undefined } } }));
+    assert.ok(wdesDarkHtml.includes('xl:grid-cols-5'));
+    assert.ok(!wdesDarkHtml.includes('lg:grid-cols-6'));
+  }
+
+  // 3. CardGrid icon: 10 dense items (WD Services -> 2-col) and 4 items (WD Projects -> 2x2), 3 concise items -> 3-col
+  const wdServices = wdSections[4];
+  const wdProjects = wdSections[11];
+  if (wdServices.layout === 'card_grid' && wdProjects.layout === 'card_grid') {
+    const svcHtml = renderToStaticMarkup(React.createElement(CardGrid, { headingId: 'wd-s', section: { ...wdServices, settings: { ...wdServices.settings, eyebrow: undefined } } }));
+    assert.ok(svcHtml.includes('md:grid-cols-2'));
+    assert.ok(!svcHtml.includes('lg:grid-cols-3'));
+    assert.ok(svcHtml.includes('flex items-center gap-3'));
+    assert.ok(svcHtml.includes('text-[#1AB728]'));
+
+    const projHtml = renderToStaticMarkup(React.createElement(CardGrid, { headingId: 'wd-pr', section: { ...wdProjects, settings: { ...wdProjects.settings, eyebrow: undefined, cta: undefined, ctaSecondary: undefined } } }));
+    assert.ok(projHtml.includes('text-left'));
+    assert.ok(!projHtml.includes('text-center'));
+    assert.ok(projHtml.includes('xl:whitespace-nowrap'));
+    assert.ok(!projHtml.includes('max-w-2xl'));
+    assert.ok(projHtml.includes('md:grid-cols-2'));
+    assert.ok(!projHtml.includes('lg:grid-cols-3'));
+    assert.ok(projHtml.includes('flex items-center gap-3'));
+    assert.ok(projHtml.includes('text-[#1AB728]'));
+
+    const projTree = CardGrid({ headingId: 'wd-pr-cta', section: wdProjects });
+    const projCtaRow = (projTree.props as { children: React.ReactElement[] }).children[2];
+    assert.ok(String((projCtaRow.props as { className?: string }).className).includes('items-center justify-center'));
+
+    const threeColHtml = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'three-c',
+        section: {
+          layout: 'card_grid',
+          variant: 'icon',
+          settings: { background: 'white', heading: 'Three' },
+          items: [
+            { title: 'A', text: 'Short' },
+            { title: 'B', text: 'Short' },
+            { title: 'C', text: 'Short' },
+          ],
+        },
+      }),
+    );
+    assert.ok(threeColHtml.includes('lg:grid-cols-3'));
+  }
+
+  // 4. ProcessSteps: 7 steps (WD -> lg:grid-cols-8 centered 4+3) vs 8 steps (WDes -> lg:grid-cols-4 unchanged)
+  const wdProc = wdSections[8];
+  const wdesProc = wdesSections[10];
+  if (wdProc.layout === 'process_steps' && wdesProc.layout === 'process_steps') {
+    const wdProcHtml = renderToStaticMarkup(React.createElement(ProcessSteps, { headingId: 'wd-ps', section: { ...wdProc, settings: { ...wdProc.settings, eyebrow: undefined } } }));
+    assert.ok(wdProcHtml.includes('lg:grid-cols-8'));
+    assert.ok(wdProcHtml.includes('lg:col-start-2'));
+    assert.ok(wdProcHtml.includes('lg:col-start-6'));
+
+    const wdesProcHtml = renderToStaticMarkup(React.createElement(ProcessSteps, { headingId: 'wdes-ps', section: { ...wdesProc, settings: { ...wdesProc.settings, eyebrow: undefined } } }));
+    assert.ok(wdesProcHtml.includes('lg:grid-cols-4'));
+    assert.ok(!wdesProcHtml.includes('lg:grid-cols-8'));
+  }
 });
 
 test('Website Development Phase B: /website-development-new preview fetches post 4750 and stays noindex/nofollow with canonical /website-development', () => {
@@ -920,4 +1022,287 @@ test('Website Development Phase B: /website-development-new preview fetches post
   assert.ok(previewSrc.includes('follow: false'));
   assert.ok(previewSrc.includes("absoluteUrl('/website-development')"));
   assert.ok(!previewSrc.includes('websiteDesignSections'));
+});
+
+test('ServiceHero global visual rule: no-image heroes align left across variants, while image/visual heroes remain unchanged', () => {
+  const collectClasses = (node: React.ReactNode, acc: string[] = []): string => {
+    if (!node || typeof node !== 'object') return acc.join(' ');
+    if (Array.isArray(node)) {
+      node.forEach((c) => collectClasses(c, acc));
+      return acc.join(' ');
+    }
+    const el = node as React.ReactElement<{ className?: string; children?: React.ReactNode }>;
+    if (typeof el.props?.className === 'string') acc.push(el.props.className);
+    if (el.props?.children) collectClasses(el.props.children, acc);
+    return acc.join(' ');
+  };
+
+  const baseBreadcrumb = [
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: 'Website Development', href: '/website-development' },
+  ];
+  const baseSettings = {
+    background: 'navy' as const,
+    cta: { label: 'Discuss Your Website Project', href: '/contact-us' },
+  };
+
+  // 1. No-image hero (split-visual) -> left-aligned, 2-line H1 width, no centered classes, no Visual
+  const noImageSplit = ServiceHero({
+    section: {
+      layout: 'service_hero',
+      variant: 'split-visual',
+      settings: baseSettings,
+      breadcrumb: baseBreadcrumb,
+      h1: 'Website Development Company in Kochi for Business Growth',
+      subtitle: 'Custom, high-performance websites built around your business goals, customers, and long-term growth.',
+    },
+  });
+  const noImageSplitStr = collectClasses(noImageSplit);
+  assert.ok(noImageSplitStr.includes('w-full text-left'));
+  assert.ok(noImageSplitStr.includes('lg:max-w-[66rem] lg:text-wrap'));
+  assert.ok(noImageSplitStr.includes('text-[#1AB728]'));
+  assert.ok(!noImageSplitStr.includes('text-center'));
+  assert.ok(!noImageSplitStr.includes('justify-center'));
+  assert.equal(findElementsByType(noImageSplit, Visual).length, 0);
+
+  // Verify ONLY the current-page breadcrumb span gets Grehasoft green #1AB728
+  const breadcrumbSpans = findElementsByType(noImageSplit, 'span').filter(
+    (s) => (s.props as Record<string, unknown>)['aria-current'] === 'page',
+  );
+  assert.equal(breadcrumbSpans.length, 1);
+  assert.equal((breadcrumbSpans[0].props as { className?: string }).className, 'text-[#1AB728]');
+  assert.equal((breadcrumbSpans[0].props as { children?: string }).children, 'Website Development');
+
+  // 2. No-image hero (even if variant is centred) -> still left-aligned globally
+  const noImageCentred = ServiceHero({
+    section: {
+      layout: 'service_hero',
+      variant: 'centred',
+      settings: baseSettings,
+      breadcrumb: baseBreadcrumb,
+      h1: 'Custom Software Development Company in Kochi',
+      subtitle: 'Scalable software engineered for business workflows.',
+    },
+  });
+  const noImageCentredStr = collectClasses(noImageCentred);
+  assert.ok(noImageCentredStr.includes('w-full text-left'));
+  assert.ok(!noImageCentredStr.includes('text-center'));
+  assert.ok(!noImageCentredStr.includes('justify-center'));
+
+  // 3. Website Design split-visual hero WITH visual -> unchanged 2-column split layout
+  const wdesHero = adaptSections(websiteDesignSections).sections[0];
+  assert.equal(wdesHero.layout, 'service_hero');
+  if (wdesHero.layout === 'service_hero') {
+    const splitVisualTree = ServiceHero({ section: wdesHero });
+    const splitVisualStr = collectClasses(splitVisualTree);
+    assert.ok(splitVisualStr.includes('xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]'));
+    assert.ok(splitVisualStr.includes('xl:max-w-[42rem]'));
+    assert.equal(findElementsByType(splitVisualTree, Visual).length, 1);
+  }
+
+  // 4. Centred hero WITH image visual -> preserves existing centred layout
+  const centredWithImage = ServiceHero({
+    section: {
+      layout: 'service_hero',
+      variant: 'centred',
+      settings: baseSettings,
+      breadcrumb: baseBreadcrumb,
+      h1: 'Digital Marketing Services in Kochi',
+      subtitle: 'Performance-focused campaigns.',
+      visual: { kind: 'image', url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/hero.webp', alt: 'Hero', width: 1200, height: 800 },
+    },
+  });
+  const centredWithImageStr = collectClasses(centredWithImage);
+  assert.ok(centredWithImageStr.includes('mx-auto max-w-3xl text-center'));
+  assert.ok(centredWithImageStr.includes('justify-center'));
+  assert.equal(findElementsByType(centredWithImage, Visual).length, 1);
+});
+
+test('Image & illustration refinement: IntroSplit framed card, MediaFeatures no-visual full-width, FinalCta without illustration, FAQ & LocationBand SVGs retained', () => {
+  const collectClasses = (node: React.ReactNode, acc: string[] = []): string => {
+    if (!node || typeof node !== 'object') return acc.join(' ');
+    if (Array.isArray(node)) {
+      node.forEach((c) => collectClasses(c, acc));
+      return acc.join(' ');
+    }
+    const el = node as React.ReactElement<{ className?: string; children?: React.ReactNode }>;
+    if (typeof el.props?.className === 'string') acc.push(el.props.className);
+    if (el.props?.children) collectClasses(el.props.children, acc);
+    return acc.join(' ');
+  };
+
+  // 1. IntroSplit with uploaded WP image (visual-left) -> framed card + 16/11 aspect + 60/40 grid
+  const introWithImg = IntroSplit({
+    headingId: 'intro-img',
+    section: {
+      layout: 'intro_split',
+      variant: 'visual-left',
+      settings: { background: 'white', heading: 'Custom Website Development' },
+      body: { kind: 'paragraphs', paragraphs: ['Lead paragraph.', 'Second paragraph.'] },
+      visual: { kind: 'image', url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/dev.webp', alt: 'Dev', width: 1200, height: 825 },
+    },
+  });
+  const introImgCls = collectClasses(introWithImg);
+  assert.ok(introImgCls.includes('rounded-[24px]'));
+  assert.ok(introImgCls.includes('aspect-[16/11]'));
+  assert.ok(introImgCls.includes('lg:order-1'));
+  assert.ok(introImgCls.includes('lg:order-2'));
+  assert.equal(findElementsByType(introWithImg, Visual).length, 1);
+
+  // 2. IntroSplit with NO visual -> editorial 12-col spread, zero Visual
+  const introNoImg = IntroSplit({
+    headingId: 'intro-none',
+    section: {
+      layout: 'intro_split',
+      variant: 'visual-right',
+      settings: { background: 'white', heading: 'No Visual Intro' },
+      body: { kind: 'paragraphs', paragraphs: ['Lead paragraph.'] },
+    },
+  });
+  const introNoImgCls = collectClasses(introNoImg);
+  assert.ok(introNoImgCls.includes('lg:col-span-5'));
+  assert.ok(introNoImgCls.includes('lg:col-span-7'));
+  assert.equal(findElementsByType(introNoImg, Visual).length, 0);
+
+  // 3. MediaFeatures (panel, visual-right, visual-left, annotated) with NO visual -> full-width grid, zero Visual
+  const sampleItems = [
+    { icon: 'Code2', title: 'Item 1', text: 'Desc 1' },
+    { icon: 'Globe', title: 'Item 2', text: 'Desc 2' },
+    { icon: 'Gauge', title: 'Item 3', text: 'Desc 3' },
+    { icon: 'Zap', title: 'Item 4', text: 'Desc 4' },
+  ];
+  for (const variant of ['panel', 'visual-right', 'visual-left', 'annotated'] as const) {
+    const html = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: `mf-${variant}`,
+        section: {
+          layout: 'media_features',
+          variant,
+          settings: { background: 'tint', heading: `No Visual ${variant}` },
+          body: { kind: 'paragraphs', paragraphs: ['Intro copy.'] },
+          items: sampleItems,
+        },
+      }),
+    );
+    assert.ok(!html.includes('lg:grid-cols-[minmax(0,30fr)'), `${variant} should not render 3-col visual layout without visual`);
+    assert.ok(!html.includes('lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)'), `${variant} should not render annotated visual slot without visual`);
+    assert.ok(!html.includes('lg:sticky lg:top-28'), `${variant} should not render sticky visual column without visual`);
+  }
+
+  // 4. MediaFeatures panel WITH visual (Website Design) -> preserves 3-col visual composition
+  const wdesPanel = adaptSections(websiteDesignSections).sections[6];
+  assert.equal(wdesPanel.layout, 'media_features');
+  if (wdesPanel.layout === 'media_features') {
+    const panelHtml = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: 'wdes-panel',
+        section: { ...wdesPanel, settings: { ...wdesPanel.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(panelHtml.includes('lg:grid-cols-[minmax(0,30fr)_minmax(0,40fr)_minmax(0,30fr)]'));
+  }
+
+  // 5. FinalCta -> centered content-focused navy card without FinalCtaVisual illustration
+  const ctaTree = FinalCta({
+    headingId: 'final-cta-h',
+    section: {
+      layout: 'final_cta',
+      settings: {
+        id: 'website-consultation',
+        background: 'navy',
+        eyebrow: 'Start Your Project',
+        heading: "Ready to Build a Website for Your Business?",
+        intro: 'A successful website starts with the right structure.',
+        cta: { label: 'Get a Website Consultation', href: '/contact-us' },
+      },
+      body: 'Share your requirements with Grehasoft.',
+    },
+  });
+  const ctaCls = collectClasses(ctaTree);
+  assert.ok(ctaCls.includes('max-w-3xl'));
+  assert.ok(ctaCls.includes('py-16 md:py-24'));
+  assert.ok(!ctaCls.includes('lg:col-span-5'));
+  const finalCtaSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/FinalCta.tsx'), 'utf8');
+  assert.ok(!finalCtaSrc.includes('FinalCtaVisual'));
+
+  // 5b. Website Development FinalCta (start-your-website-project) -> compact, single-line desktop heading, full-width copy
+  const wdFinalCtaTree = FinalCta({
+    headingId: 'wd-final-cta-h',
+    section: {
+      layout: 'final_cta',
+      settings: {
+        id: 'start-your-website-project',
+        background: 'navy',
+        eyebrow: 'Start Your Project',
+        heading: "Let's Build a Website Around Your Business",
+        intro: 'A successful website starts with the right structure.',
+        cta: { label: 'Discuss Your Website Project', href: '/contact-us' },
+        ctaSecondary: { label: 'View Our Portfolio', href: '/portfolio' },
+      },
+      body: 'Share your business requirements with Grehasoft.',
+    },
+  });
+  const wdCtaCls = collectClasses(wdFinalCtaTree);
+  assert.ok(wdCtaCls.includes('py-10 md:py-14'));
+  assert.ok(wdCtaCls.includes('xl:whitespace-nowrap'));
+  assert.ok(!wdCtaCls.includes('max-w-3xl'));
+  assert.ok(!wdCtaCls.includes('max-w-2xl'));
+  assert.ok(!wdCtaCls.includes('block text-white'));
+
+  // 6. FAQ & LocationBand SVGs remain untouched
+  const faqSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/Faq.tsx'), 'utf8');
+  const locSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/LocationBand.tsx'), 'utf8');
+  assert.ok(faqSrc.includes('FaqIllustration'));
+  assert.ok(locSrc.includes('KeralaReachMap'));
+});
+
+test('Section 07 SEO-Ready Panel redesign: 8-item panel omits center visual, uses balanced 2-col animated grid, 6-item uses 3-col, Website Design 5-item panel unchanged', () => {
+  const wdJson = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-development-service-sections-import.json'),
+    'utf8',
+  );
+  const wdSeo = parseServiceSectionsJson(wdJson).sections[6];
+  assert.equal(wdSeo.layout, 'media_features');
+  if (wdSeo.layout === 'media_features') {
+    const html = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: 'wd-seo-h',
+        section: { ...wdSeo, settings: { ...wdSeo.settings, eyebrow: undefined } },
+      }),
+    );
+    // Center visual must be completely absent even though JSON still carries visual
+    assert.ok(!html.includes('lg:grid-cols-[minmax(0,30fr)'));
+    assert.ok(!html.includes('Diagram of a website page hierarchy'));
+    // Balanced 2-column grid for 8 items (4x2 desktop/tablet, 1-col mobile)
+    assert.ok(html.includes('md:grid-cols-2'));
+    assert.ok(html.includes('lg:grid-cols-2'));
+    assert.ok(!html.includes('lg:grid-cols-3'));
+    // All 8 SEO item titles preserved
+    for (const item of wdSeo.items) {
+      assert.ok(html.includes(item.title), `Missing SEO card title: ${item.title}`);
+    }
+  }
+
+  // 6-item image-free panel uses 3-column desktop grid
+  const sixHtml = renderToStaticMarkup(
+    React.createElement(MediaFeatures, {
+      headingId: 'mf-six',
+      section: {
+        layout: 'media_features',
+        variant: 'panel',
+        settings: { background: 'tint', heading: 'Six Features' },
+        items: Array.from({ length: 6 }, (_, i) => ({ icon: 'Check', title: `Feature ${i + 1}`, text: `Detail ${i + 1}` })),
+      },
+    }),
+  );
+  assert.ok(sixHtml.includes('lg:grid-cols-3'));
+
+  // AnimatedFeatureGrid respects prefers-reduced-motion and uses motion/react
+  const animSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'components/service-sections/sections/AnimatedFeatureGrid.tsx'),
+    'utf8',
+  );
+  assert.ok(animSrc.includes('useReducedMotion'));
+  assert.ok(animSrc.includes('whileInView'));
 });

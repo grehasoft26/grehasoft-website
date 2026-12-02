@@ -6,6 +6,7 @@ import CtaLink from '../CtaLink';
 import { getIcon, ItemIcon, Visual } from '../parts';
 import LayoutThumb from './LayoutThumb';
 import ShowcaseCarousel from './ShowcaseCarousel';
+import AnimatedFeatureGrid from './AnimatedFeatureGrid';
 
 /** Bento: the first two items are wide feature cards (from 1024px), the rest share the next row. */
 function Bento({ items }: { items: TitledItem[] }) {
@@ -67,16 +68,36 @@ const DARK_HEADING_GRADIENT = {
   WebkitTextFillColor: 'transparent',
 } as const;
 
-/** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl, 2+2+1 centred on tablet, 1 col on mobile). */
+/** 6-column desktop slots for a balanced 3 + 2 centered dark-card layout when descriptions are dense. */
+const DARK_DENSE_SLOTS_5 = [
+  'lg:col-span-2 lg:col-start-1',
+  'lg:col-span-2 lg:col-start-3',
+  'lg:col-span-2 lg:col-start-5',
+  'lg:col-span-2 lg:col-start-2',
+  'lg:col-span-2 lg:col-start-4',
+];
+
+const DARK_DENSE_CHAR_THRESHOLD = 180;
+
+/** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl for concise copy, or balanced 3+2 centered for dense copy). */
 function DarkGlassCards({ items }: { items: TitledItem[] }) {
   const odd = items.length % 2 === 1;
-  const xlCols = items.length >= 5 ? 'xl:grid-cols-5' : items.length === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-3';
+  const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
+  const useBalanced3Plus2 = hasDenseCopy && items.length === 5;
+  const xlCols = useBalanced3Plus2
+    ? 'lg:grid-cols-6 lg:gap-5'
+    : items.length >= 5
+      ? 'xl:grid-cols-5 xl:gap-4'
+      : items.length === 4
+        ? 'xl:grid-cols-4 xl:gap-4'
+        : 'xl:grid-cols-3 xl:gap-4';
   return (
-    <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 ${xlCols} xl:gap-4`}>
+    <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 ${xlCols}`}>
       {items.map((item, i) => {
         const isGreen = i % 2 === 1;
         const Icon = getIcon(item.icon, Sparkles);
         const isCenteredLastTablet = odd && i === items.length - 1;
+        const denseSlot = useBalanced3Plus2 ? DARK_DENSE_SLOTS_5[i] : '';
         return (
           <li
             key={item.title}
@@ -84,7 +105,13 @@ function DarkGlassCards({ items }: { items: TitledItem[] }) {
               isGreen
                 ? 'border-[#1AB728]/40 bg-[linear-gradient(160deg,rgba(26,183,40,0.14)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(26,183,40,0.45),inset_0_1px_0_rgba(134,239,172,0.22)] hover:border-[#1AB728]/70'
                 : 'border-[#2563EB]/45 bg-[linear-gradient(160deg,rgba(7,83,246,0.18)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(7,83,246,0.5),inset_0_1px_0_rgba(147,197,253,0.22)] hover:border-[#38BDF8]/70'
-            } ${isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full' : ''}`}
+            } ${
+              useBalanced3Plus2
+                ? `${isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 lg:mx-0 lg:w-full' : ''} ${denseSlot}`
+                : isCenteredLastTablet
+                  ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full'
+                  : ''
+            }`}
           >
             {/* Subtle bottom edge glow line */}
             <span
@@ -120,10 +147,15 @@ function DarkGlassCards({ items }: { items: TitledItem[] }) {
   );
 }
 
-/** Generic cards (variants icon / numbered / list), kept for other service pages. */
+/** Generic cards (variants icon / numbered / list); dense 8+ icon service grids use compact inline-icon animated cards. */
 function Cards({ items, variant, tone }: { items: TitledItem[]; variant: 'icon' | 'numbered' | 'list'; tone: 'light' | 'dark' }) {
+  const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
+  if (variant === 'icon' && items.length >= 8 && hasDenseCopy) {
+    return <AnimatedFeatureGrid items={items} tone={tone} columns={2} className="mt-0" />;
+  }
+  const useTwoCol = items.length === 4 || (items.length >= 8 && hasDenseCopy);
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    <ul className={useTwoCol ? 'grid gap-4 md:grid-cols-2 lg:gap-5' : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5'}>
       {items.map((item, i) => (
         <li key={item.title} className={`rounded-[18px] p-6 ${tone === 'dark' ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
           {variant === 'numbered' ? (
@@ -274,6 +306,37 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         </div>
 
         {ctas}
+      </SectionShell>
+    );
+  }
+
+  if (variant === 'icon' && items.length === 4) {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-6 text-left md:mb-7">
+          <Eyebrow tone={tone}>
+            {settings.eyebrow}
+          </Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="xl:whitespace-nowrap">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p
+              className={`mt-3 text-[15px] leading-relaxed md:text-base ${
+                tone === 'dark' ? 'text-white/75' : 'text-[#444444]'
+              }`}
+            >
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <AnimatedFeatureGrid items={items} tone={tone} columns={2} className="mt-0" />
+        {(settings.cta || settings.ctaSecondary) && (
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <CtaLink link={settings.cta} tone={tone} />
+            <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+          </div>
+        )}
       </SectionShell>
     );
   }

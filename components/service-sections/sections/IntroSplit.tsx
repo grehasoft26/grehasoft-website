@@ -5,9 +5,10 @@ import CtaLink from '../CtaLink';
 import { RichTextBlock, Visual } from '../parts';
 
 /**
- * Introduction. Without a visual it is an editorial spread: heading in the left five columns (sticky from 1024px),
- * the first paragraph set as a large lead and the rest as body copy on the right. With a visual it is a classic
- * content + visual split (`visual-right` / `visual-left`): eyebrow, two-line H2 from 1280px, green rule, body, green CTA.
+ * Introduction.
+ * - Without a visual: editorial spread (sticky heading in left 5 cols, lead + body copy in right 7 cols; zero empty image column).
+ * - With a visual: Framed Editorial Image + Lead Paragraph Hierarchy (~60% content / ~40% framed visual card),
+ *   supporting both `visual-right` (default) and `visual-left`.
  */
 export default function IntroSplit({ section, headingId }: { section: IntroSplitSection; headingId: string }) {
   const { settings, body, visual, variant } = section;
@@ -51,24 +52,48 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
     );
   }
 
-  // With a visual: content column + art-directed visual. From 1280px the content column is 670px so the /services H2
-  // (40px) sets in two lines; a short green rule follows the heading; the CTA is the green accent button.
   const paragraphs = body.kind === 'paragraphs' ? body.paragraphs : null;
+  const isImage = visual.kind === 'image';
+
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="relative overflow-hidden">
-      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 xl:grid-cols-[minmax(0,670px)_minmax(0,1fr)] xl:gap-12">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-12 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-14">
+        {/* Content Column (~60%) */}
         <div className={variant === 'visual-left' ? 'lg:order-2' : ''}>
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
           <SectionHeading id={headingId} tone={tone} className="xl:max-w-[42rem] xl:text-wrap">{settings.heading}</SectionHeading>
-          {settings.intro && <p className={`mt-4 text-lg leading-[1.7] ${dark ? 'text-white/80' : 'text-dark'}`}>{settings.intro}</p>}
+          <span
+            aria-hidden="true"
+            className="mt-3.5 block h-[3px] w-12 rounded-full bg-[#1AB728]"
+          />
+          {settings.intro && (
+            <p className={`mt-5 max-w-[42rem] text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
+              {settings.intro}
+            </p>
+          )}
           {paragraphs ? (
-            <div className={`mt-4 max-w-[40rem] space-y-5 text-base md:text-[17px] lg:text-lg leading-[1.7] ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
-              {paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+            <div className="mt-5 max-w-[42rem]">
+              <p
+                className={`text-[17px] font-medium leading-[1.62] tracking-[-0.01em] md:text-[18.5px] ${
+                  dark ? 'text-white' : 'text-[#05044A]'
+                }`}
+              >
+                {paragraphs[0]}
+              </p>
+              {paragraphs.length > 1 && (
+                <div
+                  className={`mt-4 space-y-4 text-[15.5px] leading-[1.72] md:text-base ${
+                    dark ? 'text-white/75' : 'text-[#444444]'
+                  }`}
+                >
+                  {paragraphs.slice(1).map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
-            <RichTextBlock text={body} tone={tone} className="mt-4" />
+            <RichTextBlock text={body} tone={tone} className="mt-5 max-w-[42rem]" />
           )}
           {(settings.cta || settings.ctaSecondary) && (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -77,8 +102,33 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
             </div>
           )}
         </div>
+
+        {/* Framed Editorial Visual Card (~40%) */}
         <div className={`mx-auto w-full max-w-[560px] lg:max-w-none ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
-          <Visual visual={visual} sizes="(max-width: 1023px) 92vw, 520px" />
+          <div
+            className={`relative overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
+              dark
+                ? 'border-white/15 bg-white/[0.06] ring-1 ring-[#1AB728]/20'
+                : 'border-[#0753F6]/12 bg-[linear-gradient(150deg,#F6FAFF_0%,#FFFFFF_55%,#F2FCF5_100%)] ring-1 ring-[#1AB728]/12'
+            }`}
+          >
+            {/* Subtle restrained blue/green ambient glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.16)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
+            />
+            <div className={`relative overflow-hidden rounded-[18px] ${isImage ? 'aspect-[16/11]' : ''}`}>
+              <Visual
+                visual={visual}
+                sizes="(max-width: 1023px) 92vw, 480px"
+                className={isImage ? '!h-full !w-full !rounded-[18px] object-cover' : 'block h-auto w-full'}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </SectionShell>

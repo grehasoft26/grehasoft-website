@@ -3,6 +3,7 @@ import SectionShell from '../SectionShell';
 import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { getIcon, ItemIcon, RichTextBlock, Visual } from '../parts';
+import AnimatedFeatureGrid from './AnimatedFeatureGrid';
 
 type Tone = 'light' | 'dark';
 
@@ -86,6 +87,18 @@ function Annotation({ item, side = 'right' }: { item: TitledItem; side?: 'left' 
  * of it like design annotations.
  */
 function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
+  if (!section.visual) {
+    return (
+      <>
+        <CenteredHeader section={section} headingId={headingId} tone={tone} />
+        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-10 lg:gap-6">
+          {section.items.map((item) => (
+            <FeatureCard key={item.title} item={item} tone={tone} />
+          ))}
+        </ul>
+      </>
+    );
+  }
   const half = Math.ceil(section.items.length / 2);
   const left = section.items.slice(0, half);
   const right = section.items.slice(half);
@@ -105,10 +118,30 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
   );
 }
 
-/** Split: copy, CTA and a hairline feature list on one side; the visual on a grid-paper panel (sticky) on the other. */
+/** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
   const { settings, body, visual, items, variant } = section;
   const dark = tone === 'dark';
+
+  if (!visual) {
+    return (
+      <div>
+        <WideHeader section={section} headingId={headingId} tone={tone} />
+        <ul className="mt-8 grid grid-cols-1 gap-5 md:mt-10 md:grid-cols-2 lg:gap-6">
+          {items.map((item) => (
+            <FeatureCard key={item.title} item={item} tone={tone} />
+          ))}
+        </ul>
+        {(settings.cta || settings.ctaSecondary) && (
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <CtaLink link={settings.cta} tone={tone} />
+            <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div className={`lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
@@ -132,13 +165,11 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           </div>
         )}
       </div>
-      {visual && (
-        <div className={`lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
-          <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8">
-            <Visual visual={visual} />
-          </div>
+      <div className={`lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
+        <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8">
+          <Visual visual={visual} />
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -167,6 +198,10 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
   const { settings, body, items } = section;
   const dark = tone === 'dark';
   const paragraphs = body?.kind === 'paragraphs' ? body.paragraphs : null;
+  // The 3-column visual composition is designed for compact 4-5 card panels (e.g. Website Design UI/UX).
+  // When no visual is configured OR when the section has >5 dense feature cards (e.g. 8 SEO items),
+  // omit the center illustration and render a clean, balanced animated card grid across the full width.
+  const showCenterVisual = Boolean(section.visual) && items.length <= 5;
   const leftItems = items.slice(0, 2);
   const rightItems = items.slice(2, 4);
   const centerItems = items.slice(4);
@@ -177,50 +212,60 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
         <SectionHeading id={headingId} tone={tone} className="xl:whitespace-nowrap">{settings.heading}</SectionHeading>
         {settings.intro && <p className={`mt-4 text-lg leading-relaxed ${dark ? 'text-white/80' : 'text-dark'}`}>{settings.intro}</p>}
         {paragraphs ? (
-          <div className={`mt-4 space-y-3 text-base leading-relaxed ${dark ? 'text-white/75' : 'text-text-gray'}`}>
-            {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
+          !showCenterVisual ? (
+            <p className={`mt-4 max-w-4xl text-base leading-relaxed ${dark ? 'text-white/75' : 'text-text-gray'}`}>
+              {paragraphs.join(' ')}
+            </p>
+          ) : (
+            <div className={`mt-4 space-y-3 text-base leading-relaxed ${dark ? 'text-white/75' : 'text-text-gray'}`}>
+              {paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          )
         ) : (
           body && <RichTextBlock text={body} tone={tone} className="mt-4" />
         )}
         {settings.cta && <div className="mt-6"><CtaLink link={settings.cta} variant="text" tone={tone} /></div>}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 md:mt-9 lg:grid-cols-[minmax(0,30fr)_minmax(0,40fr)_minmax(0,30fr)] lg:items-start lg:gap-5 xl:grid-cols-[minmax(0,28fr)_minmax(0,44fr)_minmax(0,28fr)] xl:gap-7">
-        {/* Centre column: illustration at top, fifth card directly below it (appears first on mobile/tablet) */}
-        <div className="flex flex-col items-center gap-5 lg:order-2 xl:gap-6">
-          <div className="mx-auto w-full max-w-[420px] xl:max-w-[410px]">
-            <Visual visual={section.visual} sizes="(max-width: 1023px) 420px, 410px" />
+      {!showCenterVisual ? (
+        <AnimatedFeatureGrid items={items} tone={tone} />
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-9 lg:grid-cols-[minmax(0,30fr)_minmax(0,40fr)_minmax(0,30fr)] lg:items-start lg:gap-5 xl:grid-cols-[minmax(0,28fr)_minmax(0,44fr)_minmax(0,28fr)] xl:gap-7">
+          {/* Centre column: illustration at top, fifth card directly below it (appears first on mobile/tablet) */}
+          <div className="flex flex-col items-center gap-5 lg:order-2 xl:gap-6">
+            <div className="mx-auto w-full max-w-[420px] xl:max-w-[410px]">
+              <Visual visual={section.visual} sizes="(max-width: 1023px) 420px, 410px" />
+            </div>
+            {centerItems.length > 0 && (
+              <ul className="w-full max-w-[420px] space-y-5 xl:max-w-[410px] xl:space-y-6">
+                {centerItems.map((item) => (
+                  <FeatureCard key={item.title} item={item} tone={tone} />
+                ))}
+              </ul>
+            )}
           </div>
-          {centerItems.length > 0 && (
-            <ul className="w-full max-w-[420px] space-y-5 xl:max-w-[410px] xl:space-y-6">
-              {centerItems.map((item) => (
+
+          {/* Left column: two cards stacked vertically */}
+          {leftItems.length > 0 && (
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 xl:gap-6">
+              {leftItems.map((item) => (
+                <FeatureCard key={item.title} item={item} tone={tone} />
+              ))}
+            </ul>
+          )}
+
+          {/* Right column: two cards stacked vertically */}
+          {rightItems.length > 0 && (
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 xl:gap-6">
+              {rightItems.map((item) => (
                 <FeatureCard key={item.title} item={item} tone={tone} />
               ))}
             </ul>
           )}
         </div>
-
-        {/* Left column: two cards stacked vertically */}
-        {leftItems.length > 0 && (
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 xl:gap-6">
-            {leftItems.map((item) => (
-              <FeatureCard key={item.title} item={item} tone={tone} />
-            ))}
-          </ul>
-        )}
-
-        {/* Right column: two cards stacked vertically */}
-        {rightItems.length > 0 && (
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 xl:gap-6">
-            {rightItems.map((item) => (
-              <FeatureCard key={item.title} item={item} tone={tone} />
-            ))}
-          </ul>
-        )}
-      </div>
+      )}
     </>
   );
 }
@@ -394,9 +439,9 @@ export default function MediaFeatures({ section, headingId }: { section: MediaFe
 
   return (
     <SectionShell id={section.settings.id} background={section.settings.background} labelledBy={headingId}>
-      {variant === 'annotated' && hasVisual ? (
+      {variant === 'annotated' ? (
         <Annotated section={section} headingId={headingId} tone={tone} />
-      ) : variant === 'panel' && hasVisual ? (
+      ) : variant === 'panel' ? (
         <Panel section={section} headingId={headingId} tone={tone} />
       ) : (
         <Split section={section} headingId={headingId} tone={tone} />
