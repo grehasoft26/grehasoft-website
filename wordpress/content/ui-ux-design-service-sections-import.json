@@ -1,0 +1,625 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "UI/UX Design",
+        "url": "/ui-ux-design"
+      }
+    ],
+    "h1": "UI/UX Design Company in Kochi, Kerala",
+    "subtitle": "Research-led UI/UX design for websites, mobile apps, SaaS platforms and digital products—built around clear user journeys, intuitive interfaces and real business requirements."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "ui-ux-intro",
+      "eyebrow": "USER-CENTRED DIGITAL EXPERIENCES",
+      "heading": "UI/UX Design Services in Kochi for Websites, Apps & Digital Products",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a UI/UX design company in Kochi creating user-focused digital experiences for startups, SMEs and established businesses across Kerala, India and international markets. Our approach brings together UX research, information architecture, interaction design and visual interface design to make digital products easier to understand, navigate and use.",
+      "From business websites and mobile applications to SaaS platforms, dashboards, portals and custom digital products, each interface is planned around the people who use it and the goals the product needs to achieve.",
+      "The process can include user research, user journeys, wireframes, interactive prototypes, high-fidelity UI design, responsive layouts, usability testing and design systems. This creates a clear path from initial requirements to a structured, developer-ready interface."
+    ],
+    "visual": {
+      "id": 5781,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/ui-ux-design.webp",
+      "alt": "UI/UX design services for websites, mobile apps and SaaS platforms by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-highlights",
+      "eyebrow": "SUPPORTING HIGHLIGHTS",
+      "heading": "Core UI/UX Design Foundations",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Research-led UX",
+        "text": "Design decisions begin with users, requirements and product objectives."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Responsive Interface Design",
+        "text": "Experiences are planned across desktop, tablet and mobile screen sizes."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Figma-Based Workflows",
+        "text": "Structured components, prototypes and design files support collaborative design and handoff."
+      },
+      {
+        "icon": "Layers",
+        "title": "Scalable Design Systems",
+        "text": "Reusable interface components help maintain consistency as products evolve."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-approach",
+      "eyebrow": "DESIGN WITH PURPOSE",
+      "heading": "A Structured UI/UX Design Approach From Research to Interface",
+      "intro": "Effective UI/UX design is not only about visual appearance. It connects business requirements, user behaviour, information structure and interface design so that users can complete important tasks with greater clarity. Grehasoft follows a structured approach that moves from understanding the problem to defining the experience and then designing the interface.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Users",
+        "title": "User-Centred Methodology",
+        "text": "We consider user needs, expectations, tasks, business goals and product requirements before defining the interface."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "Research-Driven UX Decisions",
+        "text": "Research and requirement analysis help identify important journeys, usability challenges, content relationships and interaction requirements."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Clear Information Architecture",
+        "text": "Menus, content, screens and features are organised into a logical structure that supports easier navigation."
+      },
+      {
+        "icon": "Layers",
+        "title": "Consistent Interface Systems",
+        "text": "Typography, spacing, components, colours and interaction patterns are organised into reusable design systems."
+      },
+      {
+        "icon": "Code2",
+        "title": "Developer-Ready Design",
+        "text": "Organised files, reusable components, prototypes and design specifications help development teams implement approved interfaces more efficiently."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "ui-ux-methodology",
+      "eyebrow": "FROM USER NEEDS TO PRODUCT EXPERIENCE",
+      "heading": "How Our UI/UX Design Methodology Works",
+      "intro": "A strong user experience starts with understanding what users need to accomplish. The design process then translates those requirements into flows, structures, interfaces and interactions that can be reviewed before development.",
+      "background": "white",
+      "variant": "vertical"
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "01 — User Research",
+        "text": "Understand target users, business objectives, product requirements, customer expectations and important usage scenarios."
+      },
+      {
+        "icon": "Route",
+        "title": "02 — User Journey Mapping",
+        "text": "Map the steps users take to discover information, complete tasks, make decisions or interact with a digital product."
+      },
+      {
+        "icon": "ListTree",
+        "title": "03 — Information Architecture",
+        "text": "Organise pages, content, features and navigation into a logical structure that supports findability and task completion."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "04 — Wireframing",
+        "text": "Create low-fidelity layouts to establish hierarchy, structure, navigation and content flow before detailed visual design."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "05 — Interactive Prototyping",
+        "text": "Develop clickable prototypes to demonstrate important journeys, interactions and screen relationships before development begins."
+      },
+      {
+        "icon": "Palette",
+        "title": "06 — High-Fidelity UI Design",
+        "text": "Translate approved structures into polished interfaces using typography, colour, spacing, components and visual hierarchy."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "07 — Usability Testing",
+        "text": "Review key interactions and user journeys to identify confusion, friction and opportunities for refinement."
+      },
+      {
+        "icon": "Layers",
+        "title": "08 — Design System & Handoff",
+        "text": "Create reusable components, visual rules, specifications and organised design assets for development and future product updates."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-local-global",
+      "eyebrow": "LOCAL EXPERTISE. GLOBAL DELIVERY.",
+      "heading": "UI/UX Design in Kochi, Kerala for Indian and Global Markets",
+      "intro": "Based in Kochi, Kerala, Grehasoft provides UI/UX design services for businesses in Kerala, across India and for international audiences. Different markets can have different expectations around navigation, content, devices, interaction patterns and digital behaviour. Our design approach can account for these differences while keeping the product experience consistent and scalable.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "MapPin",
+        "title": "Kochi & Kerala Businesses",
+        "text": "Design digital experiences around regional audiences while applying modern usability and interface practices."
+      },
+      {
+        "icon": "Building2",
+        "title": "Indian Businesses & Product Teams",
+        "text": "Support websites, applications, SaaS platforms and digital products serving users across multiple Indian markets."
+      },
+      {
+        "icon": "Globe",
+        "title": "International & Global Products",
+        "text": "Create interfaces that can accommodate different markets, audiences, devices, languages and product requirements."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Mobile-First Experiences",
+        "text": "Plan layouts, navigation, interactions and content hierarchy for users who rely heavily on smartphones."
+      },
+      {
+        "icon": "Accessibility",
+        "title": "Accessibility & Usability",
+        "text": "Consider readable typography, contrast, navigation behaviour, interaction clarity and accessibility requirements throughout the design process."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "SaaS & Enterprise Experiences",
+        "text": "Structure dashboards, tables, workflows, permissions and complex product interactions so information remains understandable as the platform grows."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-solutions",
+      "eyebrow": "UI/UX DESIGN SOLUTIONS",
+      "heading": "UI/UX Design Services We Provide in Kochi, Kerala",
+      "intro": "Grehasoft offers UI/UX design services for businesses building new digital products, improving existing interfaces or planning the next stage of a product.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "Website UI/UX Design",
+        "text": "Create responsive website experiences with clear information hierarchy, intuitive navigation and user journeys aligned with business objectives."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Mobile App UI/UX Design",
+        "text": "Design Android and iOS application interfaces around mobile navigation, touch interactions, task flows and responsive user experiences."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "SaaS & Dashboard UI Design",
+        "text": "Structure dashboards, CRM systems, ERP interfaces, analytics products and SaaS platforms so complex information and workflows remain easier to understand."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "UX Research & Strategy",
+        "text": "Understand users, product requirements, tasks, journeys and usability challenges before translating findings into a practical UX direction."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Wireframing & Prototyping",
+        "text": "Visualise screen structures and interactions before development so important user flows can be reviewed and refined early."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "UI Redesign & UX Improvement",
+        "text": "Improve existing websites and applications by reviewing navigation, content hierarchy, interactions, layouts and overall usability."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Responsive Interface Design",
+        "text": "Design consistent experiences across desktops, tablets and mobile devices with appropriate layouts and interaction patterns."
+      },
+      {
+        "icon": "Layers",
+        "title": "Design Systems & Component Libraries",
+        "text": "Develop reusable components, styles and interface patterns that support consistency across products and future features."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-why-ux-matters",
+      "eyebrow": "WHY UX MATTERS",
+      "heading": "Why Professional UI/UX Design Matters for Digital Products",
+      "intro": "A digital product can provide strong functionality and still create friction when users struggle to understand what to do next. UI/UX design addresses this gap by connecting product functionality with a clearer user experience.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "CheckSquare",
+        "title": "Improve Usability",
+        "text": "Make important tasks, navigation and interactions easier to understand."
+      },
+      {
+        "icon": "Route",
+        "title": "Simplify User Journeys",
+        "text": "Reduce unnecessary steps and organise information around the actions users need to complete."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Create Consistent Brand Experiences",
+        "text": "Use consistent components, typography, layouts and interaction patterns across digital touchpoints."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Support Better Engagement",
+        "text": "A clear interface can make it easier for users to explore, interact with and continue using a digital product."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Reduce Design Rework",
+        "text": "Wireframes, prototypes and usability reviews can identify issues before they reach development."
+      },
+      {
+        "icon": "Layers",
+        "title": "Build for Future Growth",
+        "text": "Reusable components and design systems can support additional screens, features and product requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-kochi-expertise",
+      "eyebrow": "KOCHI UI/UX EXPERTISE",
+      "heading": "UI/UX Design for Businesses in Kochi & Kerala",
+      "intro": "Grehasoft works with startups, SMEs and businesses in Kochi and across Kerala to create digital experiences around specific audiences, workflows and business requirements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Globe",
+        "title": "Local Business Websites",
+        "text": "Plan clear website structures, navigation and page experiences for businesses serving regional and national audiences."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Startup & Product Design",
+        "text": "Translate early product concepts into user journeys, wireframes, prototypes and scalable interface systems."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce Experiences",
+        "text": "Structure product discovery, categories, product pages, shopping journeys and customer interactions around usability."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Service-Based Platforms",
+        "text": "Design forms, search functions, enquiry flows and multi-step processes that make complex interactions easier to complete."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare & Education Platforms",
+        "text": "Create clear, accessible interfaces for users who may have different levels of digital experience and different information needs."
+      },
+      {
+        "icon": "Building2",
+        "title": "Business & Enterprise Applications",
+        "text": "Design dashboards, portals, workflows and internal systems around practical business tasks and information structures."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-strategy",
+      "eyebrow": "UX STRATEGY FRAMEWORK",
+      "heading": "Our UI/UX Design Strategy for Kochi, Kerala & Global Products",
+      "intro": "Our UI/UX strategy connects user needs with product requirements and business objectives before detailed interface design begins. The strategy can include:",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "User Research & Requirement Analysis",
+        "text": "Identify users, product requirements, business objectives and core use cases."
+      },
+      {
+        "icon": "Users",
+        "title": "User Persona Development",
+        "text": "Define representative user groups and their goals, needs and behaviours where appropriate."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Information Architecture",
+        "text": "Create an organised structure for content, features, screens and navigation."
+      },
+      {
+        "icon": "Route",
+        "title": "User Journey Mapping",
+        "text": "Map how users move through important tasks and identify possible friction points."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Wireframing & Low-Fidelity Prototypes",
+        "text": "Create the structural foundation of the interface before visual details are finalised."
+      },
+      {
+        "icon": "Palette",
+        "title": "High-Fidelity UI Design",
+        "text": "Translate approved UX structures into detailed visual interfaces and reusable components."
+      },
+      {
+        "icon": "Accessibility",
+        "title": "Usability & Accessibility Considerations",
+        "text": "Review interaction clarity, readability, navigation and accessibility requirements throughout the design process."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "ui-ux-process",
+      "eyebrow": "PRODUCT DESIGN PROCESS",
+      "heading": "How the UI/UX Design Process Works",
+      "intro": "Grehasoft follows a structured process that moves from discovery and UX planning to interface design, validation and development handoff.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Stage 01 — Discovery & Research",
+        "text": "Understand the business, product, users, requirements, competitors and key use cases."
+      },
+      {
+        "icon": "Target",
+        "title": "Stage 02 — UX Strategy",
+        "text": "Define information architecture, user journeys, experience goals and important task flows."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Stage 03 — Wireframing & User Flows",
+        "text": "Develop screen structures, navigation systems and interaction flows."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Stage 04 — UI Design",
+        "text": "Create high-fidelity screens, components, typography, visual hierarchy and responsive layouts."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "Stage 05 — Interactive Prototype",
+        "text": "Connect important screens and interactions into a clickable prototype for review and validation."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Stage 06 — Usability Review",
+        "text": "Evaluate key journeys and interface patterns and refine areas that require improvement."
+      },
+      {
+        "icon": "Code2",
+        "title": "Stage 07 — Developer Handoff",
+        "text": "Provide organised design files, reusable components, specifications and supporting documentation for implementation."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "ui-ux-industries",
+      "eyebrow": "INDUSTRIES & DIGITAL PRODUCTS",
+      "heading": "UI/UX Design for Different Industries and Digital Products",
+      "intro": "Different products serve different users, workflows and objectives. UI/UX design should reflect those differences rather than rely on a one-size-fits-all interface.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "IT & Software",
+        "text": "Web applications, software platforms, SaaS interfaces and business applications."
+      },
+      {
+        "icon": "Rocket",
+        "title": "SaaS & Technology Startups",
+        "text": "MVP interfaces, product journeys, dashboards and scalable design systems."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare",
+        "text": "Patient portals, appointment interfaces, healthcare platforms and information-driven digital experiences."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education",
+        "text": "Learning platforms, student portals, course interfaces and educational applications."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce",
+        "text": "Product discovery, category navigation, shopping journeys and checkout-related experiences."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate",
+        "text": "Property discovery, listing interfaces, enquiry journeys and customer portals."
+      },
+      {
+        "icon": "Plane",
+        "title": "Travel & Hospitality",
+        "text": "Search, booking, service and mobile experiences for travel and hospitality platforms."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Financial Services",
+        "text": "Dashboards, portals, forms and workflow-based digital interfaces."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Startups & SMEs",
+        "text": "Practical digital products designed around business requirements, target users and available product resources."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise Organizations",
+        "text": "Complex workflows, dashboards, portals and internal systems that require structured information architecture."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ui-ux-design-experience",
+      "eyebrow": "DESIGN EXPERIENCE",
+      "heading": "Experience That Connects UX Strategy, UI Design & Product Requirements",
+      "intro": "Grehasoft brings a multidisciplinary approach to digital product design, combining design thinking with an understanding of websites, applications and software products.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "LayoutGrid",
+        "title": "Multidisciplinary Product Design",
+        "text": "Combining design thinking with an understanding of websites, applications and software products across diverse product requirements."
+      },
+      {
+        "icon": "Code2",
+        "title": "Design & Development Alignment",
+        "text": "UI/UX decisions are planned with implementation in mind so that interface components, responsive behaviour and handoff requirements remain practical for development."
+      },
+      {
+        "icon": "Layers",
+        "title": "Scalable Design Thinking",
+        "text": "Reusable patterns and components can help products maintain visual and functional consistency as new features and screens are introduced."
+      },
+      {
+        "icon": "Target",
+        "title": "Business-Aware UX",
+        "text": "Design decisions consider not only appearance and usability but also product objectives, user tasks and practical business requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "ui-ux-faq",
+      "eyebrow": "UI/UX DESIGN FAQ",
+      "heading": "Frequently Asked Questions About UI/UX Design Services",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is UI/UX design?",
+        "answer": "UI design focuses on the visual interface of a digital product, including layouts, typography, colours, components and interaction elements. UX design focuses on the broader experience, including user needs, information architecture, navigation, workflows and usability. Together, UI and UX shape how people interact with a digital product."
+      },
+      {
+        "question": "What UI/UX design services does Grehasoft provide?",
+        "answer": "Grehasoft provides services including UX research, UX strategy, information architecture, user journeys, wireframing, interactive prototyping, website UI/UX design, mobile app UI/UX design, SaaS and dashboard design, UI redesign, responsive interface design, usability review and design systems."
+      },
+      {
+        "question": "Do you provide UI/UX design services in Kochi and Kerala?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala and provides UI/UX design services for businesses in Kochi, across Kerala and elsewhere in India."
+      },
+      {
+        "question": "Do you work with international clients?",
+        "answer": "Yes. UI/UX projects can be designed for products serving audiences in international and global markets, including projects with different user groups, devices and market requirements."
+      },
+      {
+        "question": "Do you design websites and mobile applications?",
+        "answer": "Yes. UI/UX design can cover websites, Android applications, iOS applications, web portals, SaaS platforms, dashboards, enterprise software and custom digital products."
+      },
+      {
+        "question": "Can you redesign an existing website or application?",
+        "answer": "Yes. An existing product can be reviewed to identify opportunities related to navigation, layout, information hierarchy, user journeys, responsive behaviour and interface consistency before redesign work begins."
+      },
+      {
+        "question": "Do you provide wireframes and prototypes?",
+        "answer": "Yes. Wireframes help establish the structure and flow of the product, while interactive prototypes help demonstrate important screens and interactions before development."
+      },
+      {
+        "question": "Do you conduct UX research before designing?",
+        "answer": "UX research and requirement analysis can be included to understand users, business objectives, product requirements, existing problems and important usage scenarios before detailed UI design."
+      },
+      {
+        "question": "How long does a UI/UX design project take?",
+        "answer": "The timeline depends on the scope, number of screens, product complexity, research requirements, number of user journeys, revisions and testing needs. A simple website and a large SaaS or enterprise product will require different timelines."
+      },
+      {
+        "question": "Will the design be ready for developers?",
+        "answer": "The handoff can include organised design files, components, prototypes, typography and spacing specifications, visual assets and relevant design-system documentation to support implementation."
+      },
+      {
+        "question": "Which tools are used for UI/UX design?",
+        "answer": "Figma can be used for wireframes, interface design, interactive prototypes, components and collaborative design workflows, depending on the project requirements."
+      },
+      {
+        "question": "Can UI/UX design be created for an existing brand?",
+        "answer": "Yes. Existing branding, visual identity, product requirements and business guidelines can be incorporated into the interface while improving structure, usability and consistency."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-ui-ux-project",
+      "eyebrow": "START YOUR UI/UX PROJECT",
+      "heading": "Looking for a UI/UX Design Company in Kochi?",
+      "intro": "Whether you are building a website, mobile application, SaaS platform or digital product, Grehasoft helps turn product requirements into clear user journeys, intuitive interfaces and scalable design systems.",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "From UX research and information architecture to wireframing, prototyping, UI design and developer handoff, the design approach is tailored to your product, users and business objectives. Tell us what you are building and what your users need to accomplish."
+  }
+]

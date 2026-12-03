@@ -14,27 +14,41 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
   const dark = tone === 'dark';
 
   const cols = variant === '4-col' ? 'lg:grid-cols-4' : 'lg:grid-cols-5';
-  const isStaticHtmlBusinessTypes = settings.id === 'static-html-business-types';
-  const isLeftAlignedHorizontalCards = settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes;
+  const isFacebookAdsIndustries =
+    settings.id === 'facebook-ads-industries' ||
+    settings.id === 'instagram-industries' ||
+    settings.id === 'graphic-design-industries' ||
+    settings.id === 'logo-design-industries' ||
+    settings.id === 'ui-ux-industries';
+  const isStaticHtmlBusinessTypes =
+    settings.id === 'static-html-business-types' ||
+    settings.id === 'seo-industries' ||
+    settings.id === 'youtube-industries' ||
+    settings.id === 'business-app-industries';
+  const isLeftAlignedHorizontalCards =
+    settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries;
 
   if (isLeftAlignedHorizontalCards) {
-    const gridClasses = isStaticHtmlBusinessTypes
-      ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'
-      : `grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`;
+    const gridClasses = isFacebookAdsIndustries
+      ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'
+      : isStaticHtmlBusinessTypes
+        ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'
+        : `grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`;
+    const isCompactHeader = isStaticHtmlBusinessTypes || isFacebookAdsIndustries;
     return (
       <SectionShell
         id={settings.id}
         background={settings.background}
         labelledBy={headingId}
-        className={isStaticHtmlBusinessTypes ? '!py-10 md:!py-14' : undefined}
+        className={isCompactHeader ? '!py-10 md:!py-14' : undefined}
       >
-        <header className={`${isStaticHtmlBusinessTypes ? 'mb-6 md:mb-7' : 'mb-7 md:mb-8'} w-full max-w-none text-left`}>
+        <header className={`${isCompactHeader ? 'mb-6 md:mb-7' : 'mb-7 md:mb-8'} w-full max-w-none text-left`}>
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
           {settings.heading && (
             <h2
               id={headingId}
               className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]${
-                isStaticHtmlBusinessTypes
+                isCompactHeader
                   ? ' !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.1rem] xl:!text-[2.25rem]'
                   : ''
               }`}

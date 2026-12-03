@@ -69,7 +69,11 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
   const evidenceParagraph = paragraphs && paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
   const hasMiddle = middleParagraphs.length > 0;
   const useCompactHeader = !hasMiddle && !evidenceParagraph;
-  const isWordPressExperience = settings.id === 'wordpress-experience';
+  const isWordPressExperience =
+    settings.id === 'wordpress-experience' ||
+    settings.id === 'seo-experience-results' ||
+    settings.id === 'facebook-ads-experience' ||
+    settings.id === 'experience-expertise';
   const pointsGridCols = points.length === 4 ? 'md:grid-cols-2 xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3';
 
   if (isWordPressExperience) {
@@ -78,7 +82,7 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
         id={settings.id}
         background={settings.background}
         labelledBy={headingId}
-        className="relative overflow-hidden bg-white !py-10 md:!py-14"
+        className={`relative overflow-hidden !py-10 md:!py-14 ${settings.background === 'tint' ? '' : 'bg-white'}`}
       >
         <div
           aria-hidden="true"
@@ -112,11 +116,24 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
             )}
 
             {introParagraph ? (
-              <p className="mt-3 text-[15px] font-medium leading-[1.66] text-[#05044A]/90 md:text-[15.5px]">
-                {introParagraph}
-              </p>
+              <div className="mt-3 space-y-3">
+                <p className="text-[15px] font-medium leading-[1.66] text-[#05044A]/90 md:text-[15.5px]">
+                  {introParagraph}
+                </p>
+                {middleParagraphs.map((paragraph, i) => (
+                  <p key={i} className="text-[15px] leading-[1.66] text-[#333B52]">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             ) : (
               <RichTextBlock text={body} tone="light" className="mt-3" />
+            )}
+
+            {settings.id === 'experience-expertise' && (statValue || statLabel) && (
+              <div className="mt-4">
+                <CompactStatHighlight statValue={statValue} statLabel={statLabel} />
+              </div>
             )}
           </div>
 

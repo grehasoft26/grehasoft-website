@@ -1,0 +1,474 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Get a Free SEO Audit",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Contact Us",
+        "url": "/contact-us"
+      }
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "SEO",
+        "url": "/seo"
+      }
+    ],
+    "h1": "Professional SEO Company in Kochi, Kerala for Organic Growth",
+    "subtitle": "SEO Company in Kochi, Kerala – Professional SEO, AEO & GEO Services"
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "seo-services-business-growth",
+      "eyebrow": "ORGANIC SEARCH GROWTH",
+      "heading": "Professional SEO Services for Business Growth in Kochi",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>Grehasoft is an SEO company in Kochi, Kerala, helping businesses improve organic search visibility, attract relevant website traffic and generate qualified enquiries. Our SEO approach combines technical SEO, on-page optimization, local SEO, content strategy, search intent analysis, internal linking and authority building based on each business’s goals, audience and competitive search environment.</p><p>Effective SEO is more than adding keywords to a website or targeting individual rankings. It involves improving how search engines discover, interpret and connect your pages with relevant searches while giving users useful information at every stage of their decision-making journey — whether on a custom corporate site built through <a href=\"/website-development\">website development</a> or an online store built with <a href=\"/ecommerce-development\">e-commerce development</a>.</p><p>We connect your services, audience, search queries, website architecture and supporting topics into a structured search strategy designed to improve relevance, organic visibility and opportunities for meaningful <a href=\"/lead-generation-services\">business enquiries</a>.</p>",
+    "visual": {
+      "id": 5702,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/seo-services-2.webp",
+      "alt": "",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "why-choose-grehasoft-seo",
+      "eyebrow": "WHY CHOOSE GREHASOFT",
+      "heading": "Why Choose Grehasoft as Your SEO Company in Kochi?",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Grehasoft is an Infopark-based IT company trusted by businesses across Kochi, Kerala and beyond. As a full-service SEO company in Kochi, Kerala, we combine search strategy, technical foundations and useful content — supported by AEO and GEO readiness — to help your website attract relevant traffic and qualified enquiries."
+    },
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Customized SEO Strategies",
+        "text": "We develop customized SEO strategies tailored to each business’s unique services, target audience, competitive landscape, and search opportunities—rather than applying the same approach to every business."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Technical SEO Expertise",
+        "text": "We address crawling, indexation, website architecture, mobile usability, Core Web Vitals, page performance, canonical URLs, XML sitemaps, redirects and schema markup where relevant."
+      },
+      {
+        "icon": "Heading",
+        "title": "On-Page & Semantic Optimization",
+        "text": "We optimize headings, page content, internal links, topic relevance and related concepts so important pages are clear to users and easier for search engines and AI-powered search experiences to understand."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Ethical SEO Practices",
+        "text": "We focus on useful content, relevant optimization and sustainable authority-building methods rather than manipulative tactics or unnecessary keyword repetition."
+      },
+      {
+        "icon": "Search",
+        "title": "Search Intent & Keyword Research",
+        "text": "We analyze informational, commercial and local search intent, related queries, long-tail searches and competitor visibility to identify opportunities aligned with the business."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Transparent Reporting",
+        "text": "Reporting can include Google Search Console and analytics data, together with organic visibility, search queries, landing-page performance, traffic, conversions and other agreed business KPIs."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "seo-approach-different",
+      "eyebrow": "CONNECTED SEO APPROACH",
+      "heading": "What Makes Our SEO Approach Different",
+      "background": "white",
+      "variant": "centred"
+    },
+    "body": [
+      "Effective SEO requires an understanding of your business, customers, competitors, search behaviour and website structure. Grehasoft combines technical optimization, useful content, semantic relevance, local search, internal linking and authority development into one connected SEO approach.",
+      "Instead of treating every SEO activity as a separate task, we connect technical foundations, content, search intent and website relationships so that the website can build stronger relevance around the topics and services it actually provides."
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "seo-experience-results",
+      "eyebrow": "SUSTAINABLE ORGANIC FOUNDATION",
+      "heading": "SEO Experience & Results",
+      "background": "tint"
+    },
+    "body": [
+      "SEO performance depends on competition, website history, technical condition, content, authority and search demand. Our approach therefore focuses on strengthening the overall organic search foundation instead of pursuing isolated rankings.",
+      "From technical audits and keyword research to content refinement, internal linking, local SEO and authority development, each activity is connected to a defined search and business objective.",
+      "SEO is an ongoing process. As search behaviour, competition and business priorities change, strategies can be reviewed and refined to maintain relevance and improve performance."
+    ],
+    "points": []
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "seo-case-studies",
+      "eyebrow": "PROVEN APPLICATION",
+      "heading": "Our SEO Case Studies",
+      "background": "white",
+      "variant": "centred",
+      "cta": {
+        "title": "View Our Portfolio",
+        "url": "/portfolio"
+      }
+    },
+    "body": [
+      "Our SEO case studies show how search optimization can be applied across different industries, locations and business models. Where verified data is available, each project communicates the challenge, strategy, implementation and measurable outcome."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "seo-core-services",
+      "eyebrow": "COMPLETE SEO CAPABILITIES",
+      "heading": "Core SEO Services for Different Search Needs",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Our SEO services cover the technical, content, local, structural and authority-building areas that influence organic search visibility. Each service contributes to the wider SEO strategy rather than operating as an isolated activity."
+    },
+    "items": [
+      {
+        "icon": "Heading",
+        "title": "On-Page SEO Optimization",
+        "text": "We optimize titles, headings, content structure, internal links, page relevance and semantic relationships so important pages communicate their purpose clearly to users and search engines."
+      },
+      {
+        "icon": "Code2",
+        "title": "Technical SEO",
+        "text": "We address crawling, indexation, redirects, canonical URLs, XML sitemaps, mobile SEO, Core Web Vitals, website performance, structured data and other technical factors that can affect organic visibility."
+      },
+      {
+        "icon": "SearchCheck",
+        "title": "SEO Audit & Technical Analysis",
+        "text": "We review technical SEO, crawlability, indexation, page structure, internal linking, performance, structured data and other issues that may affect organic search visibility."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Local SEO",
+        "text": "We optimize website content and local search signals through Google Business Profile optimization, geographic relevance, local citations and location-based search intent."
+      },
+      {
+        "icon": "Search",
+        "title": "Keyword Research & Search Intent",
+        "text": "We identify relevant queries by analyzing informational, commercial and local intent, search demand, long-tail variations, related topics and competitor visibility."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Content Strategy & Optimization",
+        "text": "We develop and refine content around core services, supporting topics, related entities and real customer questions to improve topical relevance and usefulness."
+      },
+      {
+        "icon": "Link2",
+        "title": "Off-Page SEO & Link Building",
+        "text": "We work on relevant link building, backlinks, brand mentions, citations, digital PR and other external signals where appropriate, with emphasis on relevance and credibility."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-Commerce SEO",
+        "text": "We optimize product pages, category structures, internal linking, filters, content and structured data to improve organic visibility for online stores."
+      },
+      {
+        "icon": "FolderTree",
+        "title": "Website Architecture & Internal Linking",
+        "text": "We improve URL structures, navigation and contextual internal links so users and search engines can discover important pages and understand relationships between related topics."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "why-seo-matters-kochi",
+      "eyebrow": "SEARCH VISIBILITY IN KOCHI",
+      "heading": "Why SEO Matters for Businesses in Kochi",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": "<p>Search is an important part of how customers discover businesses, compare services, evaluate providers and research solutions. A strong SEO strategy helps connect your website with relevant searches throughout that journey.</p><p>SEO can support visibility across service-related searches, local searches, informational queries, commercial research and specific long-tail searches — working alongside structured platforms such as <a href=\"/wordpress-development\">WordPress development</a> and supporting <a href=\"/ai-marketing-service-agency\">AI-assisted marketing workflows</a> where appropriate.</p><p>The objective is not simply to attract more visitors. It is to attract relevant users whose search intent aligns with your products, services and business goals, and then provide a clear path towards the next action.</p>"
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "local-seo-kochi-kerala",
+      "eyebrow": "LOCAL SEARCH VISIBILITY",
+      "heading": "Local SEO Services for Kochi & Kerala Businesses",
+      "background": "tint",
+      "variant": "panel"
+    },
+    "body": "<p>Local SEO helps businesses become more visible when customers search for relevant products and services within a specific geographic area.</p><p>Grehasoft develops local SEO strategies for businesses targeting Kochi, Kakkanad, Ernakulam and other relevant areas across Kerala. Depending on the business, this can include website optimization, <a href=\"/google-business-profile\">Google Business Profile optimization</a>, Google Maps visibility, local citations, location relevance and supporting content.</p>",
+    "items": [
+      {
+        "icon": "MapPin",
+        "title": "Google Maps Visibility",
+        "text": "Strengthen the local search presence of your business for relevant geographic and service-based searches."
+      },
+      {
+        "icon": "Globe",
+        "title": "Location-Based Searches",
+        "text": "Align website content and business information with the locations your business actually serves."
+      },
+      {
+        "icon": "Route",
+        "title": "“Near Me” Search Intent",
+        "text": "Strengthen relevant local signals for customers searching for nearby products and services."
+      },
+      {
+        "icon": "Building2",
+        "title": "Local Business Listings",
+        "text": "Maintain accurate and consistent business information across relevant local platforms and directories."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "seo-strategy",
+      "eyebrow": "STRATEGIC FRAMEWORK",
+      "heading": "Our SEO Strategy: Technical, Content & Authority Optimization",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "Every SEO strategy should begin with the business, its customers, competitors and search environment. Our approach connects technical foundations, useful content, semantic relevance and authority signals into one structured search strategy."
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Search Intent Mapping",
+        "text": "Connect informational, commercial and local queries with the pages best suited to satisfy each type of search."
+      },
+      {
+        "icon": "Layers",
+        "title": "Topical Map Development",
+        "text": "Build connected coverage around core services, supporting topics, related entities and customer questions to strengthen topical relevance and create meaningful relationships between important pages."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Technical SEO",
+        "text": "Address crawling, indexing, website architecture, mobile usability, performance and other technical priorities that influence search visibility."
+      },
+      {
+        "icon": "Network",
+        "title": "Semantic & Entity Optimization",
+        "text": "Make the relationships between Grehasoft, its services, locations, industries and related concepts clearer through natural, contextually relevant content."
+      },
+      {
+        "icon": "Link2",
+        "title": "Internal Linking",
+        "text": "Connect related pages to improve navigation, contextual relevance and the distribution of internal authority."
+      },
+      {
+        "icon": "Heading",
+        "title": "Content Optimization",
+        "text": "Improve clarity, usefulness, topical depth and semantic relevance without relying on unnecessary keyword repetition."
+      },
+      {
+        "icon": "BadgeCheck",
+        "title": "Authority Development",
+        "text": "Build relevant external signals through appropriate backlinks, brand mentions, citations and digital PR activities."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "seo-process",
+      "eyebrow": "STRUCTURED WORKFLOW",
+      "heading": "How Our SEO Process Works",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "SearchCheck",
+        "title": "01 — SEO Audit",
+        "text": "Review technical SEO, indexability, website structure, content, internal linking, user experience and the competitive search environment."
+      },
+      {
+        "icon": "Search",
+        "title": "02 — Keyword & Search Intent Research",
+        "text": "Identify relevant queries, search intent, related terms, location variations and opportunities aligned with the business."
+      },
+      {
+        "icon": "Code2",
+        "title": "03 — Technical SEO Implementation",
+        "text": "Improve crawlability, indexation, architecture, mobile usability, page performance, structured data and other technical foundations."
+      },
+      {
+        "icon": "PenTool",
+        "title": "04 — Content Refinement",
+        "text": "Improve page structure, readability, topical relevance, semantic relationships and information that directly serves customer needs."
+      },
+      {
+        "icon": "Link2",
+        "title": "05 — Authority Building",
+        "text": "Develop relevant backlinks, mentions, citations and other external credibility signals where appropriate."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "06 — Ongoing Optimization",
+        "text": "Review performance data, search behaviour and competitive changes to identify further optimization opportunities."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "07 — Reporting & Analytics",
+        "text": "Monitor organic visibility, search queries, landing pages, traffic, conversions and other agreed performance indicators."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "seo-industries",
+      "eyebrow": "INDUSTRY EXPERTISE",
+      "heading": "SEO for Different Industries",
+      "background": "tint",
+      "variant": "4-col",
+      "intro": "SEO needs to reflect the search behaviour, audience, competition, services and business model of each industry. Grehasoft develops industry-specific strategies rather than using one generic keyword and content approach for every business."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT & Software Companies",
+        "text": "Technical, service-led and solution-focused SEO for software products, IT services and B2B technology firms."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare & Medical Services",
+        "text": "Clear, trustworthy medical service pages, specialist profiles and local search visibility for clinics and hospitals."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate & Construction",
+        "text": "Location-driven property searches, project pages and high-intent commercial enquiry journeys."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education & Training",
+        "text": "Course, programme and institution search visibility aligned with student and parent research intent."
+      },
+      {
+        "icon": "Building",
+        "title": "Restaurants, Cafés & Hospitality",
+        "text": "Local search, Google Maps presence and location-based discovery for dining and hospitality brands."
+      },
+      {
+        "icon": "Plane",
+        "title": "Travel & Tourism",
+        "text": "Destination, itinerary and seasonal search visibility for travel agencies, resorts and tour operators."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-Commerce & Online Retail",
+        "text": "Category architecture, product-page optimization and structured data for online storefronts."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Professional Services",
+        "text": "Authority-driven service pages and commercial search capture for consultants, legal, finance and advisory firms."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Small & Medium Businesses",
+        "text": "Practical, scalable SEO strategies aligned with local and regional growth priorities."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "seo-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Frequently Asked Questions About SEO Services",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does an SEO company in Kochi do?",
+        "answer": "An SEO company improves a website’s organic search visibility through technical SEO, content optimization, search-intent research, internal linking, local SEO, website architecture and relevant authority-building activities."
+      },
+      {
+        "question": "What SEO services does Grehasoft provide?",
+        "answer": "Grehasoft provides technical SEO, on-page SEO, local SEO, keyword research, search-intent analysis, content optimization, e-commerce SEO, website architecture and authority-building services."
+      },
+      {
+        "question": "Can SEO help a business target customers outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and SEO strategies can be adapted for businesses targeting customers across Kerala, India and relevant international markets."
+      },
+      {
+        "question": "How long does SEO take to show results?",
+        "answer": "SEO timelines vary depending on competition, website history, technical condition, content, authority, search demand and the scope of implementation. Some changes may produce earlier improvements, while competitive search terms generally require consistent optimization over a longer period."
+      },
+      {
+        "question": "Do you provide Local SEO and Google Business Profile optimization?",
+        "answer": "Yes. Local SEO can include website optimization, Google Business Profile optimization, location relevance, local citations and other activities that support relevant geographic searches."
+      },
+      {
+        "question": "Can SEO improve Google Maps visibility?",
+        "answer": "Local SEO can strengthen the relevance and completeness of a business’s local search presence. Google Maps visibility depends on several factors, including relevance, distance and prominence."
+      },
+      {
+        "question": "How do you optimize content for AI-powered search experiences?",
+        "answer": "We focus on clear answers, useful information, strong topical relationships, relevant entities and natural-language search intent. These foundational SEO practices can also support visibility across AI-powered search experiences."
+      },
+      {
+        "question": "What is included in an SEO audit?",
+        "answer": "An SEO audit can review technical SEO, crawling and indexation, page structure, internal linking, content relevance, performance, structured data and other factors that may affect organic search visibility."
+      },
+      {
+        "question": "Do you provide SEO reports?",
+        "answer": "Yes. Reporting can include organic visibility, search queries, landing-page performance, traffic, conversions and other agreed KPIs, together with recommendations for future optimization."
+      },
+      {
+        "question": "Can SEO help generate business enquiries?",
+        "answer": "SEO can attract users who are actively searching for relevant products, services or solutions. Lead generation also depends on website content, offers, calls to action and the conversion experience."
+      },
+      {
+        "question": "How much do SEO services cost in Kochi?",
+        "answer": "SEO pricing varies according to website size, competition, target market, technical requirements, content scope and the level of ongoing optimization. A suitable SEO plan should be based on the business goals and work required rather than a fixed package alone."
+      },
+      {
+        "question": "Does Grehasoft provide SEO services across Kerala and other markets?",
+        "answer": "Yes. Grehasoft is based in Kochi and can support businesses targeting relevant markets across Kerala, India and international locations depending on the business requirement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-seo-strategy",
+      "eyebrow": "READY TO GROW ORGANICALLY?",
+      "heading": "Start Your SEO Strategy with Grehasoft",
+      "background": "navy",
+      "cta": {
+        "title": "Get a Free SEO Audit",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Contact Us",
+        "url": "/contact-us"
+      }
+    },
+    "body": "If you are looking for an SEO company in Kochi, Kerala, Grehasoft can help you build a structured SEO strategy around technical SEO, content optimization, local search, semantic relevance and authority building. Get in touch to discuss your website, target audience and search opportunities."
+  }
+]

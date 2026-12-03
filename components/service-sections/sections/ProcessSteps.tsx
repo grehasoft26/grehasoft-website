@@ -43,8 +43,30 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
   const dark = tone === 'dark';
   const n = steps.length;
   const isWordPressProcess = settings.id === 'wordpress-development-process';
-  const isStaticHtmlProcess = settings.id === 'static-html-development-process';
-  const useLeftHeader = isWordPressProcess || isStaticHtmlProcess;
+  const isSeoProcess =
+    settings.id === 'seo-process' ||
+    settings.id === 'facebook-ads-process' ||
+    settings.id === 'instagram-process' ||
+    settings.id === 'youtube-campaign-process' ||
+    settings.id === 'graphic-design-process' ||
+    settings.id === 'logo-design-process' ||
+    settings.id === 'design-workflow' ||
+    settings.id === 'design-process' ||
+    settings.id === 'ui-ux-methodology' ||
+    settings.id === 'ui-ux-process' ||
+    settings.id === 'mobile-app-process' ||
+    settings.id === 'android-app-process' ||
+    settings.id === 'hybrid-app-process' ||
+    settings.id === 'ios-app-process' ||
+    settings.id === 'utility-app-process' ||
+    settings.id === 'business-app-process';
+  const isStaticHtmlProcess =
+    settings.id === 'static-html-development-process' ||
+    settings.id === 'instagram-strategy-steps' ||
+    settings.id === 'experience-approach' ||
+    settings.id === 'ui-ux-methodology';
+  const useLeftHeader = isWordPressProcess || isStaticHtmlProcess || isSeoProcess;
+  const hideFloatingNumberBadges = isWordPressProcess || isSeoProcess;
 
   return (
     <SectionShell
@@ -172,17 +194,19 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span
-                      className={`inline-flex rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ${
-                        isGreenHighlight
-                          ? 'bg-[#16C64F] text-white'
-                          : isBlueHighlight
-                            ? 'bg-[#0B63F6] text-white'
-                            : 'bg-[#E5EEFF] text-[#05044A]'
-                      }`}
-                    >
-                      {stepNum}
-                    </span>
+                    {!hideFloatingNumberBadges && (
+                      <span
+                        className={`inline-flex rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ${
+                          isGreenHighlight
+                            ? 'bg-[#16C64F] text-white'
+                            : isBlueHighlight
+                              ? 'bg-[#0B63F6] text-white'
+                              : 'bg-[#E5EEFF] text-[#05044A]'
+                        }`}
+                      >
+                        {stepNum}
+                      </span>
+                    )}
                     <h3
                       className={`text-[16.5px] font-bold leading-snug sm:text-[17px] ${
                         dark ? 'text-white' : isGreenHighlight ? 'text-[#14B547]' : 'text-[#05044A]'
@@ -253,11 +277,11 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
               <li
                 key={step.title}
                 className={`relative flex flex-col rounded-[20px] border transition-[border-color,box-shadow] duration-300 ${
-                  isWordPressProcess ? 'px-5 py-5 xl:px-6 xl:py-6' : 'px-5 pt-7 pb-5 xl:px-6 xl:pt-7 xl:pb-6'
+                  hideFloatingNumberBadges ? 'px-5 py-5 xl:px-6 xl:py-6' : 'px-5 pt-7 pb-5 xl:px-6 xl:pt-7 xl:pb-6'
                 } ${cardClasses} ${sevenStepSlot}`}
               >
                 {/* Floating top-edge number badge (omitted when step titles already carry internal numbering) */}
-                {!isWordPressProcess && (
+                {!hideFloatingNumberBadges && (
                   <span
                     className={`absolute -top-3.5 left-5 inline-flex h-7 min-w-[44px] items-center justify-center rounded-lg px-2.5 text-xs font-bold tabular-nums tracking-wide ${badgeClasses}`}
                   >

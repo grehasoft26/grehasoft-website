@@ -1,0 +1,427 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Mobile App Development",
+        "url": "/mobile-app-development"
+      }
+    ],
+    "h1": "Mobile App Development Company in Kochi, Kerala",
+    "subtitle": "Build a mobile app aligned with your users, workflows and business goals. Grehasoft develops Android, iOS and cross-platform applications for businesses across Kerala, India and international markets."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "mobile-app-intro",
+      "eyebrow": "MOBILE INNOVATION",
+      "heading": "Custom Mobile App Development for Businesses in Kochi and Beyond",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a mobile app development company in Kochi, Grehasoft helps businesses turn product ideas and operational requirements into mobile applications designed around real user needs. We develop Android, iOS and cross-platform solutions based on your target audience, essential features, integrations and long-term business goals.",
+      "Our mobile app development services can support customer-facing applications, internal business tools, eCommerce platforms, booking systems, educational applications, logistics workflows and enterprise mobility requirements.",
+      "Every project begins by understanding the problem the application needs to solve. This helps establish the right features, user journeys, technical approach and project scope before development begins."
+    ],
+    "visual": {
+      "id": 5772,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/mobile-app-development-2.webp",
+      "alt": "Custom Android, iOS and cross-platform mobile app development services by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "mobile-app-strategic-value",
+      "eyebrow": "STRATEGIC VALUE",
+      "heading": "What Can a Custom Mobile App Help Your Business Achieve?",
+      "intro": "A well-planned mobile application can make services easier to access, support business workflows and improve how users interact with your organisation. Its value depends on how effectively the application addresses a genuine user or business need.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Users",
+        "title": "Direct Customer Engagement",
+        "text": "Give customers a convenient way to access services, manage accounts, view updates and interact with your business through a dedicated application."
+      },
+      {
+        "icon": "Zap",
+        "title": "Timely Push Notifications",
+        "text": "Share relevant booking updates, order status, reminders and service notifications. Notification permissions and frequency should respect user preferences."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Useful Device Integrations",
+        "text": "Where appropriate, integrate device capabilities such as GPS, camera access, biometric authentication or calendar functions to support specific application features."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "mobile-app-services",
+      "eyebrow": "OUR MOBILE APP DEVELOPMENT SERVICES",
+      "heading": "Mobile App Development Services for Android, iOS and Cross-Platform Apps",
+      "intro": "Grehasoft develops mobile applications for different platforms and business requirements. The right approach depends on required functionality, target devices, performance needs, budget and ongoing maintenance.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Smartphone",
+        "title": "Android App Development",
+        "text": "Develop Android applications for smartphones and supported devices, with features and interfaces tailored to your intended audience. Depending on the project, development may use Kotlin, Java and the Android SDK."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "iOS App Development",
+        "text": "Build applications for Apple devices with interfaces, functionality and integrations designed around your users' needs. Swift and relevant Apple development frameworks may be used where appropriate."
+      },
+      {
+        "icon": "Layers",
+        "title": "Cross-Platform App Development",
+        "text": "Develop applications for Android and iOS using a shared codebase where suitable. Frameworks such as Flutter and React Native can support multi-platform development while allowing platform-specific functionality when required."
+      },
+      {
+        "icon": "Globe",
+        "title": "Progressive Web App Development",
+        "text": "Create browser-based applications that provide app-like experiences on supported devices. Progressive web apps may suit projects requiring accessible web functionality without a conventional app-store installation."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise and Business App Development",
+        "text": "Build applications that support internal workflows, employee access, field operations, reporting and integrations with existing business systems."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Custom Utility App Development",
+        "text": "Develop applications for specific tasks, calculations, tools, interactions or device integrations based on clearly defined requirements."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Existing Mobile App Modernisation",
+        "text": "Improve an existing application when its interface, technology, performance or features no longer meet current requirements. Depending on the project, this may involve codebase evaluation, interface improvements, dependency updates or targeted redevelopment."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "mobile-app-why-grehasoft",
+      "eyebrow": "WHY CHOOSE GREHASOFT",
+      "heading": "Why Partner with Grehasoft for Mobile App Development?",
+      "intro": "Choosing a mobile app development partner involves more than selecting a programming language. Businesses need a team that understands user requirements, technical constraints, integrations and the responsibilities of maintaining an application after launch. Grehasoft's development approach should make these considerations clear through defined project scope, appropriate technology choices, review stages and agreed delivery responsibilities.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Business-Focused App Planning",
+        "text": "Define the application's purpose, target users, essential features and success criteria before development begins."
+      },
+      {
+        "icon": "Code2",
+        "title": "Platform and Technology Selection",
+        "text": "Evaluate native and cross-platform approaches based on functionality, performance expectations, budget and maintainability."
+      },
+      {
+        "icon": "Palette",
+        "title": "User-Centred UI/UX Design",
+        "text": "Plan user journeys, navigation, screen layouts and interactions around the people who will use the application."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Structured Project Delivery",
+        "text": "Establish project milestones, deliverables and review stages so progress and responsibilities are clear."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Testing and Security Considerations",
+        "text": "Test essential application workflows and assess relevant security requirements before release. The testing approach should match the application's complexity and intended use."
+      },
+      {
+        "icon": "Headset",
+        "title": "Post-Launch Maintenance",
+        "text": "Plan for bug fixes, compatibility updates, dependency maintenance, security improvements and future feature development according to the support agreement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "mobile-app-planning",
+      "eyebrow": "OUR DEVELOPMENT APPROACH",
+      "heading": "Planning a Mobile App Around Your Business Requirements",
+      "intro": "Successful app development starts with a clear understanding of what the application must do and how people will use it. Early planning helps identify dependencies, prioritise features and establish realistic technical requirements.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Business Discovery and User Requirements",
+        "text": "Identify the problem the application needs to solve, who will use it and which tasks are most important."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Feature Scope and Prioritisation",
+        "text": "Separate essential launch features from optional enhancements to establish a manageable initial scope."
+      },
+      {
+        "icon": "Network",
+        "title": "Technical Architecture and API Planning",
+        "text": "Evaluate the application architecture, data storage, APIs, authentication, integrations and expected usage."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Wireframes and User Journey Planning",
+        "text": "Map the main user journeys and screen structures before detailed interface design and implementation."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Security and Privacy Requirements",
+        "text": "Identify relevant data-handling requirements, access controls, authentication needs and security risks based on the application and its users."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Release and Maintenance Planning",
+        "text": "Consider testing requirements, publishing responsibilities, monitoring and post-launch support before development is completed."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "mobile-app-process",
+      "eyebrow": "OUR MOBILE DEVELOPMENT PROCESS",
+      "heading": "Our Mobile App Development Process: From Discovery to Launch",
+      "intro": "Grehasoft follows a structured project workflow from initial discovery to deployment and ongoing improvements. The stages and deliverables are adapted to the application's scope and technical requirements.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Step 1 — Discovery and Strategy",
+        "text": "Discuss business objectives, intended users, requirements and feature priorities to establish the project direction."
+      },
+      {
+        "icon": "Network",
+        "title": "Step 2 — Planning and Architecture",
+        "text": "Define the technical architecture, data requirements, integrations, platform choices and development milestones."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Step 3 — UI/UX Design and Prototyping",
+        "text": "Prepare screen layouts, user journeys and prototypes to review the user experience before implementation."
+      },
+      {
+        "icon": "Code2",
+        "title": "Step 4 — Application Development",
+        "text": "Build the application using the selected platform, frameworks and integrations, following the agreed scope."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Step 5 — Testing and Quality Assurance",
+        "text": "Test essential workflows, relevant device configurations, usability, performance and applicable security controls before release."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Step 6 — App Store Deployment",
+        "text": "Prepare and submit eligible applications to Google Play and/or Apple's App Store, subject to platform requirements, approvals and the agreed project scope."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Step 7 — Maintenance and Continuous Improvement",
+        "text": "Address post-launch issues and plan updates, compatibility improvements and future features according to the maintenance agreement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "mobile-app-tech-stack",
+      "eyebrow": "TECHNOLOGY STACK WE USE",
+      "heading": "Technologies for Mobile App Development",
+      "intro": "Technology selection depends on the application's features, target platforms, integration requirements and long-term maintenance needs. We assess the project before determining which technologies are appropriate.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "icon": "Smartphone",
+        "title": "Android Development",
+        "text": "Kotlin, Java, Android SDK, Jetpack Compose, Firebase and Android Studio, where suitable for the project.",
+        "chips": "Kotlin, Java, Android SDK, Jetpack Compose, Firebase, Android Studio"
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "iOS Development",
+        "text": "Swift, SwiftUI, UIKit, Xcode, Apple SDKs and TestFlight, as relevant to the required application.",
+        "chips": "Swift, SwiftUI, UIKit, Xcode, Apple SDKs, TestFlight"
+      },
+      {
+        "icon": "Layers",
+        "title": "Cross-Platform Development",
+        "text": "Flutter, Dart and React Native, where a cross-platform approach is suitable.",
+        "chips": "Flutter, Dart, React Native"
+      },
+      {
+        "icon": "Code2",
+        "title": "Backend and API Development",
+        "text": "Node.js, Django, Laravel, REST APIs, GraphQL and Firebase, depending on the required architecture.",
+        "chips": "Node.js, Django, Laravel, REST APIs, GraphQL, Firebase"
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud and Database Technologies",
+        "text": "AWS, Microsoft Azure, Google Cloud, MySQL, PostgreSQL and MongoDB, selected according to application requirements.",
+        "chips": "AWS, Microsoft Azure, Google Cloud, MySQL, PostgreSQL, MongoDB"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "mobile-app-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC MOBILE SOLUTIONS",
+      "heading": "Mobile App Solutions for Different Industries",
+      "intro": "Different industries have different workflows, user needs, integration requirements and operating constraints. Plan mobile applications around those specific requirements rather than a generic feature list.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare Applications",
+        "text": "Support suitable workflows such as appointment scheduling, patient portals and healthcare administration, with applicable privacy and regulatory requirements considered."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce and Retail Apps",
+        "text": "Support product browsing, ordering, customer accounts, loyalty programmes and integrations with suitable commerce systems."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education Applications",
+        "text": "Develop learning platforms, student portals, course-access features and communication tools for educators and learners."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Banking and Financial Applications",
+        "text": "Support appropriate financial workflows and service interfaces, with security, privacy and regulatory requirements assessed from the outset."
+      },
+      {
+        "icon": "Route",
+        "title": "Logistics and Transportation Apps",
+        "text": "Support delivery tracking, fleet workflows, task assignments and field operations."
+      },
+      {
+        "icon": "Plane",
+        "title": "Travel and Hospitality Apps",
+        "text": "Support booking, itinerary information, reservation management and customer-service workflows."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Applications",
+        "text": "Present property information, enquiries, saved listings and relevant CRM integrations."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise Business Applications",
+        "text": "Support employee tools, reporting, operational workflows and integrations with existing business systems."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "mobile-app-faq",
+      "heading": "Frequently Asked Questions About Mobile App Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "How much does mobile app development cost in Kerala?",
+        "answer": "Mobile app development cost in Kerala depends on feature complexity, UI/UX requirements, target platforms, backend systems, integrations, testing and maintenance. A focused application generally involves a different scope from a complex enterprise platform. Grehasoft can estimate the project after reviewing the requirements and expected deliverables."
+      },
+      {
+        "question": "How long does it take to develop a mobile app?",
+        "answer": "The timeline depends on feature scope, technical architecture, design, integrations, testing and approvals. A focused initial release may require substantially less work than an application with complex workflows or enterprise integrations. Establish a realistic timeline after reviewing the requirements."
+      },
+      {
+        "question": "Does Grehasoft develop both Android and iOS apps?",
+        "answer": "Grehasoft's mobile app development offering includes Android and iOS development, together with cross-platform approaches where suitable. The best option depends on target users, required functionality, budget and platform-specific needs."
+      },
+      {
+        "question": "What is the difference between native and cross-platform app development?",
+        "answer": "Native development uses platform-specific technologies to build for Android or iOS separately. Cross-platform development uses a shared codebase for multiple platforms, often through frameworks such as Flutter or React Native. The right approach depends on functionality, performance expectations, budget and maintenance requirements."
+      },
+      {
+        "question": "Can Grehasoft upgrade an existing mobile application?",
+        "answer": "An existing application may be updated through interface improvements, compatibility changes, dependency upgrades, performance work, new features or partial redevelopment. The appropriate approach depends on the existing codebase and the required changes."
+      },
+      {
+        "question": "Can a mobile app integrate with existing business software?",
+        "answer": "Applications can integrate with supported CRM, ERP, inventory, payment, booking and other business systems through suitable APIs or integration methods. Feasibility depends on available interfaces, access permissions, data requirements and the existing software."
+      },
+      {
+        "question": "Does Grehasoft help publish apps to Google Play and Apple's App Store?",
+        "answer": "Submission and release support can be included in the project scope. Each store has its own requirements and review process, and approval is subject to its applicable policies. Confirm publishing responsibilities with the team before the project begins."
+      },
+      {
+        "question": "Does Grehasoft provide post-launch app maintenance?",
+        "answer": "Post-launch support may include bug fixes, compatibility updates, security maintenance, performance monitoring and feature improvements. Available support services and response times should be agreed upon as part of the project or maintenance contract."
+      },
+      {
+        "question": "Which mobile app development technology is right for my business?",
+        "answer": "The right technology depends on required features, target platforms, integrations, performance expectations, budget and future maintenance. A project assessment can help determine whether native Android, native iOS, Flutter, React Native or another approach is suitable."
+      },
+      {
+        "question": "Does Grehasoft provide mobile app development services outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and serves businesses across Kerala, India and international markets. Project delivery arrangements and ongoing support requirements can be discussed during the initial consultation."
+      },
+      {
+        "question": "How can I start a mobile app development project with Grehasoft?",
+        "answer": "Share your app idea, intended users, essential features and any existing website or application through the contact form. Grehasoft can then discuss the requirements and the next steps for scoping your project."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "mobile-app-final-cta",
+      "eyebrow": "READY TO BUILD YOUR APP?",
+      "heading": "Let's Plan Your Mobile App Project",
+      "intro": "Share your idea, target audience and essential features. Grehasoft can discuss the suitable platform, proposed functionality and next steps for your application.",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your App Idea",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    }
+  }
+]

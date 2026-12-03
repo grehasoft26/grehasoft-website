@@ -77,27 +77,41 @@ const DARK_DENSE_SLOTS_5 = [
   'lg:col-span-2 lg:col-start-4',
 ];
 
+/** 8-column desktop slots for a balanced 4 + 3 centered dark-card layout when 7 items are present. */
+const DARK_SLOTS_7 = [
+  'lg:col-span-2 lg:col-start-1',
+  'lg:col-span-2 lg:col-start-3',
+  'lg:col-span-2 lg:col-start-5',
+  'lg:col-span-2 lg:col-start-7',
+  'lg:col-span-2 lg:col-start-2',
+  'lg:col-span-2 lg:col-start-4',
+  'lg:col-span-2 lg:col-start-6',
+];
+
 const DARK_DENSE_CHAR_THRESHOLD = 180;
 
-/** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl for concise copy, or balanced 3+2 centered for dense copy). */
+/** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl for concise copy, 3+2 centered for dense 5, or 4+3 centered for 7). */
 function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compact?: boolean }) {
   const odd = items.length % 2 === 1;
   const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
-  const useBalanced3Plus2 = hasDenseCopy && items.length === 5;
-  const xlCols = useBalanced3Plus2
-    ? 'lg:grid-cols-6 lg:gap-4'
-    : items.length >= 5
-      ? 'xl:grid-cols-5 xl:gap-4'
-      : items.length === 4
-        ? 'xl:grid-cols-4 xl:gap-4'
-        : 'xl:grid-cols-3 xl:gap-4';
+  const useBalanced3Plus2 = items.length === 5 && (hasDenseCopy || compact);
+  const useBalanced4Plus3 = items.length === 7;
+  const xlCols = useBalanced4Plus3
+    ? 'lg:grid-cols-8 lg:gap-4'
+    : useBalanced3Plus2
+      ? 'lg:grid-cols-6 lg:gap-4'
+      : items.length >= 5
+        ? 'xl:grid-cols-5 xl:gap-4'
+        : items.length === 4
+          ? 'xl:grid-cols-4 xl:gap-4'
+          : 'xl:grid-cols-3 xl:gap-4';
   return (
     <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-4 ${xlCols}`}>
       {items.map((item, i) => {
         const isGreen = i % 2 === 1;
         const Icon = getIcon(item.icon, Sparkles);
         const isCenteredLastTablet = odd && i === items.length - 1;
-        const denseSlot = useBalanced3Plus2 ? DARK_DENSE_SLOTS_5[i] : '';
+        const denseSlot = useBalanced4Plus3 ? DARK_SLOTS_7[i] : useBalanced3Plus2 ? DARK_DENSE_SLOTS_5[i] : '';
         return (
           <li
             key={item.title}
@@ -108,7 +122,7 @@ function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compa
                 ? 'border-[#1AB728]/40 bg-[linear-gradient(160deg,rgba(26,183,40,0.14)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(26,183,40,0.45),inset_0_1px_0_rgba(134,239,172,0.22)] hover:border-[#1AB728]/70'
                 : 'border-[#2563EB]/45 bg-[linear-gradient(160deg,rgba(7,83,246,0.18)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(7,83,246,0.5),inset_0_1px_0_rgba(147,197,253,0.22)] hover:border-[#38BDF8]/70'
             } ${
-              useBalanced3Plus2
+              useBalanced3Plus2 || useBalanced4Plus3
                 ? `${isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 lg:mx-0 lg:w-full' : ''} ${denseSlot}`
                 : isCenteredLastTablet
                   ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full'
@@ -141,9 +155,11 @@ function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compa
                     {item.title}
                   </h3>
                 </div>
-                <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/80 xl:text-[14px]">
-                  {item.text}
-                </p>
+                {item.text && (
+                  <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/80 xl:text-[14px]">
+                    {item.text}
+                  </p>
+                )}
               </>
             ) : (
               <>
@@ -256,7 +272,26 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
   }
 
   if (variant === 'dark') {
-    const isStaticHtmlSeo = settings.id === 'static-html-seo-foundations';
+    const isStaticHtmlSeo =
+      settings.id === 'static-html-seo-foundations' ||
+      settings.id === 'seo-strategy' ||
+      settings.id === 'facebook-ads-strategy' ||
+      settings.id === 'instagram-strategy-first' ||
+      settings.id === 'youtube-video-growth' ||
+      settings.id === 'graphic-design-business-impact' ||
+      settings.id === 'logo-design-why-custom' ||
+      settings.id === 'logo-design-file-formats' ||
+      settings.id === 'business-stationery-services' ||
+      settings.id === 'brochure-industries' ||
+      settings.id === 'ui-ux-approach' ||
+      settings.id === 'ui-ux-strategy' ||
+      settings.id === 'mobile-app-services' ||
+      settings.id === 'android-app-industries' ||
+      settings.id === 'hybrid-geographic-coverage' ||
+      settings.id === 'hybrid-engineering-strategy' ||
+      settings.id === 'ios-project-strategy' ||
+      settings.id === 'business-app-benefits' ||
+      settings.id === 'business-app-predev';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -372,6 +407,12 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           <DarkGlassCards items={items} compact={isStaticHtmlSeo} />
         </div>
 
+        {settings.id === 'business-app-benefits' && section.note && (
+          <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3.5 text-sm leading-relaxed text-white/80">
+            {section.note}
+          </p>
+        )}
+
         {ctas}
       </SectionShell>
     );
@@ -408,8 +449,114 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  if (settings.id === 'wordpress-project-experience' || settings.id === 'static-html-technologies') {
-    const isStaticHtmlTech = settings.id === 'static-html-technologies';
+  if (
+    settings.id === 'wordpress-project-experience' ||
+    settings.id === 'static-html-technologies' ||
+    settings.id === 'why-choose-grehasoft-seo' ||
+    settings.id === 'seo-core-services' ||
+    settings.id === 'facebook-ads-core-services' ||
+    settings.id === 'facebook-ads-goals' ||
+    settings.id === 'instagram-solutions' ||
+    settings.id === 'instagram-markets' ||
+    settings.id === 'youtube-audience-strategy' ||
+    settings.id === 'youtube-local-markets' ||
+    settings.id === 'youtube-seo-vs-ads' ||
+    settings.id === 'youtube-who-we-help' ||
+    settings.id === 'youtube-why-growth' ||
+    settings.id === 'logo-design-principles' ||
+    settings.id === 'logo-design-services' ||
+    settings.id === 'logo-design-pricing' ||
+    settings.id === 'logo-design-locations' ||
+    settings.id === 'design-principles' ||
+    settings.id === 'service-deliverables' ||
+    settings.id === 'brochure-types' ||
+    settings.id === 'ui-ux-local-global' ||
+    settings.id === 'ui-ux-solutions' ||
+    settings.id === 'ui-ux-why-ux-matters' ||
+    settings.id === 'ui-ux-kochi-expertise' ||
+    settings.id === 'mobile-app-strategic-value' ||
+    settings.id === 'mobile-app-why-grehasoft' ||
+    settings.id === 'mobile-app-planning' ||
+    settings.id === 'mobile-app-industries' ||
+    settings.id === 'android-app-services' ||
+    settings.id === 'android-app-capabilities' ||
+    settings.id === 'android-app-business-value' ||
+    settings.id === 'hybrid-cross-platform-approach' ||
+    settings.id === 'hybrid-app-services' ||
+    settings.id === 'hybrid-choosing-approach' ||
+    settings.id === 'hybrid-app-industries' ||
+    settings.id === 'ios-app-highlights' ||
+    settings.id === 'ios-app-expertise' ||
+    settings.id === 'ios-app-services' ||
+    settings.id === 'ios-app-industries' ||
+    settings.id === 'pwa-approach' ||
+    settings.id === 'pwa-services' ||
+    settings.id === 'pwa-business-advantage' ||
+    settings.id === 'pwa-project-fit' ||
+    settings.id === 'pwa-industries' ||
+    settings.id === 'utility-app-approach' ||
+    settings.id === 'utility-app-services' ||
+    settings.id === 'utility-app-benefits' ||
+    settings.id === 'utility-app-local-solutions' ||
+    settings.id === 'utility-app-planning' ||
+    settings.id === 'business-app-highlights' ||
+    settings.id === 'business-app-planning-ops' ||
+    settings.id === 'business-app-services' ||
+    settings.id === 'business-app-local'
+  ) {
+    const isStaticHtmlTech =
+      settings.id === 'static-html-technologies' ||
+      settings.id === 'why-choose-grehasoft-seo' ||
+      settings.id === 'seo-core-services' ||
+      settings.id === 'facebook-ads-core-services' ||
+      settings.id === 'facebook-ads-goals' ||
+      settings.id === 'instagram-solutions' ||
+      settings.id === 'instagram-markets' ||
+      settings.id === 'youtube-audience-strategy' ||
+      settings.id === 'youtube-local-markets' ||
+      settings.id === 'youtube-seo-vs-ads' ||
+      settings.id === 'youtube-who-we-help' ||
+      settings.id === 'youtube-why-growth' ||
+      settings.id === 'logo-design-principles' ||
+      settings.id === 'logo-design-services' ||
+      settings.id === 'logo-design-pricing' ||
+      settings.id === 'logo-design-locations' ||
+      settings.id === 'design-principles' ||
+      settings.id === 'service-deliverables' ||
+      settings.id === 'brochure-types' ||
+      settings.id === 'ui-ux-local-global' ||
+      settings.id === 'ui-ux-solutions' ||
+      settings.id === 'ui-ux-why-ux-matters' ||
+      settings.id === 'ui-ux-kochi-expertise' ||
+      settings.id === 'mobile-app-strategic-value' ||
+      settings.id === 'mobile-app-why-grehasoft' ||
+      settings.id === 'mobile-app-planning' ||
+      settings.id === 'mobile-app-industries' ||
+      settings.id === 'android-app-services' ||
+      settings.id === 'android-app-capabilities' ||
+      settings.id === 'android-app-business-value' ||
+      settings.id === 'hybrid-cross-platform-approach' ||
+      settings.id === 'hybrid-app-services' ||
+      settings.id === 'hybrid-choosing-approach' ||
+      settings.id === 'hybrid-app-industries' ||
+      settings.id === 'ios-app-highlights' ||
+      settings.id === 'ios-app-expertise' ||
+      settings.id === 'ios-app-services' ||
+      settings.id === 'ios-app-industries' ||
+      settings.id === 'pwa-approach' ||
+      settings.id === 'pwa-services' ||
+      settings.id === 'pwa-business-advantage' ||
+      settings.id === 'pwa-project-fit' ||
+      settings.id === 'pwa-industries' ||
+      settings.id === 'utility-app-approach' ||
+      settings.id === 'utility-app-services' ||
+      settings.id === 'utility-app-benefits' ||
+      settings.id === 'utility-app-local-solutions' ||
+      settings.id === 'utility-app-planning' ||
+      settings.id === 'business-app-highlights' ||
+      settings.id === 'business-app-planning-ops' ||
+      settings.id === 'business-app-services' ||
+      settings.id === 'business-app-local';
     return (
       <SectionShell
         id={settings.id}
@@ -445,7 +592,30 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             </p>
           )}
         </header>
-        <AnimatedFeatureGrid items={items} tone={tone} className="mt-0" />
+        <AnimatedFeatureGrid
+          items={items}
+          tone={tone}
+          columns={
+            settings.id === 'brochure-types' ||
+            settings.id === 'ui-ux-solutions' ||
+            settings.id === 'mobile-app-industries' ||
+            settings.id === 'android-app-services' ||
+            settings.id === 'android-app-capabilities' ||
+            settings.id === 'hybrid-cross-platform-approach' ||
+            settings.id === 'hybrid-app-services' ||
+            settings.id === 'ios-app-expertise' ||
+            settings.id === 'ios-app-industries' ||
+            settings.id === 'pwa-approach' ||
+            settings.id === 'pwa-services' ||
+            settings.id === 'pwa-industries' ||
+            settings.id === 'utility-app-approach' ||
+            settings.id === 'utility-app-services'
+              ? 2
+              : 'auto'
+          }
+          centerOddLast={settings.id === 'facebook-ads-core-services'}
+          className="mt-0"
+        />
         {ctas}
       </SectionShell>
     );

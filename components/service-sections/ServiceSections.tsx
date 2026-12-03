@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
+import type { Logo } from '@/types/logo';
 import type { ServiceSection, TextBandSection } from '@/lib/service-sections/types';
+import LogoSliderClient from '@/components/service/digital-marketing/LogoSliderClient';
 import SectionShell from './SectionShell';
-import { Eyebrow, SectionHeading } from './SectionHeader';
+import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from './SectionHeader';
 import { RichTextBlock } from './parts';
 import ServiceHero from './sections/ServiceHero';
 import IntroSplit from './sections/IntroSplit';
@@ -69,12 +71,34 @@ function PairedTextBands({
   );
 }
 
+/** Format a WordPress logo_gallery project title into factual, project-specific alt text. */
+export function formatLogoProjectAlt(rawTitle: string): string {
+  const cleaned = (rawTitle || '').trim();
+  if (!cleaned) return 'Logo design project by Grehasoft';
+  if (/logo design project by grehasoft$/i.test(cleaned)) return cleaned;
+  const titleCased = cleaned
+    .split(/\s+/)
+    .map((word) =>
+      word === word.toUpperCase() && word.length > 1
+        ? word
+        : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(' ');
+  return `${titleCased} logo design project by Grehasoft`;
+}
+
 /**
  * Flexible service-page renderer: renders the given (already adapted and validated) sections in order. Each section
  * gets a stable heading id for aria-labelledby. A page renders only the sections it has, in whatever order it lists
  * them; the hero, when present, is expected first (it holds the page's H1).
  */
-export default function ServiceSections({ sections }: { sections: ServiceSection[] }) {
+export default function ServiceSections({
+  sections,
+  logoGallery,
+}: {
+  sections: ServiceSection[];
+  logoGallery?: Logo[];
+}) {
   const rendered: ReactNode[] = [];
 
   for (let i = 0; i < sections.length; i++) {
@@ -106,6 +130,45 @@ export default function ServiceSections({ sections }: { sections: ServiceSection
 
     const headingId = `${section.settings.id || `section-${i + 1}`}-heading`;
     const key = `${section.layout}-${i}`;
+
+    // Logo Design: render the Selected Logo Design Work section once, followed by the dynamic WordPress logo gallery.
+    if (section.layout === 'text_band' && section.settings.id === 'logo-design-portfolio') {
+      const formattedLogos = (logoGallery || []).map((logo) => ({
+        ...logo,
+        title: formatLogoProjectAlt(logo.title),
+      }));
+      rendered.push(
+        <SectionShell
+          key={key}
+          id={section.settings.id}
+          background={section.settings.background}
+          labelledBy={headingId}
+          guides={false}
+          className="!py-10 md:!py-14 overflow-hidden"
+        >
+          <header className="w-full max-w-none text-left">
+            <Eyebrow tone="light">{section.settings.eyebrow}</Eyebrow>
+            {section.settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {section.settings.heading}
+                </span>
+              </h2>
+            )}
+            <RichTextBlock text={section.body} tone="light" className="mt-4 max-w-5xl" />
+          </header>
+          {formattedLogos.length > 0 && (
+            <div className="mt-8">
+              <LogoSliderClient logos={formattedLogos} />
+            </div>
+          )}
+        </SectionShell>,
+      );
+      continue;
+    }
     switch (section.layout) {
       case 'service_hero': rendered.push(<ServiceHero key={key} section={section} />); break;
       case 'intro_split': rendered.push(<IntroSplit key={key} section={section} headingId={headingId} />); break;

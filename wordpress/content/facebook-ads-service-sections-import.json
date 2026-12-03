@@ -1,0 +1,454 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Start Your Meta Ads Campaign",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Contact Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Facebook Ads",
+        "url": "/facebook"
+      }
+    ],
+    "h1": "Facebook Ads Agency in Kochi, Kerala",
+    "subtitle": "Generate more qualified leads and sales with targeted Facebook & Instagram Ads. Grehasoft is a Facebook Ads Agency in Kochi, backed by 10+ years of digital marketing experience and focused on conversion-driven campaigns."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "facebook-ads-services-intro",
+      "eyebrow": "META ADVERTISING SERVICES",
+      "heading": "Facebook Ads Services in Kochi for Leads, Sales & Business Growth",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>Grehasoft provides Facebook advertising services in Kochi, covering campaign strategy, audience targeting, creative development, <a href=\"/lead-generation-services\">lead generation</a>, retargeting, conversion tracking and campaign optimization. Each campaign is planned around the business objective and customer journey.</p><p>Our approach brings together Meta advertising, audience research, ad creative, conversion-focused campaigns and performance tracking to create a clear path from audience interaction to enquiries, bookings, registrations or online <a href=\"/ecommerce-development\">e-commerce sales</a>. The same campaign framework can be adapted for local, India-wide and international markets according to the business and target audience.</p>",
+    "visual": {
+      "id": 5775,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/facebook-marketing.webp",
+      "alt": "",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "facebook-ads-core-services",
+      "eyebrow": "CORE ADVERTISING CAPABILITIES",
+      "heading": "Core Facebook & Meta Advertising Services",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Facebook Ads Campaign Management",
+        "text": "Plan, launch, monitor and optimize campaigns around your business objective, target audience and market."
+      },
+      {
+        "icon": "Users",
+        "title": "Facebook Lead Generation",
+        "text": "Generate enquiries through Meta lead forms, websites, calls or messaging based on the way your customers connect with your business."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "Facebook Conversion Campaigns",
+        "text": "Build campaigns around measurable actions such as enquiries, registrations, bookings, applications and purchases."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Facebook Retargeting & Remarketing",
+        "text": "Reconnect with eligible audiences who have previously interacted with your website, advertisements or social presence."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Facebook & Instagram Advertising",
+        "text": "Reach relevant audiences across Facebook and Instagram using suitable Feed, Stories, Reels, Carousel and video placements."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Reels & Video Advertising",
+        "text": "Develop campaign-ready Reels, short-form videos and promotional creatives based on the audience and campaign objective."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Meta Pixel & Conversion Tracking",
+        "text": "Where appropriate, connect advertising activity with meaningful website actions through Meta Pixel and relevant conversion events."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "facebook-ads-strategy",
+      "eyebrow": "AD STRATEGY & TARGETING",
+      "heading": "A Smarter Facebook & Meta Ads Strategy for Better Results",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "Effective paid advertising starts with understanding the business and the people most likely to take action. Grehasoft combines audience research, campaign planning, creative development, measurement and ongoing optimization to create a focused advertising journey. A strong campaign connects the audience, message, creative and conversion path instead of treating advertising as a standalone activity, helping businesses understand what happens after someone sees, clicks or interacts with an advertisement."
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Audience Research & Targeting",
+        "text": "We understand your customer profile, geographic market, service area and relevant audience signals before campaign setup."
+      },
+      {
+        "icon": "Route",
+        "title": "Campaign Strategy",
+        "text": "Campaign objectives, audience structure, messaging and conversion paths are planned around the intended business outcome."
+      },
+      {
+        "icon": "Palette",
+        "title": "Ad Creative Strategy",
+        "text": "Ad copy, headlines, images, videos, Reels and calls to action are developed according to the audience and campaign objective."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Testing & Optimization",
+        "text": "Creative and campaign variations can be tested to identify useful performance signals and improve campaign efficiency."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Performance Measurement",
+        "text": "Relevant campaign and conversion data is reviewed to understand performance and identify areas for improvement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "facebook-ads-reach",
+      "eyebrow": "LOCAL & GLOBAL REACH",
+      "heading": "Reach the Right Customers Across Kochi, India & International Markets",
+      "background": "white",
+      "variant": "panel"
+    },
+    "body": "<p>Grehasoft provides Facebook and Meta advertising for businesses serving Kochi, Kerala, other parts of India and international markets, complementing broader <a href=\"/social-media-marketing\">social media marketing</a> and <a href=\"/seo\">organic search</a> initiatives. Campaigns are adapted to the actual service area, audience profile, language, market conditions and business objectives.</p><p>The geographic strategy can therefore range from a focused local campaign to a wider regional, national or international campaign, depending on where the business operates and who it wants to reach.</p>",
+    "items": [
+      {
+        "icon": "MapPin",
+        "title": "Local Audience Targeting",
+        "text": "Campaigns can focus on specific locations such as Kochi, Kakkanad, Infopark, Ernakulam and other relevant service areas."
+      },
+      {
+        "icon": "Globe",
+        "title": "India-Wide Campaigns",
+        "text": "For businesses targeting customers across India, audience, creative and geographic strategies can be adapted to different regions and customer segments."
+      },
+      {
+        "icon": "Plane",
+        "title": "International Advertising",
+        "text": "For businesses targeting customers outside India, campaigns can be planned around the relevant market, audience behaviour, language and business objectives."
+      },
+      {
+        "icon": "Type",
+        "title": "Malayalam, English & Market-Specific Creatives",
+        "text": "Advertising communication can be adapted to the intended audience and market while keeping the campaign message consistent."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "facebook-ads-goals",
+      "eyebrow": "GOAL-FOCUSED CAMPAIGNS",
+      "heading": "Facebook & Meta Ads Built Around Your Business Goals",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Different businesses need different outcomes from paid advertising. We align campaign objectives, audience strategy and creative direction with what the business actually wants to achieve. Whether the goal is to generate enquiries, increase website actions, support online sales or reconnect with previous visitors, the campaign structure is built around the intended customer journey."
+    },
+    "items": [
+      {
+        "icon": "Users",
+        "title": "Lead Generation",
+        "text": "Generate enquiries through forms, websites, calls or messaging."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "Website Conversions",
+        "text": "Drive relevant users to pages designed around a specific action."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Sales",
+        "text": "Support product discovery, consideration, remarketing and purchase journeys where appropriate."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Brand Awareness",
+        "text": "Introduce your business, product or service to relevant audiences."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Retargeting",
+        "text": "Reconnect with eligible audiences who have already interacted with your business."
+      },
+      {
+        "icon": "Headset",
+        "title": "Messaging",
+        "text": "Encourage potential customers to begin a direct conversation."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "facebook-ads-process",
+      "eyebrow": "CAMPAIGN WORKFLOW",
+      "heading": "Our Facebook & Meta Ads Process",
+      "background": "white",
+      "variant": "stepper",
+      "intro": "A structured process helps connect advertising activity with measurable business outcomes. Every stage is aligned with the campaign objective, audience and available performance data. From initial research to reporting, each step is designed to give the campaign a clear direction and a measurable conversion path."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "01 — Business & Audience Analysis",
+        "text": "We understand your business model, customer profile, market, offer and conversion journey."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "02 — Campaign Strategy Planning",
+        "text": "We define the campaign objective, audience approach, creative direction and measurement framework."
+      },
+      {
+        "icon": "Target",
+        "title": "03 — Audience Targeting Setup",
+        "text": "Relevant geographic and audience segments are configured according to campaign requirements."
+      },
+      {
+        "icon": "Palette",
+        "title": "04 — Ad Creative Development",
+        "text": "We create campaign copy, images, videos, Reels and other advertising assets."
+      },
+      {
+        "icon": "Rocket",
+        "title": "05 — Campaign Launch & Monitoring",
+        "text": "Campaign settings, creatives, destinations and tracking are reviewed before launch and monitored after activation."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "06 — Testing & Optimization",
+        "text": "Relevant campaign elements can be refined using available performance data."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "07 — Reporting & Insights",
+        "text": "Reports can include leads, conversions, cost metrics and other indicators relevant to the business objective."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "facebook-ads-industries",
+      "eyebrow": "INDUSTRIES WE SERVE",
+      "heading": "Facebook & Meta Ads for Different Industries",
+      "background": "tint",
+      "variant": "4-col",
+      "intro": "Every industry has different customers, offers and buying journeys. Campaign strategy is adapted to the business rather than applying one generic advertising model. Audience behaviour, creative requirements and conversion goals can vary significantly between a local service business, an e-commerce brand and a B2B technology company."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT & Software",
+        "text": "Reach relevant audiences for software, technology services, B2B enquiries and consultations."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare",
+        "text": "Support suitable awareness and enquiry campaigns while following applicable advertising requirements."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education",
+        "text": "Promote suitable courses, training programmes, webinars and admissions."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate",
+        "text": "Generate relevant property enquiries and promote suitable projects."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-commerce",
+        "text": "Support product discovery, remarketing and online purchasing journeys."
+      },
+      {
+        "icon": "Building",
+        "title": "Restaurants & Cafes",
+        "text": "Promote suitable offers, local visibility and customer actions."
+      },
+      {
+        "icon": "Tag",
+        "title": "Fashion & Lifestyle",
+        "text": "Use visual advertising to promote products, collections and offers."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Promote hotels, destinations, travel services and experiences."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Professional Services",
+        "text": "Support suitable consultation and enquiry campaigns."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & Small Businesses",
+        "text": "Build campaigns around business stage, audience, budget and growth objectives."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "facebook-ads-performance",
+      "eyebrow": "PERFORMANCE & MEASUREMENT",
+      "heading": "How We Measure Facebook Advertising Performance",
+      "background": "white",
+      "variant": "compare"
+    },
+    "body": [
+      "Campaign performance should be evaluated according to the actual business objective. Different campaigns may require different indicators to understand whether the advertising is moving in the intended direction.",
+      "Where reliable data is available, we look beyond surface-level engagement and connect campaign activity with leads, conversions and other meaningful business actions.",
+      "Lead volume alone does not determine business performance. Lead quality, response time, follow-up and the wider sales journey also influence final outcomes."
+    ],
+    "items": [
+      {
+        "icon": "Users",
+        "title": "Reach & Impressions",
+        "text": "Understand how many people were reached and how frequently advertising was displayed."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "Clicks & Engagement",
+        "text": "Measure how audiences interact with campaign content."
+      },
+      {
+        "icon": "Target",
+        "title": "Leads & Cost Per Lead",
+        "text": "Evaluate enquiry volume and the advertising cost associated with generating leads."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Conversions",
+        "text": "Measure defined actions completed after users interact with the campaign."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Revenue & ROAS",
+        "text": "Use revenue-based measurement where reliable purchase and attribution data is available."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "facebook-ads-experience",
+      "eyebrow": "EXPERIENCE & EXPERTISE",
+      "heading": "10+ Years of Digital Marketing Experience",
+      "background": "tint"
+    },
+    "body": [
+      "With 10+ years of digital marketing experience, Grehasoft works across paid advertising, SEO, social media marketing, website development and related digital services for businesses in Kerala, across India and international markets.",
+      "Our Facebook and Meta advertising approach combines business-focused strategy, audience research, creative development, conversion tracking, testing and performance analysis."
+    ],
+    "points": []
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "facebook-ads-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Frequently Asked Questions About Facebook & Meta Ads",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does a Facebook Ads Agency in Kochi do?",
+        "answer": "A Facebook Ads agency plans and manages paid advertising campaigns through Meta, including audience targeting, creative development, lead generation, retargeting, conversion tracking and optimization."
+      },
+      {
+        "question": "What Facebook advertising services does Grehasoft provide?",
+        "answer": "Grehasoft provides campaign management, lead generation, conversion campaigns, retargeting, Facebook and Instagram advertising, creative development and conversion tracking."
+      },
+      {
+        "question": "Can Facebook Ads generate leads in Kochi and Kerala?",
+        "answer": "Yes. Campaigns can be planned for specific local markets or wider Kerala audiences according to the business’s service area and objective."
+      },
+      {
+        "question": "Can you run Facebook Ads across India and international markets?",
+        "answer": "Yes. Grehasoft can plan campaigns for businesses targeting customers across India and selected international markets, with audience, creative and geographic strategies adapted to the intended market."
+      },
+      {
+        "question": "Does Grehasoft manage Instagram advertising?",
+        "answer": "Yes. Facebook and Instagram advertising can be managed together as part of a Meta advertising strategy."
+      },
+      {
+        "question": "What is the difference between Facebook Ads and Meta Ads?",
+        "answer": "Facebook Ads refers specifically to advertising on Facebook, while Meta Ads refers more broadly to the advertising system that includes Facebook and Instagram placements."
+      },
+      {
+        "question": "How do Facebook Ads generate leads?",
+        "answer": "Facebook Ads can generate leads by reaching relevant audiences and directing interested users to an instant lead form, website, call or messaging channel where they can take the next action."
+      },
+      {
+        "question": "Do you provide Meta Pixel and conversion tracking?",
+        "answer": "Yes, where appropriate for the website and campaign setup."
+      },
+      {
+        "question": "How much does Facebook advertising cost in Kochi?",
+        "answer": "There is no single budget for every business. Advertising spend depends on factors such as audience, location, campaign objective, competition and conversion goals. Management fees and advertising spend should be considered separately."
+      },
+      {
+        "question": "How long does it take to evaluate a campaign?",
+        "answer": "The appropriate evaluation period depends on the campaign objective, audience, creative and conversion process. Campaigns should be assessed using sufficient data rather than a very small initial sample."
+      },
+      {
+        "question": "Do you create Facebook Reels and video ads?",
+        "answer": "Yes, where those formats are relevant to the campaign objective and target audience."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-facebook-ads",
+      "eyebrow": "READY TO GROW?",
+      "heading": "Ready to Turn Facebook Ads Into Business Growth?",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your Meta Ads Campaign",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Contact Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "body": "Whether you are targeting customers in Kochi, across India or in international markets, Grehasoft can help plan and manage a Facebook and Meta advertising campaign around your business objectives."
+  }
+]

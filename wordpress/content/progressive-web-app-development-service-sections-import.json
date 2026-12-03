@@ -1,0 +1,500 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Progressive Web App Development",
+        "url": "/progressive-web-app-development"
+      }
+    ],
+    "h1": "Progressive Web App Development Company in Kochi, Kerala",
+    "subtitle": "Build custom, installable web applications tailored to your business, serving clients across Kerala, India and international markets."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "pwa-intro",
+      "eyebrow": "PWA DEVELOPMENT EXPERTS",
+      "heading": "Progressive Web App Development Services for Businesses in Kochi, Kerala",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a progressive web app development company in Kochi, Grehasoft builds custom Progressive Web Apps (PWAs) that combine website accessibility with app-like functionality. We develop web applications around your business objectives, user journeys and technical requirements, with features such as responsive interfaces, API integrations, installation support and selected offline capabilities.",
+      "Our development approach covers requirement analysis, interface design, application architecture, backend integration, performance optimisation, testing and deployment. The functionality of each Progressive Web App is planned according to the application’s purpose, browser support and agreed project scope.",
+      "Based in Kochi, Kerala, Grehasoft serves businesses across Kerala and India, as well as international clients. Our projects can include customer portals, eCommerce platforms, booking systems, SaaS products and custom business applications."
+    ],
+    "visual": {
+      "id": 5495,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/pwa-app.webp",
+      "alt": "Custom Progressive Web App development services by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "pwa-highlights",
+      "eyebrow": "CORE PWA CAPABILITIES",
+      "heading": "Experience & Core Progressive Web App Foundations",
+      "background": "tint"
+    },
+    "stat_value": "10+",
+    "stat_label": "Years of Industry Experience",
+    "body": [
+      "Backed by over 10 years of general IT and software industry experience at Grehasoft, our PWA development focuses on practical web engineering tailored to each project's requirements."
+    ],
+    "points": [
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Mobile-First Design",
+        "text": "Responsive interfaces planned around smartphones, tablets and desktop browsers."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Installable Web Experiences",
+        "text": "App-like web experiences installable on compatible devices where browser and OS support permit."
+      },
+      {
+        "icon": "Layers",
+        "title": "Service Worker Implementation",
+        "text": "Structured caching and selected offline capabilities engineered around application requirements."
+      },
+      {
+        "icon": "Network",
+        "title": "API and Business System Integration",
+        "text": "Connections to backend services, payment gateways, CRM platforms and ERP systems via supported APIs."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pwa-approach",
+      "eyebrow": "HIGH-PERFORMANCE WEB APPLICATIONS",
+      "heading": "What Makes Our PWA Development Approach Different",
+      "intro": "An effective Progressive Web App needs more than a responsive interface. Its architecture, loading behaviour, caching strategy, security controls and browser compatibility must be planned around the needs of its users. Grehasoft develops PWAs around these technical requirements and the workflows each application needs to support.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Smartphone",
+        "title": "Installable Web Applications",
+        "text": "Develop app-like web experiences that users can install on compatible devices when the browser and operating system support the required installation behaviour."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Offline and Low-Connectivity Support",
+        "text": "Use Service Workers and appropriate caching strategies to make selected content or workflows available when connectivity is limited. Offline functionality depends on application architecture and data requirements."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Mobile-First UI/UX Design",
+        "text": "Create responsive interfaces for smartphones, tablets and desktops, with clear navigation, accessible interactions and practical user journeys."
+      },
+      {
+        "icon": "Network",
+        "title": "API and Cloud Integration",
+        "text": "Integrate relevant payment gateways, authentication services, CRM platforms, ERP systems and cloud services according to available APIs and project requirements."
+      },
+      {
+        "icon": "Layers",
+        "title": "Scalable Application Architecture",
+        "text": "Plan frontend components, backend services and data flows to support the application's required features, expected workload and future enhancements."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Performance Optimisation",
+        "text": "Review loading performance, responsiveness, layout stability, assets and application behaviour. Make improvements based on testing and real measurements rather than unsupported speed guarantees."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Security-Focused Development",
+        "text": "Implement suitable HTTPS configuration, authentication, authorisation, input validation and secure API communication according to the project's requirements."
+      },
+      {
+        "icon": "Globe",
+        "title": "Cross-Browser Compatibility",
+        "text": "Test essential user journeys across the browsers, devices and screen sizes relevant to the intended audience. Provide appropriate fallbacks where practical."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pwa-services",
+      "eyebrow": "OUR PWA SERVICES",
+      "heading": "Custom PWA Development Services for Different Business Needs",
+      "intro": "Our PWA development services cover the planning, design, implementation and maintenance of custom web applications. We help businesses assess whether a PWA is suitable for their requirements and define the features, integrations and architecture needed for the project.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Custom PWA Development",
+        "text": "Build a Progressive Web App around your product idea, customer journeys and operational requirements. The scope can cover interface development, application logic, backend integration, testing and deployment."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise PWA Development",
+        "text": "Develop web applications for customers, employees and operational teams. Suitable solutions may include reporting dashboards, internal workflows, role-based access and integrations with existing enterprise systems."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce PWA Development",
+        "text": "Create mobile-focused shopping experiences with product discovery, catalogues, search, cart functionality and suitable checkout integrations. The implementation depends on your commerce platform and business needs."
+      },
+      {
+        "icon": "Users",
+        "title": "Customer Portal Development",
+        "text": "Build customer portals that provide access to account information, documents, bookings, service requests and other relevant customer functions."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Business Web Application Development",
+        "text": "Develop custom web-based tools for reporting, operational processes, internal workflows and business information management."
+      },
+      {
+        "icon": "ArrowRightLeft",
+        "title": "Website-to-PWA Conversion and Migration",
+        "text": "Assess an existing website or web application for PWA conversion. The work may involve a Web App Manifest, Service Worker implementation, caching decisions, installation support and changes to the existing architecture."
+      },
+      {
+        "icon": "Palette",
+        "title": "PWA UI/UX Design",
+        "text": "Design responsive interfaces with intuitive navigation, accessible interactions and clear application states across supported devices."
+      },
+      {
+        "icon": "Headset",
+        "title": "PWA Maintenance and Support",
+        "text": "Support ongoing improvements through bug fixes, dependency updates, performance reviews, compatibility testing and feature enhancements according to the agreed maintenance arrangement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pwa-business-advantage",
+      "eyebrow": "THE PWA BUSINESS ADVANTAGE",
+      "heading": "Why Businesses Choose Progressive Web Apps",
+      "intro": "A Progressive Web App can be a practical option when a business needs an accessible website experience with selected app-like capabilities. Users can access the application through a web URL, while compatible platforms may support installation and additional functionality. The advantages depend on the application, its intended audience and how its technical features are implemented. A PWA can be suitable for some projects, while a native or hybrid mobile application may be more appropriate for others.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "MonitorSmartphone",
+        "title": "One Web Experience Across Devices",
+        "text": "Develop a responsive interface for supported mobile and desktop browsers."
+      },
+      {
+        "icon": "Globe",
+        "title": "Convenient Application Access",
+        "text": "Enable access through a web URL, with installation support on compatible browsers and platforms."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Selected Offline Features",
+        "text": "Provide access to chosen resources or workflows when the architecture supports offline operation."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Consistent Application Updates",
+        "text": "Manage releases through an appropriate deployment process, including cache and update handling."
+      },
+      {
+        "icon": "Network",
+        "title": "Connected Business Workflows",
+        "text": "Integrate suitable APIs and business systems to support customer-facing or internal operations."
+      },
+      {
+        "icon": "Search",
+        "title": "Searchable Public-Facing Content",
+        "text": "Make public content available through crawlable URLs with appropriate metadata and rendering. PWA technology does not automatically improve search rankings."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pwa-project-fit",
+      "eyebrow": "PROJECT FIT AND PLANNING",
+      "heading": "When Is a Progressive Web App the Right Choice?",
+      "intro": "A PWA can be suitable when users need convenient browser access, responsive interfaces or selected installable and offline capabilities. Before development begins, the right approach depends on the functions your users need and the limitations the application must address.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Smartphone",
+        "title": "User Access and Installation",
+        "text": "Consider how users will discover and access the application and whether installation would improve their experience on supported devices."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Connectivity and Offline Requirements",
+        "text": "Identify which pages, resources or workflows must remain available when a connection is interrupted and whether data synchronisation is required."
+      },
+      {
+        "icon": "Monitor",
+        "title": "Device and Browser Capabilities",
+        "text": "Evaluate the browser and operating system features needed by the application, including any capabilities that require alternatives or fallbacks."
+      },
+      {
+        "icon": "Link2",
+        "title": "Existing Systems and Integrations",
+        "text": "Assess API availability, authentication, payment requirements and the systems that must exchange information with the PWA."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Security and Data Handling",
+        "text": "Define access controls, data protection requirements and appropriate security measures for the application and its users."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Future Development and Support",
+        "text": "Consider future features, maintenance requirements, release management and monitoring when choosing the application's architecture."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "pwa-tech-stack",
+      "eyebrow": "TECHNOLOGIES WE USE",
+      "heading": "PWA Technologies and Application Architecture",
+      "intro": "Progressive Web App development combines frontend engineering, browser capabilities, backend services and appropriate data management. Grehasoft selects technologies according to the application's requirements, integrations, deployment environment and long-term maintenance needs.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "icon": "Code2",
+        "title": "Frontend Technologies",
+        "text": "React.js, Next.js, Angular, Vue.js, JavaScript and TypeScript, depending on project requirements and the actual delivery capabilities of the development team.",
+        "chips": "React.js, Next.js, Angular, Vue.js, JavaScript, TypeScript"
+      },
+      {
+        "icon": "Smartphone",
+        "title": "PWA Technologies",
+        "text": "Service Workers, Web App Manifest, responsive design, progressive enhancement, suitable caching strategies and push notification APIs where supported.",
+        "chips": "Service Workers, Web App Manifest, Responsive design, Progressive enhancement, Caching strategies, Push notification APIs"
+      },
+      {
+        "icon": "Layers",
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python/Django and Laravel, where appropriate to the project and supported by the development team.",
+        "chips": "Node.js, Express.js, Python/Django, Laravel"
+      },
+      {
+        "icon": "FolderTree",
+        "title": "Database Technologies",
+        "text": "PostgreSQL, MySQL and MongoDB, selected according to data structure, querying, transaction requirements and application architecture.",
+        "chips": "PostgreSQL, MySQL, MongoDB"
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud and Infrastructure",
+        "text": "AWS, Google Cloud and Microsoft Azure, depending on the deployment environment, monitoring needs, security requirements and expected workload.",
+        "chips": "AWS, Google Cloud, Microsoft Azure"
+      },
+      {
+        "icon": "Link2",
+        "title": "APIs and Third-Party Integrations",
+        "text": "Integrate suitable authentication providers, payment services, CRM or ERP platforms and other external services according to the project's requirements.",
+        "chips": "Authentication providers, Payment services, CRM platforms, ERP platforms, External APIs"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "pwa-process",
+      "eyebrow": "A STRUCTURED DEVELOPMENT LIFECYCLE",
+      "heading": "How Our Progressive Web App Development Process Works",
+      "intro": "A successful PWA requires clear planning, suitable architecture and testing based on actual application requirements. Grehasoft follows a structured process to define the scope, design the application, implement required functionality and prepare it for deployment and future improvement.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Discovery and Consultation",
+        "text": "Understand your business objectives, target users, essential features, integrations, project constraints and success criteria."
+      },
+      {
+        "icon": "Network",
+        "title": "Planning and Architecture",
+        "text": "Define application workflows, data requirements, API dependencies and architecture choices before development begins."
+      },
+      {
+        "icon": "PenTool",
+        "title": "UI/UX Design",
+        "text": "Plan responsive screens, navigation, accessibility and user journeys around the tasks the application needs to support."
+      },
+      {
+        "icon": "Code2",
+        "title": "PWA Development",
+        "text": "Implement the frontend, backend integrations and required PWA features according to the agreed project scope."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Testing and Quality Assurance",
+        "text": "Test essential workflows, responsive layouts, API behaviour, security controls, browser compatibility and performance. Test offline behaviour where included."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Deployment and Launch",
+        "text": "Prepare the production environment, configure the application and validate essential functionality before release."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Maintenance and Continuous Improvement",
+        "text": "Plan updates, monitoring, issue resolution and additional features according to the agreed maintenance and support arrangement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pwa-industries",
+      "eyebrow": "INDUSTRIES WE SERVE",
+      "heading": "Progressive Web App Solutions for Different Industries",
+      "intro": "Different industries have different digital workflows and user requirements. Grehasoft plans PWA solutions around the intended audience, business processes, integrations and required functionality.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce Businesses",
+        "text": "Support product discovery, customer accounts, shopping journeys and relevant checkout integrations."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare Organisations",
+        "text": "Develop suitable appointment interfaces, customer portals and administrative workflows with appropriate data-handling considerations."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Educational Institutions",
+        "text": "Build learning portals, course access, assessment workflows and student-facing resources."
+      },
+      {
+        "icon": "Route",
+        "title": "Logistics Companies",
+        "text": "Develop operational dashboards, shipment-related interfaces and field workflows."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Financial Service Providers",
+        "text": "Create appropriate customer-facing interfaces and business workflows based on the required security, access and compliance controls."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Businesses",
+        "text": "Develop property discovery, listing interfaces, enquiry forms and customer communication features."
+      },
+      {
+        "icon": "Plane",
+        "title": "Hospitality and Tourism",
+        "text": "Build booking interfaces, destination information and guest-facing digital services."
+      },
+      {
+        "icon": "Building2",
+        "title": "Startups, SaaS Companies and Enterprises",
+        "text": "Develop product portals, dashboards, subscription workflows and custom business applications."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "pwa-faq",
+      "heading": "Progressive Web App Development FAQs",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is a Progressive Web App (PWA)?",
+        "answer": "A Progressive Web App is a web application designed to provide an app-like experience through a browser. Depending on its implementation and the user's platform, it can support installation, selected offline functionality and other browser capabilities while remaining accessible through a web URL."
+      },
+      {
+        "question": "Do you provide Progressive Web App development services in Kochi?",
+        "answer": "Yes. Grehasoft provides PWA development services for businesses in Kochi and across Kerala, India and international markets. Depending on project requirements, the scope can include custom application development, integrations, UI/UX design, migration and maintenance."
+      },
+      {
+        "question": "Can a Progressive Web App work offline?",
+        "answer": "A PWA can support offline functionality when engineered for it. Service Workers and suitable caching strategies can make selected resources or workflows available without an active internet connection. Features requiring live server data may still need connectivity or an appropriate synchronisation strategy."
+      },
+      {
+        "question": "Are Progressive Web Apps SEO-friendly?",
+        "answer": "A PWA can be search-engine friendly when its public content is crawlable, its URLs are accessible, and its metadata and rendered content are correctly implemented. PWA technology does not automatically improve rankings; technical SEO and useful, relevant content remain important."
+      },
+      {
+        "question": "Can a PWA replace a native mobile application?",
+        "answer": "For some business requirements, a PWA may provide sufficient functionality without separate native applications. A native or hybrid application may be more suitable when a product depends on specialised platform capabilities or features that a browser cannot adequately provide."
+      },
+      {
+        "question": "Do PWAs support installation and push notifications on every device?",
+        "answer": "No. Support and behaviour vary by browser, operating system, device and user permissions. The intended audience and required functionality should be evaluated before selecting an implementation."
+      },
+      {
+        "question": "How much does PWA development cost?",
+        "answer": "The cost depends on the required features, design complexity, backend functionality, integrations, security needs, testing and maintenance. A meaningful estimate starts with a clear project scope. Contact Grehasoft to discuss your application requirements and request a project-specific estimate."
+      },
+      {
+        "question": "How long does PWA development take?",
+        "answer": "The timeline depends on the application's complexity, features, integrations, design requirements and testing needs. A focused application may require a different schedule from a complex eCommerce or enterprise platform. The timeline can be estimated once the scope is defined."
+      },
+      {
+        "question": "Can you convert an existing website into a PWA?",
+        "answer": "Yes, where the existing website and requirements are suitable. Conversion may involve responsive interface improvements, a Web App Manifest, Service Worker implementation, caching decisions, installation support and testing. The required changes depend on the current architecture."
+      },
+      {
+        "question": "Which technologies are used for PWA development?",
+        "answer": "PWA projects can use frontend frameworks such as React, Next.js, Angular or Vue, alongside JavaScript, Service Workers, a Web App Manifest and suitable backend APIs. The actual stack depends on the project's requirements and existing systems."
+      },
+      {
+        "question": "Why choose Grehasoft for PWA development?",
+        "answer": "Grehasoft works with businesses to plan custom web applications around their objectives, users and technical requirements. The development approach can cover requirements analysis, UI/UX design, development, integrations, testing, deployment and agreed maintenance support."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "pwa-final-cta",
+      "eyebrow": "COLLABORATE WITH GREHASOFT",
+      "heading": "Let's Plan Your Progressive Web App Project",
+      "intro": "Whether you are planning a customer portal, eCommerce application, booking system, internal business platform or a new digital product, Grehasoft can help you define the scope and technical approach for your PWA.",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "We work with businesses in Kochi, across Kerala and India, and in international markets. Discuss your project with our team to explore the suitable features, integration requirements, implementation options and next steps."
+  }
+]

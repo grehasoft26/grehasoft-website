@@ -1,0 +1,477 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Android App Development",
+        "url": "/android-app-development"
+      }
+    ],
+    "h1": "Android App Development Company in Kochi, Kerala",
+    "subtitle": "Build custom Android applications tailored to your business goals, customer needs and future growth."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "android-app-intro",
+      "eyebrow": "ANDROID SOLUTIONS FOR BUSINESSES",
+      "heading": "Android App Development Company in Kochi for Businesses",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is an Android app development company in Kochi helping startups, small and medium-sized businesses, and established organisations build custom Android applications aligned with their business objectives. From customer-facing apps and eCommerce platforms to enterprise applications and workflow automation, we plan solutions around your requirements, target users and operational needs.",
+      "Our Android app development services cover requirement analysis, UI/UX design, native Android development, API integration, testing and maintenance, depending on the agreed project scope. Based in Kochi, Kerala, Grehasoft serves businesses throughout Kerala and India, as well as international markets. We select technologies such as Kotlin, Android SDK and suitable back-end systems according to each application's technical requirements."
+    ],
+    "visual": {
+      "id": 5492,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/android-app-development-scaled.webp",
+      "alt": "Custom Android app development services by Grehasoft in Kochi, Kerala",
+      "width": 2062,
+      "height": 2560
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "android-app-highlights",
+      "eyebrow": "CORE ANDROID FOUNDATIONS",
+      "heading": "Key Android Development Capabilities",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Briefcase",
+        "title": "Custom Business Applications",
+        "text": "Applications designed around your business workflows, customer needs and operational goals."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Native Android Development",
+        "text": "Android applications built using appropriate native technologies and platform components."
+      },
+      {
+        "icon": "Network",
+        "title": "Enterprise Integrations",
+        "text": "Connections between mobile applications and relevant business systems using supported APIs."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Application Maintenance",
+        "text": "Agreed updates, compatibility improvements, bug fixes and future feature enhancements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "android-app-services",
+      "eyebrow": "MODULAR CAPABILITIES",
+      "heading": "Android App Development Services in Kochi, Kerala",
+      "intro": "Our Android app development services cover the main stages of turning a business requirement into a working mobile application. Depending on the project, this can include requirement analysis, product planning, interface design, application development, integrations, testing and release preparation. Whether you are launching a new application, improving an existing product or connecting mobile functionality to your business software, we establish the scope according to your essential features, technical dependencies, budget and delivery expectations.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Custom Android App Development",
+        "text": "Build applications around your business model, user journeys and operational workflows. Each project starts with defined requirements so that the proposed features serve a practical purpose."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Native Android App Development",
+        "text": "Develop native Android applications using Kotlin and relevant Android development tools. Java may also be suitable for certain existing applications or technical requirements."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise Android App Development",
+        "text": "Support employee workflows, field operations, business reporting, approvals and authorised access to operational information."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce Android App Development",
+        "text": "Create mobile shopping experiences with product catalogues, search, cart management, checkout, payment integrations and order tracking, according to project requirements."
+      },
+      {
+        "icon": "Layers",
+        "title": "ERP and CRM Mobile Applications",
+        "text": "Connect mobile interfaces with compatible ERP, CRM, inventory and business-management systems."
+      },
+      {
+        "icon": "Palette",
+        "title": "Android UI/UX Design",
+        "text": "Plan navigation, screen layouts and interaction patterns according to the intended users and application objectives."
+      },
+      {
+        "icon": "Link2",
+        "title": "Android API Integration",
+        "text": "Connect applications with suitable back-end systems, payment services, maps, authentication platforms and other external APIs."
+      },
+      {
+        "icon": "Headset",
+        "title": "Android App Maintenance and Support",
+        "text": "Provide agreed post-launch maintenance, which may include bug fixes, compatibility improvements, performance optimisation and additional features."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "android-app-capabilities",
+      "eyebrow": "APPLICATION CAPABILITIES",
+      "heading": "Custom Android Applications Designed Around Business Requirements",
+      "intro": "Businesses require different combinations of features depending on their services, customers and internal processes. We plan application capabilities around the tasks users need to complete and the information the business needs to manage. Feature selection depends on the application's intended purpose, back-end architecture, integrations and maintenance requirements. Rather than adding functionality without a clear goal, the development plan should prioritise features that meet defined user and business needs.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "ShieldCheck",
+        "title": "User Accounts and Access Controls",
+        "text": "Provide sign-in, profile management and suitable permissions where different user roles are required."
+      },
+      {
+        "icon": "Zap",
+        "title": "Notifications and Status Updates",
+        "text": "Use push notifications and timely service information where they support the intended user experience."
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud and API Connectivity",
+        "text": "Connect mobile applications with supported back-end services, cloud infrastructure and external systems."
+      },
+      {
+        "icon": "Wallet",
+        "title": "Mobile Payments and Transactions",
+        "text": "Integrate appropriate payment providers when the application requires purchasing, booking or transaction functionality."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Maps and Location Features",
+        "text": "Support maps and location-aware workflows where they are relevant to the application."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Offline-Friendly Workflows",
+        "text": "Design selected features for limited connectivity when the data architecture and requirements support offline use."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Performance and Compatibility Testing",
+        "text": "Test important functions across the agreed Android versions, screen sizes and devices relevant to the intended audience."
+      },
+      {
+        "icon": "Layers",
+        "title": "Maintainable Application Architecture",
+        "text": "Plan the application structure with consideration for future updates, new features and ongoing maintenance."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "android-app-business-value",
+      "eyebrow": "BUSINESS VALUE",
+      "heading": "How Android App Development Can Support Your Business",
+      "intro": "A business application is most useful when it addresses a defined challenge for customers or employees. Depending on the business model, an Android app can make services easier to access, simplify selected workflows and connect mobile users with relevant business information. Grehasoft considers the intended users, business objectives, essential features, integrations and maintenance needs when planning a project. This helps establish a practical development scope without making unsupported promises about revenue, engagement or efficiency improvements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Smartphone",
+        "title": "Easier Access to Services",
+        "text": "Give customers a dedicated mobile way to access selected services, information and account functions."
+      },
+      {
+        "icon": "ListTree",
+        "title": "More Structured Workflows",
+        "text": "Move appropriate manual activities into clearly defined digital workflows."
+      },
+      {
+        "icon": "Users",
+        "title": "Relevant Customer Communication",
+        "text": "Use notifications and service updates when they provide genuine value to users."
+      },
+      {
+        "icon": "Network",
+        "title": "Connected Business Information",
+        "text": "Make selected information accessible through supported integrations with existing business systems."
+      },
+      {
+        "icon": "Target",
+        "title": "Planned Future Development",
+        "text": "Consider anticipated features and maintenance needs when establishing the application architecture."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Continuous Product Improvement",
+        "text": "Use testing, relevant user feedback and performance observations to identify opportunities for improvement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "android-app-tech-stack",
+      "eyebrow": "TECHNOLOGY STACK",
+      "heading": "Android Development Technologies, Backend Systems and Integrations",
+      "intro": "Technology selection depends on the application's features, existing systems, expected workload and long-term maintenance requirements. The goal is to choose a suitable combination of Android development tools, back-end services, databases and integrations. The final stack should be agreed during technical planning. Kotlin is a recommended starting point for modern Android development, while Java remains relevant for appropriate projects and technical requirements.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "icon": "Smartphone",
+        "title": "Android Development Tools",
+        "text": "Kotlin, Java where appropriate, Android SDK, Android Studio and Jetpack Compose.",
+        "chips": "Kotlin, Java, Android SDK, Android Studio, Jetpack Compose"
+      },
+      {
+        "icon": "Code2",
+        "title": "Backend Development and APIs",
+        "text": "Node.js, Express.js, Python/Django, Laravel and REST APIs where suitable for the agreed architecture.",
+        "chips": "Node.js, Express.js, Python/Django, Laravel, REST APIs"
+      },
+      {
+        "icon": "Layers",
+        "title": "Databases and Data Services",
+        "text": "Firebase, MySQL, PostgreSQL and MongoDB, according to data requirements and infrastructure.",
+        "chips": "Firebase, MySQL, PostgreSQL, MongoDB"
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud Infrastructure",
+        "text": "AWS, Google Cloud Platform and Microsoft Azure, where suited to deployment and operational needs.",
+        "chips": "AWS, Google Cloud Platform, Microsoft Azure"
+      },
+      {
+        "icon": "Link2",
+        "title": "Third-Party Integrations",
+        "text": "Payment gateways, maps, authentication services, ERP platforms, CRM systems and external APIs where supported.",
+        "chips": "Payment gateways, Maps, Authentication services, ERP platforms, CRM systems, External APIs"
+      },
+      {
+        "icon": "Gauge",
+        "title": "Analytics and Monitoring",
+        "text": "Appropriate analytics, crash reporting and performance-monitoring tools to help identify issues and evaluate application behaviour.",
+        "chips": "Analytics, Crash reporting, Performance monitoring"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "android-app-process",
+      "eyebrow": "STRUCTURED ENGINEERING LIFECYCLE",
+      "heading": "How Our Android App Development Process Works",
+      "intro": "A structured development process helps establish requirements, organise implementation and address technical dependencies before release. The specific milestones depend on the size, complexity and requirements of the application. We plan around the application's features, intended users, integrations, testing requirements and maintenance expectations. This gives the business and development team a clearer understanding of the scope and the decisions required at each stage.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Stage 01 — Discovery and Consultation",
+        "text": "Discuss business objectives, target users, essential features, integrations and project requirements."
+      },
+      {
+        "icon": "Network",
+        "title": "Stage 02 — Planning and Architecture",
+        "text": "Define the application structure, feature scope, technical approach and key dependencies."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Stage 03 — UI/UX Design",
+        "text": "Prepare screen layouts, navigation and user flows for review."
+      },
+      {
+        "icon": "Code2",
+        "title": "Stage 04 — Android Development",
+        "text": "Implement approved features using the selected technologies and required integrations."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Stage 05 — Testing and Quality Assurance",
+        "text": "Test important functions, user journeys, supported devices and integrations, then address identified issues."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Stage 06 — Deployment and Google Play Preparation",
+        "text": "Prepare release builds, application assets and the information needed for Google Play submission. Publication is subject to applicable platform requirements and approval."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Stage 07 — Maintenance and Enhancement",
+        "text": "Provide agreed bug fixes, compatibility updates, performance improvements and additional features after launch."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "android-app-industries",
+      "eyebrow": "INDUSTRY APPLICATIONS",
+      "heading": "Android App Development Solutions for Different Industries",
+      "intro": "Different industries have different requirements for mobile workflows, data access, customer interaction and external integrations. The intended use case should guide feature selection and technical decisions rather than relying on the same application structure for every business. Grehasoft can assess projects across relevant sectors, with the final scope determined by the organisation's operating needs, available systems and applicable industry requirements.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce and Retail",
+        "text": "Product discovery, shopping, account management and order-related functionality."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare Services",
+        "text": "Appointment booking, service information and suitable patient-facing workflows, with relevant privacy requirements considered."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education and Training",
+        "text": "Learning resources, schedules, student dashboards and communication features."
+      },
+      {
+        "icon": "Route",
+        "title": "Logistics and Field Operations",
+        "text": "Task assignment, delivery updates, location-related functionality and operational reporting."
+      },
+      {
+        "icon": "Layers",
+        "title": "ERP and CRM Workflows",
+        "text": "Mobile access to authorised business information through supported integrations."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate and Property Services",
+        "text": "Property listings, enquiries, viewing requests and customer communication features."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Finance and Business Services",
+        "text": "Suitable customer-facing or internal workflows, based on the project requirements and relevant compliance obligations."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "android-app-experience",
+      "eyebrow": "EXPERIENCE AND EXPERTISE",
+      "heading": "A Software Development Team Focused on Your Business Requirements",
+      "intro": "Grehasoft is a software development company founded in Kochi in 2007 with over 10 years of industry experience across software and digital services. Our development approach connects business objectives with technical planning, implementation, testing and ongoing support.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Building2",
+        "title": "Established Company Background",
+        "text": "Operating from Kochi since 2007, Grehasoft brings over 10 years of general IT and software industry experience backed by documented company history."
+      },
+      {
+        "icon": "Target",
+        "title": "Project-Specific Technical Planning",
+        "text": "Features, technologies and integrations are selected according to actual project requirements, existing systems and long-term maintenance needs."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "End-to-End Development Approach",
+        "text": "Support covers requirements, UI/UX design, implementation, testing, release preparation and agreed post-launch maintenance."
+      },
+      {
+        "icon": "BadgeCheck",
+        "title": "Relevant Project Evidence",
+        "text": "Relevant portfolio work, technical capabilities and project scope clarity are shared during consultation rather than relying on broad claims."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "android-app-faq",
+      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "heading": "Frequently Asked Questions About Android App Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does an Android app development company do?",
+        "answer": "An Android app development company plans, designs, develops, tests and prepares applications for Android devices. Depending on the project, its work can include UI/UX design, back-end integrations, testing, Google Play release preparation and ongoing maintenance."
+      },
+      {
+        "question": "How much does Android app development cost in Kerala?",
+        "answer": "The cost of Android app development in Kerala depends on the application's features, design complexity, back-end requirements, integrations, security needs and maintenance. A simple application and a multi-role enterprise platform require different amounts of work. Grehasoft can provide a project estimate after reviewing the requirements and scope."
+      },
+      {
+        "question": "What should I look for when choosing the best Android app development company in Kerala?",
+        "answer": "Compare relevant project experience, technical capabilities, development process, security practices, communication, post-launch support and the clarity of the proposed scope. Ask to see genuine examples of completed work and understand what is included in the estimate before making a decision."
+      },
+      {
+        "question": "How long does it take to develop an Android app?",
+        "answer": "The timeline depends on the features, design approvals, integrations, testing and availability of supporting systems. A realistic estimate can be established after the requirements and dependencies have been reviewed."
+      },
+      {
+        "question": "Which technologies are used for Android app development?",
+        "answer": "Depending on the project, the technology stack may include Kotlin, Java, Android SDK, Android Studio and Jetpack Compose. Back-end services, databases and cloud infrastructure are selected according to the application's requirements."
+      },
+      {
+        "question": "Can you build a custom Android app for my business?",
+        "answer": "Yes. The proposed application can be scoped around your business model, intended users and workflows. Potential use cases include customer portals, eCommerce applications, appointment systems, staff tools and business-software integrations."
+      },
+      {
+        "question": "Can an Android app integrate with an existing website, ERP or CRM?",
+        "answer": "Yes, when the existing system provides appropriate integration capabilities and the necessary technical access is available. Planning should address data flow, permissions, authentication, error handling and system compatibility."
+      },
+      {
+        "question": "Do you support Google Play Store publishing and maintenance?",
+        "answer": "Grehasoft can support release preparation and Google Play submission within the agreed project scope. Post-launch support may include bug fixes, compatibility updates, performance improvements and additional features. Publication remains subject to the relevant platform requirements and approval process."
+      },
+      {
+        "question": "Does Grehasoft provide Android app development outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and serves suitable projects throughout Kerala and India, as well as international markets. Project suitability, communication arrangements, integration needs and delivery requirements can be discussed during consultation."
+      },
+      {
+        "question": "What information is needed for an Android app development estimate?",
+        "answer": "Share your business objectives, target users, essential features, reference applications, required integrations and desired launch timeframe. Details of any existing website or application can also help clarify the scope and technical dependencies."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "android-app-final-cta",
+      "eyebrow": "READY TO MOVE FORWARD?",
+      "heading": "Let's Plan Your Next Android Application",
+      "intro": "Start with your idea, intended users and the business problem you want to solve. Discuss your requirements with Grehasoft and outline a practical approach to designing, developing and launching your Android application.",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Whether you are planning a new product, an internal business tool or an application connected to an existing system, the first step is to define the scope and key technical requirements. We can then discuss the appropriate next steps for your project."
+  }
+]

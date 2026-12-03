@@ -1,0 +1,463 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Start Your Design Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Graphic Design",
+        "url": "/graphic-design"
+      }
+    ],
+    "h1": "Graphic Design Company in Kochi, Kerala",
+    "subtitle": "Build a recognizable brand with creative visuals designed for digital, social media and print."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "graphic-design-solutions",
+      "eyebrow": "CREATIVE DESIGN SOLUTIONS",
+      "heading": "Professional Graphic Design Services for Businesses in Kochi",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>Grehasoft is a graphic design company in Kochi helping businesses create clear, consistent and recognizable visual communication across <a href=\"/branding-and-graphic-design\">branding</a>, marketing and customer touchpoints.</p><p>Our approach connects creative thinking with the purpose of each project, helping businesses communicate their products, services and brand identity more effectively. From logos and visual identity systems to brochures, social media creatives, banners, packaging and corporate presentations, each design is developed around the business, audience, message and intended application — complementing digital platforms such as <a href=\"/website-design\">website design</a>.</p><p>Whether you are launching a new business, refreshing an existing identity or preparing creative assets for a campaign, the visual direction can be adapted to the specific requirements of the project.</p>",
+    "visual": {
+      "id": 5776,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/grahic-design.webp",
+      "alt": "",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "graphic-design-purpose",
+      "eyebrow": "DESIGN WITH PURPOSE",
+      "heading": "Graphic Design That Connects Your Brand With Your Audience",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Graphic design influences how people recognize, understand and interact with a business. Typography, color, imagery, composition and visual hierarchy all contribute to how a brand communicates across different customer touchpoints. The focus is not simply on creating attractive visuals. Each creative asset should have a clear role within the broader brand and marketing system."
+    },
+    "items": [
+      {
+        "icon": "Palette",
+        "title": "Brand-Focused Creative Direction",
+        "text": "Design decisions are developed around your business identity, target audience, communication requirements and intended use."
+      },
+      {
+        "icon": "Layers",
+        "title": "Consistent Visual Communication",
+        "text": "Logos, typography, colors, imagery and supporting design elements can work together across different customer touchpoints to maintain a recognizable visual identity."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Digital and Print Adaptability",
+        "text": "Creative assets can be prepared for websites, social media, advertising, brochures, banners, packaging, presentations and professional printing."
+      },
+      {
+        "icon": "Target",
+        "title": "Marketing-Aware Design",
+        "text": "Graphic design can be developed alongside branding and marketing requirements so that visual assets support campaigns, promotions and wider business communication."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "graphic-design-services",
+      "eyebrow": "GRAPHIC DESIGN SERVICES",
+      "heading": "Graphic Design Services for Different Business Needs",
+      "background": "white",
+      "variant": "panel"
+    },
+    "body": "<p>Grehasoft provides graphic design solutions covering <a href=\"/logo-design\">logo design</a>, branding, marketing communication, <a href=\"/brochure-flyer-design\">brochure &amp; flyer design</a>, digital creative assets and print materials. Services can be combined or customised according to the scope and objectives of each project.</p>",
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Logo & Brand Identity Design",
+        "text": "Create a recognizable visual foundation for your business through logo design and supporting identity elements. This can include typography, color palettes, graphic elements and brand guidelines."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Brochure & Corporate Collateral Design",
+        "text": "Present business information through brochures, flyers, company profiles, business cards, letterheads, folders, catalogues and other corporate marketing materials."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Social Media Creative Design",
+        "text": "Create branded visuals for social media posts, stories, advertisements, promotions, events, announcements and digital marketing campaigns."
+      },
+      {
+        "icon": "Tag",
+        "title": "Poster, Banner & Advertising Design",
+        "text": "Develop promotional artwork for posters, digital advertisements, banners, exhibition graphics, roll-up displays, event backdrops, signage and campaign materials."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Packaging & Label Design",
+        "text": "Bring together product information, brand identity and visual consistency through packaging and label design for individual products or product ranges."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "Corporate Presentation Design",
+        "text": "Communicate business information through company profiles, PowerPoint presentations, sales decks, proposal documents, pitch presentations and other corporate materials."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Print & Digital Design",
+        "text": "Prepare artwork for websites, social media, online advertising, brochures, posters, banners, catalogues, packaging and other digital or print applications."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Custom Graphic Design Solutions",
+        "text": "Create project-specific visual assets such as infographics, certificates, menus, invitation cards, merchandise graphics, promotional artwork and other business creatives."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "graphic-design-business-impact",
+      "eyebrow": "BUSINESS IMPACT",
+      "heading": "How Professional Graphic Design Supports Your Business",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "Effective visual communication helps businesses present information clearly while maintaining a consistent identity across different marketing channels."
+    },
+    "items": [
+      {
+        "icon": "BadgeCheck",
+        "title": "Build Brand Recognition",
+        "text": "Consistent use of logos, typography, colors and visual elements can make your business easier to recognize across websites, social media, advertising and printed materials."
+      },
+      {
+        "icon": "Type",
+        "title": "Communicate Information Clearly",
+        "text": "Visual hierarchy, layout, spacing and typography help organize information and make important messages easier to understand."
+      },
+      {
+        "icon": "Layers",
+        "title": "Strengthen Marketing Materials",
+        "text": "A consistent design direction allows brochures, advertisements, social media graphics, presentations and other materials to work together as part of one brand."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Support Marketing Campaigns",
+        "text": "Campaign creatives can be adapted into different formats while retaining the core message and visual identity."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Create Consistency Across Customer Touchpoints",
+        "text": "A connected visual system helps maintain the same brand language across digital platforms and offline communication."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "graphic-design-strategy",
+      "eyebrow": "CREATIVE STRATEGY",
+      "heading": "A Strategic Approach to Graphic Design",
+      "background": "white",
+      "variant": "compare"
+    },
+    "body": [
+      "Every project begins with understanding what the design needs to communicate and where the final asset will be used.",
+      "The creative direction considers the brand, audience, message, format, and business objective before developing detailed artwork."
+    ],
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Brand Discovery",
+        "text": "Understand the business, industry, audience, existing identity and project requirements."
+      },
+      {
+        "icon": "Users",
+        "title": "Audience & Message Analysis",
+        "text": "Identify the information to communicate and determine the project's visual priorities."
+      },
+      {
+        "icon": "Palette",
+        "title": "Creative Direction",
+        "text": "Establish the direction for typography, color, imagery, composition, layout and visual style."
+      },
+      {
+        "icon": "Layers",
+        "title": "Visual System Development",
+        "text": "Create the required assets while maintaining a clear relationship between individual designs and the wider brand identity."
+      },
+      {
+        "icon": "Globe",
+        "title": "Multi-Platform Adaptation",
+        "text": "Adapt creative concepts for websites, social media, advertising, presentations and print applications where required."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "graphic-design-process",
+      "eyebrow": "OUR CREATIVE PROCESS",
+      "heading": "How Our Graphic Design Process Works",
+      "background": "tint",
+      "variant": "stepper",
+      "intro": "A structured workflow helps move a design project from initial requirements to approved final artwork while keeping the creative direction organized."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "Stage 01 — Discovery & Requirement Analysis",
+        "text": "We begin by understanding your business, audience, industry, existing branding, project scope and intended use."
+      },
+      {
+        "icon": "Palette",
+        "title": "Stage 02 — Creative Direction & Concept Development",
+        "text": "The visual direction is developed around the project requirements, including typography, color, imagery, layout and overall design style."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Stage 03 — Design Creation",
+        "text": "The selected concept is developed into the required logo, brand identity, brochure, social media creative, banner, packaging, presentation or other visual asset."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Stage 04 — Review & Feedback",
+        "text": "The initial design is reviewed and relevant feedback is collected for further development."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Stage 05 — Refinement",
+        "text": "Typography, color, spacing, imagery, composition and supporting design elements are refined according to the agreed direction."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Stage 06 — Final Artwork Preparation",
+        "text": "Approved designs are prepared in suitable formats for digital publication, advertising, social media and professional printing."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Stage 07 — Ongoing Creative Support",
+        "text": "Additional campaign creatives and marketing materials can be developed while maintaining consistency with the established visual identity."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "graphic-design-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC DESIGN",
+      "heading": "Graphic Design Solutions for Different Industries",
+      "background": "white",
+      "variant": "4-col",
+      "intro": "Different industries communicate with different audiences, so creative requirements can vary according to the product, service, business model and marketing objective."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT & Software Companies",
+        "text": "Corporate branding, website graphics, presentations, advertising creatives and digital marketing visuals."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare Businesses",
+        "text": "Informational materials, branding assets, brochures, promotional graphics and digital communication."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Educational Institutions",
+        "text": "Admission campaigns, institutional brochures, event creatives, certificates and presentation materials."
+      },
+      {
+        "icon": "Building",
+        "title": "Restaurants & Cafés",
+        "text": "Menus, promotional artwork, social media creatives, offers, event designs and packaging."
+      },
+      {
+        "icon": "Tag",
+        "title": "Fashion & Lifestyle Brands",
+        "text": "Brand identity, packaging, promotional graphics, catalogues and campaign creatives."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Businesses",
+        "text": "Property brochures, project presentations, advertising creatives, banners and promotional materials."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-Commerce Businesses",
+        "text": "Product graphics, campaign creatives, promotional banners, packaging and digital advertising assets."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Promotional brochures, destination creatives, social media campaigns, event materials and advertising designs."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & Small Businesses",
+        "text": "Logo design, brand identity, business cards, brochures, social media creatives and launch materials."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Professional Service Providers",
+        "text": "Company profiles, presentations, brochures, digital creatives and business communication materials."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "graphic-design-why-grehasoft",
+      "eyebrow": "WHY GREHASOFT",
+      "heading": "Why Choose Grehasoft for Graphic Design",
+      "background": "tint",
+      "cta": {
+        "title": "Learn More About Grehasoft",
+        "url": "/about-us"
+      }
+    },
+    "stat_value": "10+",
+    "stat_label": "Years of Industry Experience",
+    "body": [
+      "With 10+ years of experience in digital and creative solutions, Grehasoft is based in Kochi, Kerala and supports businesses across Kerala, India and international markets.",
+      "Our broader experience across graphic design, branding, websites and digital marketing helps connect visual design with wider business and marketing requirements."
+    ],
+    "points": [
+      {
+        "icon": "BadgeCheck",
+        "title": "10+ Years of Industry Experience",
+        "text": "Grehasoft brings more than a decade of experience across digital and creative solutions, supporting businesses with design and broader digital requirements."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Kochi-Based Creative Team",
+        "text": "Based in Kochi, Kerala, Grehasoft works with businesses in the local market while supporting projects across India and international markets."
+      },
+      {
+        "icon": "Target",
+        "title": "Business-Focused Design Approach",
+        "text": "Creative decisions are guided by the business objective, audience, message and intended application rather than visual appearance alone."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Digital & Print Capability",
+        "text": "Designs can be prepared for websites, social media, advertising, brochures, banners, packaging, presentations and professional printing."
+      },
+      {
+        "icon": "Layers",
+        "title": "Connected Branding & Marketing Expertise",
+        "text": "Graphic design can be aligned with wider branding, website and digital marketing requirements to create a consistent customer-facing experience."
+      },
+      {
+        "icon": "Palette",
+        "title": "Customised Creative Solutions",
+        "text": "Design requirements differ from one business to another, so each project can be adapted according to its industry, audience, platform and communication needs."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "graphic-design-project-cta",
+      "eyebrow": "START YOUR DESIGN PROJECT",
+      "heading": "Ready to Build a Stronger Visual Identity?",
+      "background": "white",
+      "variant": "centred",
+      "cta": {
+        "title": "Start Your Design Project",
+        "url": "https://wa.me/918921540183"
+      }
+    },
+    "body": [
+      "Whether you need a new logo, brand identity, brochure, social media creative, banner, packaging design, presentation or ongoing marketing artwork, Grehasoft can create visual solutions around your business goals.",
+      "Tell us what you need, and let's develop a visual direction that fits your brand."
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "graphic-design-faq",
+      "eyebrow": "GRAPHIC DESIGN FAQ",
+      "heading": "Frequently Asked Questions About Graphic Design Services",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does a graphic design company do?",
+        "answer": "A graphic design company creates visual communication materials that help businesses present their brand, products, services and marketing messages. This can include logo design, brand identity, brochures, social media creatives, advertising graphics, banners, packaging, presentations and other digital or print assets."
+      },
+      {
+        "question": "What graphic design services does Grehasoft provide?",
+        "answer": "Grehasoft provides logo and brand identity design, brochure and corporate collateral design, social media creatives, poster and banner design, packaging and label design, corporate presentation design, print and digital design, and customised creative solutions."
+      },
+      {
+        "question": "Do you provide graphic design services in Kochi and across Kerala?",
+        "answer": "Yes. Grehasoft provides graphic design support for businesses in Kochi and across Kerala. Creative requirements can be adapted to different industries, audiences, languages and marketing applications."
+      },
+      {
+        "question": "Can you create designs for both print and digital platforms?",
+        "answer": "Yes. Designs can be prepared for websites, social media and online advertising as well as brochures, posters, banners, catalogues, packaging, presentations and other printed materials."
+      },
+      {
+        "question": "Can you redesign an existing logo or brand identity?",
+        "answer": "Yes. Existing logos and visual identities can be refreshed or redesigned when a business wants a new visual direction, greater consistency or alignment with a changed business strategy."
+      },
+      {
+        "question": "How long does a graphic design project take?",
+        "answer": "The timeline depends on the type and scope of the project. A single creative asset generally requires less development than a complete brand identity or a larger set of marketing materials. The expected timeline can be discussed before the project begins."
+      },
+      {
+        "question": "Will I receive editable design files?",
+        "answer": "Final artwork can be supplied in suitable digital and print formats. Editable source files can also be provided when included in the agreed project scope."
+      },
+      {
+        "question": "Can you work with existing brand guidelines?",
+        "answer": "Yes. Existing colors, typography, logos, visual elements and brand guidelines can be followed when developing new creative assets."
+      },
+      {
+        "question": "How do I start a graphic design project with Grehasoft?",
+        "answer": "Share your business details, design requirements, intended use, preferred format and project objectives. The Grehasoft team can then understand the requirement and recommend an appropriate design approach."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-graphic-design",
+      "eyebrow": "LET'S CREATE YOUR VISUAL IDENTITY",
+      "heading": "Give Your Brand a Visual Language That Connects",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Services",
+        "url": "/services"
+      }
+    },
+    "body": "From logo design and brand identity to brochures, social media creatives, banners, packaging and corporate presentations, Grehasoft develops visual communication around your business, audience and intended application."
+  }
+]

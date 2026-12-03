@@ -107,7 +107,15 @@ export function adaptSection(raw: unknown): ServiceSection | string {
       const items = toItems(raw.items);
       if (!items.length) return 'card_grid: no items';
       const visual = toVisual(raw.visual);
-      return { layout, settings, variant: v(['icon', 'numbered', 'list', 'dark', 'bento', 'checklist', 'showcase'], 'icon'), items, ...(visual ? { visual } : {}) };
+      const note = opt(raw.note);
+      return {
+        layout,
+        settings,
+        variant: v(['icon', 'numbered', 'list', 'dark', 'bento', 'checklist', 'showcase'], 'icon'),
+        items,
+        ...(visual ? { visual } : {}),
+        ...(note ? { note } : {}),
+      };
     }
     case 'media_features': {
       const items = toItems(raw.items);

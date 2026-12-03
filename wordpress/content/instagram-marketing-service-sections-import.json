@@ -1,0 +1,567 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Start Your Instagram Marketing Plan",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Instagram Marketing",
+        "url": "/instagram"
+      }
+    ],
+    "h1": "Instagram Marketing Agency in Kochi, Kerala",
+    "subtitle": "Build a stronger Instagram presence with strategy, creative content, Reels, audience engagement, influencer marketing and paid advertising aligned with your business goals."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "instagram-marketing-services",
+      "eyebrow": "INSTAGRAM MARKETING SERVICES",
+      "heading": "Instagram Marketing Services in Kochi for Business Growth",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>Grehasoft is an Instagram marketing agency in Kochi helping businesses build and manage their Instagram presence through strategy, content creation, Reels, audience engagement, influencer marketing, lead generation and paid advertising.</p><p>Instagram marketing is more than publishing posts regularly. A useful strategy connects audience understanding, content, creative direction, engagement and paid promotion with the wider customer journey.</p><p>The right approach depends on the business objective. Instagram may support brand visibility, product or service discovery, audience engagement, website visits, customer enquiries or a wider digital marketing campaign.</p><p>Grehasoft combines Instagram marketing with broader digital capabilities so the channel can work alongside <a href=\"/website-development\">websites</a>, <a href=\"/seo\">SEO</a>, paid campaigns, content marketing and <a href=\"/lead-generation-services\">lead-generation activities</a> where relevant.</p>",
+    "visual": {
+      "id": 5480,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/instagram.webp",
+      "alt": "",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "instagram-strategy-first",
+      "eyebrow": "STRATEGY FIRST",
+      "heading": "A Strategic Instagram Marketing Approach, Not Just Content Posting",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "Every business has a different audience, offer, market and customer journey. A useful Instagram strategy therefore needs to be built around the business rather than a fixed posting formula."
+    },
+    "items": [
+      {
+        "icon": "Users",
+        "title": "Audience & Market Understanding",
+        "text": "Identify the audiences most relevant to the business and consider their needs, location, interests and position within the customer journey."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "Content Direction",
+        "text": "Develop content themes covering education, product or service communication, brand storytelling, engagement, promotions and useful information."
+      },
+      {
+        "icon": "Palette",
+        "title": "Creative Communication",
+        "text": "Plan graphics, captions, Reels, Stories and other visual formats around the brand identity, audience and purpose of each piece of content."
+      },
+      {
+        "icon": "Layers",
+        "title": "Organic & Paid Integration",
+        "text": "Connect organic Instagram activity with paid advertising when appropriate so content and campaign activity support the same business objectives."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Performance Review",
+        "text": "Review relevant content and campaign signals to understand audience response and guide future marketing decisions."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "instagram-advertising",
+      "eyebrow": "INSTAGRAM ADVERTISING",
+      "heading": "Instagram Advertising That Supports Measurable Business Goals",
+      "background": "white",
+      "variant": "panel"
+    },
+    "body": "<p>Instagram advertising is one part of a broader Instagram marketing strategy. Paid campaigns can help businesses extend reach, promote an offer, drive website visits, generate enquiries or support product and service campaigns — working smoothly alongside <a href=\"/facebook\">Facebook &amp; Meta advertising</a> where broader campaign reach is needed.</p><p>Grehasoft provides Instagram advertising services in Kochi for businesses looking for a structured approach to paid Instagram campaigns.</p>",
+    "items": [
+      {
+        "icon": "Route",
+        "title": "Instagram Ads Strategy",
+        "text": "Define the campaign objective, audience, offer, messaging, creative direction and conversion path before launch."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Paid Instagram Ads in Kochi",
+        "text": "Plan campaigns for businesses that need to reach relevant audiences in Kochi and surrounding service areas."
+      },
+      {
+        "icon": "Target",
+        "title": "Instagram Ads Management",
+        "text": "Manage campaign setup, audience configuration, creative deployment, budget monitoring, performance review and optimization."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Instagram Reels Advertising",
+        "text": "Use vertical short-form creative within paid campaigns when Reels are relevant to the audience and campaign objective."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "Instagram Lead Generation",
+        "text": "Develop campaign journeys designed to encourage enquiries, forms, messages, calls or other defined customer actions."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Campaign Performance Analysis",
+        "text": "Review relevant campaign signals and use performance insights to guide creative, audience and campaign improvements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "instagram-solutions",
+      "eyebrow": "INSTAGRAM SOLUTIONS",
+      "heading": "Instagram Marketing Services Grehasoft Provides",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Grehasoft's Instagram services cover the main activities involved in planning, building, managing and improving a business presence on Instagram."
+    },
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Instagram Marketing Strategy",
+        "text": "Develop an Instagram strategy based on business goals, audience, service area, content requirements and customer journey."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Instagram Content Creation",
+        "text": "Create graphics, captions, short-form videos, promotional assets and branded content suitable for Instagram."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Instagram Reels Marketing",
+        "text": "Plan Reels around awareness, education, engagement, product communication and promotional objectives."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "Instagram Account Management",
+        "text": "Coordinate content planning, publishing and ongoing profile activity according to the agreed strategy."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Organic Instagram Growth",
+        "text": "Build a consistent presence through relevant content, audience engagement and ongoing content refinement."
+      },
+      {
+        "icon": "Handshake",
+        "title": "Instagram Influencer Marketing",
+        "text": "Plan creator and influencer collaborations where they fit the brand, audience and campaign objective."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Instagram Advertising",
+        "text": "Plan and manage paid Instagram campaigns for awareness, traffic, lead generation, product promotion and other relevant objectives."
+      },
+      {
+        "icon": "Users",
+        "title": "Instagram Lead Generation",
+        "text": "Use content and campaigns to support enquiries, forms, calls, messages and other customer actions."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Instagram Analytics & Reporting",
+        "text": "Review relevant content and campaign performance to understand audience response and guide future marketing decisions."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "instagram-business-objectives",
+      "eyebrow": "BUSINESS OBJECTIVES",
+      "heading": "How Instagram Marketing Can Support Your Business Goals",
+      "background": "white",
+      "variant": "panel"
+    },
+    "body": "<p>Instagram can play different roles within a <a href=\"/social-media-marketing\">digital marketing strategy</a> depending on the business, audience and objective.</p>",
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Build Brand Visibility",
+        "text": "Consistent and relevant content can help potential customers discover the business and understand its products, services or expertise."
+      },
+      {
+        "icon": "Users",
+        "title": "Reach Relevant Audiences",
+        "text": "Content and paid campaigns can be planned around audiences that are relevant to the business and its service area."
+      },
+      {
+        "icon": "Globe",
+        "title": "Generate Website Visits",
+        "text": "Instagram can direct interested users to service pages, product pages, landing pages or other relevant website destinations."
+      },
+      {
+        "icon": "Headset",
+        "title": "Generate Customer Enquiries",
+        "text": "Content and campaigns can encourage potential customers to send messages, submit enquiries, make calls or take another defined action."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Promote Products & Services",
+        "text": "Visual content can communicate product features, services, launches, offers and important business updates."
+      },
+      {
+        "icon": "MousePointerClick",
+        "title": "Encourage Audience Engagement",
+        "text": "Reels, Stories, useful content and interactive formats can create opportunities for conversations and audience interaction."
+      },
+      {
+        "icon": "Handshake",
+        "title": "Support Customer Relationships",
+        "text": "A consistent presence can keep existing audiences informed about products, services, updates and business activity."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Support Remarketing",
+        "text": "Where appropriate tracking and audience conditions are available, paid campaigns can reconnect with previous digital interactions."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "instagram-markets",
+      "eyebrow": "KOCHI, KERALA, INDIA & GLOBAL MARKETS",
+      "heading": "Instagram Marketing for Kochi, Kerala, India & Global Markets",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Grehasoft is based in Kochi, Kerala and provides Instagram marketing services for businesses across Kerala, throughout India and in international markets. Campaign strategy can be adapted to the location, audience, language, service area, market conditions and business goals being targeted."
+    },
+    "items": [
+      {
+        "icon": "MapPin",
+        "title": "Kochi-Focused Instagram Marketing",
+        "text": "Create strategies for businesses serving Kochi, Kakkanad, Ernakulam and surrounding areas."
+      },
+      {
+        "icon": "Target",
+        "title": "Instagram Marketing Across Kerala",
+        "text": "Develop campaigns for businesses whose service area extends across Kerala."
+      },
+      {
+        "icon": "Globe",
+        "title": "India-Wide Instagram Marketing",
+        "text": "Plan Instagram strategies for businesses targeting audiences across cities, states and regions in India."
+      },
+      {
+        "icon": "Plane",
+        "title": "International Instagram Marketing",
+        "text": "Adapt messaging, audience strategy and campaign structure for businesses targeting customers in international markets."
+      },
+      {
+        "icon": "Type",
+        "title": "Malayalam & English Content",
+        "text": "Use English, Malayalam or a suitable combination depending on the audience, message and campaign context."
+      },
+      {
+        "icon": "Users",
+        "title": "Local & Regional Audience Targeting",
+        "text": "Structure audiences around the actual geography and customer groups relevant to the business."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "instagram-strategy-steps",
+      "eyebrow": "INSTAGRAM STRATEGY",
+      "heading": "How We Build an Instagram Marketing Strategy",
+      "background": "white",
+      "variant": "vertical",
+      "intro": "A clear strategy gives content and campaign activity a defined purpose."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "01 — Understand the Business",
+        "text": "Review the business model, products or services, audience, location, competitors and marketing objectives."
+      },
+      {
+        "icon": "Users",
+        "title": "02 — Identify the Audience",
+        "text": "Define the audiences most relevant to the business and consider their needs, interests and customer journey."
+      },
+      {
+        "icon": "Palette",
+        "title": "03 — Build the Content Direction",
+        "text": "Create content themes and creative directions that support awareness, education, engagement and customer action."
+      },
+      {
+        "icon": "Layers",
+        "title": "04 — Select the Right Formats",
+        "text": "Choose from posts, carousels, Stories, Reels and paid advertising formats according to the strategy."
+      },
+      {
+        "icon": "Target",
+        "title": "05 — Connect Content With Business Goals",
+        "text": "Give each major activity a clear purpose, such as visibility, engagement, website traffic or customer enquiries."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "06 — Review Performance",
+        "text": "Use relevant data and audience response to refine future content, creative and campaign decisions."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "instagram-process",
+      "eyebrow": "OUR PROCESS",
+      "heading": "How Our Instagram Marketing Process Works",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "Stage 01 — Business & Audience Discovery",
+        "text": "Understand the business, target audience, service area, products or services and marketing priorities."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Stage 02 — Instagram Strategy Planning",
+        "text": "Develop the channel strategy, content direction, campaign objectives and audience approach."
+      },
+      {
+        "icon": "Palette",
+        "title": "Stage 03 — Content & Creative Development",
+        "text": "Prepare the required Instagram content, including graphics, captions, Reels and other creative assets."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Stage 04 — Publishing & Campaign Launch",
+        "text": "Publish approved content according to the plan and launch paid campaigns where required."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Stage 05 — Performance Monitoring",
+        "text": "Monitor relevant engagement, reach, website activity, enquiries and campaign metrics."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Stage 06 — Optimization",
+        "text": "Refine content, creative direction, audience structure and campaigns based on observed performance."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Stage 07 — Reporting & Insights",
+        "text": "Summarize meaningful activity, performance observations and areas for future testing or improvement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "instagram-industries",
+      "eyebrow": "INDUSTRIES",
+      "heading": "Instagram Marketing for Different Business Types",
+      "background": "white",
+      "variant": "4-col",
+      "intro": "Instagram can support many industries, but the strategy should be adapted to each business's audience, offer and customer journey."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT & Software Companies",
+        "text": "Use Instagram to explain technology, software, services, solutions, product features and industry insights."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare & Wellness Businesses",
+        "text": "Communicate appropriate services, educational information and business updates while following applicable platform and professional advertising requirements."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education & Training",
+        "text": "Promote courses, programmes, workshops, events and relevant enquiry opportunities."
+      },
+      {
+        "icon": "Building",
+        "title": "Restaurants & Cafes",
+        "text": "Use visual content, Reels, promotions, menus and location-focused communication to engage local audiences."
+      },
+      {
+        "icon": "Tag",
+        "title": "Fashion & Lifestyle Brands",
+        "text": "Showcase products, collections, launches, styling ideas and promotional campaigns through visual-first content."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Businesses",
+        "text": "Present properties, projects, locations, updates and enquiry opportunities through visual content and targeted campaigns."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-Commerce Businesses",
+        "text": "Support product discovery, promotions, launches and conversion-focused customer journeys."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Use visual storytelling to communicate destinations, experiences, offers and hospitality services."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Professional Service Providers",
+        "text": "Use educational and informative content to explain specialised services, expertise and customer solutions."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & Small Businesses",
+        "text": "Build a consistent Instagram presence, introduce the brand and develop awareness around products or services."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "instagram-why-grehasoft",
+      "eyebrow": "WHY GREHASOFT",
+      "heading": "Why Businesses Work With Grehasoft for Instagram Marketing",
+      "background": "tint"
+    },
+    "stat_value": "10+",
+    "stat_label": "Years of Digital & Technology Experience",
+    "body": [
+      "With 10+ years of experience across digital marketing and technology, Grehasoft brings a broader understanding of how Instagram marketing connects with websites, SEO, paid campaigns, content and lead generation. Based in Kochi, the team works with businesses across Kerala, India and international markets."
+    ],
+    "points": [
+      {
+        "icon": "Target",
+        "title": "Business-Focused Strategy",
+        "text": "The Instagram plan begins with the business objective rather than applying the same content formula to every brand."
+      },
+      {
+        "icon": "Layers",
+        "title": "Integrated Digital Expertise",
+        "text": "Instagram can work alongside SEO, paid search, websites, landing pages and other digital marketing activities where they support the customer journey."
+      },
+      {
+        "icon": "Palette",
+        "title": "Creative & Performance Alignment",
+        "text": "Content creation and paid advertising can be connected so creative activity supports the wider marketing strategy."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Kochi-Based Digital Marketing Team",
+        "text": "Grehasoft's Kochi base supports businesses looking for local digital marketing expertise while campaigns can also be developed for broader Indian and international audiences."
+      },
+      {
+        "icon": "BadgeCheck",
+        "title": "Experience Across Digital Services",
+        "text": "Grehasoft's digital capabilities extend across areas such as SEO, social media marketing, advertising, web development and technology solutions, allowing Instagram activity to connect with wider digital requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "instagram-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Frequently Asked Questions About Instagram Marketing in Kochi",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does an Instagram marketing agency do?",
+        "answer": "An Instagram marketing agency helps businesses plan, create, manage and improve their Instagram presence. Services may include strategy, content creation, Reels, account management, influencer marketing, paid advertising and performance reporting."
+      },
+      {
+        "question": "Does Grehasoft provide Instagram marketing services in Kochi?",
+        "answer": "Yes. Grehasoft provides Instagram marketing services for businesses targeting customers in Kochi and across Kerala, including strategy, content, Reels, audience growth, lead generation and paid campaigns."
+      },
+      {
+        "question": "Does Grehasoft manage Instagram Ads?",
+        "answer": "Yes. Instagram advertising can be included within the wider marketing strategy, including campaign planning, audience targeting, creative deployment, monitoring and optimization."
+      },
+      {
+        "question": "What is the difference between Instagram marketing and Instagram advertising?",
+        "answer": "Instagram marketing is the broader activity of building and promoting a business presence on Instagram. It can include organic content, Reels, engagement, influencer collaborations and paid advertising. Instagram advertising specifically refers to paid campaigns."
+      },
+      {
+        "question": "Can Instagram marketing help a local business in Kochi?",
+        "answer": "Yes. Instagram can support local visibility, audience engagement, website visits, customer enquiries and product or service promotion. The strategy should reflect the business's actual service area and target audience."
+      },
+      {
+        "question": "Do you provide Instagram marketing services across Kerala?",
+        "answer": "Yes. Strategies can be developed for businesses targeting specific areas in Kerala as well as wider regional audiences."
+      },
+      {
+        "question": "Does Grehasoft provide Instagram marketing across India?",
+        "answer": "Yes. Instagram strategies can be adapted for businesses targeting audiences across different cities, states and regions in India."
+      },
+      {
+        "question": "Can Grehasoft support international Instagram campaigns?",
+        "answer": "Yes. Instagram marketing strategies can be adapted for businesses targeting international markets, with audience, messaging and campaign structure aligned to the intended market."
+      },
+      {
+        "question": "Does Grehasoft create Instagram Reels?",
+        "answer": "Yes. Reels can be incorporated into Instagram content and campaign strategies where short-form video fits the audience and objective."
+      },
+      {
+        "question": "Do you provide Instagram influencer marketing?",
+        "answer": "Yes. Creator and influencer collaborations can be planned when they fit the brand, audience and campaign purpose."
+      },
+      {
+        "question": "How much does Instagram marketing cost in Kochi?",
+        "answer": "There is no single fixed price. Cost depends on the scope of work, content requirements, creative production, campaign management, advertising requirements and other services included in the marketing plan. Advertising spend may be separate from service fees."
+      },
+      {
+        "question": "How long does Instagram marketing take to show results?",
+        "answer": "There is no universal timeline. Results can vary depending on the audience, offer, competition, content, consistency, campaign objective and budget. Performance should be evaluated against the relevant business objective rather than a fixed number of days."
+      },
+      {
+        "question": "Can Grehasoft manage an existing Instagram account?",
+        "answer": "Yes. An existing account can be reviewed and managed according to the agreed strategy, content requirements and business goals."
+      },
+      {
+        "question": "How do you measure Instagram marketing performance?",
+        "answer": "Depending on the objective, performance can be evaluated using relevant signals such as reach, impressions, engagement, profile activity, website visits, clicks, enquiries, leads and campaign results."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-instagram-marketing",
+      "eyebrow": "READY TO GROW?",
+      "heading": "Ready to Build a Stronger Instagram Presence?",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your Instagram Marketing Plan",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "body": "A useful Instagram strategy starts with understanding the audience, business goals and customer journey. Whether the requirement is Instagram strategy, content creation, Reels, influencer marketing, audience growth, lead generation or paid advertising, Grehasoft can structure the right combination around your business requirement across Kochi, Kerala, India and international markets."
+  }
+]

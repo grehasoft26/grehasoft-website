@@ -1,0 +1,507 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Business Application Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Business Application Development Company in Kochi, Kerala",
+    "subtitle": "Custom business applications that simplify workflows and support business growth.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Business Application Development", "url": "/business-app-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "business-app-intro",
+      "eyebrow": "Business Application Development Experts",
+      "heading": "Custom Business Application Development in Kochi for Growing Businesses",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a business application development company in Kochi, Grehasoft plans and develops custom applications around your business processes, users and operational requirements. From workflow automation and service management to customer portals and business system integrations, we create application solutions suited to your organization's needs.",
+      "Our development approach covers requirements analysis, application architecture, UI/UX design, development, testing, deployment and maintenance according to the agreed project scope. Each application is planned around the features, integrations and business objectives that matter to your business."
+    ],
+    "visual": {
+      "id": 5496,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/bussiness-and-service.webp",
+      "alt": "Custom business application development services by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-app-highlights",
+      "eyebrow": "Application Overview",
+      "heading": "Custom Business Applications Planned Around Your Requirements",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Business Solutions",
+        "text": "Applications tailored to defined business requirements.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Web and Mobile Platforms",
+        "text": "Appropriate interfaces for the intended users and workflows.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Kochi to Global Markets",
+        "text": "Serving businesses across Kerala, India and international markets.",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-app-planning-ops",
+      "eyebrow": "Built Around Your Workflows",
+      "heading": "How We Plan Business Applications Around Your Operations",
+      "intro": "A business application should fit the way your organization operates. Before choosing features or technology, it is important to understand the people who will use the application, the tasks they need to complete and the systems they already rely on.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business Workflow Requirements",
+        "text": "Identify the processes that need to be improved, the tasks users perform and the operational problems the application should address.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "User Roles and Access",
+        "text": "Plan appropriate access for administrators, managers, employees, customers and other user groups according to their responsibilities.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Data and System Integration",
+        "text": "Determine which business records, databases, third-party platforms and APIs the application needs to work with.",
+        "icon": "Database"
+      },
+      {
+        "title": "Platform and User Experience",
+        "text": "Choose suitable web or mobile interfaces based on the intended users, operating environment and required functionality.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Business Reporting and Visibility",
+        "text": "Identify the reports, status updates and dashboards that can help authorized users understand relevant business activities.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Maintenance and Future Changes",
+        "text": "Consider application updates, support responsibilities, additional functionality and future requirements when defining the project scope.",
+        "icon": "Wrench"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-app-services",
+      "eyebrow": "Custom Business App Solutions",
+      "heading": "Business App Development Services for Different Business Needs",
+      "intro": "Our business app development services cover custom application requirements that help organizations coordinate work, manage information and connect relevant business processes. The appropriate solution depends on your operational needs, users, existing systems and project objectives.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Business Application Development",
+        "text": "Develop applications around specific business requirements, workflows, user roles and operational priorities instead of relying entirely on a generic software package.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Browser-Based Business Applications",
+        "text": "Plan web-based business tools for authorized users to manage records, access dashboards, complete tasks and work with business information through a browser.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Service Booking and Appointment Applications",
+        "text": "Support relevant functions such as booking requests, appointment schedules, availability management, customer details and status updates for service-oriented businesses.",
+        "icon": "Calendar"
+      },
+      {
+        "title": "Field Service Management Applications",
+        "text": "Organize field tasks, job assignments, service requests, inspections, visit records and work status according to operational requirements.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Customer Portals and Service Applications",
+        "text": "Provide appropriate self-service features for customer accounts, service requests, information access, communication and support workflows.",
+        "icon": "Users"
+      },
+      {
+        "title": "Employee and Workforce Management Applications",
+        "text": "Plan features for employee scheduling, task allocation, attendance, internal coordination and workflow approvals where required.",
+        "icon": "ClipboardCheck"
+      },
+      {
+        "title": "Business Process Automation Applications",
+        "text": "Digitize suitable repetitive processes, organize task dependencies and simplify routine administrative workflows.",
+        "icon": "Zap"
+      },
+      {
+        "title": "CRM, ERP and Business System Integrations",
+        "text": "Connect the application with relevant CRM, ERP, accounting, inventory or other third-party platforms where the necessary APIs and integration methods are available.",
+        "icon": "Plug"
+      },
+      {
+        "title": "On-Demand Service Applications",
+        "text": "Support suitable functions for service requests, provider availability, job allocation, customer notifications and service tracking based on the business model.",
+        "icon": "Bell"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-app-benefits",
+      "eyebrow": "Practical Business Benefits",
+      "heading": "What Can a Custom Business Application Help Your Business Improve?",
+      "intro": "A custom application can be valuable when it addresses a clearly defined operational problem. Depending on the features implemented and how the application is used, it may help your organization:",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Reduce repetitive manual tasks and duplicate data entry.",
+        "text": "",
+        "icon": "CheckCircle2"
+      },
+      {
+        "title": "Organize business information and access permissions.",
+        "text": "",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Coordinate activities across teams and departments.",
+        "text": "",
+        "icon": "Users"
+      },
+      {
+        "title": "Manage service requests, job assignments and status updates.",
+        "text": "",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Connect selected software platforms and business workflows.",
+        "text": "",
+        "icon": "Plug"
+      },
+      {
+        "title": "Improve visibility into relevant business activities.",
+        "text": "",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Adapt application functionality as business requirements change.",
+        "text": "",
+        "icon": "Layers"
+      }
+    ],
+    "note": "The actual benefits depend on the project scope, technical implementation, existing processes and user adoption. We recommend defining suitable success measures before development begins rather than assuming particular results."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-app-local",
+      "eyebrow": "Understanding Local Business Needs",
+      "heading": "Business Applications for Kochi and Kerala Businesses",
+      "intro": "Organizations in Kochi and across Kerala operate in different business environments, from service-based operations to multi-location teams. The application should reflect the actual process it needs to support, rather than use the same features for every industry.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Service and Appointment Workflows",
+        "text": "Plan booking requests, appointment schedules, task allocation and customer communication for suitable service businesses.",
+        "icon": "Calendar"
+      },
+      {
+        "title": "Inventory and Order Workflows",
+        "text": "Organize relevant stock records, order information, inventory updates and related processes for retail, distribution or other applicable businesses.",
+        "icon": "Package"
+      },
+      {
+        "title": "Logistics and Field Operations",
+        "text": "Consider job assignment, dispatch workflows, delivery status and field-team coordination where those functions are required.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Internal Business Administration",
+        "text": "Support routine administrative workflows, approvals, task management, reporting and access to relevant business information.",
+        "icon": "FileText"
+      },
+      {
+        "title": "Multi-Branch Operations",
+        "text": "Plan appropriate access, records and workflows for organizations that need to coordinate activities across multiple locations.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-app-predev",
+      "eyebrow": "Plan Before Development",
+      "heading": "Plan the Right Business Application Before Development Begins",
+      "intro": "A clear application scope helps establish what needs to be built, which features are essential and how the solution should fit into your existing operations.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Define the Business Objectives",
+        "text": "Identify the operational problem, intended users and results the application is expected to support.",
+        "icon": "Target"
+      },
+      {
+        "title": "Prioritize Essential Features",
+        "text": "Separate the features required for the initial release from enhancements that can be considered later.",
+        "icon": "ListChecks"
+      },
+      {
+        "title": "Map the User Journeys",
+        "text": "Define how each user group will access the application, complete tasks and move between relevant functions.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Review Data and Integrations",
+        "text": "Identify existing databases, third-party platforms, APIs and information flows that need to be considered.",
+        "icon": "Database"
+      },
+      {
+        "title": "Select the Appropriate Platform",
+        "text": "Determine whether a browser-based application, mobile application or combined solution best fits the intended use.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Establish Security and Maintenance Requirements",
+        "text": "Define suitable access controls, data protection considerations, ongoing support responsibilities and maintenance needs.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Agree on Scope and Success Measures",
+        "text": "Use the agreed requirements to estimate the work involved, plan testing and establish how the delivered application will be evaluated.",
+        "icon": "CheckSquare"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "business-app-technologies",
+      "eyebrow": "Technologies We Work With",
+      "heading": "Technologies Used for Custom Business Application Development",
+      "intro": "Technology selection depends on application requirements, performance needs, existing systems, platform compatibility and long-term maintenance.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Mobile Application Technologies",
+        "text": "Flutter, React Native, Kotlin and Swift.",
+        "icon": "Smartphone",
+        "chips": "Flutter, React Native, Kotlin, Swift"
+      },
+      {
+        "title": "Frontend Development Technologies",
+        "text": "React.js, Next.js, TypeScript and JavaScript.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, TypeScript, JavaScript"
+      },
+      {
+        "title": "Backend Development Technologies",
+        "text": "Node.js, Express.js, Python, Django and Laravel.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "PostgreSQL, MySQL, MongoDB and Firebase.",
+        "icon": "Database",
+        "chips": "PostgreSQL, MySQL, MongoDB, Firebase"
+      },
+      {
+        "title": "Cloud Infrastructure",
+        "text": "AWS, Google Cloud Platform and Microsoft Azure.",
+        "icon": "Cloud",
+        "chips": "AWS, Google Cloud Platform, Microsoft Azure"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "business-app-process",
+      "eyebrow": "From Requirements to Release",
+      "heading": "How Our Business Application Development Process Works",
+      "intro": "Our proposed development process organizes the project into defined stages so requirements, design, functionality and testing can be reviewed throughout delivery.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "1. Discovery and Consultation",
+        "text": "Understand the business objectives, workflows, intended users and required features.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "2. Planning and Application Architecture",
+        "text": "Define project scope, data requirements, application structure, technology choices and necessary integrations.",
+        "icon": "Target"
+      },
+      {
+        "title": "3. UI/UX Design",
+        "text": "Plan user journeys, screen layouts and interactions according to the application's purpose and users.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "4. Development and Integration",
+        "text": "Build the agreed functionality and integrate suitable third-party services and existing business systems.",
+        "icon": "Code2"
+      },
+      {
+        "title": "5. Testing and Quality Assurance",
+        "text": "Test the agreed functionality, usability, compatibility and relevant security requirements before release.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "6. Deployment and Launch",
+        "text": "Prepare the application for the agreed environment and complete the required release activities.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "7. Maintenance and Enhancements",
+        "text": "Plan updates, issue resolution, improvements and additional functionality according to the agreed support scope.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "business-app-industries",
+      "eyebrow": "Applications Across Industries",
+      "heading": "Business Application Solutions Across Industries",
+      "intro": "Different industries have different operational requirements. Depending on the project, a custom business application may support workflows in areas such as:",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Healthcare and Service Providers",
+        "text": "Administrative workflows, suitable appointment processes and service coordination.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Education and Training",
+        "text": "Timetables, portals, notifications and routine administrative processes.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Retail and E-commerce",
+        "text": "Product records, inventory workflows, order information and relevant system integrations.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Logistics and Transportation",
+        "text": "Dispatch coordination, job assignments, delivery updates and operational reporting.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Real Estate and Property Management",
+        "text": "Property information, enquiries, task coordination and related workflows.",
+        "icon": "Home"
+      },
+      {
+        "title": "Manufacturing and Distribution",
+        "text": "Inventory processes, operational records, task coordination and selected business system integrations.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Startups, SMEs and Enterprises",
+        "text": "Applications planned around business objectives, user needs and operational complexity.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "business-app-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Business Application Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What Is Business Application Development?",
+        "answer": "Business application development is the process of planning and building software that helps organizations manage workflows, business information, employee activities, customer interactions and operational processes. Depending on the requirements, applications may be browser-based, mobile-based or a combination of both."
+      },
+      {
+        "question": "What Types of Business Applications Does Grehasoft Develop?",
+        "answer": "The planned service scope includes custom business applications, workflow automation tools, service booking applications, field service management solutions, customer portals and applications that integrate with suitable CRM or ERP systems."
+      },
+      {
+        "question": "Can You Develop a Business Application Around My Company's Workflow?",
+        "answer": "Yes. The project begins with understanding your business objectives, users, existing processes and required features. The scope can then be defined around those requirements."
+      },
+      {
+        "question": "Can Business Applications Integrate with Existing CRM or ERP Systems?",
+        "answer": "Integration may be possible when the existing platform supports the required APIs, connectors or other integration methods. Feasibility depends on platform access, available documentation and the intended data flow."
+      },
+      {
+        "question": "Do You Develop Both Web and Mobile Business Applications?",
+        "answer": "The suitable platform depends on how the application will be used. A project may require a browser-based business application, a mobile application or a combination of web and mobile functionality."
+      },
+      {
+        "question": "How Long Does Business Application Development Take?",
+        "answer": "The timeline depends on the features, complexity, integrations, platform requirements and testing needs. A realistic schedule can be established after the project scope has been reviewed."
+      },
+      {
+        "question": "How Much Does a Custom Business Application Cost?",
+        "answer": "The cost depends on the application's functionality, design, technical requirements, integrations and support needs. A project-specific estimate should follow an assessment of the requirements."
+      },
+      {
+        "question": "Do You Provide Business Application Maintenance and Support?",
+        "answer": "Maintenance may include updates, issue resolution, performance improvements and relevant security enhancements, depending on the agreed support scope."
+      },
+      {
+        "question": "Does Grehasoft Serve Businesses Outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and serves businesses across Kerala, India and international markets. Requirements and delivery arrangements can be discussed during the initial consultation."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "business-app-final-cta",
+      "eyebrow": "Start With Your Business Goals",
+      "heading": "Let's Plan Your Next Business Application",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Tell us about the workflow you want to improve, the users you need to support and the features you have in mind. Grehasoft can help define the application scope and discuss a suitable development approach for your business objectives."
+  }
+]

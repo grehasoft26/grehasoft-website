@@ -1,0 +1,327 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Brochure & Flyer Design",
+        "url": "/brochure-flyer-design"
+      }
+    ],
+    "h1": "Brochure & Flyer Design in Kochi, Kerala",
+    "subtitle": "Turn business information, products, services and promotional messages into clear, purposeful visual communication with brochure and flyer designs created for print and digital use."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "brochure-design-intro",
+      "eyebrow": "BROCHURE DESIGN",
+      "heading": "Brochure Design in Kochi for Clearer Business Communication",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Businesses looking for brochure design in Kochi need more than a layout that simply places information on a page. Effective brochure design brings together clear content hierarchy, typography, imagery, spacing and brand elements to help audiences understand important business information quickly.",
+      "Grehasoft provides brochure and flyer design for businesses and organisations that need structured visual communication for products, services, company profiles, projects and promotional campaigns. The design approach considers the purpose of the brochure, intended audience, content volume, visual identity and final distribution format.",
+      "Whether a brochure is created for print, digital sharing, presentations or online distribution, the layout is developed around the communication objective so the finished design remains clear, relevant and consistent with the brand."
+    ],
+    "visual": {
+      "id": 5779,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/brochure-flyer-design.webp",
+      "alt": "Custom brochure and flyer design services by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "flyer-design-intro",
+      "eyebrow": "FLYER DESIGN",
+      "heading": "Flyer Design in Kochi for Promotions, Campaigns and Events",
+      "background": "tint",
+      "variant": "visual-left"
+    },
+    "body": [
+      "Flyers are designed to communicate quickly. A strong flyer gives the audience a clear entry point through a focused headline, relevant visual content, concise supporting information and an identifiable call to action.",
+      "Grehasoft creates flyer designs in Kochi for promotions, events, product launches, business announcements, offers, campaigns and other marketing requirements.",
+      "The layout is developed around the communication objective rather than filling available space with unnecessary information. This helps the key message remain visible across both printed and screen-based formats."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "brochure-types",
+      "eyebrow": "BROCHURE TYPES",
+      "heading": "Brochure Designs for Different Business and Marketing Needs",
+      "intro": "Different business objectives require different brochure structures. The content hierarchy, visual treatment and format can be adapted to the purpose of the communication.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Building2",
+        "title": "Corporate Brochure Design",
+        "text": "Present company information, capabilities, services, business areas and key organisational details through a structured visual format."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Company Profile Brochure Design",
+        "text": "Organise your company story, expertise, services, achievements and business information into a cohesive presentation."
+      },
+      {
+        "icon": "Tag",
+        "title": "Product Brochure Design",
+        "text": "Highlight product features, specifications, applications and supporting information in a format that is easy to scan."
+      },
+      {
+        "icon": "Layers",
+        "title": "Service Brochure Design",
+        "text": "Explain services, processes, applications and important information through a clear visual hierarchy."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Brochure Design",
+        "text": "Present property or project information, specifications, amenities, location details and supporting visuals in a structured format."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism Brochure Design",
+        "text": "Combine destinations, attractions, experiences, travel information and visual storytelling for tourism and hospitality communication."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Institutional Brochure Design",
+        "text": "Communicate programmes, facilities, services, courses, departments or organisational information clearly."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Promotional Brochure Design",
+        "text": "Support campaigns, launches, offers and marketing initiatives with focused messaging and purposeful layouts."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "experience-expertise",
+      "eyebrow": "EXPERIENCE & EXPERTISE",
+      "heading": "10+ Years of Experience in Digital Marketing & Creative Services",
+      "background": "tint"
+    },
+    "stat_value": "10+",
+    "stat_label": "Years of Experience in Digital Marketing & Creative Services",
+    "body": [
+      "With more than 10 years of experience across digital marketing and creative services, Grehasoft brings practical industry knowledge to brochure and flyer design. This experience helps connect visual communication with brand identity, audience needs and broader marketing objectives.",
+      "From corporate and company profile brochures to product, tourism and promotional materials, each design can be planned around the purpose, audience and intended market."
+    ],
+    "points": []
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "print-and-digital",
+      "eyebrow": "PRINT & DIGITAL",
+      "heading": "Print-Ready and Digital Brochure & Flyer Designs",
+      "intro": "Brochure and flyer designs need to reflect how the final asset will be used.",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": [
+      "For print applications, the layout can be planned around the required dimensions, margins, bleed, image resolution and production specifications. For digital distribution, the design can be adapted for screen viewing, PDF sharing, websites, presentations, email communication and online marketing.",
+      "Planning the final format at the beginning of the design process helps maintain consistency between physical and digital versions while keeping the visual hierarchy clear."
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "design-process",
+      "eyebrow": "DESIGN PROCESS",
+      "heading": "From Business Brief to Finished Brochure or Flyer Design",
+      "intro": "A structured design process helps turn business information into a usable marketing asset without losing the purpose behind the communication.",
+      "background": "tint",
+      "variant": "vertical"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "1. Understand the Requirement",
+        "text": "We review the business, audience, communication objective, available content, brand references and intended format."
+      },
+      {
+        "icon": "ListTree",
+        "title": "2. Organise the Information",
+        "text": "Content is arranged into a logical hierarchy so important messages can be identified quickly."
+      },
+      {
+        "icon": "PenTool",
+        "title": "3. Develop the Design",
+        "text": "Typography, imagery, spacing, colour and layout are brought together around the brand and communication objective."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "4. Refine the Layout",
+        "text": "The design is reviewed and refined based on project requirements and feedback."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "5. Prepare for Use",
+        "text": "The approved design is prepared according to its intended print or digital application."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "brochure-industries",
+      "eyebrow": "INDUSTRIES",
+      "heading": "Brochure and Flyer Design for Different Industries",
+      "intro": "Different industries communicate different types of information, so brochure and flyer layouts should reflect the context in which the audience will use them. Grehasoft can develop marketing collateral for businesses and organisations across areas such as:",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Home",
+        "title": "Real Estate",
+        "text": "Property brochures, project presentations and promotional materials."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education",
+        "text": "Institutional brochures, programme materials and course communication."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare",
+        "text": "Service information, institutional materials and audience-focused communication."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Destination brochures, travel materials, hospitality promotions and tourism communication."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Retail & Consumer Businesses",
+        "text": "Product promotions, offers, campaigns and business communication."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing & Industrial Businesses",
+        "text": "Product information, technical communication and company presentations."
+      },
+      {
+        "icon": "Code2",
+        "title": "Technology & Professional Services",
+        "text": "Service presentations, company profiles, product information and business communication."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "location_band",
+    "section_settings": {
+      "section_id": "local-to-global",
+      "eyebrow": "LOCAL TO GLOBAL",
+      "heading": "Brochure & Flyer Design from Kochi for Kerala, India & Global Markets",
+      "background": "white"
+    },
+    "body": [
+      "Grehasoft is based in Kochi, Kerala, and provides brochure and flyer design services for businesses and organisations across Kerala, India and global markets.",
+      "Local businesses can use brochures and flyers for regional campaigns, events, branch promotions and customer communication. Businesses operating nationally or internationally can use the same design service for company presentations, product communication, sales materials, tourism promotions and other marketing requirements.",
+      "Projects can be adapted to different audiences, communication formats and market requirements while maintaining consistency with the brand’s visual identity."
+    ],
+    "areas": "Kochi, Kerala, Calicut, India, Global Markets"
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "design-strategy",
+      "eyebrow": "DESIGN STRATEGY",
+      "heading": "Brochure & Flyer Design Built Around Your Message and Brand",
+      "background": "tint",
+      "variant": "centred"
+    },
+    "body": [
+      "A brochure can contain accurate information and still become difficult to use when the content hierarchy is unclear.",
+      "Effective brochure and flyer design considers how the reader moves through the communication—from the main message and supporting visual to the key information and final action.",
+      "Grehasoft approaches brochure design with this communication journey in mind. Typography, visual hierarchy, spacing, imagery and content structure work together so the audience can locate and understand important information with less friction.",
+      "Brochures and flyers can also be aligned with the visual language used across websites, social media, presentations and other marketing materials, helping create a more consistent brand experience across different channels."
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "brochure-flyer-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Brochure & Flyer Design FAQs",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What types of brochures can you design?",
+        "answer": "Grehasoft can design corporate brochures, company profile brochures, product brochures, service brochures, real estate brochures, tourism brochures, institutional brochures and promotional brochures based on the project requirements."
+      },
+      {
+        "question": "Do you provide flyer design in Kochi?",
+        "answer": "Yes. Flyer designs can be developed for promotions, events, product launches, offers, announcements, campaigns and other business communication requirements."
+      },
+      {
+        "question": "Do you provide brochure design across Kerala?",
+        "answer": "Yes. Grehasoft is based in Kochi and provides brochure and flyer design services for businesses and organisations across Kerala."
+      },
+      {
+        "question": "Can you provide brochure design for businesses outside Kerala?",
+        "answer": "Yes. Projects can be handled for businesses across India and for organisations serving international or global markets."
+      },
+      {
+        "question": "Can brochures be designed for print and digital use?",
+        "answer": "Yes. The layout can be planned according to the intended application, including print materials, PDF documents, presentations, websites, email distribution and digital marketing."
+      },
+      {
+        "question": "Can you create Kerala tourism brochure designs?",
+        "answer": "Yes. Tourism brochure layouts can be developed around destinations, attractions, experiences, itineraries, travel information and hospitality-related communication."
+      },
+      {
+        "question": "Can you design Malayalam brochures?",
+        "answer": "Yes. Brochure layouts can be planned for Malayalam, English or multilingual communication depending on the project requirements."
+      },
+      {
+        "question": "How do I start a brochure or flyer design project?",
+        "answer": "Share the business details, design objective, available content, preferred format and relevant brand references. The project can then be assessed based on its communication and production requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "ready-to-start",
+      "eyebrow": "READY TO START?",
+      "heading": "Have a Brochure or Flyer Project in Mind?",
+      "intro": "Share your business details, content requirements and preferred format. Grehasoft can help shape your information into a brochure or flyer design aligned with your brand, audience and intended market.",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your Design Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Our Design Team",
+        "url": "/contact-us"
+      }
+    }
+  }
+]

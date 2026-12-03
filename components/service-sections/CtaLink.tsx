@@ -47,8 +47,17 @@ export default function CtaLink({ link, variant = 'primary', tone = 'light', cla
   if (!link) return null;
   const href = toInternalHref(link.href);
   const primary = variant === 'primary' || variant === 'accent';
+  const classes = `${STYLES[variant][tone === 'dark' ? 'dark' : 'light']} ${className}`;
+  if (/^https?:\/\//i.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {link.label}
+        {primary && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
+      </a>
+    );
+  }
   return (
-    <Link href={href} className={`${STYLES[variant][tone === 'dark' ? 'dark' : 'light']} ${className}`}>
+    <Link href={href} className={classes}>
       {link.label}
       {primary && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
     </Link>

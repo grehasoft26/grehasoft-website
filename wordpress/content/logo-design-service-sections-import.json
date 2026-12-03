@@ -1,0 +1,581 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Start Your Logo Design Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "View Our Logo Portfolio",
+        "url": "#logo-design-portfolio"
+      }
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Logo Design",
+        "url": "/logo-design"
+      }
+    ],
+    "h1": "Logo Design Company in Kochi, Kerala",
+    "subtitle": "Custom logo design that gives your business a distinctive visual identity across digital and print."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "logo-design-intro",
+      "eyebrow": "CUSTOM LOGO DESIGN SERVICES",
+      "heading": "Custom Logo Design for Businesses in Kochi & Kerala",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>Grehasoft is a logo design company in Kochi creating custom logos for startups, growing businesses and established brands. Each identity is developed around the business, audience, industry and visual direction, with practical applications across websites, social media, packaging, print materials, signage and other customer touchpoints.</p><p>With 10+ years of design experience, Grehasoft combines creative thinking with practical design considerations to develop logos that are recognizable, scalable and suitable for different brand applications — integrating naturally with broader <a href=\"/graphic-design\">graphic design</a> and <a href=\"/branding-and-graphic-design\">branding</a> needs.</p><p>Whether you are launching a new business, refreshing an existing identity or developing a broader visual system, the logo is created around the specific requirements of the brand rather than a generic template.</p>",
+    "visual": {
+      "id": 5777,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/logo-design.webp",
+      "alt": "",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-highlights",
+      "eyebrow": "CUSTOM IDENTITY FOUNDATIONS",
+      "heading": "What Sets Our Custom Logo Design Apart",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Custom-Created Concepts",
+        "text": "Logo concepts are developed around the business, audience and visual direction to create a more relevant brand identity."
+      },
+      {
+        "icon": "Palette",
+        "title": "Brand-Focused Design",
+        "text": "Typography, colour, symbols and composition are considered in relation to the business and the identity it needs to communicate."
+      },
+      {
+        "icon": "Layers",
+        "title": "Scalable Artwork",
+        "text": "The logo is designed to remain clear and usable across different sizes, layouts and applications."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Digital & Print Ready",
+        "text": "The identity can be prepared for websites, social media, stationery, packaging, signage and other brand materials."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-principles",
+      "eyebrow": "STRATEGIC LOGO DESIGN",
+      "heading": "What Makes a Logo Design Work Across Different Platforms",
+      "background": "white",
+      "variant": "icon",
+      "intro": "A logo may appear on a website, social media profile, business card, product package, signboard, advertisement or mobile interface. A practical identity therefore needs to remain recognizable while adapting to different sizes, backgrounds and applications."
+    },
+    "items": [
+      {
+        "icon": "BadgeCheck",
+        "title": "Recognition",
+        "text": "A clear visual form helps people identify the business consistently across different customer touchpoints."
+      },
+      {
+        "icon": "Target",
+        "title": "Relevance",
+        "text": "Typography, symbols, colours and visual style should suit the business category and intended audience."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Scalability",
+        "text": "The logo should remain clear at small digital sizes as well as larger print and signage formats."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Versatility",
+        "text": "The identity should work across different layouts, backgrounds, media and marketing applications."
+      },
+      {
+        "icon": "Layers",
+        "title": "Consistency",
+        "text": "The logo should integrate naturally with typography, colours and the broader visual identity."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Distinctiveness",
+        "text": "The design should establish a recognizable visual character instead of simply following common industry patterns."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "logo-design-portfolio",
+      "eyebrow": "SELECTED LOGO DESIGN WORK",
+      "heading": "Explore the Logo Design Portfolio",
+      "background": "tint",
+      "variant": "centred"
+    },
+    "body": [
+      "Explore selected logo and visual identity projects created for businesses across different industries and business categories.",
+      "Each project reflects a different brand context, audience and design requirement. The portfolio demonstrates how logo concepts can be adapted for technology, healthcare, retail, hospitality, professional services, education, real estate and other businesses.",
+      "Selected logo and identity projects for startups, growing businesses and established brands."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-services",
+      "eyebrow": "LOGO DESIGN SERVICES",
+      "heading": "Logo Design Services for Different Business Needs",
+      "background": "white",
+      "variant": "icon",
+      "intro": "Logo requirements can vary depending on the stage of the business, its audience and how the identity will be used. Grehasoft provides logo design solutions for different branding requirements."
+    },
+    "items": [
+      {
+        "icon": "PenTool",
+        "title": "Custom Logo Design",
+        "text": "Original logo concepts developed around the business, audience, industry and visual direction."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Business Logo Design",
+        "text": "Visual identities for startups, small businesses, professional firms and established companies."
+      },
+      {
+        "icon": "Building2",
+        "title": "Corporate Logo Design",
+        "text": "Structured logo systems for companies and organizations that need a consistent identity across business communications and marketing materials."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Startup Logo Design",
+        "text": "Flexible visual identities for new businesses preparing to launch and establish a recognizable presence."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Logo Redesign & Rebranding",
+        "text": "A refreshed visual identity for businesses whose existing logo needs a more contemporary or flexible direction."
+      },
+      {
+        "icon": "Type",
+        "title": "Wordmark & Lettermark Logo Design",
+        "text": "Typography-led identities using the business name, initials or custom lettering as the central visual element."
+      },
+      {
+        "icon": "LayoutGrid",
+        "title": "Symbol & Combination Mark Design",
+        "text": "Logo systems that combine graphic symbols, logomarks and wordmarks for flexible brand applications."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Brand Identity & Logo Guidelines",
+        "text": "Supporting visual elements such as typography, colour palettes, logo variations and practical usage guidance."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Digital & Print Logo Design",
+        "text": "Logo artwork prepared for websites, social media, advertising, stationery, packaging, signage and print applications."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-why-custom",
+      "eyebrow": "WHY CUSTOM LOGO DESIGN MATTERS",
+      "heading": "Why Businesses Invest in a Custom Logo",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "A custom logo gives a business a recognizable visual identifier that can be used consistently across customer-facing platforms."
+    },
+    "items": [
+      {
+        "icon": "BadgeCheck",
+        "title": "Establish a Recognizable Identity",
+        "text": "A distinct visual mark gives customers a consistent way to identify the business."
+      },
+      {
+        "icon": "Layers",
+        "title": "Create Visual Consistency",
+        "text": "Using the same logo system across websites, social media, stationery, packaging and marketing materials creates a more cohesive visual presence."
+      },
+      {
+        "icon": "Globe",
+        "title": "Support Multiple Marketing Channels",
+        "text": "A properly prepared logo can be adapted to websites, digital advertising, social profiles, print materials, merchandise and signage."
+      },
+      {
+        "icon": "Palette",
+        "title": "Build a Foundation for Brand Identity",
+        "text": "The logo can become the starting point for typography, colour systems, brand guidelines and other visual assets."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Support Future Growth",
+        "text": "A flexible identity can continue to support the business as products, services, campaigns or market segments expand."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-pricing",
+      "eyebrow": "LOGO DESIGN PRICING",
+      "heading": "How Much Does Logo Design Cost in Kerala?",
+      "background": "white",
+      "variant": "icon",
+      "intro": "Logo design charges in Kerala vary depending on the project scope, number of concepts, revisions, brand identity requirements and final file deliverables. A basic logo project and a broader brand identity package can involve very different levels of design work.",
+      "cta": {
+        "title": "Request a Logo Design Quote",
+        "url": "https://wa.me/918921540183"
+      }
+    },
+    "items": [
+      {
+        "icon": "ClipboardList",
+        "title": "Project Scope",
+        "text": "The amount of research, creative development and brand work required can influence the overall project scope."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Number of Concepts",
+        "text": "Different projects may require different creative directions before a final concept is selected."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Revision Requirements",
+        "text": "The amount of refinement and feedback involved can affect the design workload."
+      },
+      {
+        "icon": "Palette",
+        "title": "Brand Identity Requirements",
+        "text": "Typography systems, colour palettes, logo variations and usage guidelines can expand the scope beyond logo creation alone."
+      },
+      {
+        "icon": "Layers",
+        "title": "Final Deliverables",
+        "text": "The required digital and vector formats can vary according to how the logo will be used."
+      },
+      {
+        "icon": "Target",
+        "title": "Get a Project-Specific Quote",
+        "text": "Share your business, industry and design requirements with Grehasoft to receive a quotation based on the actual scope of your project."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-locations",
+      "eyebrow": "KOCHI-BASED BRAND DESIGN",
+      "heading": "Logo Design for Businesses in Kochi, Ernakulam & Kerala",
+      "background": "tint",
+      "variant": "icon",
+      "intro": "Based in Kakkanad, Kochi, Grehasoft works with businesses that need custom logo design and visual identity support. The service is available to businesses across Kerala and India, while digital collaboration also makes it possible to work with brands in international markets across startups, technology, professional services, healthcare, retail, hospitality, education, real estate and e-commerce."
+    },
+    "items": [
+      {
+        "icon": "MapPin",
+        "title": "Kochi & Ernakulam",
+        "text": "Local design support for businesses looking for logo and creative services in Kochi and nearby areas."
+      },
+      {
+        "icon": "Globe",
+        "title": "Across Kerala",
+        "text": "Logo projects can be handled for businesses across Kerala, including Kozhikode (Calicut) and other locations through digital collaboration."
+      },
+      {
+        "icon": "Plane",
+        "title": "India & International Markets",
+        "text": "Digital project coordination allows logo and visual identity work to be handled for businesses across India and international markets."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "logo-design-strategy",
+      "eyebrow": "LOGO DESIGN STRATEGY",
+      "heading": "How We Plan a Logo Before We Design It",
+      "background": "white",
+      "variant": "compare"
+    },
+    "body": [
+      "Good logo design starts with understanding what the identity needs to communicate.",
+      "Before developing the visual direction, the project can consider the business category, audience, competitive environment, brand personality and intended applications."
+    ],
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Business Discovery",
+        "text": "Understand the business purpose, audience, products or services and the role the logo needs to play within the brand."
+      },
+      {
+        "icon": "Users",
+        "title": "Market & Competitor Review",
+        "text": "Review relevant visual patterns to understand the competitive environment and identify opportunities for distinction."
+      },
+      {
+        "icon": "Palette",
+        "title": "Creative Direction",
+        "text": "Explore suitable typography, symbols, shapes, colours and visual styles according to the brand direction."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Concept Development",
+        "text": "Translate selected creative directions into logo concepts with attention to structure, readability, balance and practical use."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Application Thinking",
+        "text": "Consider how the identity will work across websites, social media, print, packaging, signage and other brand touchpoints."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "logo-design-process",
+      "eyebrow": "OUR CREATIVE PROCESS",
+      "heading": "How the Logo Design Process Works",
+      "background": "tint",
+      "variant": "stepper",
+      "intro": "The logo design process moves from business understanding to concept development, refinement and final asset preparation."
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "Stage 01 — Brand Discovery & Research",
+        "text": "Understand the business, industry, audience, competitors, brand direction and practical requirements."
+      },
+      {
+        "icon": "Palette",
+        "title": "Stage 02 — Creative Direction & Concept Development",
+        "text": "Explore visual directions using typography, symbols, colour, composition and other relevant design elements."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Stage 03 — Logo Design & Refinement",
+        "text": "Develop selected directions into refined concepts with attention to readability, proportion, scalability and visual consistency."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Stage 04 — Review & Revisions",
+        "text": "Incorporate feedback into the selected direction and refine the design according to the agreed requirements."
+      },
+      {
+        "icon": "Layers",
+        "title": "Stage 05 — Brand Identity Development",
+        "text": "Where required, extend the finalized logo into supporting elements such as colour palettes, typography, variations and usage guidance."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Stage 06 — Final File Preparation",
+        "text": "Prepare the final artwork in suitable digital and print formats for practical use."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Stage 07 — Ongoing Design Support",
+        "text": "Additional brand assets and future visual requirements can be developed as the business grows."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "logo-design-industries",
+      "eyebrow": "INDUSTRIES WE SERVE",
+      "heading": "Logo Design for Startups, Companies & Growing Brands",
+      "background": "white",
+      "variant": "4-col",
+      "intro": "Different industries have different audiences and visual expectations. Logo design can therefore be adapted to the business category and intended brand positioning."
+    },
+    "items": [
+      {
+        "icon": "Monitor",
+        "title": "IT & Software",
+        "text": "Visual identities for technology companies, software businesses and digital products."
+      },
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare & Medical",
+        "text": "Visual identities for healthcare brands, clinics and professional medical organizations."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate",
+        "text": "Logo concepts for developers, agencies, property consultants and real estate businesses."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education",
+        "text": "Visual identities for educational institutions, training providers and learning businesses."
+      },
+      {
+        "icon": "Building",
+        "title": "Restaurants & Cafés",
+        "text": "Distinctive identities for restaurants, cafés and food-focused businesses."
+      },
+      {
+        "icon": "Tag",
+        "title": "Fashion & Lifestyle",
+        "text": "Visual identities for fashion, beauty, lifestyle and consumer-focused brands."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "E-Commerce",
+        "text": "Flexible logos for online stores, product brands and digital commerce businesses."
+      },
+      {
+        "icon": "Plane",
+        "title": "Tourism & Hospitality",
+        "text": "Visual identities for travel companies, hotels, resorts and hospitality services."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Professional Services",
+        "text": "Brand identities for consultants, agencies, finance, legal, engineering and other professional service providers."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Startups & Small Businesses",
+        "text": "Practical visual identities for new businesses establishing their brand presence."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "logo-design-file-formats",
+      "eyebrow": "LOGO FILES & BRAND ASSETS",
+      "heading": "Logo Files for Websites, Social Media & Print",
+      "background": "navy",
+      "variant": "dark",
+      "intro": "A logo needs to remain useful after the design stage. Depending on project requirements, final artwork can be prepared in formats suitable for digital use, print production and future design applications. The final file package depends on the project scope, brand requirements and intended applications."
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "SVG",
+        "text": "A scalable vector format suitable for websites and many digital applications."
+      },
+      {
+        "icon": "PenTool",
+        "title": "AI & EPS",
+        "text": "Editable vector formats commonly used for professional design and print workflows."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "PDF",
+        "text": "Useful for print production, documentation and sharing."
+      },
+      {
+        "icon": "Layers",
+        "title": "PNG",
+        "text": "A practical raster format, including transparent-background applications where required."
+      },
+      {
+        "icon": "LayoutDashboard",
+        "title": "JPG",
+        "text": "A lightweight image format suitable for common digital applications."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "logo-design-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Frequently Asked Questions About Logo Design",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is included in a professional logo design service?",
+        "answer": "A logo design service can include business discovery, creative direction, concept development, typography and colour considerations, revisions, final artwork and files prepared for digital and print applications. The exact deliverables depend on the project scope."
+      },
+      {
+        "question": "Do you provide logo design in Kochi?",
+        "answer": "Yes. Grehasoft provides custom logo design services in Kochi and works with businesses across Kerala, India and international markets through digital collaboration."
+      },
+      {
+        "question": "Can you redesign an existing logo?",
+        "answer": "Yes. An existing logo can be redesigned when the current identity feels outdated, inconsistent or no longer represents the business. The redesign can retain useful recognition elements while introducing a refreshed visual direction."
+      },
+      {
+        "question": "What file formats will I receive for my logo?",
+        "answer": "Depending on the project, final artwork can be provided in formats such as SVG, AI, EPS, PDF, PNG and JPG for different digital, print and production requirements."
+      },
+      {
+        "question": "Can you design a complete brand identity along with the logo?",
+        "answer": "Yes. Logo design can be developed as part of a broader brand identity system involving typography, colour palettes, logo variations, visual elements and usage guidance."
+      },
+      {
+        "question": "How much does logo design cost in Kerala?",
+        "answer": "Logo design charges in Kerala vary according to project scope, number of concepts, revisions, branding requirements and final deliverables. A project-specific quotation is more appropriate than a single fixed price for every business."
+      },
+      {
+        "question": "What is the logo design price in Kerala?",
+        "answer": "There is no single standard logo design price in Kerala. The final cost depends on the complexity of the project, creative requirements, revision scope, brand identity requirements and file deliverables."
+      },
+      {
+        "question": "How long does logo design take?",
+        "answer": "The timeline depends on the project scope, concept development, feedback and revisions. The expected schedule can be discussed before the project begins."
+      },
+      {
+        "question": "Will my logo work on websites and social media?",
+        "answer": "Yes. Logo artwork should be created with different sizes, backgrounds and applications in mind so the identity can be used across websites, social media, digital advertising, stationery and other brand touchpoints."
+      },
+      {
+        "question": "Do you provide logo design outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi and can work with businesses across Kerala and India, while digital collaboration also supports international projects."
+      },
+      {
+        "question": "Can you design Malayalam or bilingual logos?",
+        "answer": "Yes. Logo concepts can incorporate Malayalam, English or bilingual typography where it suits the brand identity and intended audience."
+      },
+      {
+        "question": "Do you provide logo design for startups?",
+        "answer": "Yes. Startup logo design can focus on establishing a clear and flexible visual identity that can scale as the business develops."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-logo-design",
+      "eyebrow": "BUILD A RECOGNIZABLE BRAND",
+      "heading": "Ready to Create a Logo That Fits Your Brand?",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your Logo Design Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "View Our Logo Portfolio",
+        "url": "#logo-design-portfolio"
+      }
+    },
+    "body": "Whether you are launching a new business, refreshing an existing logo or developing a broader visual identity, Grehasoft can create a logo around your business requirements. Share your business, industry, audience and design needs to begin the project and create a visual identity your business can use consistently across digital and print."
+  }
+]

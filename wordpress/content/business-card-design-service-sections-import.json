@@ -1,0 +1,397 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Business Card Design",
+        "url": "/business-card-design"
+      }
+    ],
+    "h1": "Business Card Design Company in Kochi, Kerala",
+    "subtitle": "Custom business cards designed for clear brand presentation, professional networking and print-ready use."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "business-card-design-intro",
+      "eyebrow": "BUSINESS CARD DESIGN",
+      "heading": "Custom Business Card Design for a Clear, Consistent Brand Identity",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a business card design company based in Kochi, Kerala, creating custom business cards for startups, professionals, companies and established businesses. We provide business card and related stationery design services across Kerala, throughout India and for global markets, with each design adapted to the brand, audience and business requirements.",
+      "A business card brings together important information within a compact visual format. Logo placement, typography, colours, spacing and contact details therefore need to work together clearly. Our approach combines visual identity with practical information hierarchy so the card is easy to understand and consistent with the wider brand.",
+      "With 10+ years of industry experience, Grehasoft brings together graphic design, branding and digital-business experience to create business cards for professional networking, client meetings, business events and day-to-day brand communication.",
+      "Business card projects can include front-and-back layouts, company information, contact details, social profiles, website information and QR codes where relevant."
+    ],
+    "visual": {
+      "id": 5780,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/bussiness-card-design.webp",
+      "alt": "Custom business card and corporate stationery design services by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "design-principles",
+      "eyebrow": "DESIGN PRINCIPLES",
+      "heading": "What Makes a Professional Business Card Design Effective?",
+      "intro": "An effective business card has limited space, so every element should have a clear purpose. Grehasoft considers the following design principles when creating a business card.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Palette",
+        "title": "Brand-Aligned Visual Identity",
+        "text": "The card is designed to work with the existing logo, colour palette, typography and wider visual identity rather than appearing as a separate design."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Clear Information Hierarchy",
+        "text": "Name, designation, company name, phone number, email address, website and other details are arranged according to their importance so the card remains easy to scan."
+      },
+      {
+        "icon": "Type",
+        "title": "Purposeful Typography",
+        "text": "Font selection, type size, spacing and hierarchy are considered together to support readability and maintain a professional visual tone."
+      },
+      {
+        "icon": "LayoutGrid",
+        "title": "Balanced Layout and Spacing",
+        "text": "Margins, alignment and white space help create a structured composition without overcrowding the card with unnecessary information."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Print-Ready Preparation",
+        "text": "Artwork can be prepared according to the requirements of the intended print process, including dimensions, resolution, colour settings, bleed and safe areas where applicable."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Digital Connectivity",
+        "text": "Where useful, QR codes and digital contact details can connect the physical card with a website, portfolio, contact page, social profile or another relevant digital destination."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "business-stationery-services",
+      "eyebrow": "BUSINESS STATIONERY",
+      "heading": "Business Card, Visiting Card & Letterhead Design Services",
+      "intro": "Grehasoft provides related business-stationery design services to help businesses maintain a consistent visual identity across important brand touchpoints.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Custom Business Card Design",
+        "text": "Business card layouts created around the logo, brand identity, contact information, business type and intended audience."
+      },
+      {
+        "icon": "Building2",
+        "title": "Corporate Business Card Design",
+        "text": "Professional business card systems for companies, management teams, employees and departments that require consistent brand presentation."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Professional Visiting Card Design",
+        "text": "Visiting card designs for professionals, entrepreneurs and businesses that need a clear and organised representation of their identity."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Letterhead Design",
+        "text": "Branded letterhead layouts for business correspondence, proposals, official communication, documents and other professional uses."
+      },
+      {
+        "icon": "Layers",
+        "title": "Corporate Stationery Design",
+        "text": "Business cards and letterheads can be developed together with related stationery so that typography, colours and brand elements remain visually consistent."
+      },
+      {
+        "icon": "Link2",
+        "title": "QR Code Business Card Design",
+        "text": "QR-enabled business card designs can create a direct connection between offline networking and relevant online destinations."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Digital Business Card Design",
+        "text": "Digital-ready business card layouts can support online networking, contact sharing and digital brand communication."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "service-deliverables",
+      "eyebrow": "SERVICE DELIVERABLES",
+      "heading": "What You Can Get With Our Business Card Design Service",
+      "intro": "Depending on the project requirements, the design can include practical components that make the business card ready for professional use.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "LayoutDashboard",
+        "title": "Front & Back Card Layouts",
+        "text": "Structured layouts that organise brand elements and contact information across both sides where required."
+      },
+      {
+        "icon": "Palette",
+        "title": "Brand-Matched Typography & Colours",
+        "text": "Typography and colour use aligned with the existing visual identity or agreed design direction."
+      },
+      {
+        "icon": "Users",
+        "title": "Contact & Social Information",
+        "text": "Relevant phone numbers, email addresses, websites, social profiles and other business details can be incorporated into the layout."
+      },
+      {
+        "icon": "Link2",
+        "title": "QR Code Integration",
+        "text": "QR codes can be included where a direct connection to a website, portfolio, contact page or digital profile adds value."
+      },
+      {
+        "icon": "BadgeCheck",
+        "title": "Print-Ready Artwork",
+        "text": "Final artwork can be prepared according to the requirements of the intended print process."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Digital-Ready Version",
+        "text": "A digital version can be prepared where the business needs to share the card electronically or use it for online networking."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "brand-impression",
+      "eyebrow": "BRAND IMPRESSION",
+      "heading": "Why a Well-Designed Business Card Still Matters",
+      "intro": "A business card provides a simple way to exchange professional information after meetings, introductions, events and networking conversations.",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<p>A thoughtfully designed card can help a business:</p><ul><li>present its visual identity consistently</li><li>make important contact information easier to locate</li><li>support face-to-face networking</li><li>reinforce recognition of the business and individual</li><li>connect physical interactions with digital destinations</li><li>maintain consistency across branded stationery</li><li>provide a convenient reference after a meeting or introduction</li></ul><p>A business card is therefore more than a collection of contact details. It can also function as a compact extension of the business's visual identity.</p>"
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "experience-approach",
+      "eyebrow": "EXPERIENCE & APPROACH",
+      "heading": "How Grehasoft Approaches Business Card Design",
+      "intro": "Business card design starts with understanding the business and brand rather than selecting a generic template first.",
+      "background": "white",
+      "variant": "vertical"
+    },
+    "steps": [
+      {
+        "icon": "Search",
+        "title": "Understand the Business and Brand",
+        "text": "The business type, audience, existing logo, colour palette, typography and communication requirements are reviewed before the design direction is established."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Define the Information Hierarchy",
+        "text": "Important business and contact information is identified and prioritised so the finished card remains clear within a compact format."
+      },
+      {
+        "icon": "Palette",
+        "title": "Develop the Visual Direction",
+        "text": "Typography, colour use, layout, icons and supporting graphic elements are selected according to the existing visual identity."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Structure the Card Layout",
+        "text": "Front and back layouts are organised to create a clear relationship between brand elements and contact information."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Refine the Design",
+        "text": "Spacing, alignment, typography and supporting elements are refined according to the agreed direction and project feedback."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Prepare for the Intended Output",
+        "text": "The final artwork is prepared according to whether it will be printed, shared digitally or used in both formats."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "design-workflow",
+      "eyebrow": "DESIGN WORKFLOW",
+      "heading": "How Our Business Card Design Process Works",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Stage 01 — Brand & Requirement Analysis",
+        "text": "Business details, contact information, existing brand assets, audience and project requirements are collected and reviewed."
+      },
+      {
+        "icon": "Target",
+        "title": "Stage 02 — Creative Direction",
+        "text": "A visual direction is developed around the brand identity, business type and intended audience."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Stage 03 — Information Structuring",
+        "text": "Name, designation, company information, contact details, social links and supporting elements are organised into a clear hierarchy."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Stage 04 — Card Design Development",
+        "text": "The selected design direction is developed into a complete business card or visiting card layout."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Stage 05 — Review & Refinement",
+        "text": "The design is refined according to feedback and the agreed project requirements."
+      },
+      {
+        "icon": "Layers",
+        "title": "Stage 06 — Print & Digital Preparation",
+        "text": "The final artwork is prepared according to the specifications required for printing or digital sharing."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Stage 07 — Final File Delivery",
+        "text": "Completed design files are supplied in suitable formats for the intended business, print and digital requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "brand-identity",
+      "eyebrow": "BRAND IDENTITY",
+      "heading": "Business Cards as Part of a Wider Brand Identity",
+      "intro": "A business card works best when it forms part of a consistent visual identity rather than appearing as an isolated design.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Logo Design",
+        "text": "The logo provides the primary visual identifier and establishes the foundation for other brand materials."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Letterhead Design",
+        "text": "A matching letterhead extends the same visual identity into formal business communication."
+      },
+      {
+        "icon": "Briefcase",
+        "title": "Corporate Stationery",
+        "text": "Related stationery can use consistent colours, typography, spacing and visual elements."
+      },
+      {
+        "icon": "Layers",
+        "title": "Marketing Collateral",
+        "text": "Brochures, flyers, posters and other marketing materials can follow the same visual direction for greater brand consistency."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "business-card-faq",
+      "heading": "Frequently Asked Questions About Business Card & Letterhead Design",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is business card design?",
+        "answer": "Business card design is the process of planning the layout, typography, branding elements and contact information used on a physical or digital business card."
+      },
+      {
+        "question": "Do you provide business card design services in Kochi?",
+        "answer": "Yes. Grehasoft provides business card and visiting card design services for businesses in Kochi, Kakkanad, Ernakulam and across Kerala."
+      },
+      {
+        "question": "Do you provide business card design outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides services for businesses across Kerala, throughout India and for international markets."
+      },
+      {
+        "question": "Do you create custom business card designs?",
+        "answer": "Yes. Business cards can be designed around the brand identity, business type, audience and specific information requirements rather than relying on a fixed generic layout."
+      },
+      {
+        "question": "Can you design both front and back sides of a business card?",
+        "answer": "Yes. Complete front-and-back layouts can be developed with consistent branding and a clear information hierarchy."
+      },
+      {
+        "question": "Can a QR code be added to a business card?",
+        "answer": "Yes. QR codes can be incorporated when they provide a useful connection to a website, portfolio, contact page, social profile or other relevant digital destination."
+      },
+      {
+        "question": "Can you design Malayalam and English business cards?",
+        "answer": "Yes. Business card layouts can be prepared for English, Malayalam or bilingual content depending on the communication requirements."
+      },
+      {
+        "question": "Can you match an existing logo and brand identity?",
+        "answer": "Yes. Existing logos, colour palettes, typography and brand guidelines can be incorporated into the card design."
+      },
+      {
+        "question": "Do you provide letterhead design along with business card design?",
+        "answer": "Yes. Letterhead layouts can be developed alongside business cards when a consistent corporate stationery system is required."
+      },
+      {
+        "question": "Do you provide digital business card designs?",
+        "answer": "Yes. Digital-ready business card layouts can be created for online networking and contact sharing."
+      },
+      {
+        "question": "Will I receive print-ready files?",
+        "answer": "Yes. Final artwork can be prepared in suitable print-ready formats according to the intended printing requirements."
+      },
+      {
+        "question": "How long does business card design take?",
+        "answer": "The timeline depends on the project scope, design requirements, feedback and revisions. The delivery schedule can be established based on the individual project."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-your-project",
+      "eyebrow": "START YOUR PROJECT",
+      "heading": "Need a Business Card Designed for Your Brand?",
+      "intro": "Whether you are launching a new business, updating an existing identity or preparing professional stationery for your team, Grehasoft can develop a business card design around your brand, audience and communication requirements.",
+      "background": "navy",
+      "cta": {
+        "title": "Request Business Card Design",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Discuss Your Design Requirements",
+        "url": "/contact-us"
+      }
+    },
+    "body": "From custom business cards and visiting cards to corporate business cards, QR-enabled designs and matching letterheads, the focus is on creating a clear and practical visual representation of the business."
+  }
+]

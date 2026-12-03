@@ -1,0 +1,500 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Hybrid App Development",
+        "url": "/hybrid-app-development"
+      }
+    ],
+    "h1": "Hybrid App Development Company in Kochi, Kerala",
+    "subtitle": "Build a custom mobile application for Android and iOS with a cross-platform approach aligned with your business requirements."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "hybrid-app-intro",
+      "eyebrow": "HYBRID MOBILE SOLUTIONS",
+      "heading": "Hybrid App Development Services in Kochi for Android and iOS",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft provides hybrid app development services in Kochi for businesses that want to reach Android and iOS users through a shared-codebase mobile solution. We begin by understanding your business objectives, target users, required features and technical requirements before recommending a suitable development approach. This helps align the application architecture with its intended functionality and user experience.",
+      "Our hybrid mobile app development process can cover application planning, UI/UX design, framework selection, API integration, testing and deployment, depending on the project scope. Technologies such as Flutter and React Native can support shared-codebase development, while the final technology choice depends on functionality, device requirements and integration needs. Based in Kochi, Kerala, Grehasoft serves businesses across Kerala, throughout India and in international markets."
+    ],
+    "visual": {
+      "id": 5494,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/hybrid-app-development.webp",
+      "alt": "Hybrid and cross-platform mobile app development services for Android and iOS by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "hybrid-cross-platform-approach",
+      "eyebrow": "CROSS-PLATFORM APPROACH",
+      "heading": "What Makes Our Cross-Platform Approach Different",
+      "intro": "A successful mobile application needs more than a shared codebase. Its architecture, interface design, integrations and testing strategy must work together to deliver a consistent experience across supported devices. Grehasoft plans cross-platform applications around the required functionality, intended users, and each project's technical constraints. When cross-platform development is suitable, shared components can help reduce duplicated implementation work and simplify the management of common features. Actual development effort, performance and maintenance requirements depend on the chosen framework, application complexity and integrations.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "Shared-Codebase Development",
+        "text": "Reuse suitable application code and components across Android and iOS where the selected framework supports it."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Cross-Platform Compatibility",
+        "text": "Design and test application layouts and interactions across the devices and operating system versions included in the project scope."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Efficient Development Cycles",
+        "text": "Organise implementation around prioritised features, regular reviews and planned testing to keep development work structured."
+      },
+      {
+        "icon": "Layers",
+        "title": "Maintainable Application Architecture",
+        "text": "Structure application components and dependencies to support future improvements, integrations and maintenance."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Consistent User Experience",
+        "text": "Create clear navigation, accessible interfaces and predictable user flows across supported platforms."
+      },
+      {
+        "icon": "Network",
+        "title": "API and Cloud Integration",
+        "text": "Connect mobile applications with appropriate backend services, APIs and cloud systems according to the project requirements."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Security-Aware Development",
+        "text": "Consider authentication, access permissions, data handling and secure communications throughout implementation."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Future Enhancements",
+        "text": "Plan application architecture around realistic future requirements and the intended product roadmap."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "hybrid-geographic-coverage",
+      "eyebrow": "LOCAL KNOWLEDGE, WIDER REACH",
+      "heading": "Kochi-Based App Development for Kerala, India and Global Businesses",
+      "intro": "Grehasoft is based in Kochi, Kerala, and offers a local point of contact for businesses planning mobile application projects. We scope each project around its business objectives, intended users, essential features, technical requirements and integration needs. Our service coverage extends to businesses across Kerala, throughout India and in international markets. Whether you are planning a startup MVP, a customer-facing mobile application or a business operations tool, the proposed solution should be shaped around the intended functionality, supported platforms and ongoing maintenance needs.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Rocket",
+        "title": "Startup MVP Development",
+        "text": "Identify essential features and plan an initial release that supports product validation and early user feedback."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise Mobility Applications",
+        "text": "Plan mobile workflows for employees, field teams, operational tasks and business information access."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Mobile Commerce Solutions",
+        "text": "Support product browsing, customer accounts, shopping journeys and suitable commerce integrations."
+      },
+      {
+        "icon": "Users",
+        "title": "Customer-Facing Applications",
+        "text": "Organise application features around the services, information and tasks customers need to access."
+      },
+      {
+        "icon": "Link2",
+        "title": "Business System Integrations",
+        "text": "Connect mobile applications with supported CRM, ERP and other business systems through suitable integration methods."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "hybrid-app-services",
+      "eyebrow": "OUR DEVELOPMENT SERVICES",
+      "heading": "Custom Hybrid App Development Solutions for Business Needs",
+      "intro": "Grehasoft develops custom mobile applications according to business requirements, user expectations and technical constraints. Depending on the agreed scope, services can include planning, UI/UX design, framework selection, application development, integrations, testing, deployment and maintenance. Different frameworks use different development approaches. The framework and architecture should be selected according to the required features, device capabilities, existing systems and long-term maintenance requirements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Custom Hybrid App Development",
+        "text": "Our custom hybrid app development approach focuses on the features, workflows and user journeys a business needs. The scope is defined according to your product goals, required integrations and intended platforms."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Flutter App Development",
+        "text": "Flutter supports Android and iOS development using a shared codebase. It can be suitable for applications that need a consistent interface and cross-platform functionality, depending on the technical requirements."
+      },
+      {
+        "icon": "Code2",
+        "title": "React Native App Development",
+        "text": "React Native supports cross-platform mobile development using JavaScript or TypeScript and provides options for native platform integration. Suitability depends on the application features, dependencies and performance requirements."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise Mobile App Development",
+        "text": "Develop mobile interfaces for operational workflows, employee tasks, reporting and access to business information."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce App Development",
+        "text": "Plan product catalogues, customer accounts, shopping flows, order management and appropriate payment integrations."
+      },
+      {
+        "icon": "Network",
+        "title": "ERP and CRM Mobile Integration",
+        "text": "Connect mobile interfaces to supported ERP, CRM, inventory or business management platforms through available integration methods."
+      },
+      {
+        "icon": "Palette",
+        "title": "Mobile UI/UX Design",
+        "text": "Plan screen layouts, navigation and interaction patterns around the target audience and intended functionality."
+      },
+      {
+        "icon": "Headset",
+        "title": "Hybrid App Maintenance and Support",
+        "text": "Plan bug fixes, compatibility updates, technical improvements and new features according to the application’s needs and agreed support scope."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "hybrid-choosing-approach",
+      "eyebrow": "CHOOSING THE RIGHT APPROACH",
+      "heading": "When Is Cross-Platform App Development the Right Choice?",
+      "intro": "Cross-platform app development can be practical for businesses that want to support Android and iOS while sharing suitable application code. It may help simplify the maintenance of common features and reduce some duplicated development work, depending on the framework and project architecture. However, it is not automatically right for every application. A project that relies heavily on specialised hardware, particular platform behaviour or demanding performance requirements may need additional native implementation or a different technical approach. Grehasoft should assess these requirements before recommending a solution.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Layers",
+        "title": "Shared Application Components",
+        "text": "Reuse suitable code and common application logic across the supported platforms."
+      },
+      {
+        "icon": "Globe",
+        "title": "Broader Platform Coverage",
+        "text": "Plan Android and iOS support within a coordinated product roadmap."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Simplified Feature Maintenance",
+        "text": "Manage shared components through an organised update process where the architecture permits."
+      },
+      {
+        "icon": "Link2",
+        "title": "Integration Flexibility",
+        "text": "Assess how the app needs to connect with APIs, backend services and third-party systems."
+      },
+      {
+        "icon": "Target",
+        "title": "Planned Product Enhancements",
+        "text": "Structure application components around realistic future features and maintenance requirements."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Informed Framework Selection",
+        "text": "Evaluate technical fit, development effort, device capabilities and ongoing maintenance before choosing a framework."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "hybrid-app-industries",
+      "eyebrow": "INDUSTRIES WE SUPPORT",
+      "heading": "Hybrid App Development for Different Industries",
+      "intro": "Mobile application needs vary by industry, business model and intended users. Grehasoft can plan solutions around the workflows, integrations and application features required for each project.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare Applications",
+        "text": "Support appropriate appointment, booking and administrative workflows, subject to applicable privacy and data protection requirements."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Educational Applications",
+        "text": "Develop interfaces for learning resources, course access, assessments and relevant student workflows."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Retail and eCommerce",
+        "text": "Support product browsing, customer accounts, purchasing and order-related processes."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Financial Services",
+        "text": "Plan suitable customer-facing functionality and integrations while assessing relevant security and regulatory requirements."
+      },
+      {
+        "icon": "Route",
+        "title": "Logistics and Transportation",
+        "text": "Support operational information, tracking interfaces and field-team workflows where connected systems provide the required data."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate",
+        "text": "Plan property catalogues, enquiries, booking workflows and customer communication."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing",
+        "text": "Provide mobile interfaces for relevant operational information, tasks and internal processes."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Startups and SMEs",
+        "text": "Plan MVPs, customer-facing applications and workflow-focused business software."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise Organisations",
+        "text": "Develop mobile interfaces for employees, internal processes and supported enterprise integrations."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "hybrid-engineering-strategy",
+      "eyebrow": "ENGINEERING STRATEGY",
+      "heading": "How We Plan a Hybrid Mobile App",
+      "intro": "A clear development strategy translates a business idea into defined features, technical requirements and delivery milestones. Planning should identify integration dependencies, platform-specific requirements and maintenance needs before implementation begins.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Business Requirement Analysis",
+        "text": "Identify business objectives, target users, essential features and intended outcomes."
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "Product Planning",
+        "text": "Prioritise launch features, define the initial scope and identify potential future enhancements."
+      },
+      {
+        "icon": "Palette",
+        "title": "UI/UX Planning",
+        "text": "Map user journeys, screen layouts, navigation and interaction patterns."
+      },
+      {
+        "icon": "Network",
+        "title": "Technical Architecture",
+        "text": "Choose suitable frameworks, backend services, data structures and integration methods."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Performance and Compatibility Planning",
+        "text": "Define performance needs, supported devices and the checks required to validate the implementation."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Security Considerations",
+        "text": "Determine appropriate authentication, access controls, data handling and secure communication requirements."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Testing and Release Planning",
+        "text": "Define functional testing, device compatibility checks and launch responsibilities."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "hybrid-app-tech-stack",
+      "eyebrow": "TECHNOLOGY STACK",
+      "heading": "Technologies for Hybrid and Cross-Platform App Development",
+      "intro": "The technology stack depends on the app's functionality, device requirements, integrations and maintenance plan. Grehasoft should select technologies according to the needs of the project rather than using the same stack for every application.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "icon": "Smartphone",
+        "title": "Mobile Development Frameworks",
+        "text": "Flutter, React Native and Ionic, where appropriate to the project.",
+        "chips": "Flutter, React Native, Ionic"
+      },
+      {
+        "icon": "Code2",
+        "title": "Frontend Technologies",
+        "text": "Dart, JavaScript, TypeScript, HTML5 and CSS3, depending on the selected framework and implementation.",
+        "chips": "Dart, JavaScript, TypeScript, HTML5, CSS3"
+      },
+      {
+        "icon": "Layers",
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python with Django and Laravel, where supported by the project requirements and Grehasoft's actual team capabilities.",
+        "chips": "Node.js, Express.js, Python with Django, Laravel"
+      },
+      {
+        "icon": "FolderTree",
+        "title": "Database Technologies",
+        "text": "PostgreSQL, MySQL, MongoDB and Firebase services, where suitable.",
+        "chips": "PostgreSQL, MySQL, MongoDB, Firebase"
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud Platforms and APIs",
+        "text": "AWS, Google Cloud, Microsoft Azure, REST APIs and other supported integration options.",
+        "chips": "AWS, Google Cloud, Microsoft Azure, REST APIs"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "hybrid-app-process",
+      "eyebrow": "OUR DEVELOPMENT PROCESS",
+      "heading": "Our Hybrid App Development Process",
+      "intro": "A structured development process helps align business requirements, technical decisions and user experience throughout the project. Exact deliverables and responsibilities depend on the agreed scope.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "1. Discovery and Consultation",
+        "text": "Understand the business goals, users, essential features and project constraints."
+      },
+      {
+        "icon": "Network",
+        "title": "2. Planning and Architecture",
+        "text": "Define requirements, framework choices, application structure and integration dependencies."
+      },
+      {
+        "icon": "PenTool",
+        "title": "3. UI/UX Design",
+        "text": "Plan user flows, layouts, navigation and interface patterns."
+      },
+      {
+        "icon": "Code2",
+        "title": "4. Application Development",
+        "text": "Implement the agreed features, integrations and platform-specific functionality."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "5. Testing and Quality Assurance",
+        "text": "Test functionality, compatibility, integrations and relevant performance and security requirements."
+      },
+      {
+        "icon": "Rocket",
+        "title": "6. App Store Deployment",
+        "text": "Prepare release builds and complete agreed submission tasks for the Google Play Store and Apple App Store, subject to account access and store review requirements."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "7. Maintenance and Enhancements",
+        "text": "Plan fixes, compatibility updates and future improvements according to the support arrangement."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "hybrid-app-faq",
+      "heading": "Hybrid App Development FAQs",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is hybrid app development?",
+        "answer": "Hybrid app development generally refers to building mobile applications that use shared code and cross-platform technologies to support multiple platforms, such as Android and iOS. The exact architecture depends on the framework and can involve web-based interfaces or other cross-platform implementation approaches."
+      },
+      {
+        "question": "Can one app support both Android and iOS?",
+        "answer": "Yes. Frameworks such as Flutter and React Native support Android and iOS development from a shared codebase. Some integrations and device-specific features may still need platform-specific configuration or implementation."
+      },
+      {
+        "question": "Which framework is suitable for my app: Flutter, React Native or Ionic?",
+        "answer": "There is no single framework that suits every project. The decision depends on the app's interface, functionality, device capabilities, integrations, existing technology and long-term maintenance requirements."
+      },
+      {
+        "question": "How much does hybrid app development cost in India?",
+        "answer": "The cost depends on features, design complexity, backend development, integrations, security requirements, testing and maintenance. An accurate estimate requires a defined scope and a clear understanding of the required functionality."
+      },
+      {
+        "question": "How long does hybrid app development take?",
+        "answer": "The timeline depends on application complexity, feature scope, integration dependencies, testing requirements and review cycles. A small MVP and an enterprise application will need different delivery plans."
+      },
+      {
+        "question": "Can hybrid apps integrate with ERP and CRM systems?",
+        "answer": "Yes, where the systems provide suitable APIs or other supported integration methods. The implementation depends on access permissions, authentication, data requirements and each platform's capabilities."
+      },
+      {
+        "question": "Does Grehasoft provide hybrid app development services outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and serves businesses across Kerala, throughout India and in international markets. Delivery arrangements can be discussed according to the client's requirements."
+      },
+      {
+        "question": "Can Grehasoft help with app store deployment?",
+        "answer": "App submission and deployment can be included according to the agreed project scope. The process must account for developer account access, app listing requirements and the applicable store review policies."
+      },
+      {
+        "question": "Does hybrid app development include maintenance and support?",
+        "answer": "Maintenance can include bug fixes, compatibility updates, improvements and new features, depending on the agreed service scope and support arrangement."
+      },
+      {
+        "question": "Why choose Grehasoft for hybrid app development?",
+        "answer": "A suitable development partner should understand your requirements, explain its technical approach, communicate clearly and have relevant expertise. Grehasoft can discuss your project requirements and identify an appropriate approach for the proposed application."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "hybrid-app-final-cta",
+      "eyebrow": "COLLABORATE WITH GREHASOFT",
+      "heading": "Plan Your Hybrid App Development Project",
+      "intro": "Planning a new mobile application or extending an existing product to Android and iOS? Share your intended features, target users, integrations and business goals with Grehasoft. We can discuss the requirements and identify a suitable technical approach for your project.",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your App Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    }
+  }
+]

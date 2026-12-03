@@ -65,6 +65,8 @@ export interface CardGridSection extends Base<'card_grid', 'icon' | 'numbered' |
   items: TitledItem[];
   /** Optional visual (used by `showcase`, beside the intro). */
   visual?: SectionVisual;
+  /** Optional compact closing note rendered below the grid when supported. */
+  note?: string;
 }
 export interface MediaFeaturesSection extends Base<'media_features', 'visual-left' | 'visual-right' | 'annotated' | 'panel' | 'compare'> {
   body?: RichText;

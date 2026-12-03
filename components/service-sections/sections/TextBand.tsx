@@ -289,7 +289,7 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
 
   if (variant === 'centred') {
     if (
-      settings.id === 'why-businesses-use-wordpress' &&
+      (settings.id === 'why-businesses-use-wordpress' || settings.id === 'seo-approach-different') &&
       body.kind === 'paragraphs' &&
       body.paragraphs.length === 2
     ) {
@@ -517,7 +517,15 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
         </div>
         <div className="relative lg:col-span-7">
           <div className={`rounded-[22px] p-6 md:p-8 ${dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
-            <RichTextBlock text={body} tone={tone} />
+            <RichTextBlock
+              text={body}
+              tone={tone}
+              className={
+                settings.id === 'brand-impression' || settings.id === 'ios-business-value'
+                  ? '[&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5'
+                  : ''
+              }
+            />
           </div>
         </div>
       </div>

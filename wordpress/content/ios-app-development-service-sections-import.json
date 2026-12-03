@@ -1,0 +1,463 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "background": "navy",
+      "variant": "split-visual"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "iOS App Development",
+        "url": "/ios-app-development"
+      }
+    ],
+    "h1": "iOS App Development Company in Kochi, Kerala",
+    "subtitle": "Custom iPhone and iPad app development for businesses across Kerala, India and worldwide."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "ios-app-intro",
+      "eyebrow": "CUSTOM iOS APP SOLUTIONS",
+      "heading": "Custom iOS App Development Company in Kochi, Kerala for Businesses of All Sizes",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As an iOS app development company in Kochi, Grehasoft helps startups, small and medium-sized businesses, and enterprises plan, design and develop custom iPhone and iPad applications. We work with businesses across Kerala, India and international markets, tailoring application features and integrations to the requirements of each project.",
+      "Whether you are introducing a new digital product, extending an existing service to Apple devices or improving an internal business workflow, we start by understanding what the application needs to achieve. This provides a foundation for defining its features, choosing suitable technologies and planning its development.",
+      "Our iOS development service can cover requirements analysis, UI/UX design, native application development, API integrations, testing, release preparation and maintenance according to the agreed scope."
+    ],
+    "visual": {
+      "id": 5493,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/ios-app-development.webp",
+      "alt": "Custom iOS iPhone and iPad app development services by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ios-app-highlights",
+      "eyebrow": "CORE iOS FOUNDATIONS",
+      "heading": "Core iOS Development Foundations",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Business-Focused App Planning",
+        "text": "Define the application goals, intended users, essential features and technical requirements before development begins."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Native iOS Technologies",
+        "text": "Use suitable Apple development tools and frameworks to build applications around the project's functionality and supported devices."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Development and Ongoing Support",
+        "text": "Coordinate the development process from planning and implementation to testing, release assistance and future improvements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ios-app-expertise",
+      "eyebrow": "iOS DEVELOPMENT EXPERTISE",
+      "heading": "iOS App Development Capabilities for Performance, Usability and Security",
+      "intro": "Building a useful iOS application involves more than writing code. The application needs an appropriate architecture, an intuitive interface, dependable integrations and testing that reflects how it will be used. Grehasoft plans these requirements around the intended audience, application functionality and technical environment.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Code2",
+        "title": "Native iOS Development Using Swift and SwiftUI",
+        "text": "Develop native iPhone and iPad applications using Swift, SwiftUI, UIKit and suitable Apple frameworks, depending on application requirements and supported devices."
+      },
+      {
+        "icon": "Palette",
+        "title": "iOS UI/UX Design",
+        "text": "Plan application navigation, screen layouts, interactions and accessibility around user needs, helping make features easier to understand and use."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Application Security and Data Protection",
+        "text": "Consider authentication, permissions, secure communication and appropriate data-handling practices during application planning and implementation."
+      },
+      {
+        "icon": "Network",
+        "title": "API and Cloud Integration",
+        "text": "Connect applications with suitable backend services, databases, payment gateways, CRM platforms, ERP systems and third-party APIs."
+      },
+      {
+        "icon": "Layers",
+        "title": "Scalable Application Architecture",
+        "text": "Organise application components and integrations with maintainability and future feature development in mind."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "iOS Application Testing",
+        "text": "Test core functionality, supported-device compatibility, integration behaviour, error handling and relevant performance requirements."
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud-Connected iOS Applications",
+        "text": "Implement cloud services, remote data access and synchronisation where required by the application's workflows."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "iOS App Maintenance and Updates",
+        "text": "Support applications through bug fixes, compatible updates, performance improvements and additional features according to an agreed maintenance scope."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ios-app-services",
+      "eyebrow": "OUR iOS DEVELOPMENT SERVICES",
+      "heading": "iOS App Development Services for iPhone and iPad",
+      "intro": "Our iOS app development services in Kochi cover the main stages of building and maintaining applications for Apple's mobile ecosystem. We tailor the scope to your business objectives, user expectations, technical integrations and future maintenance requirements.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Sparkles",
+        "title": "Custom iOS App Development",
+        "text": "Build applications around your business objectives, product concept, user requirements and planned functionality."
+      },
+      {
+        "icon": "Smartphone",
+        "title": "Native iPhone App Development",
+        "text": "Develop applications for iPhone users, including customer-facing services, booking platforms, shopping experiences and business tools."
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "iPad App Development",
+        "text": "Create applications for workflows that benefit from larger screens, such as dashboards, productivity tools, education platforms and operational interfaces."
+      },
+      {
+        "icon": "Building2",
+        "title": "Enterprise iOS App Development",
+        "text": "Develop mobile solutions for employee workflows, field operations, internal systems, reporting and business process support."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce iOS App Development",
+        "text": "Create mobile shopping experiences with product discovery, cart management, checkout, payment integrations and order-related features."
+      },
+      {
+        "icon": "Palette",
+        "title": "iOS UI/UX Design Services",
+        "text": "Design navigation, screen layouts, user journeys and interactive components around the needs of the application and its intended audience."
+      },
+      {
+        "icon": "Link2",
+        "title": "iOS API and Third-Party Integrations",
+        "text": "Connect applications with suitable APIs, backend services, external platforms and existing business software."
+      },
+      {
+        "icon": "Headset",
+        "title": "iOS App Maintenance and Support",
+        "text": "Support existing applications through bug fixes, compatible updates, performance improvements and feature enhancements."
+      },
+      {
+        "icon": "Rocket",
+        "title": "App Store Submission Assistance",
+        "text": "Prepare release builds, required application information and submission materials, and help address review feedback. Final approval remains subject to Apple's review process."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "ios-business-value",
+      "eyebrow": "BUSINESS VALUE",
+      "heading": "Business Benefits of Custom iOS App Development",
+      "intro": "A custom iOS application can give customers, employees and business partners a dedicated way to access digital services. Its value depends on how effectively it solves a genuine problem and supports the business's objectives.",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": "<p>For businesses considering iPhone app development, the priority should be to define useful features and create a mobile experience that fits the needs of its intended users.</p><ul><li>Easier access to products and services</li><li>More convenient customer interactions</li><li>Support for selected business workflows</li><li>Integration with existing business systems</li><li>Dedicated experiences for Apple device users</li><li>Relevant product usage insights</li></ul><p>Before development begins, we help define the application's essential requirements, intended user journeys and necessary integrations. This creates a foundation for prioritising features and evaluating the product after launch.</p>"
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ios-project-strategy",
+      "eyebrow": "OUR PROJECT STRATEGY",
+      "heading": "Our iOS App Development Strategy",
+      "intro": "Our iOS app development strategy connects business objectives, user experience and technical planning. The goal is to establish a clear scope before development and guide implementation towards the agreed requirements.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Business Requirement Analysis",
+        "text": "Identify the business problem, intended users, essential functionality and technical constraints."
+      },
+      {
+        "icon": "ListTree",
+        "title": "Product Scope and Prioritisation",
+        "text": "Define core application features and identify additional capabilities that can be introduced in later releases."
+      },
+      {
+        "icon": "Palette",
+        "title": "UI/UX Design",
+        "text": "Plan navigation, screen layouts, user journeys and interactions before implementation."
+      },
+      {
+        "icon": "Network",
+        "title": "Technical Architecture",
+        "text": "Select appropriate frameworks, backend services, APIs and data storage according to the application's needs."
+      },
+      {
+        "icon": "Code2",
+        "title": "Iterative Development",
+        "text": "Implement the agreed functionality in stages and review progress against the defined requirements."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Testing and Optimisation",
+        "text": "Review functionality, compatibility, error handling and applicable performance and security requirements."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Release and Future Improvements",
+        "text": "Prepare for release and plan maintenance according to the agreed project or support scope."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "ios-tech-stack",
+      "eyebrow": "TECHNOLOGY STACK",
+      "heading": "Technologies Used for iOS Application Development",
+      "intro": "The technology stack depends on the application's functionality, required integrations, expected usage and long-term maintenance needs. Grehasoft selects technologies according to the project's actual requirements.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "icon": "Smartphone",
+        "title": "iOS development",
+        "text": "Native Apple technologies selected according to supported devices and application requirements.",
+        "chips": "Swift, SwiftUI, UIKit, Xcode, iOS SDK"
+      },
+      {
+        "icon": "Code2",
+        "title": "Backend technologies",
+        "text": "Server-side frameworks and API architectures matched to application workflows.",
+        "chips": "Node.js, Express.js, Laravel, Python/Django, REST APIs"
+      },
+      {
+        "icon": "FolderTree",
+        "title": "Databases and data services",
+        "text": "Structured and real-time data storage aligned with application scale and data needs.",
+        "chips": "PostgreSQL, MySQL, MongoDB, Firebase"
+      },
+      {
+        "icon": "Globe",
+        "title": "Cloud infrastructure",
+        "text": "Cloud hosting and deployment platforms chosen for reliability and operational requirements.",
+        "chips": "AWS, Google Cloud, Microsoft Azure"
+      },
+      {
+        "icon": "Link2",
+        "title": "Integrations",
+        "text": "Connections to external services and existing business platforms where required.",
+        "chips": "Payment gateways, CRM systems, ERP platforms, analytics tools, third-party APIs"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "ios-app-process",
+      "eyebrow": "FROM IDEA TO LAUNCH",
+      "heading": "Our iOS App Development Process: From Discovery to Launch",
+      "intro": "Our iOS app development process connects requirements, user experience, implementation and testing. Each stage helps align the application with its intended purpose and agreed scope.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "icon": "ClipboardList",
+        "title": "Stage 01 — Discovery and Consultation",
+        "text": "Understand the business objective, intended users, essential features and project expectations."
+      },
+      {
+        "icon": "Network",
+        "title": "Stage 02 — Planning and Architecture",
+        "text": "Define the application scope, technical approach, data requirements and necessary integrations."
+      },
+      {
+        "icon": "PenTool",
+        "title": "Stage 03 — UI/UX Design",
+        "text": "Plan navigation, screen layouts and interactions for the intended devices and user groups."
+      },
+      {
+        "icon": "Code2",
+        "title": "Stage 04 — iOS Application Development",
+        "text": "Implement the agreed application features using appropriate Apple development technologies and supporting services."
+      },
+      {
+        "icon": "CheckSquare",
+        "title": "Stage 05 — Testing and Quality Assurance",
+        "text": "Review functionality, compatibility, integration behaviour, error handling and relevant performance and security requirements."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Stage 06 — App Store Release Assistance",
+        "text": "Prepare the application for submission and assist with applicable release requirements and review feedback."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Stage 07 — Maintenance and Improvements",
+        "text": "Support bug fixes, compatible updates, performance improvements and additional features according to the agreed maintenance scope."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "ios-app-industries",
+      "eyebrow": "INDUSTRY SOLUTIONS",
+      "heading": "Industry-Specific iOS App Development Solutions",
+      "intro": "Different industries require different application features, integrations and user workflows. We scope iOS applications according to the needs of the business and the intended audience.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Stethoscope",
+        "title": "Healthcare and Wellness Applications",
+        "text": "Appointment booking, reminders and patient-facing features, with appropriate privacy and regulatory considerations."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education and eLearning Applications",
+        "text": "Learning content, student interfaces, course access and communication features suited to the platform's requirements."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Financial Service Applications",
+        "text": "Account-related interfaces, transaction workflows and integrations where applicable, with security and regulatory requirements addressed during planning."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "eCommerce and Retail Applications",
+        "text": "Product browsing, shopping carts, checkout and order-related customer journeys."
+      },
+      {
+        "icon": "Route",
+        "title": "Logistics and Transportation Applications",
+        "text": "Delivery updates, job allocation, operational information and relevant location-based features."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing and Operations Applications",
+        "text": "Selected operational data, workflow approvals, inventory information and reporting."
+      },
+      {
+        "icon": "Home",
+        "title": "Real Estate Applications",
+        "text": "Property listings, enquiry forms, viewing schedules and related customer features."
+      },
+      {
+        "icon": "Building2",
+        "title": "IT and Enterprise Applications",
+        "text": "Internal business tools, workflow support, reporting and integrations with existing software."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "ios-app-faq",
+      "heading": "Frequently Asked Questions About iOS App Development in Kochi",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is iOS app development?",
+        "answer": "iOS app development is the process of planning, designing, building and maintaining applications for Apple devices, including iPhone and iPad. It involves application logic, interface design, integrations, testing and release preparation."
+      },
+      {
+        "question": "Does Grehasoft provide iOS app development services in Kochi?",
+        "answer": "Yes. Grehasoft offers iOS app development services from Kochi, Kerala, for businesses with suitable project requirements. The team can discuss your application idea, features, integrations and expected scope before defining a project plan."
+      },
+      {
+        "question": "Can you develop custom iPhone and iPad applications?",
+        "answer": "Applications can be scoped for iPhone, iPad or both, depending on the intended use. Features, layouts and integrations are planned around the users and supported devices."
+      },
+      {
+        "question": "Which technologies are used for iOS application development?",
+        "answer": "Swift, SwiftUI, UIKit and Xcode are among the technologies used in native iOS development. Backend services, databases, cloud platforms and external APIs may also be required, depending on the application architecture."
+      },
+      {
+        "question": "Can an iOS app integrate with existing business software?",
+        "answer": "Yes. An iOS application can connect with compatible APIs, CRM and ERP platforms, payment gateways and backend systems. Available options depend on the existing software and technical requirements."
+      },
+      {
+        "question": "How long does iOS app development take?",
+        "answer": "The timeline depends on application complexity, features, design, integrations, testing and the feedback process. A more reliable estimate can be provided after the requirements have been reviewed."
+      },
+      {
+        "question": "How much does iOS app development cost in Kochi?",
+        "answer": "The cost depends on the features, design requirements, backend integrations, development complexity and ongoing support needed. Grehasoft should confirm pricing only after reviewing the project requirements and defining the proposed scope."
+      },
+      {
+        "question": "Do you provide App Store submission support?",
+        "answer": "Grehasoft can assist with release preparation and submission requirements according to the agreed scope. Final approval remains subject to Apple's review process."
+      },
+      {
+        "question": "Do you provide iOS app maintenance and support?",
+        "answer": "Maintenance can include bug fixes, compatible updates, performance improvements and additional features. Support arrangements depend on the agreed project or maintenance scope."
+      },
+      {
+        "question": "Can Grehasoft develop iOS apps for businesses outside Kerala?",
+        "answer": "Grehasoft can discuss suitable projects with businesses across India and international markets. Project scope, communication and delivery milestones can be agreed during discovery."
+      },
+      {
+        "question": "How can I start an iOS app development project?",
+        "answer": "Contact Grehasoft with an overview of your business, intended users, essential features and integrations. This information helps establish the initial scope and identify the next steps."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "ios-app-final-cta",
+      "eyebrow": "LET'S BUILD YOUR APP",
+      "heading": "Ready to Build Your iOS Application?",
+      "intro": "Tell us about your app idea, business requirements and target users. Grehasoft can help you discuss the proposed development scope, appropriate technologies and possible next steps.",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    }
+  }
+]
