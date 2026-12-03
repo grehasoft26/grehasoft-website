@@ -28,12 +28,12 @@ export default function ServiceHero({ section }: { section: ServiceHeroSection }
       <ColumnGuides />
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[8%] h-[28rem] w-[28rem] rounded-full bg-primary/25 blur-[120px]" />
       <div
-        className={`container-custom relative grid items-center ${
+        className={`relative grid items-center ${
           split
-            ? 'gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] xl:gap-12'
+            ? 'container-custom gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] xl:gap-12'
             : hasVisual
-              ? 'gap-12'
-              : ''
+              ? 'container-custom gap-12'
+              : 'mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8'
         }`}
       >
         <div className={split ? 'max-w-xl lg:max-w-none' : centered ? 'mx-auto max-w-3xl text-center' : 'w-full text-left'}>
@@ -58,7 +58,7 @@ export default function ServiceHero({ section }: { section: ServiceHeroSection }
           )}
           <h1
             className={`text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.06] lg:leading-[1.05] tracking-[-0.035em] text-white text-balance ${
-              hasVisual ? 'xl:max-w-[42rem] xl:text-wrap' : 'lg:max-w-[66rem] lg:text-wrap'
+              hasVisual ? 'xl:max-w-[42rem] xl:text-wrap' : 'w-full max-w-none lg:text-wrap'
             }`}
           >
             {h1}

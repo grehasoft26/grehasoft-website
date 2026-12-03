@@ -29,7 +29,7 @@ interface PageHeaderProps {
 // Size, line height and tracking per variant (the line height lives here so 'hub' can differ without affecting the others).
 const TITLE_SIZE = {
   default: 'text-5xl md:text-6xl lg:text-[3.5rem] leading-tight',
-  service: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-tight',
+  service: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]',
   hub: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]',
 } as const;
 

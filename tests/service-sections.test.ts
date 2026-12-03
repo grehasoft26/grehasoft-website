@@ -1129,7 +1129,11 @@ test('ServiceHero global visual rule: no-image heroes align left across variants
   });
   const noImageSplitStr = collectClasses(noImageSplit);
   assert.ok(noImageSplitStr.includes('w-full text-left'));
-  assert.ok(noImageSplitStr.includes('lg:max-w-[66rem] lg:text-wrap'));
+  assert.ok(noImageSplitStr.includes('text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]'));
+  assert.ok(noImageSplitStr.includes('max-w-[1380px]'));
+  assert.ok(noImageSplitStr.includes('w-full max-w-none lg:text-wrap'));
+  assert.ok(!noImageSplitStr.includes('whitespace-nowrap'));
+  assert.ok(!noImageSplitStr.includes('truncate'));
   assert.ok(noImageSplitStr.includes('text-[#1AB728]'));
   assert.ok(!noImageSplitStr.includes('text-center'));
   assert.ok(!noImageSplitStr.includes('justify-center'));

@@ -143,31 +143,60 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-      <div className={`lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
-        <SectionHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} />
-        <RichTextBlock text={body} tone={tone} className="mt-4" />
-        <ul className={`mt-6 border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
-          {items.map((item) => (
-            <li key={item.title} className={`flex gap-4 border-b py-5 ${dark ? 'border-white/10' : 'border-dark/10'}`}>
-              <ItemIcon name={item.icon} tone={tone} plain />
-              <div>
-                <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
-                <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        {(settings.cta || settings.ctaSecondary) && (
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <CtaLink link={settings.cta} tone={tone} />
-            <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
-          </div>
+    <div>
+      {/* Level 1: Full-width section header spanning across both columns */}
+      <header className="mb-6 w-full max-w-none md:mb-8">
+        <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+        {settings.heading && (
+          <h2
+            id={headingId}
+            className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+          >
+            <span
+              className={dark ? 'text-white' : 'box-decoration-slice bg-clip-text text-transparent'}
+              style={dark ? undefined : LOGO_GRADIENT_TEXT}
+            >
+              {settings.heading}
+            </span>
+          </h2>
         )}
-      </div>
-      <div className={`lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
-        <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8">
-          <Visual visual={visual} />
+        <span
+          aria-hidden="true"
+          className="mt-3 block h-[3px] w-12 rounded-full bg-[#1AB728]"
+        />
+      </header>
+
+      {/* Level 2: Two-column intro content + top-aligned sticky visual */}
+      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+        <div className={`min-w-0 lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
+          {settings.intro && (
+            <p className={`mb-4 text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
+              {settings.intro}
+            </p>
+          )}
+          <RichTextBlock text={body} tone={tone} />
+          <ul className={`mt-6 border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+            {items.map((item) => (
+              <li key={item.title} className={`flex gap-4 border-b py-5 ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+                <ItemIcon name={item.icon} tone={tone} plain />
+                <div className="min-w-0">
+                  <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+                  <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {(settings.cta || settings.ctaSecondary) && (
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <CtaLink link={settings.cta} tone={tone} />
+              <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+            </div>
+          )}
+        </div>
+        <div className={`min-w-0 lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
+          <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8">
+            <Visual visual={visual} />
+          </div>
         </div>
       </div>
     </div>
