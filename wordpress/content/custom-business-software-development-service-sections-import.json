@@ -1,0 +1,545 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Custom Business Software",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Custom Business Software Development in Kochi",
+    "subtitle": "Build business software around your workflows, teams and operational needs—not the other way around.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Custom Business Software Development", "url": "/custom-business-software-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "cbs-intro",
+      "eyebrow": "BUILT AROUND YOUR BUSINESS PROCESSES",
+      "heading": "Custom Business Software Development for Your Business Workflows",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Custom business software development in Kochi helps businesses organise internal workflows, streamline operational processes and reduce repetitive manual tasks through software tailored to their requirements. Grehasoft develops custom business applications based on your business processes, user needs and operational goals.",
+      "From approval workflows and task coordination to internal process management and operational reporting, custom business software can help teams manage their work more systematically. Development begins by understanding how your business operates and identifying the features needed to address specific operational challenges.",
+      "Based in Kochi, Kerala, Grehasoft serves businesses across Kerala, India and international markets. Each project is planned around the intended users, existing systems, data requirements and relevant integration needs."
+    ],
+    "visual": {
+      "id": 5765,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/bussiness-tools.webp",
+      "alt": "Custom business software and internal workflow tools development by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "10+ Years of IT Industry Experience",
+        "text": "Experience in IT and digital solutions for business needs.",
+        "icon": "Award"
+      },
+      {
+        "title": "Workflow-Focused Planning",
+        "text": "Application requirements mapped to your business processes.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Purpose-Built Functionality",
+        "text": "Features designed around specific operational requirements.",
+        "icon": "Target"
+      },
+      {
+        "title": "Integration-Aware Development",
+        "text": "Existing systems, APIs and data flows considered during project planning.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cbs-approach",
+      "eyebrow": "A PRACTICAL APPROACH TO BUSINESS SOFTWARE",
+      "heading": "What Makes Our Custom Business Software Approach Different?",
+      "intro": "Businesses have different operational processes, team structures and reporting requirements. A suitable business application should reflect those differences while remaining practical to use and maintain.\n\nGrehasoft approaches each project by understanding how work moves between people, what information they need and what the proposed software must accomplish.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Workflow-Focused Software Planning",
+        "text": "Define the application's features around the tasks, responsibilities and process stages that matter to your organisation.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Routine Task Automation",
+        "text": "Identify repetitive activities, notifications and approval steps that may be suitable for automation.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Organised Business Information",
+        "text": "Bring relevant operational records, task details and process status into a structured working environment.",
+        "icon": "Database"
+      },
+      {
+        "title": "Role-Based Access Planning",
+        "text": "Determine appropriate user roles and permissions according to responsibilities and information sensitivity.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Business Reporting and Dashboards",
+        "text": "Present relevant operational indicators and reports based on the information available and the decisions users need to make.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "User-Friendly Interfaces",
+        "text": "Plan navigation and user interactions around the needs of employees who will use the application.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Integration Planning",
+        "text": "Determine how the application may exchange information with existing systems, APIs and supported third-party services.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Maintainable Application Design",
+        "text": "Consider future functionality, technical dependencies and maintenance requirements when planning the application.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cbs-market-reach",
+      "eyebrow": "KOCHI-BASED DEVELOPMENT · WIDER MARKET REACH",
+      "heading": "Custom Business Software Development Across Kerala, India and Global Markets",
+      "intro": "Grehasoft is based in Kochi, Kerala, and provides software development services for businesses with different operational requirements. Its service coverage includes Kerala, other parts of India and international markets.\n\nSome organisations need internal approval workflows, while others require better task coordination, operational records or reporting across teams. Understanding these differences helps define an application that reflects the organisation's working processes.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Business Process Requirements",
+        "text": "Understand existing workflows, responsibilities and decision points before defining the application scope.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Team and Department Coordination",
+        "text": "Plan how tasks and information should move between departments and authorised users.",
+        "icon": "Users"
+      },
+      {
+        "title": "Data and System Requirements",
+        "text": "Identify the information the software needs to store, retrieve and exchange with existing systems.",
+        "icon": "Database"
+      },
+      {
+        "title": "Operational Reporting Requirements",
+        "text": "Define the reports, dashboards and indicators that would support everyday business decisions.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Future Development Considerations",
+        "text": "Account for anticipated changes in workflows, users and application functionality during project planning.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cbs-services",
+      "eyebrow": "OUR BUSINESS SOFTWARE EXPERTISE",
+      "heading": "Custom Business Tools Development Services",
+      "intro": "Grehasoft develops software tools for businesses that need to organise internal processes, coordinate teams and manage operational information. Depending on the project scope, a solution may support one specific process or several connected activities.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Workflow Automation Software",
+        "text": "Develop workflow tools for suitable routine activities such as task assignment, notifications, document routing and defined approval steps. Automation rules are planned around the processes agreed for the project.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Task and Approval Management Systems",
+        "text": "Create applications to assign responsibilities, track progress, manage approval requests and record process status across teams.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Employee Workflow Applications",
+        "text": "Develop internal tools for selected employee-related processes, such as leave requests, attendance workflows, employee requests and HR coordination, according to project requirements.",
+        "icon": "Users"
+      },
+      {
+        "title": "Internal Business Portal Development",
+        "text": "Build internal portals that organise company resources, documents, forms, requests and business workflows in a structured interface.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Business Dashboard Development",
+        "text": "Create dashboards that display operational information, pending activities and relevant business indicators to support day-to-day decisions.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Document and Request Management Systems",
+        "text": "Organise internal forms, document submissions, approval stages and related records, with appropriate access permissions.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Project and Operations Management Tools",
+        "text": "Develop tools to coordinate assigned work, deadlines, project status and operational activities across departments or locations.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Custom Internal Business Applications",
+        "text": "Build applications for specific operational requirements that existing tools cannot adequately address. Features are prioritised according to business needs and technical feasibility.",
+        "icon": "Code2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cbs-when-to-choose",
+      "eyebrow": "WHY CONSIDER CUSTOM BUSINESS SOFTWARE?",
+      "heading": "When Is Custom Business Software the Right Choice?",
+      "intro": "Standard software can support many common business needs. Custom business software may be worth considering when available products do not adequately support important workflows, require repeated workarounds or cannot meet particular integration requirements.\n\nThe decision should consider the problem to be solved, available alternatives, implementation costs and ongoing maintenance.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Repetitive Manual Processes",
+        "text": "Repeated data entry, follow-ups and routine updates can consume employee time. Appropriate tasks may be assessed for automation.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Complex Approval Processes",
+        "text": "A process involving multiple people may require clearer approval stages, ownership and status tracking.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Fragmented Business Information",
+        "text": "When relevant information is spread across disconnected spreadsheets and applications, maintaining consistent records can be difficult. A tailored tool may help organise that information.",
+        "icon": "Database"
+      },
+      {
+        "title": "Limited Visibility Into Work in Progress",
+        "text": "Task tracking and operational dashboards can help authorised users review outstanding activities and process status.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Limitations in Existing Software",
+        "text": "If standard software cannot support important requirements without extensive workarounds, a tailored application may be worth evaluating.",
+        "icon": "Sliders"
+      },
+      {
+        "title": "Changing Operational Requirements",
+        "text": "Consider future requirements during solution planning, although new features may require additional development.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cbs-use-cases",
+      "eyebrow": "INTERNAL BUSINESS USE CASES",
+      "heading": "Business Processes That Can Benefit From Custom Software",
+      "intro": "Different organisations need different combinations of workflow management, internal communication, reporting and task coordination. The required functionality should be determined by the processes the business needs to improve.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Administration and Internal Requests",
+        "text": "Organise internal forms, requests, document submissions and approval status.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Employee and Team Coordination",
+        "text": "Support selected employee workflows, task assignments and routine internal processes.",
+        "icon": "Users"
+      },
+      {
+        "title": "Project and Task Tracking",
+        "text": "Help teams manage task ownership, deadlines, dependencies and progress.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Branch and Department Coordination",
+        "text": "Plan shared workflows and reporting for teams working across different departments or locations.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Operational Reporting",
+        "text": "Present selected operational indicators and activity data through relevant dashboards and reports.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Process and Record Management",
+        "text": "Define how business records are created, updated, reviewed and accessed by authorised users.",
+        "icon": "Database"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cbs-planning",
+      "eyebrow": "REQUIREMENTS-LED DEVELOPMENT",
+      "heading": "Our Approach to Planning Custom Business Software",
+      "intro": "Effective business software starts with understanding the process it needs to improve. Before development begins, the project should establish the intended users, required features, business rules, data requirements and technical dependencies.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business Process Analysis",
+        "text": "Document existing workflows, identify operational gaps and clarify the intended outcomes.",
+        "icon": "Search"
+      },
+      {
+        "title": "Requirements Definition",
+        "text": "Specify the required functions, user roles, business rules and expected application behaviour.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Solution Architecture",
+        "text": "Plan the application components, data handling and technical dependencies.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Integration Planning",
+        "text": "Identify the systems that may need to exchange data and assess the feasibility of the required integrations.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Access and Security Planning",
+        "text": "Determine appropriate authentication, permissions and information-handling requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Future Development Planning",
+        "text": "Consider anticipated changes, maintenance requirements and possible additional features when defining the initial scope.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "cbs-technologies",
+      "eyebrow": "TECHNOLOGY CHOICES",
+      "heading": "Technology Stack for Custom Business Software",
+      "intro": "The technology stack for custom business software is selected according to the application's workflows, data requirements, integration needs, security considerations and long-term maintenance. Grehasoft uses suitable frontend, backend, database and infrastructure technologies to build business applications around defined operational requirements. The final stack depends on the scope and technical needs of each project.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Frontend Development",
+        "text": "React.js, Next.js, JavaScript, TypeScript, HTML5 and CSS3 for building responsive interfaces, dashboards and internal business tools.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3"
+      },
+      {
+        "title": "Backend Development",
+        "text": "Node.js, Express.js, Python, Django, PHP and Laravel for implementing business logic, processing application requests and supporting workflow functionality.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Databases and Data Management",
+        "text": "PostgreSQL, MySQL and MongoDB for application data storage, with Redis used where in-memory data access or caching is appropriate.",
+        "icon": "Database",
+        "chips": "PostgreSQL, MySQL, MongoDB, Redis"
+      },
+      {
+        "title": "Cloud Hosting and Deployment",
+        "text": "AWS, Microsoft Azure, Google Cloud Platform, Docker and Kubernetes for suitable hosting, containerisation and deployment requirements.",
+        "icon": "Cloud",
+        "chips": "AWS, Microsoft Azure, Google Cloud Platform, Docker, Kubernetes"
+      },
+      {
+        "title": "Business System Integrations and APIs",
+        "text": "Integrations with existing ERP, CRM, accounting, HR management and third-party applications through supported APIs and other suitable interfaces, subject to compatibility and access requirements.",
+        "icon": "Plug",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "cbs-process",
+      "eyebrow": "FROM REQUIREMENTS TO DEPLOYMENT",
+      "heading": "Our Custom Business Software Development Process",
+      "intro": "Grehasoft follows a structured approach to defining requirements, developing the agreed functionality and preparing the application for deployment. Delivery activities and milestones depend on the scope and complexity of the project.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "Stage 01",
+        "title": "Stage 01 — Discovery and Consultation",
+        "text": "Discuss business objectives, operational challenges, intended users and current systems.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "Stage 02",
+        "title": "Stage 02 — Process and Requirement Analysis",
+        "text": "Map existing workflows and identify the functions, business rules and integration requirements the application needs to support.",
+        "icon": "Search"
+      },
+      {
+        "number": "Stage 03",
+        "title": "Stage 03 — UI/UX Design",
+        "text": "Plan navigation, layouts and user interactions around the needs of the intended users.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "Stage 04",
+        "title": "Stage 04 — Software Development",
+        "text": "Implement the agreed features, application logic, data handling and relevant integrations.",
+        "icon": "Code2"
+      },
+      {
+        "number": "Stage 05",
+        "title": "Stage 05 — Testing and Quality Assurance",
+        "text": "Test the implemented functionality, expected workflows, integrations and agreed technical requirements.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "Stage 06",
+        "title": "Stage 06 — Deployment",
+        "text": "Prepare and deploy the application to the agreed environment according to project requirements.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "Stage 07",
+        "title": "Stage 07 — Maintenance and Support",
+        "text": "Agree on bug fixes, updates, enhancements and continuing technical support after deployment.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "cbs-functions",
+      "eyebrow": "APPLICATIONS ACROSS BUSINESS FUNCTIONS",
+      "heading": "Business Functions That May Benefit From Tailored Software",
+      "intro": "Custom business software can support different organisational functions when their specific processes and requirements have been identified. The aim is to provide tools that fit the work being performed rather than assuming a single application suits every department.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Operations Management",
+        "text": "Support selected operational workflows, task coordination and process tracking.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Administration",
+        "text": "Organise internal requests, document routing and routine administrative tasks.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Human Resources",
+        "text": "Support agreed employee workflows and internal HR coordination.",
+        "icon": "Users"
+      },
+      {
+        "title": "Project Coordination",
+        "text": "Manage task assignments, responsibilities, deadlines and delivery milestones.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Management Reporting",
+        "text": "Present relevant operational data, agreed indicators and reporting views.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Multi-Location Coordination",
+        "text": "Help teams follow shared processes across branches and departments where required.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "cbs-faq",
+      "heading": "Frequently Asked Questions About Custom Business Software Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is custom business software development?",
+        "answer": "Custom business software development involves planning and building applications around an organisation's specific operational requirements. Examples include internal workflow tools, approval management systems, employee workflows and operational reporting applications."
+      },
+      {
+        "question": "When should a business consider custom software instead of standard software?",
+        "answer": "Custom software may be worth considering when available products do not adequately support important workflows, require extensive workarounds or cannot meet specific integration requirements. The decision should consider suitability, cost, implementation effort and ongoing maintenance."
+      },
+      {
+        "question": "What types of business tools can Grehasoft develop?",
+        "answer": "Depending on the project scope, solutions can include workflow automation, task and approval management, internal portals, employee workflow applications, document management processes, operational dashboards and other internal business applications."
+      },
+      {
+        "question": "Can custom business software integrate with existing applications?",
+        "answer": "Integration may be possible when the relevant applications provide suitable APIs or other supported data-access methods. Feasibility depends on technical compatibility, permissions, available interfaces and the systems involved."
+      },
+      {
+        "question": "How long does custom business software development take?",
+        "answer": "The timeline depends on the required functionality, design needs, integration complexity, testing scope and project dependencies. An estimate can be prepared after the requirements have been reviewed."
+      },
+      {
+        "question": "How much does custom business software development cost?",
+        "answer": "The cost depends on the application's complexity, number of features, integrations, data requirements, deployment environment and maintenance needs. A project-specific estimate requires a sufficiently defined scope."
+      },
+      {
+        "question": "Can the software be expanded as our business grows?",
+        "answer": "Future enhancements can be considered during solution planning. The ability to add modules, users, integrations and workflows depends on the architecture and the scope agreed for subsequent development."
+      },
+      {
+        "question": "What security measures can be included?",
+        "answer": "Depending on the application, measures may include secure authentication, role-based permissions, encrypted data transmission, audit logs, backups and appropriate maintenance practices. The controls should be selected according to the application's requirements and risks."
+      },
+      {
+        "question": "Does Grehasoft provide support after deployment?",
+        "answer": "Maintenance and support arrangements can cover agreed activities such as bug fixes, updates, enhancements and technical assistance. The precise scope and responsibilities should be confirmed for each project."
+      },
+      {
+        "question": "Does Grehasoft serve businesses outside Kochi?",
+        "answer": "Yes. Grehasoft's service coverage includes businesses across Kerala, other parts of India and international markets. Project requirements, communication arrangements and delivery scope determine how an engagement is managed."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "cbs-final-cta",
+      "eyebrow": "READY TO GET STARTED?",
+      "heading": "Plan Software That Fits the Way Your Business Works",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Tell us about the workflow you want to improve, the tools your team currently uses and the functions you need. Start a conversation with Grehasoft to discuss a custom business software solution for your operational requirements."
+  }
+]

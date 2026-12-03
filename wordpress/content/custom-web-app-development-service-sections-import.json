@@ -1,0 +1,498 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Web Application Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Web Application Development Company in Kochi, Kerala",
+    "subtitle": "Custom web applications built around your workflows, users and systems, serving businesses across Kerala, India and international markets.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Custom Web Application Development", "url": "/custom-web-app-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "webapp-intro",
+      "eyebrow": "Custom Web Application Development",
+      "heading": "Custom Web Application Development Company in Kochi, Kerala",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a web application development company in Kochi, Grehasoft builds custom browser-based applications around your business processes, user requirements and operational goals. Our web application development services in Kochi cover business portals, dashboards, SaaS platforms, CRM and ERP applications, workflow tools and software integrations, depending on project requirements.",
+      "We begin by understanding what your business needs the application to accomplish. The resulting scope can include interface design, application functionality, database development, integrations, testing and deployment. Based in Kochi, Kerala, Grehasoft serves clients across Kerala, India and international markets."
+    ],
+    "visual": {
+      "id": 5759,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/custom-web-app.webp",
+      "alt": "Custom browser-based web application development services by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "webapp-approach",
+      "eyebrow": "Our Approach",
+      "heading": "What Makes Our Custom Web Application Approach Different?",
+      "intro": "A useful business application should fit the way people work rather than forcing every process into a standard template. Our approach starts with your requirements and considers the functionality, users, data, integrations and future improvements the application may need.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business-Specific Workflows",
+        "text": "Plan application features around your actual processes, from routine tasks and approvals to operational reporting.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Scalable Application Architecture",
+        "text": "Consider application structure, expected usage and future requirements when planning the technical architecture.",
+        "icon": "Layers"
+      },
+      {
+        "title": "User-Focused Interfaces",
+        "text": "Design clear, responsive interfaces that help employees, customers and partners complete relevant tasks across supported devices.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Workflow Automation",
+        "text": "Automate suitable repetitive tasks, notifications, approvals and record updates according to defined business rules.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Role-Based Access",
+        "text": "Define user roles and permissions to control access to appropriate application functions and information.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Integration With Existing Systems",
+        "text": "Connect compatible third-party services and business software through APIs or other supported integration methods.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Maintainable Application Code",
+        "text": "Use an organised development approach that supports testing, troubleshooting and future enhancements.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Planned Future Enhancements",
+        "text": "Consider how the application may need to evolve as your business processes and functional requirements change.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "webapp-expertise",
+      "eyebrow": "Our Expertise",
+      "heading": "Custom Web Application Development Services",
+      "intro": "Our custom web application development services focus on applications that support specific business functions. Depending on the project, this may include internal business systems, customer-facing platforms, online portals, SaaS products and workflow automation.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Business Web Applications",
+        "text": "Develop browser-based applications for business operations, internal records, dashboards and specialised workflows that require tailored functionality.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "SaaS Application Development",
+        "text": "Build software-as-a-service platforms with suitable account management, subscription features, user permissions and multi-tenant architecture where required.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "ERP Web Application Development",
+        "text": "Develop or extend web-based enterprise resource planning systems to support functions such as inventory, procurement, operations and reporting.",
+        "icon": "Building2"
+      },
+      {
+        "title": "CRM Application Development",
+        "text": "Create customer relationship management applications for organising customer records, tracking sales activities and managing leads.",
+        "icon": "Users"
+      },
+      {
+        "title": "Customer and Partner Portals",
+        "text": "Build portals that let authorised users access information, submit requests, manage records and follow relevant updates.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Workflow Automation Applications",
+        "text": "Develop systems for task assignments, approvals, notifications, record updates and other processes that can be managed through defined rules.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Enterprise Web Application Development",
+        "text": "Plan applications for organisations that require multiple user roles, complex workflows, system integrations and more involved data requirements.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Progressive Web Application Development",
+        "text": "Develop progressive web applications (PWAs) where suitable, using supported browser capabilities for app-like access, installation and selected offline functionality.",
+        "icon": "Smartphone"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "webapp-business-impact",
+      "eyebrow": "Business Impact",
+      "heading": "How Custom Web Applications Can Improve Business Operations",
+      "intro": "Custom web applications can help organise business processes that are difficult to manage through disconnected tools, spreadsheets or inflexible software. The benefits depend on the requirements, implementation and way the application is used.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Centralised Business Information",
+        "text": "Bring relevant records and processes together in one application, with access organised around user responsibilities.",
+        "icon": "Database"
+      },
+      {
+        "title": "Less Repetitive Manual Work",
+        "text": "Automate suitable routine tasks and reduce unnecessary duplicate data entry.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Better Workflow Visibility",
+        "text": "Help authorised users review relevant records, task statuses and operational information.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "A More Convenient User Experience",
+        "text": "Make common tasks easier for employees, customers and business partners through a clear interface.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Connected Business Systems",
+        "text": "Integrate compatible software and services to reduce information silos between supported systems.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Flexibility for Future Growth",
+        "text": "Plan application improvements around changing business requirements and technical priorities.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "webapp-use-cases",
+      "eyebrow": "Practical Business Solutions",
+      "heading": "Web Application Use Cases for Businesses in Kerala",
+      "intro": "Businesses across Kochi and Kerala may need custom applications to organise information, coordinate teams or improve customer-facing processes. The following are common use cases that can be assessed during project planning.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Inventory and Order Management",
+        "text": "Manage suitable workflows for stock records, orders, internal coordination and operational reporting.",
+        "icon": "Package"
+      },
+      {
+        "title": "Customer Relationship Management",
+        "text": "Organise lead records, customer information, follow-up activities and sales workflows in one system.",
+        "icon": "Users"
+      },
+      {
+        "title": "School and Education Management",
+        "text": "Depending on requirements, build tools for admissions, student records, fee tracking, parent communication and administrative workflows.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Healthcare Administration",
+        "text": "Develop suitable administrative applications for appointment scheduling, records and operational coordination, subject to the applicable privacy, security and compliance requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Booking and Appointment Systems",
+        "text": "Support booking requests, availability, notifications and administrative tasks through a central application.",
+        "icon": "Calendar"
+      },
+      {
+        "title": "Workflow and Reporting Dashboards",
+        "text": "Organise task assignments, approvals, reporting and selected business information in a user-focused interface.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "webapp-planning",
+      "eyebrow": "Project Planning",
+      "heading": "Plan Your Web Application Around Clear Business Requirements",
+      "intro": "A clear plan helps establish what the application should do, who will use it and how it will fit into existing operations. Before development begins, requirements should be reviewed against the business objectives, technical dependencies and intended scope.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Define Business Objectives",
+        "text": "Identify the problem to solve, the intended users and the outcomes the business wants to evaluate.",
+        "icon": "Target"
+      },
+      {
+        "title": "Map User Roles and Workflows",
+        "text": "Understand the tasks each user needs to complete, the information required and the appropriate permissions.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Identify Data and Integration Needs",
+        "text": "Review data sources, third-party dependencies, API availability and integration requirements.",
+        "icon": "Database"
+      },
+      {
+        "title": "Plan Security and Access Controls",
+        "text": "Define authentication, authorisation, data handling and other security requirements appropriate to the application.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Select an Appropriate Architecture",
+        "text": "Consider functionality, expected usage, maintainability, infrastructure and planned enhancements.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Prepare for Deployment and Maintenance",
+        "text": "Identify deployment dependencies, monitoring needs, backup arrangements and post-launch responsibilities.",
+        "icon": "Server"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "webapp-technologies",
+      "eyebrow": "Technology Stack",
+      "heading": "Technologies Selected for Your Web Application",
+      "intro": "The right technology stack depends on the application's features, integrations, data model, deployment needs and expected usage. Technologies should be selected to meet the project requirements rather than included merely to make a service list longer. Technology selection should be confirmed during project planning.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Frontend Development",
+        "text": "React.js, Next.js, JavaScript, TypeScript, HTML5 and CSS3, where suitable for the project.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3"
+      },
+      {
+        "title": "Backend Development",
+        "text": "Node.js, Express.js, Python, Django, PHP and Laravel, depending on the required architecture and the team's supported technologies.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "MySQL, PostgreSQL, MongoDB and Redis, depending on the application's data structure and requirements.",
+        "icon": "Database",
+        "chips": "MySQL, PostgreSQL, MongoDB, Redis"
+      },
+      {
+        "title": "Cloud and Infrastructure",
+        "text": "Suitable cloud platforms and infrastructure tools selected according to the project's deployment, monitoring and maintenance needs.",
+        "icon": "Cloud",
+        "chips": ""
+      },
+      {
+        "title": "APIs and Software Integrations",
+        "text": "REST APIs, payment gateway integrations, CRM and ERP integrations, and other compatible third-party connections.",
+        "icon": "Plug",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "webapp-process",
+      "eyebrow": "Application Lifecycle",
+      "heading": "Our Web Application Development Process",
+      "intro": "Our development process moves from requirements and planning to implementation, testing and deployment. The exact workflow depends on application complexity, integration requirements and the agreed project scope.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Stage 01 — Discovery and Consultation",
+        "text": "Understand the business objectives, target users, existing workflows and required features.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Stage 02 — Requirements and Architecture",
+        "text": "Define the scope, technical requirements, user roles, data structure and integration needs.",
+        "icon": "Target"
+      },
+      {
+        "title": "Stage 03 — UI/UX Design",
+        "text": "Plan the interface, navigation and user journeys around the tasks the application must support.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Stage 04 — Application Development",
+        "text": "Develop the agreed frontend, backend, database functionality and integrations.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Stage 05 — Testing and Quality Assurance",
+        "text": "Test the application's functionality, permissions, integrations, usability and relevant performance and security requirements.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Stage 06 — Deployment",
+        "text": "Prepare and release the application in the agreed environment, following the relevant configuration and release requirements.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Stage 07 — Maintenance and Enhancements",
+        "text": "Plan updates, bug fixes, monitoring and future improvements according to the agreed maintenance and support arrangement.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "webapp-industries",
+      "eyebrow": "Industry Applications",
+      "heading": "Custom Web Application Solutions Across Industries",
+      "intro": "Application requirements vary between industries because workflows, information needs and user responsibilities differ. Custom development can help address these requirements through features designed around the intended use case.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Support internal operations, client portals, reporting and software product workflows.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Healthcare Organisations",
+        "text": "Plan suitable administrative and patient-facing workflows in line with applicable privacy and compliance requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Support admissions, student records, fee administration and education-related workflows.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Real Estate Businesses",
+        "text": "Organise property information, enquiries, client records and administrative tasks.",
+        "icon": "Home"
+      },
+      {
+        "title": "Financial Service Providers",
+        "text": "Develop suitable business applications for approved workflows, records and reporting requirements.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Manufacturing Businesses",
+        "text": "Support production-related records, stock workflows, operational coordination and reporting.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Logistics and Distribution Companies",
+        "text": "Organise orders, inventory, delivery information and operational tracking.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Retail and eCommerce Businesses",
+        "text": "Support inventory, order management, customer records and selected integrations.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Startups and Growing Businesses",
+        "text": "Build applications around defined business requirements and planned product development.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Enterprise Organisations",
+        "text": "Plan applications for more complex processes, permissions and system integrations.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "webapp-faq",
+      "eyebrow": "Knowledge Center",
+      "heading": "Frequently Asked Questions About Web Application Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is custom web application development?",
+        "answer": "Custom web application development is the process of designing and building browser-based software around specific business requirements. Examples include customer portals, dashboards, CRM systems, booking platforms and workflow applications."
+      },
+      {
+        "question": "What is the difference between a website and a web application?",
+        "answer": "A website primarily presents information, while a web application usually allows users to sign in, manage information, complete tasks or interact with business processes. Some websites also include application-like features, so the right solution depends on the required functionality."
+      },
+      {
+        "question": "Does Grehasoft provide web application development services in Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala. The company offers web application development for businesses across Kerala, India and international markets, subject to the requirements and scope of each project."
+      },
+      {
+        "question": "What types of web applications can be developed?",
+        "answer": "Depending on requirements, a project may involve custom business applications, SaaS platforms, CRM and ERP systems, customer portals, inventory tools, dashboards, booking systems or workflow automation applications."
+      },
+      {
+        "question": "Can a custom web application integrate with existing business software?",
+        "answer": "Yes, when compatible integration methods are available. Requirements may include APIs, payment gateways, CRM and ERP systems, databases or other third-party tools. The technical feasibility should be assessed during project planning."
+      },
+      {
+        "question": "Which technologies are used for web application development?",
+        "answer": "The technology stack depends on functionality, integrations, data needs and deployment requirements. Suitable options may include React.js, Next.js, Node.js, Express.js, Python, PHP, databases and cloud infrastructure, depending on the technologies supported by the development team."
+      },
+      {
+        "question": "How long does custom web application development take?",
+        "answer": "The timeline depends on the application scope, feature complexity, interface requirements, integrations, testing and project dependencies. A realistic estimate can be prepared after the requirements have been reviewed."
+      },
+      {
+        "question": "How much does web application development cost in Kochi?",
+        "answer": "The cost varies according to features, complexity, user roles, integrations, infrastructure and ongoing support requirements. A project estimate should be prepared after the requirements and scope have been discussed."
+      },
+      {
+        "question": "Can a custom web application scale as a business grows?",
+        "answer": "An application can be designed to accommodate planned growth through suitable architecture, database design, infrastructure and performance testing. Its actual capacity depends on the implementation, configuration and workload."
+      },
+      {
+        "question": "Does Grehasoft provide maintenance after launch?",
+        "answer": "Maintenance arrangements can be part of the project scope, including updates, bug fixes, monitoring, and future enhancements. Confirm the available support and responsibilities before the project begins."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "webapp-final-cta",
+      "eyebrow": "Ready to Build?",
+      "heading": "Let's Turn Your Business Requirements Into a Web Application",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Have an application idea or a workflow you want to improve? Share your requirements with Grehasoft to discuss suitable features, integrations and the next steps for development. Start with a clear project scope and an application plan based on the needs of your business."
+  }
+]

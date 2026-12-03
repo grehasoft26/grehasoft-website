@@ -22,6 +22,7 @@ export interface FlexibleSectionsResult {
   serviceId?: number;
   slug?: string;
   layoutType?: string;
+  seoCaseStudies?: Record<string, unknown>;
   error?: string;
 }
 
@@ -83,6 +84,14 @@ export function resolveServiceSectionsFromRecord(
     };
   }
 
+  const dm = acf && typeof acf === 'object' ? (acf as Record<string, unknown>).digital_marketing : undefined;
+  const rawCaseStudies =
+    dm && typeof dm === 'object' ? (dm as Record<string, unknown>).seo_case_studies : undefined;
+  const seoCaseStudies =
+    rawCaseStudies && typeof rawCaseStudies === 'object' && !Array.isArray(rawCaseStudies)
+      ? (rawCaseStudies as Record<string, unknown>)
+      : undefined;
+
   return {
     source: 'wordpress',
     sections,
@@ -90,6 +99,7 @@ export function resolveServiceSectionsFromRecord(
     serviceId: record.id,
     slug: record.slug,
     layoutType,
+    ...(seoCaseStudies ? { seoCaseStudies } : {}),
   };
 }
 

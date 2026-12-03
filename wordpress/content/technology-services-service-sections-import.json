@@ -1,0 +1,326 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Technology Services",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Technology Services Company in Kochi, Kerala",
+    "subtitle": "Custom software, connected applications and scalable digital solutions for businesses across Kerala, India and international markets.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Technology Services", "url": "/technology-services" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "technology-services-intro",
+      "eyebrow": "Technology Solutions for Business",
+      "heading": "Technology Services in Kochi Built Around Your Business Goals",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a technology services company in Kochi, Grehasoft helps businesses plan, develop, integrate and improve digital systems around their operational requirements. With 10+ years of industry experience, we deliver custom software, web applications, mobile solutions, API integrations and relevant cloud and automation solutions for organisations across Kerala, India and international markets.",
+      "We begin by understanding your business objectives, current systems, users and technical requirements before recommending a suitable approach. This helps align technology decisions with practical needs, whether you are developing a new digital product, connecting existing applications, improving internal workflows or modernising an established system.",
+      "Our focus is on building maintainable solutions that support business operations today and can adapt to changing requirements over time."
+    ],
+    "visual": {
+      "id": 5771,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/technology-services-2.webp",
+      "alt": "Technology services and custom software engineering by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "technology-business-engineering",
+      "eyebrow": "Business-Focused Engineering",
+      "heading": "Practical Technology Solutions for Modern Business Operations",
+      "intro": "Technology delivers value when it addresses a defined problem. Grehasoft approaches each project by connecting technical requirements with business processes, user needs and long-term operational goals.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Clear Requirements and Solution Planning",
+        "text": "We identify the business problem, essential functionality, user requirements and technical constraints before development begins. A clearly defined scope helps guide implementation priorities and project decisions.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Connected Applications and Business Data",
+        "text": "We assess how applications, databases and third-party platforms need to exchange information. Appropriate integrations can reduce repetitive manual work, improve data consistency and make business workflows easier to manage.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Maintainable and Scalable Systems",
+        "text": "We consider architecture, performance, security and future development requirements when planning software solutions. Technical choices are based on the needs of the project rather than unnecessary complexity.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Technology Decisions Aligned with Business Goals",
+        "text": "We help businesses evaluate suitable approaches for new applications, existing software improvements and system integrations. The objective is to select a practical solution for the defined requirements, constraints and expected use.",
+        "icon": "Target"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "technology-capabilities",
+      "eyebrow": "Our Engineering Capabilities",
+      "heading": "Technology Development Services for Growing Businesses",
+      "intro": "Grehasoft brings together software engineering, application development and system integration capabilities to help businesses address different technology requirements. Services can be scoped individually or combined where a project requires multiple systems to work together.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Custom Software and Enterprise Applications",
+        "text": "Develop software around your organisation's processes, user requirements and operational workflows. Solutions may include internal business applications, customer portals and enterprise systems, depending on the project scope.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Web Applications and Digital Platforms",
+        "text": "Build web-based applications, business portals and digital platforms around your functional requirements. We consider usability, application architecture, integrations and maintainability when planning a web solution.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Mobile Application Development",
+        "text": "Develop mobile application experiences for business needs, with functionality and platform choices determined by the project. Mobile applications can connect with suitable backend systems, APIs and databases to support relevant workflows.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "API Integration and Connected Systems",
+        "text": "Connect compatible business applications, third-party platforms and databases through appropriate API integrations. Integration planning considers data flows, authentication, permissions, error handling and the interfaces available in the systems involved.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Cloud Infrastructure and DevOps",
+        "text": "Plan suitable application infrastructure, deployment processes and operational practices according to project needs. Where included in the agreed scope, this may cover cloud deployment, CI/CD workflows, backups, monitoring and infrastructure improvements.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Workflow Automation and AI-Enabled Solutions",
+        "text": "Identify repetitive tasks and disconnected workflows that may benefit from automation. Where appropriate, evaluate AI-enabled functionality against the business use case, available data, implementation requirements and the need for human oversight.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Application Modernisation and Maintenance",
+        "text": "Assess existing applications for outdated components, integration gaps, performance limitations and maintainability concerns. Recommended improvements depend on the current architecture, business priorities and the feasibility of changing the system.",
+        "icon": "Wrench"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "technology-delivery-process",
+      "eyebrow": "Our Delivery Approach",
+      "heading": "How We Deliver Technology Projects",
+      "intro": "A structured delivery process helps align technical work with the agreed scope, user requirements and business objectives. The exact workflow varies with the complexity and needs of each project.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "1. Discovery and Requirements Analysis",
+        "text": "We discuss your goals, target users, current systems, operational challenges and essential functionality. This establishes the initial requirements and helps identify important dependencies.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "2. Solution Architecture and Planning",
+        "text": "We assess appropriate technologies, system architecture, database requirements, integration points and implementation priorities based on the agreed scope.",
+        "icon": "Target"
+      },
+      {
+        "title": "3. Design and Development",
+        "text": "We translate approved requirements into the software, interfaces and integrations needed for the project. Development is guided by the defined functionality and relevant technical requirements.",
+        "icon": "Code2"
+      },
+      {
+        "title": "4. Testing and Quality Assurance",
+        "text": "We evaluate the implementation against agreed requirements, including functionality, compatibility, usability and relevant performance and security considerations.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "5. Deployment and Integration",
+        "text": "We prepare the solution for its intended environment, complete the required integrations and validate important workflows according to the project plan.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "6. Maintenance and Continuous Improvement",
+        "text": "Where included in the engagement, post-launch work may cover troubleshooting, maintenance, security updates, performance improvements and additional functionality.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "technology-expertise",
+      "eyebrow": "Technology Expertise",
+      "heading": "Technologies Selected for Your Project Requirements",
+      "intro": "The right technology stack depends on the application, existing infrastructure, integrations, performance requirements and long-term maintenance needs. Grehasoft selects appropriate technologies based on the project scope and the capabilities supported by the delivery team.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Frontend Development",
+        "text": "Frontend frameworks and interface technologies used to build responsive, user-focused web applications and digital platforms.",
+        "icon": "LayoutGrid",
+        "chips": ""
+      },
+      {
+        "title": "Backend Development and APIs",
+        "text": "Backend technologies used to implement application logic, business rules, data processing and integrations between systems.",
+        "icon": "Server",
+        "chips": ""
+      },
+      {
+        "title": "Mobile Development",
+        "text": "Mobile development technologies selected according to the required platforms, device capabilities and application functionality.",
+        "icon": "Smartphone",
+        "chips": ""
+      },
+      {
+        "title": "Databases and Data Management",
+        "text": "Database technologies selected to support appropriate data structures, application requirements, consistency and performance.",
+        "icon": "Database",
+        "chips": ""
+      },
+      {
+        "title": "Cloud and Deployment",
+        "text": "Cloud and deployment tools used where required for application hosting, release processes, monitoring and operational management.",
+        "icon": "Cloud",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "technology-industries",
+      "eyebrow": "Industry-Relevant Technology",
+      "heading": "Technology Solutions for Different Business Workflows",
+      "intro": "Technology requirements differ across industries. Our project planning considers the organisation's workflows, users, data requirements and operational challenges before identifying a suitable solution.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Healthcare",
+        "text": "Applications and digital workflows for relevant administrative processes, appointment management and patient-facing services, subject to project requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Education and Training",
+        "text": "Learning platforms, student portals, course-management applications and related digital workflows.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Retail and eCommerce",
+        "text": "Digital commerce platforms, order-management workflows and integrations between compatible business systems.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Manufacturing and Distribution",
+        "text": "Software solutions that support inventory processes, operational workflows and the exchange of information between business systems.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Logistics and Transportation",
+        "text": "Applications and integrations for relevant operational workflows, shipment information and logistics coordination.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Real Estate and Construction",
+        "text": "Business applications supporting property-related workflows, customer enquiries, project coordination and information management.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Travel and Hospitality",
+        "text": "Booking-related applications, reservation workflows and digital systems for managing customer interactions.",
+        "icon": "Plane"
+      },
+      {
+        "title": "SaaS Products and Technology Startups",
+        "text": "Application development, system integrations and software architecture for businesses building or expanding digital products.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "technology-services-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Grehasoft Technology Services",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What technology services does Grehasoft provide?",
+        "answer": "Grehasoft's technology services include relevant software and application development, API integration, database solutions, cloud-related services, workflow automation and application improvement. The exact services offered for a project depend on its requirements and the team's supported capabilities."
+      },
+      {
+        "question": "Is Grehasoft a technology services company in Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and provides technology services for business requirements spanning software development, applications and system integration."
+      },
+      {
+        "question": "Does Grehasoft serve businesses outside Kerala?",
+        "answer": "Yes. Grehasoft serves businesses across Kerala, other parts of India and international markets. Project communication, delivery arrangements and support depend on the engagement."
+      },
+      {
+        "question": "Can Grehasoft develop custom business software?",
+        "answer": "Yes. Custom software can be planned around an organisation's specific workflows, users, functionality and integration requirements. The proposed solution depends on the business problem and the agreed project scope."
+      },
+      {
+        "question": "Can you integrate our existing business applications?",
+        "answer": "Compatible systems can often be connected using APIs or other supported integration methods. The feasibility depends on the available interfaces, access permissions, data requirements and technical limitations of the applications involved."
+      },
+      {
+        "question": "Which technologies does Grehasoft use?",
+        "answer": "The technology stack depends on the project requirements and the technologies supported by the development team. Selection considers application functionality, existing infrastructure, integrations, performance and long-term maintainability."
+      },
+      {
+        "question": "How much does a technology development project cost?",
+        "answer": "The cost depends on the functional scope, technical complexity, integration requirements, infrastructure, testing and delivery expectations. A requirements discussion helps identify the work involved and the factors needed to prepare an estimate."
+      },
+      {
+        "question": "How long does a technology project take?",
+        "answer": "Timelines depend on the project's scope, complexity, dependencies, integrations and testing requirements. A project assessment helps establish milestones and a realistic delivery plan."
+      },
+      {
+        "question": "Does Grehasoft provide post-launch support?",
+        "answer": "Post-launch support may include maintenance, troubleshooting, performance improvements, security updates and feature enhancements according to the agreed support scope."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "technology-services-final-cta",
+      "eyebrow": "Start Your Technology Project",
+      "heading": "Let's Discuss Your Technology Requirements",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Whether you are planning a new application, integrating existing systems or improving your current software, Grehasoft can help you evaluate the requirements and plan the next steps. Tell us about your business goals, technical challenges and intended outcomes."
+  }
+]

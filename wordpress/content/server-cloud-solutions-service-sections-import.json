@@ -1,0 +1,437 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Server & Cloud Solutions",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Server & Cloud Solutions Company in Kochi, Kerala",
+    "subtitle": "Plan, migrate and manage server and cloud infrastructure designed around your business needs, operational requirements and growth goals.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Server & Cloud Solutions", "url": "/server-cloud-solutions" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "cloud-intro",
+      "eyebrow": "Cloud Infrastructure",
+      "heading": "Server & Cloud Solutions in Kochi Built Around Your Business Requirements",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a cloud solutions company in Kochi, Grehasoft helps businesses plan, deploy, migrate and manage server and cloud infrastructure according to their technical and operational requirements. With 10+ years of technology experience, we consider workload demands, security, scalability, availability and infrastructure costs when planning an approach for each project.",
+      "Our server and cloud services can include infrastructure planning, cloud migration, server management, managed cloud services, hosting and backup planning. We work with businesses across Kerala, India and international markets, with project scope and delivery arrangements tailored to their requirements."
+    ],
+    "visual": {
+      "id": 5330,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/server.webp",
+      "alt": "Server management and cloud infrastructure solutions by Grehasoft in Kochi, Kerala",
+      "width": 1086,
+      "height": 1448
+    },
+    "items": [
+      {
+        "title": "10+ Years of Technology Experience",
+        "text": "",
+        "icon": "Award"
+      },
+      {
+        "title": "Cloud Infrastructure & Migration",
+        "text": "",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Kochi-Based Service Delivery",
+        "text": "",
+        "icon": "MapPin"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cloud-engineering",
+      "eyebrow": "Infrastructure Engineering",
+      "heading": "How Grehasoft Approaches Cloud Infrastructure",
+      "intro": "Cloud infrastructure should be planned around the systems a business needs to run, the demand those systems must handle and the operational requirements they must meet. Grehasoft's approach considers infrastructure design, security, monitoring, capacity and recovery requirements according to the agreed project scope.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Workload-Based Architecture",
+        "text": "Plan computing, storage, networking and application resources around the intended workloads and their dependencies.",
+        "icon": "Server"
+      },
+      {
+        "title": "Security and Access Planning",
+        "text": "Consider identity permissions, network controls, encryption and maintenance according to the environment's requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Scalability and Capacity",
+        "text": "Plan resources to accommodate changes in application usage, traffic, data volumes and processing requirements.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Monitoring and Maintenance",
+        "text": "Identify relevant infrastructure metrics, alerts and maintenance activities to help teams detect and investigate issues.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Backup and Recovery Planning",
+        "text": "Define backup schedules, retention requirements and restoration procedures around business continuity needs.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Cloud Cost Visibility",
+        "text": "Review resource use and infrastructure allocation to identify potential inefficiencies and cost optimization opportunities.",
+        "icon": "BarChart3"
+      }
+    ],
+    "note": "Planning Beyond Deployment\nA cloud environment needs appropriate operational arrangements after implementation. Monitoring, maintenance, access management, backup checks and resource reviews should be defined according to the support scope agreed for each project."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cloud-planning",
+      "eyebrow": "Infrastructure Planning",
+      "heading": "Infrastructure Considerations for Business-Critical Workloads",
+      "intro": "Different workloads have different availability, security, networking and resource requirements. Infrastructure planning should account for how applications operate, where their users are located and what recovery measures are necessary.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Architecture and Resource Allocation",
+        "text": "Assess compute, storage and network requirements according to application dependencies, capacity and expected demand.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Network and Access Controls",
+        "text": "Plan connectivity, access permissions and relevant network boundaries for the environment.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Availability and Redundancy",
+        "text": "Evaluate suitable redundancy measures based on system criticality and agreed availability objectives.",
+        "icon": "Server"
+      },
+      {
+        "title": "Workload Migration Planning",
+        "text": "Review dependencies, data movement and testing requirements before deciding how workloads should be migrated.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Monitoring and Performance Reviews",
+        "text": "Identify infrastructure metrics and alerts that can help teams investigate resource or performance issues.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Recovery and Continuity Planning",
+        "text": "Define backup and recovery arrangements based on data importance, operational requirements and restoration objectives.",
+        "icon": "RefreshCw"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "cloud-services",
+      "eyebrow": "Cloud Service Portfolio",
+      "heading": "Server & Cloud Services for Your Infrastructure Needs",
+      "intro": "Grehasoft provides server and cloud infrastructure services for businesses planning new environments, moving existing workloads or managing their current systems. The appropriate service scope depends on existing infrastructure, application requirements, security needs and ongoing support expectations.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Cloud Infrastructure Services",
+        "text": "Cloud infrastructure services can include architecture planning, resource configuration, networking and deployment of environments for business applications and workloads.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Cloud Hosting, VPS & Dedicated Servers",
+        "text": "Choose hosting arrangements according to the application, expected traffic, storage requirements, resource needs and maintenance responsibilities. Options may include cloud hosting, virtual private servers and dedicated servers.",
+        "icon": "Server"
+      },
+      {
+        "title": "AWS, Azure & Google Cloud Deployment",
+        "text": "Cloud environments can be planned around Amazon Web Services (AWS), Microsoft Azure or Google Cloud Platform, depending on application compatibility, technical requirements and operating costs.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Cloud Migration Services",
+        "text": "Cloud migration services can include infrastructure assessment, dependency mapping, migration planning, workload transfer, testing and post-migration review. The approach depends on the systems involved and the acceptable downtime.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Managed Cloud Services",
+        "text": "Managed cloud services can include infrastructure monitoring, maintenance, security updates, backup coordination, troubleshooting and resource optimization, according to the agreed support scope.",
+        "icon": "Wrench"
+      },
+      {
+        "title": "Server Management Services",
+        "text": "Server management can cover server configuration, maintenance, monitoring, patching, backup checks and performance troubleshooting based on the environment and support requirements.",
+        "icon": "Terminal"
+      },
+      {
+        "title": "DevOps & Infrastructure Automation",
+        "text": "Infrastructure automation and deployment workflows can help standardize configuration and software releases. Tool selection depends on the existing development environment and project objectives.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Cloud Backup & Disaster Recovery",
+        "text": "Plan data protection, backup retention, restoration procedures and recovery testing according to the importance of the workloads and the business's operational needs.",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "cloud-business-value",
+      "eyebrow": "Business Value",
+      "heading": "What Well-Planned Cloud Infrastructure Can Help Your Business Achieve",
+      "background": "navy",
+      "variant": "split"
+    },
+    "body": "<p>Cloud infrastructure should support business operations, not simply move systems to a different hosting environment. A suitable setup can help businesses manage resources, monitor infrastructure and prepare for changing workloads.</p><ul><li><strong>Flexible infrastructure:</strong> Choose resources and configurations suited to application requirements.</li><li><strong>Scalability:</strong> Plan for changes in traffic, processing demand and business activity.</li><li><strong>Operational visibility:</strong> Use monitoring and alerts to help identify infrastructure issues.</li><li><strong>Security management:</strong> Apply appropriate access controls, network configuration and maintenance procedures.</li><li><strong>Recovery preparedness:</strong> Establish backups and restoration processes for important systems.</li><li><strong>Cost management:</strong> Review resource consumption and identify potential optimization opportunities.</li></ul>"
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "cloud-local-expertise",
+      "eyebrow": "Local Cloud Expertise",
+      "heading": "Working with Businesses Across Kerala, India and International Markets",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": "<p>Grehasoft is based in Kochi, Kerala, and can scope server and cloud projects for businesses across the state, elsewhere in India and international markets. Project delivery arrangements depend on technical requirements, access needs, time zones and the level of support agreed for each engagement.</p><p>The first step is to understand the existing environment, identify technical challenges and define the expected outcomes. That helps establish a suitable scope for infrastructure planning, cloud migration, server management or ongoing support.</p><ul><li>Infrastructure planning based on business requirements</li><li>Cloud platform and hosting assessment</li><li>Migration and deployment planning</li><li>Server monitoring and maintenance, where included</li><li>Backup and recovery planning</li><li>Ongoing infrastructure management, where agreed</li></ul>"
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "cloud-consulting",
+      "eyebrow": "Cloud Consulting",
+      "heading": "What We Assess Before Recommending a Cloud Setup",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<p>Selecting suitable infrastructure requires an understanding of existing systems, workload requirements, security considerations and operating costs. Before recommending an architecture or migration approach, an assessment can cover:</p><ul><li>Current servers, applications and infrastructure dependencies.</li><li>Computing, storage, networking and performance requirements.</li><li>Data sensitivity, access controls and security needs.</li><li>Backup arrangements, recovery expectations and continuity requirements.</li><li>Expected growth, resource use and operating costs.</li><li>Monitoring, maintenance and support responsibilities.</li></ul>"
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "cloud-process",
+      "eyebrow": "Implementation Process",
+      "heading": "How Our Server & Cloud Solutions Process Works",
+      "intro": "The process depends on whether the engagement involves new infrastructure, cloud migration, server management or optimization of an existing environment. The following stages provide a framework for aligning implementation with agreed requirements.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Stage 01 — Infrastructure Assessment",
+        "text": "Review the existing environment, application dependencies, infrastructure constraints and business objectives.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Stage 02 — Cloud Strategy and Architecture",
+        "text": "Evaluate suitable deployment options, resource requirements, estimated costs and infrastructure priorities.",
+        "icon": "Target"
+      },
+      {
+        "title": "Stage 03 — Infrastructure Deployment",
+        "text": "Configure the agreed cloud resources, servers, networking and infrastructure components.",
+        "icon": "Server"
+      },
+      {
+        "title": "Stage 04 — Workload Migration",
+        "text": "Move approved workloads according to the migration plan and agreed transition requirements.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Stage 05 — Testing and Security Validation",
+        "text": "Validate application functionality, review relevant access controls and address identified issues before handover.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Stage 06 — Monitoring and Handover",
+        "text": "Document agreed monitoring, access arrangements, maintenance responsibilities and operational procedures.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Stage 07 — Ongoing Management and Optimization",
+        "text": "Review infrastructure usage, performance, capacity and operating costs according to the support agreement.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "cloud-technologies",
+      "eyebrow": "Technology Stack",
+      "heading": "Cloud Platforms and Infrastructure Technologies We Support",
+      "intro": "Technology selection depends on application requirements, existing systems, workload demands and operational objectives. The list below should reflect the platforms and tools Grehasoft currently supports.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Cloud Platforms",
+        "text": "",
+        "icon": "Cloud",
+        "chips": "Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP), DigitalOcean (where supported)"
+      },
+      {
+        "title": "Hosting and Infrastructure",
+        "text": "",
+        "icon": "Server",
+        "chips": "Cloud hosting, VPS hosting, Dedicated servers, Managed cloud hosting, Hybrid cloud environments (where supported), Multi-cloud deployments (where supported)"
+      },
+      {
+        "title": "DevOps and Automation",
+        "text": "",
+        "icon": "Zap",
+        "chips": "Docker, Kubernetes, Jenkins, GitHub Actions, CI/CD pipelines, Infrastructure automation"
+      },
+      {
+        "title": "Monitoring and Security",
+        "text": "",
+        "icon": "ShieldCheck",
+        "chips": "Server monitoring, Cloud security management, Backup and recovery processes, Performance optimization, Infrastructure configuration reviews"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "cloud-industries",
+      "eyebrow": "Industries and Workloads",
+      "heading": "Cloud Infrastructure for Different Business Workloads",
+      "intro": "Cloud requirements vary according to application design, data volumes, usage patterns, security requirements and availability objectives. Grehasoft can assess suitable infrastructure arrangements for business workloads according to the agreed project scope.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and software businesses",
+        "text": "",
+        "icon": "Code2"
+      },
+      {
+        "title": "SaaS platforms and startups",
+        "text": "",
+        "icon": "Rocket"
+      },
+      {
+        "title": "E-commerce applications",
+        "text": "",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Education and learning platforms",
+        "text": "",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Healthcare systems, where suitable",
+        "text": "",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Financial service applications, where suitable",
+        "text": "",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Real estate and logistics systems",
+        "text": "",
+        "icon": "Truck"
+      },
+      {
+        "title": "Manufacturing and enterprise applications",
+        "text": "",
+        "icon": "Factory"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "cloud-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Server & Cloud Solutions",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What server and cloud solutions does Grehasoft provide?",
+        "answer": "Grehasoft provides server and cloud infrastructure services covering infrastructure planning, cloud migration, server management, managed cloud services, hosting, backup planning and infrastructure optimization, depending on the agreed project scope."
+      },
+      {
+        "question": "Does Grehasoft provide cloud migration services in Kochi?",
+        "answer": "Grehasoft can assess existing infrastructure, plan migration stages, move agreed workloads and validate the migrated environment. The process and expected downtime depend on system complexity, dependencies and project requirements."
+      },
+      {
+        "question": "Which cloud platforms does Grehasoft support?",
+        "answer": "The page lists AWS, Microsoft Azure, Google Cloud Platform and DigitalOcean."
+      },
+      {
+        "question": "Does Grehasoft provide managed cloud and server management services?",
+        "answer": "Managed support can include agreed activities such as monitoring, maintenance, security updates, backup coordination, troubleshooting and resource reviews. Support hours and response arrangements depend on the service agreement."
+      },
+      {
+        "question": "How does Grehasoft approach cloud security?",
+        "answer": "Cloud security planning can cover access controls, network configuration, encryption, patching, monitoring and backup procedures. The measures required depend on the infrastructure, data sensitivity and applicable requirements."
+      },
+      {
+        "question": "What is the difference between public, private and hybrid cloud?",
+        "answer": "Public cloud uses infrastructure supplied by a cloud provider. Private cloud is dedicated to one organization. Hybrid cloud combines public or private cloud environments with other infrastructure to meet specific technical and operational requirements."
+      },
+      {
+        "question": "Can Grehasoft help optimize cloud costs?",
+        "answer": "Infrastructure reviews can identify underused resources, unnecessary provisioning and opportunities to adjust capacity. Any resulting savings depend on the existing environment, provider pricing, usage and operating requirements."
+      },
+      {
+        "question": "How long does cloud migration take?",
+        "answer": "The timeline depends on the number of workloads, data volumes, system dependencies, testing requirements and acceptable downtime. A reliable estimate requires assessment of the existing environment."
+      },
+      {
+        "question": "Does Grehasoft serve businesses outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and can scope projects across Kerala, elsewhere in India and international markets. Delivery arrangements depend on the technical requirements and agreed scope."
+      },
+      {
+        "question": "How much do server and cloud solutions cost?",
+        "answer": "Pricing depends on the selected platform, infrastructure size, migration complexity, management requirements and ongoing support. An assessment is needed to estimate implementation costs and recurring expenses."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "cloud-final-cta",
+      "eyebrow": "Plan Your Infrastructure",
+      "heading": "Plan Your Server & Cloud Infrastructure with Grehasoft",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Cloud Requirements",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Whether you are planning a cloud migration, reviewing server performance or looking for ongoing infrastructure management, start by discussing your current systems and business requirements. Grehasoft can help define the project scope, identify relevant technical considerations and discuss suitable next steps for your infrastructure."
+  }
+]

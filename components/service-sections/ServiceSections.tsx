@@ -1,9 +1,15 @@
 import type { ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import type { Logo } from '@/types/logo';
 import type { ServiceSection, TextBandSection } from '@/lib/service-sections/types';
 import LogoSliderClient from '@/components/service/digital-marketing/LogoSliderClient';
+
+const SeoCaseStudiesSection = dynamic(
+  () => import('@/components/service/digital-marketing/SeoCaseStudiesSection'),
+);
 import SectionShell from './SectionShell';
 import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from './SectionHeader';
+import CtaLink from './CtaLink';
 import { RichTextBlock } from './parts';
 import ServiceHero from './sections/ServiceHero';
 import IntroSplit from './sections/IntroSplit';
@@ -95,9 +101,11 @@ export function formatLogoProjectAlt(rawTitle: string): string {
 export default function ServiceSections({
   sections,
   logoGallery,
+  seoCaseStudies,
 }: {
   sections: ServiceSection[];
   logoGallery?: Logo[];
+  seoCaseStudies?: Record<string, unknown>;
 }) {
   const rendered: ReactNode[] = [];
 
@@ -137,6 +145,13 @@ export default function ServiceSections({
         ...logo,
         title: formatLogoProjectAlt(logo.title),
       }));
+      const combinedBody =
+        section.body.kind === 'paragraphs'
+          ? {
+              kind: 'paragraphs' as const,
+              paragraphs: [section.body.paragraphs.map((p) => p.trim()).filter(Boolean).join(' ')],
+            }
+          : section.body;
       rendered.push(
         <SectionShell
           key={key}
@@ -158,7 +173,7 @@ export default function ServiceSections({
                 </span>
               </h2>
             )}
-            <RichTextBlock text={section.body} tone="light" className="mt-4 max-w-5xl" />
+            <RichTextBlock text={combinedBody} tone="light" className="mt-4 max-w-5xl" />
           </header>
           {formattedLogos.length > 0 && (
             <div className="mt-8">
@@ -169,6 +184,56 @@ export default function ServiceSections({
       );
       continue;
     }
+    // SEO Services: render the Our SEO Case Studies header with top-right CTA, balanced intro,
+    // and the 6-card WordPress ACF seo_case_studies portfolio grid.
+    if (section.layout === 'text_band' && section.settings.id === 'seo-case-studies') {
+      rendered.push(
+        <SectionShell
+          key={key}
+          id={section.settings.id}
+          background={section.settings.background}
+          labelledBy={headingId}
+          guides={false}
+          className="!py-12 md:!py-16 overflow-hidden"
+        >
+          <header className="w-full max-w-none text-left">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
+              <div className="min-w-0">
+                <Eyebrow tone="light">{section.settings.eyebrow}</Eyebrow>
+                {section.settings.heading && (
+                  <h2
+                    id={headingId}
+                    className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+                  >
+                    <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                      {section.settings.heading}
+                    </span>
+                  </h2>
+                )}
+              </div>
+              {(section.settings.cta || section.settings.ctaSecondary) && (
+                <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:pb-1">
+                  <CtaLink link={section.settings.cta} tone="light" />
+                  <CtaLink link={section.settings.ctaSecondary} variant="secondary" tone="light" />
+                </div>
+              )}
+            </div>
+            <RichTextBlock
+              text={section.body}
+              tone="light"
+              className="mt-4 w-full max-w-[72rem] !text-[15px] !leading-[1.68] text-pretty md:!text-[16px]"
+            />
+          </header>
+          {seoCaseStudies && (
+            <div className="mt-8 md:mt-10">
+              <SeoCaseStudiesSection caseStudiesData={seoCaseStudies} embedded />
+            </div>
+          )}
+        </SectionShell>,
+      );
+      continue;
+    }
+
     switch (section.layout) {
       case 'service_hero': rendered.push(<ServiceHero key={key} section={section} />); break;
       case 'intro_split': rendered.push(<IntroSplit key={key} section={section} headingId={headingId} />); break;

@@ -1,0 +1,341 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Inventory Management",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Inventory Management Software Development Company in Kochi",
+    "subtitle": "Grehasoft develops custom inventory management software to help businesses track stock, manage purchasing and improve inventory visibility.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Inventory Management Software", "url": "/inventory-management-software" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "inventory-intro",
+      "eyebrow": "CUSTOM SOFTWARE SOLUTIONS",
+      "heading": "Custom Inventory Management Software Development in Kochi",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is an inventory management software development company in Kochi that builds custom inventory systems around business processes, stock control requirements and operational workflows. We develop software solutions that help businesses organise product data, record inventory movements, manage stock levels, and coordinate day-to-day inventory operations.",
+      "From straightforward stock tracking to more complex requirements involving multiple storage locations, purchasing workflows and business application integrations, each project starts with an understanding of how your business manages inventory. We define the required functionality, reporting needs and technical scope around your operations."
+    ],
+    "visual": {
+      "id": 5764,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/inventory-management.webp",
+      "alt": "Custom inventory management software development for stock tracking, purchasing, and warehouse control by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "Inventory Software Designed Around Your Business Processes",
+        "text": "Every business handles products, stock movements and purchasing differently. We plan the inventory system around your product structure, transaction workflows, user roles and reporting requirements rather than assuming one standard configuration suits every organisation.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Custom Inventory Systems for Changing Business Needs",
+        "text": "As your operations evolve, your inventory processes may need additional functionality, new integrations or updated reports. We consider maintainability and future enhancements during solution planning so the software can be developed in line with your agreed business requirements.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "inventory-challenges",
+      "eyebrow": "INVENTORY CONTROL AND VISIBILITY",
+      "heading": "Solve Inventory Tracking and Stock Management Challenges",
+      "intro": "When inventory information is spread across spreadsheets, manual records, or disconnected applications, teams struggle to keep stock records consistent and coordinate inventory tasks. A well-planned inventory management system can bring relevant information into a more structured workflow and help teams identify discrepancies, monitor stock movement and access useful operational reports.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Improve Visibility Into Stock Levels",
+        "text": "Track incoming stock, outgoing items, transfers and adjustments through structured inventory records. Stock balances can be monitored by product or storage location, according to the system's configuration.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Reduce Repetitive Manual Inventory Tasks",
+        "text": "Digitised stock receipts, issues, adjustments and transfer workflows can reduce repetitive data entry and establish a consistent way to record inventory transactions.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Coordinate Purchasing and Inventory Records",
+        "text": "Connect purchasing activities with inventory records so authorised users can follow purchase orders, incoming goods and stock updates within the agreed workflow.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Make Inventory Data More Useful for Decisions",
+        "text": "Reports on stock movement, inventory balances, reorder requirements and slow-moving items can help businesses review inventory performance and make better-informed operational decisions.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "inventory-features",
+      "eyebrow": "INVENTORY SOFTWARE CAPABILITIES",
+      "heading": "Inventory Management Software Features for Your Business",
+      "intro": "The right inventory management software should reflect how your business purchases, stores, moves and sells products. Grehasoft can develop the inventory functions required for your workflow, with the final feature set defined during project planning.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Stock Tracking and Inventory Control",
+        "text": "Maintain product records, record incoming and outgoing stock, track inventory adjustments and review current stock balances. The system can apply the stock movement rules defined for your business.",
+        "icon": "Package"
+      },
+      {
+        "title": "Product and SKU Management",
+        "text": "Organise product information, identifiers, categories, units and other relevant attributes in a consistent structure. The data model can be planned around the products and inventory records your team needs to manage.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Purchase and Supplier Management",
+        "text": "Incorporate supplier records, purchase orders, incoming goods and receiving workflows where required. Connecting purchasing activities with inventory records helps teams follow stock replenishment more systematically.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Warehouse and Multi-Location Stock Management",
+        "text": "For businesses operating multiple storage locations, the system can be designed to manage location-specific stock quantities, stock transfers and inventory visibility across warehouses.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Barcode and Inventory Identification",
+        "text": "If barcode-based operations are required, inventory software can be designed to support product identification and stock recording using compatible scanning hardware and software.",
+        "icon": "ScanLine"
+      },
+      {
+        "title": "Inventory Reports and Analytics",
+        "text": "Define reports around stock balances, inventory movement, purchasing activity, reorder requirements and slow-moving products. Reporting functionality should reflect the data available and the decisions your team needs to make.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Batch, Serial Number and Expiry Tracking",
+        "text": "Businesses with traceability requirements can specify batch numbers, serial identifiers, manufacturing details or expiry dates as part of the inventory data structure and related workflows.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "User Roles and Access Permissions",
+        "text": "Plan system access according to the responsibilities of administrators, purchasing staff, warehouse teams and other authorised users. Permission rules should match the application's security and operational requirements.",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "inventory-integrations",
+      "eyebrow": "CONNECT YOUR BUSINESS SYSTEMS",
+      "heading": "Inventory Software Integrations and Business Workflow Automation",
+      "intro": "Inventory data often interacts with purchasing, sales, accounting and order fulfilment. Custom inventory software can be planned to connect relevant business workflows, helping teams work with consistent data rather than maintaining separate, disconnected records.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Accounting and ERP Integrations",
+        "text": "Assess how stock transactions, purchase records and other inventory data need to interact with accounting or ERP applications. Integration design depends on the connected platform, available APIs and required data flows.",
+        "icon": "Database"
+      },
+      {
+        "title": "E-commerce and Order Management Integrations",
+        "text": "Businesses selling through online stores or multiple sales channels can define requirements for order-related stock updates, product data exchange and inventory synchronisation.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Inventory Workflow Automation",
+        "text": "Depending on the agreed scope, workflows can incorporate low-stock notifications, approval steps, stock adjustment rules and other operational actions designed to reduce repetitive work and improve consistency.",
+        "icon": "Zap"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "inventory-industries",
+      "eyebrow": "INDUSTRY-ALIGNED SOLUTIONS",
+      "heading": "Custom Inventory Software for Different Industries",
+      "intro": "Inventory requirements depend on the nature of the products, the movement of goods, transaction volumes and how the business operates. Custom software can be planned around these differences to make inventory workflows more relevant to the organisation.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Retail and Wholesale Inventory Management",
+        "text": "Organise product records, monitor stock availability, record sales-related stock movements and manage replenishment workflows for retail and wholesale operations.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Manufacturing and Distribution Inventory",
+        "text": "Plan workflows around raw materials, components, finished goods, stock transfers and distribution processes, based on the business's inventory structure and operational needs.",
+        "icon": "Factory"
+      },
+      {
+        "title": "E-commerce Inventory Management",
+        "text": "Define requirements for stock visibility across online sales channels, order processing and physical inventory locations, including the integration dependencies involved in keeping records aligned.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Businesses With Specialised Inventory Requirements",
+        "text": "Where necessary, incorporate product-specific attributes, batch or serial tracking, expiry information and other traceability requirements into the inventory data model and relevant workflows.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "inventory-process",
+      "eyebrow": "FROM PLANNING TO DEPLOYMENT",
+      "heading": "Our Inventory Management Software Development Process",
+      "intro": "A structured software development process helps align the solution with business requirements, technical constraints and future maintenance needs. The project scope should be defined before implementation, so both teams have a clear understanding of the expected deliverables.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "1",
+        "title": "1. Requirements Analysis and Workflow Mapping",
+        "text": "Understand how products are recorded, how inventory moves through the business, who uses the system and which problems the application must address. Identify reporting requirements and integrations during this stage.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "2",
+        "title": "2. Solution Architecture and Interface Planning",
+        "text": "Plan the data structure, user journeys, permissions, key workflows and reporting requirements. Identify integration dependencies and agree on the expected scope before development begins.",
+        "icon": "Layers"
+      },
+      {
+        "number": "3",
+        "title": "3. Development and System Integration",
+        "text": "Build the agreed inventory functions and integrate the required business applications where included in the project scope.",
+        "icon": "Code2"
+      },
+      {
+        "number": "4",
+        "title": "4. Testing and Inventory Data Validation",
+        "text": "Test stock receipts, issues, transfers, adjustments, permissions and reports. Where existing records need to be migrated, validate the data and migration process before production deployment.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "5",
+        "title": "5. Deployment and Ongoing Maintenance",
+        "text": "Prepare the agreed deployment, handover and user guidance. Define post-launch support and maintenance responsibilities according to the project agreement.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "inventory-why-grehasoft",
+      "eyebrow": "YOUR SOFTWARE DEVELOPMENT PARTNER",
+      "heading": "Why Choose Grehasoft for Inventory Software Development?",
+      "intro": "Grehasoft is a Kochi-based software and IT services company with over a decade of experience in software development and digital solutions. We approach inventory management software development by understanding your business processes, identifying your inventory requirements and planning a solution around your operational needs. We serve businesses across Kerala, India and international markets.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Over a Decade of Software Development Experience",
+        "text": "Our experience in software development and business technology helps us understand application requirements, plan system workflows, and define suitable technical solutions. For inventory management projects, we focus on translating your stock management processes and business requirements into a clearly defined software scope.",
+        "icon": "Award"
+      },
+      {
+        "title": "Customised Around Your Inventory Requirements",
+        "text": "Every business manages products, stock movements and purchasing differently. We define the required inventory features, product data structure, user permissions, reports and system integrations around your workflows, with the final functionality agreed during project planning.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "A Structured Software Development Process",
+        "text": "We follow a structured approach that covers requirements analysis, solution planning, development, testing and deployment. This helps clarify project scope, technical dependencies and deliverables before implementation.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "A Kochi-Based Team Serving Global Markets",
+        "text": "Based in Kochi, Kerala, Grehasoft works with businesses across Kerala, throughout India and in international markets. We discuss each project's requirements, technical scope and delivery arrangements to establish an approach suited to the business and its operational needs.",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "inventory-faq",
+      "eyebrow": "INVENTORY SOFTWARE FAQS",
+      "heading": "Frequently Asked Questions About Inventory Management Software",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is custom inventory management software?",
+        "answer": "Custom inventory management software is an application developed around a business's specific requirements for stock control, product tracking, purchasing, storage and reporting. Its functionality is defined by the organisation's workflows and the agreed project scope."
+      },
+      {
+        "question": "What does an inventory management software development company do?",
+        "answer": "An inventory management software development company analyses business processes, designs the application, develops the required functionality, tests the system and prepares it for deployment. The scope may include integrations, reporting, data migration and ongoing maintenance."
+      },
+      {
+        "question": "Can inventory management software be customised for my business?",
+        "answer": "Yes. Custom inventory software can be developed around your product data, stock movements, user roles, business rules, reports and integration needs. The required functionality should be defined during requirements analysis."
+      },
+      {
+        "question": "Can inventory software manage multiple warehouses?",
+        "answer": "Yes. A system designed for multi-warehouse operations can track stock by location, record inventory transfers and provide warehouse-specific stock visibility when those functions are included in the project scope."
+      },
+      {
+        "question": "Can inventory management software integrate with ERP, accounting or e-commerce systems?",
+        "answer": "Yes, where compatible interfaces and APIs are available. Integrations can be planned around the required data flows, such as stock transactions, purchasing records and order-related inventory updates."
+      },
+      {
+        "question": "How much does custom inventory management software development cost?",
+        "answer": "The cost depends on application complexity, required features, integrations, reporting, user roles, data migration and deployment requirements. A project-specific estimate should follow an assessment of the business requirements."
+      },
+      {
+        "question": "How long does inventory software development take?",
+        "answer": "The development timeline depends on the scope, technical complexity, integrations, data migration and testing requirements. A realistic timeline can be agreed after requirements analysis and project planning."
+      },
+      {
+        "question": "Does Grehasoft provide inventory management software development outside Kochi?",
+        "answer": "Grehasoft is based in Kochi, Kerala. Businesses across Kerala, other parts of India and international markets can enquire about inventory software development services and discuss suitable project arrangements."
+      },
+      {
+        "question": "How can I start an inventory software development project with Grehasoft?",
+        "answer": "Share your current inventory process, stock management challenges, required reports, user roles and any applications that need integration. These details help define the scope and identify the next steps for software development."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "inventory-final-cta",
+      "eyebrow": "LET’S BUILD YOUR INVENTORY SOLUTION",
+      "heading": "Ready to Develop Custom Inventory Management Software?",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Turn your inventory management requirements into a software solution designed around your business workflows. Whether you need better stock tracking, streamlined purchasing, warehouse management or business system integrations, Grehasoft can help define the right development approach for your requirements. Based in Kochi, Kerala, we serve businesses across India and international markets."
+  }
+]

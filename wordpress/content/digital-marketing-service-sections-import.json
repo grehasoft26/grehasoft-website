@@ -1,0 +1,630 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "dm-hero",
+      "eyebrow": "Digital Marketing",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Digital Marketing Company in Kochi, Kerala",
+    "subtitle": "Grow online visibility, attract qualified leads and turn more visitors into customers with SEO, Google Ads, social media and performance-focused digital marketing.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Digital Marketing", "url": "/digital-marketing" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "dm-strategy",
+      "eyebrow": "Digital Marketing Strategy",
+      "heading": "Digital Marketing Services in Kochi for Visibility, Leads and Conversions",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a digital marketing company in Kochi, Kerala, helping businesses improve search visibility, reach relevant audiences, generate qualified leads and increase conversions through SEO, Google Ads, social media marketing, Local SEO, content marketing and performance marketing. Based in Kochi, Grehasoft works with businesses across Kerala, India and selected international markets, adapting the strategy to the target audience, competition, customer journey and business objectives.",
+      "A strong digital marketing strategy brings the right channels together instead of treating them as separate activities. Depending on your goals, we can combine organic search, paid advertising, social media, content and conversion optimisation to support meaningful business outcomes such as enquiries, bookings, purchases and customer acquisition."
+    ],
+    "visual": {
+      "id": 5686,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/digital-marketing-2.webp",
+      "alt": "Integrated digital marketing strategy covering SEO, Google Ads, social media, and performance analytics by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "Built Around Your Business Goals",
+        "text": "Your strategy starts with your products or services, target customers, market, competition and commercial objectives. This helps determine which channels should receive priority and how they should work together.",
+        "icon": "Target"
+      },
+      {
+        "title": "Search, Advertising and Content Working Together",
+        "text": "SEO can build organic visibility, Google Ads can capture active search demand, social media can support audience engagement, and content can answer customer questions throughout the buying journey.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Focused on Qualified Leads and Conversions",
+        "text": "Digital marketing is not only about increasing traffic. The strategy focuses on attracting relevant users and improving the journey from discovery to enquiry, booking, purchase or another valuable action.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Designed for Different Markets",
+        "text": "A business focused on customers in Kochi may need a different approach from a company expanding across Kerala, India or international markets. Audience, competition, location and search behaviour are considered when developing the strategy.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Measured and Optimised Continuously",
+        "text": "Campaign performance can be evaluated using relevant metrics such as qualified leads, conversion rate, customer acquisition cost, organic performance, advertising efficiency and revenue-related outcomes.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "dm-why-grehasoft",
+      "eyebrow": "Why Grehasoft",
+      "heading": "Why Choose Grehasoft for Digital Marketing?",
+      "intro": "Choosing a digital marketing partner involves more than comparing a list of services. A useful strategy should connect marketing activity with customer needs, business objectives and measurable outcomes.",
+      "background": "tint",
+      "variant": "icon",
+      "cta": {
+        "title": "View Case Studies",
+        "url": "/portfolio"
+      }
+    },
+    "items": [
+      {
+        "title": "Transparent Reporting",
+        "text": "Performance reporting should clearly explain what was implemented, what changed, what the available data indicates and what should be prioritised next.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Customised Digital Strategies",
+        "text": "Different businesses require different approaches. Industry, target audience, competition, market and customer journey all influence the right mix of digital channels.",
+        "icon": "Sliders"
+      },
+      {
+        "title": "Business-Focused Objectives",
+        "text": "Traffic and engagement can be useful indicators, but the more important question is whether marketing is contributing to enquiries, sales, customer acquisition or another defined business outcome.",
+        "icon": "Target"
+      },
+      {
+        "title": "Integrated Channel Planning",
+        "text": "Search, paid advertising, social media, content and conversion optimisation are considered as connected parts of the wider customer journey.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Data-Led Optimisation",
+        "text": "Performance data can reveal opportunities to improve targeting, campaigns, landing pages, content and conversion paths.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Clear Communication",
+        "text": "Marketing priorities, performance and next steps should be easy for business owners and internal teams to understand without unnecessary complexity.",
+        "icon": "Users"
+      },
+      {
+        "title": "Digital Marketing Experience",
+        "text": "Grehasoft works across search, paid advertising, social media, content and conversion-focused marketing. Relevant project examples, campaign objectives, implementation details and measurable outcomes should be demonstrated through genuine case studies and portfolio work.",
+        "icon": "Award"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "dm-local-seo",
+      "eyebrow": "Local Search Visibility",
+      "heading": "Local SEO for Businesses Serving Kochi and Nearby Areas",
+      "intro": "Local SEO helps businesses improve visibility when potential customers search for products or services within a specific geographic area.\n\nFor businesses serving Kochi and nearby locations, local search can support discovery through Google Search, Google Maps and location-focused queries. A wider digital marketing strategy can then connect local visibility with relevant website pages, content, advertising and conversion paths.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Google Business Profile",
+        "text": "Accurate business information, relevant categories and well-maintained profile details can help customers discover and understand a local business.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Local Website Signals",
+        "text": "Relevant service-area information and location-focused pages can help users and search engines understand where the business operates.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Local Content",
+        "text": "Useful content addressing genuine location-specific customer needs can strengthen relevance without creating repetitive location pages.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Consistent Business Information",
+        "text": "Consistent business information across important listings supports a clearer local presence.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Reviews and Reputation",
+        "text": "Genuine customer feedback can provide useful information for potential customers and contribute to the overall reputation of a local business.",
+        "icon": "Award"
+      }
+    ],
+    "note": "Local SEO is one component of a wider digital marketing strategy. It is particularly relevant to businesses that depend on enquiries, appointments, visits, bookings or customers within a defined service area."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "dm-services",
+      "eyebrow": "Digital Marketing Services",
+      "heading": "Digital Marketing Services We Provide",
+      "intro": "Grehasoft provides digital marketing services from Kochi to businesses across Kerala, India and selected international markets. Services cover organic search, paid advertising, social media, content, local visibility and conversion optimisation. The right combination depends on the business model, target audience, competition, market and desired outcome.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Search Engine Optimisation (SEO)",
+        "text": "SEO focuses on improving a website's visibility in organic search results. Depending on the business and website, the work can include technical SEO, on-page optimisation, search-intent research, content optimisation, internal linking, authority development and relevant local search activity.",
+        "icon": "Search",
+        "cta": {
+          "title": "Explore SEO Services",
+          "url": "/seo"
+        }
+      },
+      {
+        "title": "Google Ads and PPC Management",
+        "text": "Google Ads can help businesses reach people who are actively searching for relevant products and services. Campaign management can include account structure, keyword targeting, ad copy, landing-page alignment, conversion tracking, bidding and ongoing optimisation.",
+        "icon": "Target",
+        "cta": {
+          "title": "Explore Google Ads Services",
+          "url": "/search-engine-marketing"
+        }
+      },
+      {
+        "title": "Social Media Marketing",
+        "text": "Social media marketing uses organic content and paid campaigns to reach relevant audiences on platforms that matter to the business. Depending on the objective, campaigns can support awareness, engagement, website visits, enquiries and customer acquisition.",
+        "icon": "Users",
+        "cta": {
+          "title": "Explore Social Media Marketing",
+          "url": "/social-media-marketing"
+        }
+      },
+      {
+        "title": "Local SEO",
+        "text": "Local SEO focuses on improving a business's visibility for location-based searches. Activities may include Google Business Profile optimisation, local content, business information management and other relevant local search work.",
+        "icon": "MapPin",
+        "cta": {
+          "title": "Explore Local SEO Services",
+          "url": "/google-business-profile"
+        }
+      },
+      {
+        "title": "Content Marketing",
+        "text": "Content marketing uses useful and relevant information to answer customer questions, support organic visibility and guide users through the decision-making process. Content can include service pages, blog articles, case studies, guides, landing pages, comparison content and other formats relevant to the audience.",
+        "icon": "PenTool",
+        "cta": {
+          "title": "Explore Content Marketing",
+          "url": "https://wa.me/918921540183"
+        }
+      },
+      {
+        "title": "Performance Marketing",
+        "text": "Performance marketing focuses on measurable customer actions such as leads, enquiries, sales or customer acquisition. Campaigns can combine paid search, paid social, conversion tracking, landing-page optimisation and ongoing performance analysis.",
+        "icon": "TrendingUp",
+        "cta": {
+          "title": "Explore Performance Marketing",
+          "url": "/lead-generation-services"
+        }
+      },
+      {
+        "title": "Conversion Rate Optimisation (CRO)",
+        "text": "CRO focuses on improving the percentage of website visitors who complete an important action such as submitting an enquiry, calling a business, booking a consultation or making a purchase. Analysis can include landing pages, forms, calls-to-action, navigation, user behaviour and conversion paths.",
+        "icon": "Sliders",
+        "cta": {
+          "title": "Explore CRO Services",
+          "url": "/contact-us"
+        }
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "dm-process",
+      "eyebrow": "Our Structured Formula",
+      "heading": "A Structured Digital Marketing Process",
+      "intro": "A structured process connects business research, audience understanding, channel planning, implementation, measurement and continuous optimisation.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Business Discovery",
+        "text": "The process begins by understanding the business model, products or services, target customers, commercial objectives, existing marketing activity and current digital presence.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "02",
+        "title": "Market and Competitor Research",
+        "text": "Relevant competitors, market conditions, customer expectations and available opportunities are analysed to understand where the business can compete effectively.",
+        "icon": "Search"
+      },
+      {
+        "number": "03",
+        "title": "Keyword and Audience Research",
+        "text": "Search terms, customer questions, audience needs and commercial intent are mapped to relevant stages of the customer journey.",
+        "icon": "Users"
+      },
+      {
+        "number": "04",
+        "title": "Strategic Roadmap",
+        "text": "The research is converted into a practical roadmap covering channel priorities, content requirements, campaign objectives, measurement and key performance indicators.",
+        "icon": "Layers"
+      },
+      {
+        "number": "05",
+        "title": "Campaign Execution",
+        "text": "The selected SEO, advertising, social media, content and conversion activities are implemented according to the agreed strategy.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "06",
+        "title": "Performance Monitoring",
+        "text": "Relevant data from analytics, search and advertising platforms is reviewed to understand visibility, traffic, conversions, acquisition costs and campaign performance.",
+        "icon": "Eye"
+      },
+      {
+        "number": "07",
+        "title": "Continuous Optimisation",
+        "text": "Targeting, content, advertising, landing pages and conversion paths can be refined based on performance data and customer behaviour.",
+        "icon": "RefreshCw"
+      },
+      {
+        "number": "08",
+        "title": "Reporting and Strategy Updates",
+        "text": "Reports explain completed work, important performance changes, insights and the priorities for the next stage of the campaign.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "dm-results-timelines",
+      "eyebrow": "Measurable Milestones",
+      "heading": "Digital Marketing Results and Timelines",
+      "intro": "There is no single timeline that applies to every business or marketing channel. The time required depends on competition, website condition, audience, market, starting position, campaign budget and the type of result being measured.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Google Ads",
+        "text": "Paid search can begin collecting campaign and conversion data shortly after launch. Performance usually requires continued testing and optimisation as sufficient data becomes available.",
+        "icon": "Target"
+      },
+      {
+        "title": "Social Media Advertising",
+        "text": "Paid social campaigns can generate early audience and engagement data, while creative, targeting and campaign efficiency can improve through ongoing testing.",
+        "icon": "Users"
+      },
+      {
+        "title": "SEO",
+        "text": "SEO generally requires more time because search engines need to crawl, index and evaluate changes. Results vary according to website condition, competition, content, authority and search demand.",
+        "icon": "Search"
+      },
+      {
+        "title": "Local SEO",
+        "text": "Local search performance depends on business location, competition, website relevance, business profile and other local search factors.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Content Marketing",
+        "text": "Content performance develops as pages are discovered, indexed and integrated into the wider topic and internal-link structure.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Performance Marketing",
+        "text": "Performance campaigns can generate measurable data relatively quickly, but sustainable efficiency depends on targeting, creative, landing pages, tracking and continuous optimisation.",
+        "icon": "TrendingUp"
+      }
+    ],
+    "note": "Digital marketing should therefore be evaluated using realistic milestones and business-specific KPIs rather than a fixed promise of rankings, traffic or revenue."
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "dm-pricing",
+      "eyebrow": "Digital Marketing Investment",
+      "heading": "Digital Marketing Cost in Kochi",
+      "intro": "Digital marketing costs depend on the scope of work, business objectives, target audience, competition, number of channels, content requirements and advertising budget.",
+      "background": "tint",
+      "cta": {
+        "title": "Request a Digital Marketing Proposal",
+        "url": "https://wa.me/918921540183"
+      }
+    },
+    "groups": [
+      {
+        "title": "Starter — Local Visibility",
+        "subtitle": "₹15,000 – ₹30,000 per month",
+        "text": "Suitable for smaller local businesses that need a focused online presence and local search support.",
+        "icon": "MapPin",
+        "chips": [
+          "Google Business Profile optimisation",
+          "Local SEO",
+          "Citation management",
+          "Basic social media support",
+          "Performance reporting"
+        ]
+      },
+      {
+        "title": "Growth — Lead Generation",
+        "subtitle": "₹35,000 – ₹75,000 per month",
+        "text": "Suitable for businesses looking for a broader combination of organic search, paid advertising, social media and lead-generation activities.",
+        "icon": "TrendingUp",
+        "chips": [
+          "On-page SEO",
+          "Google Ads",
+          "Social media marketing",
+          "Landing-page support",
+          "Lead tracking",
+          "Performance reporting"
+        ]
+      },
+      {
+        "title": "Performance — Multi-Channel Growth",
+        "subtitle": "₹80,000 – ₹1,50,000 per month",
+        "text": "Suitable for businesses operating in competitive markets or requiring multiple digital marketing channels.",
+        "icon": "Rocket",
+        "chips": [
+          "Technical SEO",
+          "Paid search and paid social",
+          "Content marketing",
+          "Conversion optimisation",
+          "Performance measurement"
+        ]
+      }
+    ],
+    "note": "The final scope should be based on the business requirements rather than selecting a package only because of its price. Advertising spend, content production and additional implementation requirements should be clearly defined in the proposal."
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "dm-industries",
+      "eyebrow": "Industry-Specific Strategy",
+      "heading": "Digital Marketing for Different Industries",
+      "intro": "Digital marketing strategies differ by industry because customer behaviour, search intent, competition and buying journeys are different.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Healthcare and Hospitals",
+        "text": "Support relevant service discovery, local visibility, informative content and enquiry journeys.",
+        "icon": "HeartPulse",
+        "chips": ["SEO", "Local SEO", "Google Ads", "Content Marketing"]
+      },
+      {
+        "title": "Real Estate",
+        "text": "Support property discovery, project visibility, audience targeting and qualified enquiries.",
+        "icon": "Home",
+        "chips": ["SEO", "Google Ads", "Meta Ads", "Performance Marketing"]
+      },
+      {
+        "title": "Education",
+        "text": "Support course discovery, student enquiries, admissions and audience-specific campaigns.",
+        "icon": "GraduationCap",
+        "chips": ["SEO", "Google Ads", "Social Media Marketing", "Meta Ads"]
+      },
+      {
+        "title": "E-Commerce",
+        "text": "Support product discovery, category visibility, shopping campaigns and conversion improvement.",
+        "icon": "ShoppingBag",
+        "chips": ["SEO", "Google Ads", "Shopping campaigns", "CRO"]
+      },
+      {
+        "title": "Restaurants and Cafes",
+        "text": "Support local discovery, map visibility, customer engagement and online ordering journeys.",
+        "icon": "Utensils",
+        "chips": ["Local SEO", "Google Business Profile", "Social Media Marketing"]
+      },
+      {
+        "title": "Hospitality and Tourism",
+        "text": "Support destination searches, bookings, seasonal campaigns and travel-related content.",
+        "icon": "Globe",
+        "chips": ["SEO", "Google Ads", "Content Marketing", "Meta Ads"]
+      },
+      {
+        "title": "IT Companies and SaaS",
+        "text": "Support B2B visibility, product discovery, organic lead generation and decision-stage content.",
+        "icon": "Code2",
+        "chips": ["SEO", "Content Marketing", "Paid Advertising"]
+      },
+      {
+        "title": "Manufacturing",
+        "text": "Support industrial search visibility, B2B enquiries, dealer discovery and wider market reach.",
+        "icon": "Layers",
+        "chips": ["Technical SEO", "Content Marketing", "B2B Advertising"]
+      },
+      {
+        "title": "Finance and Insurance",
+        "text": "Support relevant visibility, lead generation and informative content within applicable industry requirements.",
+        "icon": "ShieldCheck",
+        "chips": ["SEO", "Google Ads", "Content Marketing", "Meta Ads"]
+      },
+      {
+        "title": "Construction",
+        "text": "Support project discovery, location-based searches and enquiry generation.",
+        "icon": "Building2",
+        "chips": ["Local SEO", "Google Ads", "Social Media Marketing"]
+      },
+      {
+        "title": "Professional Services",
+        "text": "Support online visibility and enquiries for consultants, accountants, architects, legal professionals and other service businesses.",
+        "icon": "Briefcase",
+        "chips": ["Local SEO", "SEO", "Google Ads", "Content Marketing"]
+      },
+      {
+        "title": "Startups and Growing Businesses",
+        "text": "Support market discovery, audience acquisition, online visibility and scalable lead-generation activities.",
+        "icon": "Rocket",
+        "chips": ["SEO", "Performance Marketing", "Social Media Marketing"]
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "dm-measurement",
+      "eyebrow": "Performance Measurement",
+      "heading": "Measuring Digital Marketing Performance",
+      "intro": "Digital marketing performance should be measured against the actual objective of the campaign rather than one universal metric.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Lead Generation",
+        "text": "",
+        "icon": "Target",
+        "chips": [
+          "Qualified leads",
+          "Cost per lead",
+          "Conversion rate",
+          "Lead quality",
+          "Customer acquisition cost"
+        ]
+      },
+      {
+        "title": "E-Commerce",
+        "text": "",
+        "icon": "ShoppingBag",
+        "chips": [
+          "Revenue",
+          "Conversion rate",
+          "Average order value",
+          "Customer acquisition cost",
+          "Return on advertising spend"
+        ]
+      },
+      {
+        "title": "SEO",
+        "text": "",
+        "icon": "Search",
+        "chips": [
+          "Organic clicks",
+          "Search impressions",
+          "Relevant search visibility",
+          "Organic conversions",
+          "Non-brand organic traffic"
+        ]
+      },
+      {
+        "title": "Local Search",
+        "text": "",
+        "icon": "MapPin",
+        "chips": [
+          "Local search visibility",
+          "Google Business Profile interactions",
+          "Website visits from local search",
+          "Calls and enquiries",
+          "Direction-related actions where applicable"
+        ]
+      },
+      {
+        "title": "Paid Advertising",
+        "text": "",
+        "icon": "BarChart3",
+        "chips": [
+          "Click-through rate",
+          "Conversion rate",
+          "Cost per acquisition",
+          "Cost per lead",
+          "Return on advertising spend"
+        ]
+      }
+    ],
+    "note": "The measurement framework should be selected according to the business objective. The focus should remain on meaningful actions and business outcomes rather than reporting activity without context."
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "dm-faq",
+      "eyebrow": "Support & Insights",
+      "heading": "Frequently Asked Questions About Digital Marketing",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is digital marketing?",
+        "answer": "Digital marketing is the promotion of products, services or brands through online channels such as search engines, websites, paid advertising, social media and content. A digital marketing strategy can support goals such as visibility, lead generation, sales and customer acquisition."
+      },
+      {
+        "question": "What does a digital marketing company in Kochi do?",
+        "answer": "A digital marketing company in Kochi helps businesses improve online visibility and customer acquisition through services such as SEO, Google Ads, social media marketing, Local SEO, content marketing, performance marketing and conversion optimisation."
+      },
+      {
+        "question": "What digital marketing services does Grehasoft provide?",
+        "answer": "Grehasoft provides SEO, Google Ads and PPC management, social media marketing, Local SEO, content marketing, performance marketing and conversion rate optimisation."
+      },
+      {
+        "question": "How much does digital marketing cost in Kochi?",
+        "answer": "The cost depends on the business objectives, target market, competition, services required, campaign scale and advertising budget. A suitable scope should be determined after understanding the business and its marketing requirements."
+      },
+      {
+        "question": "How long does digital marketing take to show results?",
+        "answer": "Paid advertising can start producing measurable campaign data relatively quickly, while SEO and content marketing generally require more time to develop organic visibility. The timeline varies according to the channel, website, competition and campaign objective."
+      },
+      {
+        "question": "What is the difference between SEO and Google Ads?",
+        "answer": "SEO focuses on improving organic visibility in search results, while Google Ads uses paid advertising to reach relevant searches and audiences. Businesses can use both because they serve different roles within the customer journey."
+      },
+      {
+        "question": "What is Local SEO?",
+        "answer": "Local SEO helps businesses improve visibility for searches connected with a specific location. It can include Google Business Profile optimisation, location relevance, local content, business information management and other local search activities."
+      },
+      {
+        "question": "Is digital marketing suitable for small businesses?",
+        "answer": "Yes. The appropriate strategy depends on the business model, target customers, location, competition and available budget. A smaller business can focus on a few high-value channels instead of trying to use every digital marketing platform."
+      },
+      {
+        "question": "Does Grehasoft provide services outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides digital marketing services to businesses across Kerala, India and international markets, depending on the business requirements and target audience."
+      },
+      {
+        "question": "How do you measure the success of a digital marketing campaign?",
+        "answer": "Campaign success is measured according to the defined business objective. Depending on the campaign, this can include qualified leads, conversions, revenue, organic search performance, customer acquisition cost, conversion rate or return on advertising spend."
+      },
+      {
+        "question": "Can digital marketing guarantee Google rankings?",
+        "answer": "No. A specific Google ranking cannot be guaranteed because search results depend on competition, search intent, website quality, content, authority and other changing factors."
+      },
+      {
+        "question": "How do I choose a digital marketing company in Kochi?",
+        "answer": "Consider the agency's relevant experience, services, strategy, reporting process, case studies, communication, scope of work and measurement framework. A suitable digital marketing partner should be able to explain how its activities connect to your business objectives."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "dm-final-cta",
+      "eyebrow": "Start Your Digital Growth Strategy",
+      "heading": "Build a Digital Marketing Strategy Around Your Business",
+      "background": "navy",
+      "cta": {
+        "title": "Talk to Grehasoft",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Digital Marketing Services",
+        "url": "#dm-services"
+      }
+    },
+    "body": "Grow your business with a digital marketing strategy aligned with your audience, market and goals. Whether you are targeting customers locally, expanding across Kerala, reaching audiences throughout India or entering international markets, Grehasoft can bring together SEO, Google Ads, social media marketing, content, Local SEO and conversion optimisation to support measurable growth."
+  }
+]

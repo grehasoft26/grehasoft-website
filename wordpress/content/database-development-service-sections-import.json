@@ -1,0 +1,495 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Database Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Database Development Company in Kochi, Kerala",
+    "subtitle": "Build a reliable data foundation with custom database design, SQL/NoSQL development, migration and performance optimization for businesses across Kerala, India and international markets.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Database Development", "url": "/database-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "database-intro",
+      "eyebrow": "Custom Database Development",
+      "heading": "Custom Database Development Services Built Around Your Business",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a database development company in Kochi that designs, develops and optimizes databases around your business requirements, application architecture and data workflows. With 10+ years of software development experience, our team helps businesses organize information, maintain data integrity, improve data retrieval and build maintainable database systems that support changing requirements.",
+      "Our database development services include custom database design, SQL and NoSQL development, database migration, performance optimization, application integration and ongoing maintenance. Based in Kochi, Kerala, Grehasoft supports businesses across India and international markets with database solutions tailored to their software environments and operational needs."
+    ],
+    "visual": {
+      "id": 5329,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/database.webp",
+      "alt": "Custom SQL and NoSQL database design, development and optimization services by Grehasoft in Kochi, Kerala",
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "database-approach",
+      "eyebrow": "Our Database Development Approach",
+      "heading": "A Practical Approach to Database Design and Development",
+      "intro": "A database should reflect how your business manages information, how your applications access it and how your requirements may change over time. Grehasoft considers these factors when planning database structures, selecting suitable technologies and integrating data systems with business applications.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business-Focused Database Architecture",
+        "text": "We structure data models, entities and relationships around your business workflows and application requirements.",
+        "icon": "Database"
+      },
+      {
+        "title": "Performance-Aware Database Design",
+        "text": "We evaluate query patterns, indexing needs and data access methods to identify potential performance bottlenecks.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Security and Data Integrity",
+        "text": "We consider access permissions, validation rules, authentication and suitable backup and recovery procedures according to the project's requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Integration with Business Applications",
+        "text": "We plan database connectivity for websites, mobile applications, APIs, ERP systems, CRM platforms and other software where required.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "database-business-solutions",
+      "eyebrow": "Database Solutions for Business Applications",
+      "heading": "Database Solutions for Modern Business Applications",
+      "intro": "From customer information and inventory records to transactions and reporting, business applications need data structures that support accurate records and efficient access. Grehasoft develops database solutions for new applications, existing software and database modernization projects. We evaluate the information being stored, relationships between records, application queries and integration requirements before selecting a suitable approach. The aim is to make the database fit the application rather than introduce unnecessary technical complexity.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Customer and Transaction Data",
+        "text": "Organize customer records, transactions and related business information with appropriate data models and relationships.",
+        "icon": "Users"
+      },
+      {
+        "title": "Inventory and Operational Records",
+        "text": "Structure inventory, purchasing, order and workflow data to support the functions of your business software.",
+        "icon": "Package"
+      },
+      {
+        "title": "ERP and CRM Data Structures",
+        "text": "Plan database components for business applications that manage customers, operations and internal processes.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Web and Mobile Application Databases",
+        "text": "Build data layers that support application features, user access, transactions and backend integration.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Reporting and Analytics",
+        "text": "Organize relevant data structures to support reporting and downstream analytics where required.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "database-engineering",
+      "eyebrow": "Database Engineering Expertise",
+      "heading": "Database Architecture for Performance, Security and Reliability",
+      "intro": "Database engineering involves more than selecting a database platform. The structure, access patterns, data rules and operational environment all influence how a system behaves. We evaluate these considerations to plan a database that suits the application's requirements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Data Modelling and Schema Design",
+        "text": "Define tables or document structures, entities, relationships, constraints and data types to organize information consistently.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Query Performance and Indexing",
+        "text": "Assess query patterns, indexing and database access methods to identify opportunities for improved retrieval efficiency.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Transaction and Workload Planning",
+        "text": "Consider concurrent users, read/write patterns and transaction requirements when designing databases for business applications.",
+        "icon": "Server"
+      },
+      {
+        "title": "Cloud and On-Premise Deployment",
+        "text": "Plan suitable deployment environments according to application architecture, operational needs and the infrastructure available for the project.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Backup and Recovery Planning",
+        "text": "Establish appropriate backup and recovery arrangements based on data criticality, recovery requirements and the agreed scope.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Data Integration and Reporting",
+        "text": "Plan database connections and data structures that support application integration and reporting workflows.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "database-services",
+      "eyebrow": "Our Database Development Services",
+      "heading": "Database Design, Development and Management Services",
+      "intro": "Grehasoft provides database development services in Kochi for businesses that need a new database, improvements to an existing system or a reliable data foundation for their applications. We tailor implementation and support to each project's requirements, existing technology stack and long-term maintenance needs.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Database Development",
+        "text": "Develop a database around your application's business rules, data relationships, workflows and expected usage. We plan the underlying structure to support the required software functionality.",
+        "icon": "Database"
+      },
+      {
+        "title": "Database Design and Architecture",
+        "text": "Create database schemas, tables, relationships, constraints and indexing strategies that support organized information and maintainable application development.",
+        "icon": "Layers"
+      },
+      {
+        "title": "SQL and NoSQL Database Development",
+        "text": "Develop relational or non-relational database solutions based on the structure of the data, query patterns, consistency needs and application requirements.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Database Migration Services",
+        "text": "Plan and execute database migrations between suitable platforms, servers or cloud environments. Depending on the project, this includes data mapping, validation, testing and downtime planning.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Database Performance Optimization",
+        "text": "Investigate slow queries, indexing problems, inefficient data structures and relevant configuration issues. Recommend improvements based on measurable bottlenecks and actual application usage.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Database Integration Services",
+        "text": "Connect database systems with websites, backend applications, APIs, ERP platforms, CRM software and other business systems through suitable integration methods.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Database Security, Backup and Recovery",
+        "text": "Implement relevant access controls, secure authentication, backup procedures and recovery planning according to the project's operational and security requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Database Management and Maintenance",
+        "text": "Support existing databases through agreed activities such as performance reviews, troubleshooting, backup checks, version upgrades and ongoing maintenance.",
+        "icon": "Wrench"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "database-benefits",
+      "eyebrow": "Why Database Design Matters",
+      "heading": "Benefits of a Well-Designed Database",
+      "intro": "A poorly planned database can contribute to inconsistent records, slow queries, complicated reporting and difficult maintenance. A well-designed database helps businesses organize information and establish a more maintainable foundation for their applications.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Consistent and Organized Data",
+        "text": "Appropriate relationships, constraints and validation rules help maintain consistency across related records.",
+        "icon": "CheckCircle2"
+      },
+      {
+        "title": "More Efficient Data Retrieval",
+        "text": "Suitable indexing, queries and data structures can help applications retrieve information efficiently.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Easier Maintenance and Development",
+        "text": "Clear database structures and documentation can simplify troubleshooting and future modifications.",
+        "icon": "Wrench"
+      },
+      {
+        "title": "Better Preparedness for Growth",
+        "text": "Database architecture can account for anticipated workloads and changing requirements, with further adjustments made as necessary.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Stronger Operational Preparedness",
+        "text": "Appropriate access controls, backups and recovery procedures help manage data protection and operational risks.",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "database-architecture-decisions",
+      "eyebrow": "How We Plan a Database Solution",
+      "heading": "Database Architecture Decisions Based on Your Requirements",
+      "intro": "The right database architecture depends on how information is stored, how applications access it and what the system needs to support. We consider the following areas before finalizing the proposed approach.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Data Structure and Relationships",
+        "text": "Identify the information, entities, relationships and validation rules required by the application.",
+        "icon": "Database"
+      },
+      {
+        "title": "Technology Selection",
+        "text": "Evaluate suitable SQL or NoSQL technologies based on data structure, query patterns, transaction requirements and infrastructure.",
+        "icon": "Server"
+      },
+      {
+        "title": "Access and Recovery Requirements",
+        "text": "Consider user permissions, data protection, backup requirements and recovery expectations.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Integration and Future Changes",
+        "text": "Plan how the database will connect with application components and how it can be maintained as business requirements evolve.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "database-process",
+      "eyebrow": "Our Delivery Process",
+      "heading": "How Our Database Development Process Works",
+      "intro": "Our database development process progresses from requirements analysis to design, implementation, testing and deployment. The exact workflow depends on whether the project involves a new database, an existing system or a migration.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Step 1 — Requirements Analysis",
+        "text": "Review the business workflow, data types, user needs, application dependencies and reporting requirements.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Step 2 — Data Modelling and Architecture",
+        "text": "Plan the data model, relationships, constraints and suitable database technology.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Step 3 — Database Development",
+        "text": "Implement the database structure, schema, queries and necessary data access components.",
+        "icon": "Database"
+      },
+      {
+        "title": "Step 4 — Application Integration",
+        "text": "Connect the database to the relevant software components and test data creation, retrieval and updates.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Step 5 — Security and Backup Configuration",
+        "text": "Configure appropriate access controls, authentication and backup arrangements according to project requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Step 6 — Testing and Optimization",
+        "text": "Validate data integrity, test application queries and examine performance under relevant usage conditions.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Step 7 — Deployment and Support",
+        "text": "Deploy the database in the agreed environment, verify operational behaviour and provide support according to the engagement.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "database-technologies",
+      "eyebrow": "Technologies We Work With",
+      "heading": "SQL, NoSQL and Cloud Database Technologies",
+      "intro": "The appropriate database technology depends on the application's data model, access patterns, operational needs and deployment environment. Grehasoft selects technologies according to the project rather than assuming that one platform suits every application.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Relational Databases",
+        "text": "Relational databases support structured records, defined relationships and transactional application requirements.",
+        "icon": "Database",
+        "chips": "MySQL, PostgreSQL, MariaDB, Microsoft SQL Server"
+      },
+      {
+        "title": "NoSQL Databases and Data Services",
+        "text": "These technologies support different data models and access patterns. Selection depends on application requirements.",
+        "icon": "Server",
+        "chips": "MongoDB, Redis, Firebase Realtime Database, Amazon DynamoDB"
+      },
+      {
+        "title": "Cloud Database Platforms",
+        "text": "Managed database services can help simplify infrastructure operations, depending on configuration and application needs.",
+        "icon": "Cloud",
+        "chips": "AWS RDS, Google Cloud SQL, Azure database services"
+      },
+      {
+        "title": "Database Engineering Capabilities",
+        "text": "",
+        "icon": "Wrench",
+        "chips": "Schema design and data modelling, Query optimization and indexing, Database migration and validation, Backup and recovery planning, Database integration and maintenance"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "database-industries",
+      "eyebrow": "Database Applications Across Industries",
+      "heading": "Database Solutions for Different Industry Requirements",
+      "intro": "Different industries organize information in different ways. Database design must reflect the records, relationships, reporting and workflows needed by each application.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and software",
+        "text": "application data, platform records and user information.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Healthcare",
+        "text": "structured records and application data, with appropriate privacy and security controls.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Education",
+        "text": "student information, course records and academic workflows.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "E-commerce",
+        "text": "product catalogues, customer data and order records.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Financial applications",
+        "text": "structured transaction and account-related records, subject to relevant requirements.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Real estate",
+        "text": "property information, sales records and enquiries.",
+        "icon": "Home"
+      },
+      {
+        "title": "Logistics and supply chains",
+        "text": "shipment, inventory and operational information.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Manufacturing",
+        "text": "production, materials and operations data.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Startups and SMEs",
+        "text": "data structures supporting new business applications.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Enterprise organizations",
+        "text": "databases supporting connected business applications.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "database-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Database Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is database development?",
+        "answer": "Database development involves designing, building, testing and maintaining the database structures used by software applications. It includes data modelling, schema design, queries, relationships, performance optimization and data protection measures."
+      },
+      {
+        "question": "What database development services does Grehasoft offer?",
+        "answer": "Grehasoft offers custom database development, database design and architecture, SQL/NoSQL development, migration, performance optimization, database integration, backup and recovery planning, and ongoing maintenance according to project requirements."
+      },
+      {
+        "question": "Should my business choose SQL or NoSQL?",
+        "answer": "The choice depends on data structure, relationships, transaction requirements, query patterns and expected workloads. SQL databases often suit structured relational data, while NoSQL systems support models such as documents and key-value data. The best fit depends on the application's requirements."
+      },
+      {
+        "question": "Can Grehasoft develop a custom database for my application?",
+        "answer": "Yes. Custom database development can include data modelling, schema design, relationships, constraints, queries and application integration. The implementation is planned around the application's business rules and data requirements."
+      },
+      {
+        "question": "Can you optimize an existing database?",
+        "answer": "Yes. Database optimization can include query analysis, indexing improvements, schema review and configuration assessment. Recommended changes depend on the database platform, application workload and identified performance bottlenecks."
+      },
+      {
+        "question": "Do you provide database migration services?",
+        "answer": "Yes. Database migration can involve moving data between database platforms, servers or cloud environments. The approach may include migration planning, data mapping, validation and testing. Downtime and risk depend on the source system, data volume and chosen migration method."
+      },
+      {
+        "question": "How do you approach database security?",
+        "answer": "The approach can include appropriate access controls, secure authentication, backup procedures, recovery planning and other protections suited to the application's requirements and the sensitivity of its data."
+      },
+      {
+        "question": "How long does database development take?",
+        "answer": "The timeline depends on the data model's complexity, data volume, integrations, testing needs and whether an existing database must be migrated. After reviewing the requirements, the project team can propose a suitable scope and delivery plan."
+      },
+      {
+        "question": "Do you provide database maintenance and support?",
+        "answer": "Grehasoft provides maintenance and support according to the agreed engagement. This can include troubleshooting, performance reviews, backups, version upgrades and other activities required to maintain the database."
+      },
+      {
+        "question": "Does Grehasoft provide database development outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and supports projects across Kerala, India and international markets. Delivery arrangements depend on the project scope and agreed working model."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "database-final-cta",
+      "eyebrow": "Plan Your Database Project",
+      "heading": "Need a Database Built Around Your Business Requirements?",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Database Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Whether you are developing a new application, improving an existing database or planning a migration, Grehasoft can help you assess your requirements and identify an appropriate technical approach."
+  }
+]

@@ -521,7 +521,17 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
               text={body}
               tone={tone}
               className={
-                settings.id === 'brand-impression' || settings.id === 'ios-business-value'
+                settings.id === 'brand-impression' ||
+                settings.id === 'ios-business-value' ||
+                settings.id === 'backend-integrations' ||
+                settings.id === 'frontend-strategy' ||
+                settings.id === 'cloud-business-value' ||
+                settings.id === 'cloud-local-expertise' ||
+                settings.id === 'cloud-consulting' ||
+                settings.id === 'crm-suitability' ||
+                settings.id === 'api-efficiency' ||
+                settings.id === 'api-requirements' ||
+                settings.id === 'sem-cost'
                   ? '[&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5'
                   : ''
               }

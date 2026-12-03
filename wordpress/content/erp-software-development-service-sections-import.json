@@ -1,0 +1,572 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "ERP Software Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "ERP Software Development Company in Kochi, Kerala",
+    "subtitle": "Grehasoft is an ERP software development company in Kochi, helping businesses connect their core operations through custom enterprise resource planning software. We serve businesses across Kerala, India and international markets with ERP solutions planned around their operational requirements.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "ERP Software Development", "url": "/erp-software-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "erp-intro",
+      "eyebrow": "Custom ERP Software",
+      "heading": "Custom ERP Software Development Services in Kochi for Connected Business Operations",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Enterprise Resource Planning (ERP) software connects business functions such as finance, inventory, procurement, sales and human resources through a shared operational system.",
+      "As an ERP software development company in Kochi, Grehasoft develops custom ERP applications around your business processes, user roles, reporting needs and integration requirements. Instead of forcing your team into a fixed workflow, the system can be planned to reflect how your business operates.",
+      "Depending on the project scope, ERP development can include requirements analysis, module development, system integration, testing, deployment and ongoing technical support. The aim is to create a practical solution that addresses your operational needs and can be maintained as your requirements evolve."
+    ],
+    "visual": {
+      "id": 5745,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/erp-solutions.webp",
+      "alt": "Custom ERP software development and connected business operations solutions by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "Business Process Automation",
+        "text": "Automate suitable repetitive tasks, approval workflows and routine processes to reduce avoidable manual work.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Centralized Business Data",
+        "text": "Bring relevant information from different departments into a connected system, helping teams work with more consistent operational records.",
+        "icon": "Database"
+      },
+      {
+        "title": "Workflow-Specific Functionality",
+        "text": "Develop features around your business rules, departmental responsibilities and operational priorities.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Operational Reporting and Dashboards",
+        "text": "Organize key business information into reports and dashboards that help authorized users monitor relevant activities and make informed decisions.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Third-Party Integrations",
+        "text": "Connect the ERP system with suitable accounting applications, CRM platforms, payment services and other business tools where technically feasible.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Scalable System Architecture",
+        "text": "Plan the system around current requirements while considering future modules, users, integrations and maintenance needs.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "erp-approach",
+      "eyebrow": "Business-First Development",
+      "heading": "An ERP Development Approach Built Around Your Business Requirements",
+      "intro": "ERP software should fit the way an organization works. Before deciding how a system should be developed, it is important to understand existing processes, the applications employees use and the problems the business wants to address. Grehasoft's ERP development approach focuses on defining these requirements first, then identifying appropriate modules, integrations and technical options for the project.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Requirements-Driven Planning",
+        "text": "Identify business challenges, operational goals and required functionality before finalizing the proposed solution.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Modular Solution Design",
+        "text": "Prioritize the modules needed for the initial implementation and assess which additional features may be introduced later.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Integration Planning",
+        "text": "Review existing applications, data sources and interfaces to determine how the ERP system may connect with the current technology environment.",
+        "icon": "Plug"
+      },
+      {
+        "title": "User Roles and Permissions",
+        "text": "Define access according to departmental responsibilities and the information users need for their work.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Reporting Requirements",
+        "text": "Identify the reports, dashboards and operational indicators required by the people managing the business.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Testing and User Adoption",
+        "text": "Plan functional testing, data validation, user acceptance and training according to the agreed project scope.",
+        "icon": "CheckSquare"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "erp-local-global",
+      "eyebrow": "Based in Kochi • Serving International Markets",
+      "heading": "ERP Development from Kochi for Businesses Across Kerala, India and Worldwide",
+      "intro": "Based in Kochi, Kerala, Grehasoft works with businesses looking to improve their operations through custom software development. Our ERP development services are planned around each organization's workflows, existing technology, required functionality and implementation priorities. For businesses operating across departments or locations, an ERP system can be designed to connect relevant information and workflows within the agreed project scope. We serve businesses across Kerala, India and international markets, with project requirements, communication and delivery arrangements defined for each engagement.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Business Requirements Assessment",
+        "text": "Understand existing processes, operational bottlenecks and reporting needs before deciding which ERP functions are necessary.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Multi-Location Operations",
+        "text": "Consider branch-level information, inventory visibility, user permissions and reporting where a business operates across multiple locations.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Integration with Existing Systems",
+        "text": "Assess opportunities to connect the proposed ERP application with existing software, databases and third-party tools.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Clearly Defined Project Scope",
+        "text": "Document the expected modules, integrations, deliverables, responsibilities and milestones before development begins.",
+        "icon": "FileText"
+      },
+      {
+        "title": "Collaborative Project Communication",
+        "text": "Keep stakeholders involved through requirements gathering, development, testing and implementation reviews.",
+        "icon": "Users"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "erp-services",
+      "eyebrow": "Our ERP Services",
+      "heading": "Custom ERP Development and Implementation Services",
+      "intro": "Businesses need different combinations of ERP functionality depending on their operating model, existing systems and growth plans. Grehasoft's ERP development services can be scoped around the capabilities required for each project.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom ERP Software Development",
+        "text": "Develop ERP applications around your business processes, departmental requirements, user roles and reporting needs.",
+        "icon": "Code2"
+      },
+      {
+        "title": "ERP Implementation Services",
+        "text": "Plan deployment, configuration, testing, user onboarding and training according to the agreed implementation scope.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Cloud ERP Solutions",
+        "text": "Consider cloud-based ERP architecture when it suits the business's access, hosting, security and maintenance requirements.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "ERP Integration Services",
+        "text": "Connect ERP functionality with suitable accounting systems, CRM platforms, payment gateways or other business applications where supported.",
+        "icon": "Plug"
+      },
+      {
+        "title": "ERP Modernization and Enhancement",
+        "text": "Assess existing ERP applications and identify opportunities for additional modules, integration improvements or agreed functional enhancements.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "ERP Data Migration",
+        "text": "Plan the mapping, transfer and validation of relevant business records when replacing or extending an existing system.",
+        "icon": "Database"
+      },
+      {
+        "title": "ERP Maintenance and Technical Support",
+        "text": "Address agreed maintenance requirements, troubleshooting, updates and future enhancements according to the support arrangement.",
+        "icon": "Wrench"
+      },
+      {
+        "title": "ERP Requirements Analysis and Planning",
+        "text": "Review workflows, business goals, module priorities and technical dependencies to define a realistic development scope.",
+        "icon": "Target"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "erp-when-to-consider",
+      "eyebrow": "When to Consider ERP",
+      "heading": "When Should a Business Consider Custom ERP Software?",
+      "intro": "Businesses often consider ERP software when their existing systems no longer support their operational requirements. If important information is spread across disconnected tools, employees may spend additional time transferring data, tracking approvals and preparing reports. A custom ERP project may be worth evaluating when your business faces challenges such as:",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Disconnected Business Applications",
+        "text": "Finance, inventory, sales and procurement teams rely on different systems that do not share information effectively.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Repetitive Manual Work",
+        "text": "Employees repeatedly enter data, prepare reports or complete processes that could be appropriately automated.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Limited Inventory Visibility",
+        "text": "The business needs a more consistent view of stock, warehouse activity or purchasing requirements.",
+        "icon": "Package"
+      },
+      {
+        "title": "Complex Approval Workflows",
+        "text": "The organization needs clearer ways to manage requests, approvals, responsibilities and process status.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Multiple Branches or Departments",
+        "text": "Managers need more consistent information across locations or business functions.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Changing Operational Requirements",
+        "text": "Existing applications need additional modules, integrations or features that cannot be addressed adequately through current workflows.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "erp-modules",
+      "eyebrow": "Connected Business Functions",
+      "heading": "ERP Modules That Connect Core Business Functions",
+      "intro": "A custom ERP system can combine different modules into a connected operational platform. The appropriate selection depends on the business model, existing applications, reporting needs and operational priorities.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Finance and Accounting",
+        "text": "Organize financial records, invoicing, expense workflows, budgeting and reporting, with suitable connections to existing accounting software where required.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Inventory and Warehouse Management",
+        "text": "Manage stock records, goods movement, warehouse activities, inventory reporting and related workflows.",
+        "icon": "Package"
+      },
+      {
+        "title": "Procurement and Supplier Management",
+        "text": "Coordinate purchase requests, supplier information, approvals and receiving processes within the defined operational scope.",
+        "icon": "ClipboardCheck"
+      },
+      {
+        "title": "Sales and Order Management",
+        "text": "Connect sales information, customer orders, fulfilment activities and related business processes.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Customer Relationship Management",
+        "text": "Integrate customer records, enquiries, sales pipelines and follow-up workflows with the wider ERP system where required.",
+        "icon": "Users"
+      },
+      {
+        "title": "Human Resources and Payroll",
+        "text": "Organize employee records, attendance, leave workflows and payroll-related information according to business requirements.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Manufacturing and Production Planning",
+        "text": "Support relevant workflows for raw materials, production scheduling, stock movement and manufacturing operations.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Dashboards and Business Reporting",
+        "text": "Bring selected operational indicators and management reports together to help authorized users assess business activity.",
+        "icon": "LayoutGrid"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "erp-industries",
+      "eyebrow": "Industry Workflows",
+      "heading": "ERP Software for Different Industry Requirements",
+      "intro": "Different industries have different operational processes, data requirements and reporting needs. ERP functionality can be planned around the business processes that an organization needs to coordinate.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Manufacturing Companies",
+        "text": "Plan workflows involving raw materials, procurement, production scheduling, inventory and manufacturing reporting.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Retail and E-Commerce Businesses",
+        "text": "Connect inventory, purchasing, sales orders, fulfilment and reporting where these functions form part of the project.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Healthcare Organizations",
+        "text": "Consider suitable administrative workflows such as inventory, scheduling and billing while separately assessing applicable privacy, security and compliance requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Organize selected administrative activities, such as admissions, fee records, staff information and institutional reporting.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Logistics and Warehousing Companies",
+        "text": "Connect relevant warehouse activities, stock movement, dispatch processes and order tracking.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Real Estate and Construction Businesses",
+        "text": "Support selected workflows involving project records, procurement, expenses, inventory and project reporting.",
+        "icon": "Home"
+      },
+      {
+        "title": "Financial and Professional Services",
+        "text": "Plan relevant internal records, approval processes and reporting according to the organization's business and regulatory requirements.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "IT and Service Businesses",
+        "text": "Connect selected project workflows, staff allocation, service delivery, invoicing and operational reporting.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Startups, SMEs and Enterprise Organizations",
+        "text": "Select modules according to current business needs, operational complexity and potential future requirements.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "erp-scope-strategy",
+      "eyebrow": "Scope and Strategy",
+      "heading": "What We Define Before ERP Development Starts",
+      "intro": "A clear project scope helps align business expectations with the proposed software. Before development begins, the required functionality, integrations, responsibilities and acceptance criteria should be established.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business Goals and Challenges",
+        "text": "Identify the existing operational problems and the outcomes the ERP project is intended to support.",
+        "icon": "Target"
+      },
+      {
+        "title": "Required Modules and Priorities",
+        "text": "Determine which ERP functions are essential for the initial implementation and which may be considered later.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "User Roles and Responsibilities",
+        "text": "Define departments, user groups and access requirements according to business responsibilities.",
+        "icon": "Users"
+      },
+      {
+        "title": "Data and Integration Requirements",
+        "text": "Review existing databases, applications, reporting needs and integration dependencies.",
+        "icon": "Database"
+      },
+      {
+        "title": "Reports and Acceptance Criteria",
+        "text": "Identify the required business reports and practical criteria for testing completed functionality.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Deployment and Adoption Planning",
+        "text": "Plan testing responsibilities, rollout arrangements, user training and operational transition.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "erp-technologies",
+      "eyebrow": "Technology and Integration",
+      "heading": "ERP Technology Stack and Integration Options",
+      "intro": "The technology stack for an ERP application should match its functionality, integrations, hosting requirements and maintenance needs. Depending on the project, suitable technologies may include the following.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Frontend Technologies",
+        "text": "React.js, Next.js, JavaScript, TypeScript, HTML5 and CSS3.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3"
+      },
+      {
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python, Django, PHP and Laravel.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "MySQL, PostgreSQL and MongoDB.",
+        "icon": "Database",
+        "chips": "MySQL, PostgreSQL, MongoDB"
+      },
+      {
+        "title": "Cloud Infrastructure and Deployment",
+        "text": "AWS, Microsoft Azure, Google Cloud Platform, Docker and Kubernetes where appropriate.",
+        "icon": "Cloud",
+        "chips": "AWS, Microsoft Azure, Google Cloud Platform, Docker, Kubernetes"
+      },
+      {
+        "title": "Business System Integrations",
+        "text": "Accounting software, CRM platforms, HR applications, payment gateways and third-party APIs where supported.",
+        "icon": "Plug",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "erp-process",
+      "eyebrow": "From Discovery to Deployment",
+      "heading": "Our ERP Development Process, from Planning to Implementation",
+      "intro": "ERP development requires coordinated work across requirements analysis, application design, module development, testing and implementation. The delivery stages and timeline depend on the approved project scope.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Stage 01 — Business Consultation",
+        "text": "Understand existing workflows, the business model, current systems and operational challenges.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Stage 02 — Requirement Analysis",
+        "text": "Document necessary modules, business rules, integrations, reporting needs and acceptance criteria.",
+        "icon": "Target"
+      },
+      {
+        "title": "Stage 03 — ERP Design and Architecture",
+        "text": "Plan the application structure, database design, user interface, access permissions and integration approach.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Stage 04 — Development and Integration",
+        "text": "Develop the agreed features and connect the business applications required for the project.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Stage 05 — Testing and Data Validation",
+        "text": "Test functionality and integrations, validate migrated data where applicable, and support user acceptance testing.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Stage 06 — Deployment and User Training",
+        "text": "Deploy the agreed solution, guide users through relevant workflows and support the transition to operational use.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Stage 07 — Maintenance and Support",
+        "text": "Provide updates, troubleshooting and agreed enhancements according to the maintenance arrangement.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "erp-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About ERP Software Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is ERP software?",
+        "answer": "ERP (Enterprise Resource Planning) software connects business functions such as finance, inventory, procurement, sales and human resources through a shared operational system. It helps authorized teams coordinate processes and access relevant business information."
+      },
+      {
+        "question": "Does Grehasoft provide ERP software development services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides ERP software development services for businesses across Kerala, India and international markets. The scope of each project depends on business requirements and the agreed implementation plan."
+      },
+      {
+        "question": "Can Grehasoft develop custom ERP software for my business?",
+        "answer": "Custom ERP software can be designed around your business processes, user roles, reporting needs and required modules. The proposed solution should be scoped after reviewing your existing systems, operational requirements and integration needs."
+      },
+      {
+        "question": "Which modules can a custom ERP system include?",
+        "answer": "Depending on the requirements, an ERP system can include finance, inventory, procurement, sales, CRM, HR, payroll, manufacturing, warehouse management and reporting. The final selection depends on the functions the business needs to connect."
+      },
+      {
+        "question": "Do you provide ERP implementation services in Kochi?",
+        "answer": "ERP implementation can include deployment planning, configuration, testing, user onboarding, training and data migration where required. The exact activities and responsibilities should be confirmed during project planning."
+      },
+      {
+        "question": "Can ERP software integrate with existing accounting or CRM systems?",
+        "answer": "Integration may be possible through APIs, supported connectors or other suitable data-exchange methods. Feasibility depends on the existing software, available interfaces, access permissions and technical requirements."
+      },
+      {
+        "question": "Is cloud-based ERP software available?",
+        "answer": "Cloud-based ERP can be considered when it fits the business requirements and access model. Hosting, access controls, backups and maintenance responsibilities should be defined as part of technical planning."
+      },
+      {
+        "question": "How long does custom ERP software development take?",
+        "answer": "The timeline depends on the number of modules, workflow complexity, integrations, data migration, testing requirements and stakeholder availability. A realistic delivery schedule can be established after assessing the requirements."
+      },
+      {
+        "question": "How much does ERP software development cost?",
+        "answer": "The cost depends on the required functionality, customization, integrations, data migration, hosting and support requirements. A project-specific estimate should be prepared after the scope has been assessed."
+      },
+      {
+        "question": "What should I compare when choosing ERP software providers in Kerala?",
+        "answer": "Compare how well each provider understands your business workflows, defines project scope, handles integrations and migration, tests the system and supports users after deployment. Relevant experience, clear communication and a realistic implementation plan are also important considerations."
+      },
+      {
+        "question": "Can ERP software support multiple branches or locations?",
+        "answer": "An ERP system can be designed for multi-location operations where the architecture and requirements allow it. The project should define how branch-level information, inventory, user permissions and reporting need to work."
+      },
+      {
+        "question": "Does Grehasoft provide ERP development outside Kerala?",
+        "answer": "Grehasoft's stated service coverage includes Kerala, India and international markets. Project requirements, communication and delivery arrangements should be discussed during initial project planning."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "erp-final-cta",
+      "eyebrow": "Let's Discuss Your Requirements",
+      "heading": "Discuss Your ERP Development Requirements",
+      "background": "navy",
+      "cta": {
+        "title": "Get in Touch",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Bring your business workflows, existing systems and future requirements together in a clearly defined ERP development project. Speak with Grehasoft about the functions you need to connect, the integrations to assess and the next steps toward a custom ERP solution."
+  }
+]

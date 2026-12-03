@@ -19,22 +19,40 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'instagram-industries' ||
     settings.id === 'graphic-design-industries' ||
     settings.id === 'logo-design-industries' ||
-    settings.id === 'ui-ux-industries';
+    settings.id === 'ui-ux-industries' ||
+    settings.id === 'technology-industries' ||
+    settings.id === 'backend-industries' ||
+    settings.id === 'frontend-industries' ||
+    settings.id === 'database-industries' ||
+    settings.id === 'cloud-industries' ||
+    settings.id === 'workflow-industries' ||
+    settings.id === 'webapp-industries' ||
+    settings.id === 'crm-industries' ||
+    settings.id === 'lms-industries' ||
+    settings.id === 'booking-industries' ||
+    settings.id === 'inventory-industries' ||
+    settings.id === 'api-industries' ||
+    settings.id === 'sem-industries';
   const isStaticHtmlBusinessTypes =
     settings.id === 'static-html-business-types' ||
     settings.id === 'seo-industries' ||
     settings.id === 'youtube-industries' ||
-    settings.id === 'business-app-industries';
+    settings.id === 'business-app-industries' ||
+    settings.id === 'erp-industries' ||
+    settings.id === 'cbs-functions';
+  const isSmmIndustries = settings.id === 'smm-industries';
   const isLeftAlignedHorizontalCards =
-    settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries;
+    settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries;
 
   if (isLeftAlignedHorizontalCards) {
-    const gridClasses = isFacebookAdsIndustries
-      ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'
-      : isStaticHtmlBusinessTypes
-        ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'
-        : `grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`;
-    const isCompactHeader = isStaticHtmlBusinessTypes || isFacebookAdsIndustries;
+    const gridClasses = isSmmIndustries
+      ? 'grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4'
+      : isFacebookAdsIndustries
+        ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'
+        : isStaticHtmlBusinessTypes
+          ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'
+          : `grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`;
+    const isCompactHeader = isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries;
     return (
       <SectionShell
         id={settings.id}
@@ -78,10 +96,17 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
                 <ItemIcon name={item.icon} tone={tone} size="sm" />
                 <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
               </div>
-              <p className={`mt-2.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+              {item.text && (
+                <p className={`mt-2.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+              )}
             </li>
           ))}
         </ul>
+        {isSmmIndustries && section.note && (
+          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+            {section.note}
+          </p>
+        )}
         {settings.cta && <div className="mt-7"><CtaLink link={settings.cta} tone={tone} /></div>}
       </SectionShell>
     );

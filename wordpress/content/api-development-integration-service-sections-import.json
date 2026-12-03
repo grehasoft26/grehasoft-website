@@ -1,0 +1,483 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "API Integration Services",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "API Integration Services Company in Kochi, Kerala",
+    "subtitle": "Connect your business applications with custom APIs and integration solutions designed to streamline data exchange, automate workflows and support your software requirements.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "API Integration Services", "url": "/api-development-integration" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "api-intro",
+      "eyebrow": "UNIFIED BUSINESS SYSTEMS",
+      "heading": "Connect Your Business Systems with Custom API Integration Services",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As an API integration services company in Kochi, Grehasoft helps businesses connect websites, mobile applications, CRM and ERP platforms, payment gateways, cloud applications and third-party software through custom API integration solutions. We plan each integration around the applications involved, the information they need to exchange and the business workflows the connection must support.",
+      "When business applications operate independently, teams may need to enter information repeatedly or manage inconsistent records across different platforms. Appropriate API integrations can help streamline data exchange, reduce manual tasks and improve consistency between connected systems.",
+      "With more than 10 years of industry experience, Grehasoft brings software development and integration expertise to projects for businesses across Kerala, India and international markets. Our approach considers technical compatibility, API documentation, access permissions, testing and long-term maintainability."
+    ],
+    "visual": {
+      "id": 5766,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/api-integration.webp",
+      "alt": "Custom API development and business system integration services connecting CRM, ERP, payment gateways, and cloud platforms by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "api-capabilities",
+      "eyebrow": "INTEGRATION CAPABILITIES",
+      "heading": "What Our API Integration Approach Includes",
+      "intro": "Effective API integration requires more than connecting two applications. It involves understanding data flows, system behaviour, access requirements, error handling and the operational needs of the business.\n\nOur approach focuses on building maintainable connections that enable compatible applications to exchange information and support defined business workflows.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Real-Time Data Synchronization",
+        "text": "Synchronize relevant information between connected applications according to their API capabilities, update requirements and business rules.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Workflow Automation",
+        "text": "Automate supported activities such as record updates, notifications, approvals and information transfers to reduce repetitive manual work.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Secure Data Exchange",
+        "text": "Implement appropriate authentication, authorization, input validation and access controls based on the systems and data involved.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Scalable Integration Architecture",
+        "text": "Plan API connections around expected usage, system limitations and future requirements so that integrations can evolve as the business grows.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Third-Party Software Connectivity",
+        "text": "Connect applications with supported external platforms using their available APIs, documentation, permissions and usage limits.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Cloud and SaaS Integration",
+        "text": "Connect compatible cloud applications, SaaS platforms and business systems to facilitate data exchange across your software environment.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "API Testing and Monitoring",
+        "text": "Validate API responses, data handling, error scenarios and functional requirements before deployment. Monitoring can be included according to the agreed scope.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Documentation and Maintainability",
+        "text": "Document endpoints, data mappings, dependencies and integration behaviour to support future troubleshooting, updates and development.",
+        "icon": "ClipboardList"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "api-environments",
+      "eyebrow": "GLOBAL INTEGRATION EXPERIENCE",
+      "heading": "API Integration for Businesses with Different Software Environments",
+      "intro": "Businesses often use a combination of established applications, cloud platforms and third-party services. Integrating these systems requires a clear understanding of their interfaces, data structures and operational requirements.\n\nGrehasoft approaches each integration according to the existing software environment and the business outcome the solution needs to support.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Enterprise System Integration",
+        "text": "Connect compatible business applications across departments to improve the flow of operational information.",
+        "icon": "Building2"
+      },
+      {
+        "title": "SaaS and Third-Party Connectivity",
+        "text": "Integrate supported services through available APIs, webhooks, authentication methods and provider documentation.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Existing Application Integration",
+        "text": "Assess the available interfaces of existing applications and determine a suitable approach for connecting them with other systems.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Cloud Application Integration",
+        "text": "Plan integrations around the selected cloud environment, connectivity requirements, permissions and operational dependencies.",
+        "icon": "Cloud"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "api-services",
+      "eyebrow": "OUR SERVICES",
+      "heading": "API Development & Integration Services in Kochi, Kerala",
+      "intro": "Grehasoft provides API development services in Kochi for businesses that need custom application interfaces, third-party connectivity or integration between existing software systems. Each project is assessed according to the required functionality, available APIs, security requirements and intended business outcome.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom API Development",
+        "text": "We develop APIs around specific application requirements, data structures and business rules. Depending on the project scope, this may include endpoint design, request and response formats, input validation and documentation.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Third-Party API Integration",
+        "text": "Our third-party API integration services connect websites, applications and business software with supported external platforms. We assess the provider's documentation, access permissions, authentication methods, rate limits and data requirements before implementation.",
+        "icon": "Plug"
+      },
+      {
+        "title": "REST API Development",
+        "text": "We develop or extend REST APIs where appropriate for the application's architecture. The implementation may include endpoint planning, HTTP methods, response formats, validation and documentation.",
+        "icon": "Server"
+      },
+      {
+        "title": "CRM API Integration",
+        "text": "Connect CRM platforms with websites, sales applications, marketing tools, customer support software and other business systems to reduce fragmented customer records and repeated data entry.",
+        "icon": "Users"
+      },
+      {
+        "title": "ERP API Integration",
+        "text": "Integrate supported ERP software with inventory, purchasing, accounting, sales and operational applications. The available data flows depend on each system's capabilities and business rules.",
+        "icon": "Database"
+      },
+      {
+        "title": "Payment Gateway API Integration",
+        "text": "Integrate supported payment gateways into websites and applications to handle required payment workflows and transaction updates. The implementation depends on the selected provider, its API requirements and the application's architecture.",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "eCommerce API Integration",
+        "text": "Connect eCommerce platforms with compatible inventory systems, order management software, shipping services, marketplaces and accounting applications.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Cloud API Integration",
+        "text": "Connect supported cloud services, SaaS applications and databases to help business systems exchange information through documented interfaces.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "API Workflow Automation",
+        "text": "Automate suitable activities such as transferring records, updating inventory, triggering notifications and synchronizing information across connected applications.",
+        "icon": "Zap"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "api-efficiency",
+      "eyebrow": "BUSINESS EFFICIENCY",
+      "heading": "How API Integration Can Improve Business Operations",
+      "background": "navy",
+      "variant": "split"
+    },
+    "body": "<p>Disconnected software can create repeated data entry, inconsistent records and manual handovers between teams. API integration helps compatible applications exchange information through defined interfaces and business rules.</p><p>Depending on the applications and implementation, suitable integrations can help businesses:</p><ul><li>Reduce repeated manual data entry.</li><li>Improve consistency across connected records.</li><li>Automate selected operational workflows.</li><li>Connect customer, sales and operational information.</li><li>Improve visibility into information held across different applications.</li><li>Extend existing software through compatible integrations.</li></ul><p>Actual results depend on API availability, system compatibility, data quality and implementation. We recommend defining measurable project objectives before development so the completed integration can be evaluated against the intended outcome.</p>"
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "api-service-coverage",
+      "eyebrow": "SERVICE COVERAGE",
+      "heading": "API Integration Services Across Kochi, Kerala and Beyond",
+      "intro": "Based in Kochi, Kerala, Grehasoft works with businesses that need to connect their software and operational systems. Our service coverage extends across Kerala and India, with international project support depending on technical requirements and delivery arrangements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "CRM and Sales System Integration",
+        "text": "Connect relevant customer, enquiry and sales information across compatible CRM and business applications.",
+        "icon": "Users"
+      },
+      {
+        "title": "ERP and Inventory Integration",
+        "text": "Coordinate supported inventory, purchasing, order and operational information between connected systems.",
+        "icon": "Database"
+      },
+      {
+        "title": "Payment and Accounting Integration",
+        "text": "Connect supported payment services with order management or accounting applications to facilitate transaction information exchange.",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "HRMS and Operations Integration",
+        "text": "Integrate compatible workforce and operational applications where suitable APIs and permissions are available.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "eCommerce and Logistics Integration",
+        "text": "Link compatible order information with inventory, shipping and fulfilment systems to support coordinated operations.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Cloud Application Connectivity",
+        "text": "Connect cloud-based business tools to existing systems through appropriate APIs and integration methods.",
+        "icon": "Cloud"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "api-requirements",
+      "eyebrow": "REQUIREMENTS & ARCHITECTURE",
+      "heading": "What We Assess Before Building an API Integration",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<p>An integration needs to fit the software environment it connects. Before implementation, we assess the business workflow, system interfaces and requirements that may affect the solution's reliability and maintainability.</p><p>Our assessment considers:</p><ul><li><strong>Business requirements:</strong> The intended workflow, users, information and desired outcome.</li><li><strong>API availability:</strong> Documentation, endpoints, permissions, rate limits and provider restrictions.</li><li><strong>Data mapping:</strong> How information and fields correspond between connected systems.</li><li><strong>Authentication and access:</strong> Suitable authentication methods, authorization and permission requirements.</li><li><strong>Error handling:</strong> How failed requests, unavailable services and incomplete responses should be handled.</li><li><strong>Testing and maintenance:</strong> How the integration will be validated, monitored and updated as connected applications evolve.</li></ul><p>This assessment helps identify dependencies and clarify project scope before development begins.</p>"
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "api-technologies",
+      "eyebrow": "TECHNOLOGY STACK",
+      "heading": "API Development Technologies and Integration Standards",
+      "intro": "Technology choices depend on the applications, available interfaces, deployment environment and project requirements. We select suitable technologies according to compatibility, maintainability and the needs of each integration.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "API Technologies and Protocols",
+        "text": "REST APIs, GraphQL, SOAP APIs, JSON and webhooks, where appropriate to the connected systems.",
+        "icon": "Plug",
+        "chips": "REST APIs, GraphQL, SOAP APIs, JSON, Webhooks"
+      },
+      {
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python, Django, PHP and Laravel, depending on the application's architecture and project requirements.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "PostgreSQL, MySQL, MongoDB and Redis, where suitable for the application and data requirements.",
+        "icon": "Database",
+        "chips": "PostgreSQL, MySQL, MongoDB, Redis"
+      },
+      {
+        "title": "Cloud Platforms",
+        "text": "Amazon Web Services (AWS), Microsoft Azure and Google Cloud Platform, subject to the selected environment and services involved.",
+        "icon": "Cloud",
+        "chips": "Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform"
+      },
+      {
+        "title": "API Authentication and Security",
+        "text": "OAuth 2.0, JWT, API key authentication, appropriate authorization controls and encrypted connections where supported and suitable.",
+        "icon": "ShieldCheck",
+        "chips": "OAuth 2.0, JWT, API key authentication"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "api-process",
+      "eyebrow": "FROM PLANNING TO DEPLOYMENT",
+      "heading": "How Our API Development and Integration Process Works",
+      "intro": "We follow a structured process to understand the requirements, evaluate the existing applications, implement the integration and validate its behaviour before deployment.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "Step 1",
+        "title": "Step 1: Discovery and Consultation",
+        "text": "We clarify the business objective, connected platforms, required data flows and scope of the integration.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "Step 2",
+        "title": "Step 2: System and API Assessment",
+        "text": "We review the available APIs, technical documentation, access permissions, authentication requirements and dependencies.",
+        "icon": "Search"
+      },
+      {
+        "number": "Step 3",
+        "title": "Step 3: Architecture and Data Mapping",
+        "text": "We plan the integration approach, define data relationships and identify validation and error-handling requirements.",
+        "icon": "Layers"
+      },
+      {
+        "number": "Step 4",
+        "title": "Step 4: API Development and Integration",
+        "text": "We develop or connect the required APIs and implement the agreed workflows between the selected systems.",
+        "icon": "Code2"
+      },
+      {
+        "number": "Step 5",
+        "title": "Step 5: Testing and Validation",
+        "text": "We test the expected data flows, API responses, access controls, error scenarios and relevant functional requirements.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "Step 6",
+        "title": "Step 6: Deployment",
+        "text": "We deploy the integration into the agreed environment and verify that the connected applications operate as intended.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "Step 7",
+        "title": "Step 7: Monitoring and Maintenance",
+        "text": "Where included in the agreed scope, we provide troubleshooting, updates, monitoring and maintenance as connected applications or API requirements change.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "api-industries",
+      "eyebrow": "INDUSTRY APPLICATIONS",
+      "heading": "API Integration for Different Industries",
+      "intro": "API requirements vary according to an organization's software, business workflows and operational needs. We assess integration opportunities for businesses using compatible applications and available APIs.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Connect software applications, APIs and supported external services across development and operational workflows.",
+        "icon": "Code2"
+      },
+      {
+        "title": "eCommerce Businesses",
+        "text": "Integrate online stores with compatible order, inventory, payment and shipping systems.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Healthcare Organizations",
+        "text": "Assess suitable connections between supported applications while considering privacy, access permissions and the technical requirements of the systems involved.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Connect compatible learning platforms, student management applications and administrative systems.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Manufacturing Companies",
+        "text": "Facilitate data exchange between supported inventory, purchasing and operational applications.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Financial Service Providers",
+        "text": "Integrate supported payment and financial applications according to provider requirements and appropriate security controls.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Logistics Companies",
+        "text": "Connect compatible order management, delivery tracking and logistics applications.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Real Estate Firms",
+        "text": "Integrate supported CRM, enquiry management, listing and business workflow applications.",
+        "icon": "Home"
+      },
+      {
+        "title": "Startups and SMEs",
+        "text": "Connect existing tools and develop suitable APIs to support a growing software ecosystem.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Enterprise Organizations",
+        "text": "Assess multi-system integration needs, data flows and access requirements across business applications.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "api-faq",
+      "heading": "Frequently Asked Questions about API Development and Integration",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is API integration?",
+        "answer": "API integration is the process of connecting two or more software applications through application programming interfaces so they can exchange data or trigger supported actions. Businesses use API integration to connect systems such as CRM platforms, ERP software, payment gateways, websites and cloud applications."
+      },
+      {
+        "question": "How is API development different from API integration?",
+        "answer": "API development involves creating or extending an API that exposes specified data or functionality. API integration connects applications through existing or newly developed APIs. A project may require development, integration or both."
+      },
+      {
+        "question": "Does Grehasoft provide API integration services in Kochi?",
+        "answer": "Yes. Grehasoft provides API development and integration services from Kochi, Kerala, for businesses that need to connect compatible applications, develop custom APIs or automate supported workflows. The scope depends on project requirements and technical feasibility."
+      },
+      {
+        "question": "Can you integrate third-party APIs into an existing website or application?",
+        "answer": "Third-party APIs can be integrated when the provider makes an appropriate interface available and the project meets its documentation, access, authentication and usage requirements. The implementation depends on the existing application and external service."
+      },
+      {
+        "question": "Do you provide REST API development in Kochi?",
+        "answer": "Grehasoft can assess REST API development requirements based on the application's architecture, required endpoints, data models and intended use. The implementation scope should be confirmed after reviewing the project requirements."
+      },
+      {
+        "question": "Can you integrate a payment gateway into my website?",
+        "answer": "A supported payment gateway can be integrated into a website or application to handle the required payment workflow and transaction updates. Implementation depends on the selected provider, its API requirements and the application's architecture."
+      },
+      {
+        "question": "Can APIs connect CRM and ERP systems?",
+        "answer": "Yes. CRM and ERP systems can often be connected through available APIs or other supported integration methods. The implementation can transfer selected customer, sales, inventory or operational information according to the systems' capabilities and business rules."
+      },
+      {
+        "question": "How do you secure API integrations?",
+        "answer": "Depending on the project, API integrations can use authentication, authorization, access controls, input validation, encrypted connections and appropriate error handling. The controls are selected according to the data, connected systems and project requirements."
+      },
+      {
+        "question": "How long does API integration take?",
+        "answer": "The timeline depends on the number of systems, availability of API documentation, data complexity, authentication requirements, testing scope and access to the relevant platforms. A realistic estimate can be provided after assessing the project."
+      },
+      {
+        "question": "Do you provide ongoing API support?",
+        "answer": "Ongoing support can include troubleshooting, monitoring, updates, compatibility adjustments and maintenance, depending on the agreed scope. Support arrangements should be defined before deployment."
+      },
+      {
+        "question": "Does Grehasoft serve businesses outside Kerala?",
+        "answer": "Grehasoft is based in Kochi, Kerala, and works with businesses across India and international markets. Project scope and delivery arrangements depend on the business and technical requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "api-final-cta",
+      "eyebrow": "START YOUR INTEGRATION PROJECT",
+      "heading": "Let's Plan Your API Integration Project",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your API Requirements",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Grehasoft Services",
+        "url": "/services"
+      }
+    },
+    "body": "Tell us which applications you need to connect and what you want to achieve. Grehasoft can help assess your requirements and discuss a suitable approach to custom API development, third-party integrations and connected business workflows."
+  }
+]

@@ -1,0 +1,653 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Google Ads & PPC",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Google Ads Agency in Kochi, Kerala",
+    "subtitle": "Turn high-intent searches into meaningful business opportunities. Build smarter paid campaigns around the customers you want to reach.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Digital Marketing", "url": "/digital-marketing" },
+      { "title": "Google Ads & PPC", "url": "/search-engine-marketing" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "sem-intro",
+      "eyebrow": "GOOGLE ADS & PPC",
+      "heading": "Google Ads Agency in Kochi: PPC Management for Business Growth",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a Google Ads agency in Kochi helping businesses plan, manage and optimize PPC campaigns around their products, services, target audience and business goals. Our approach combines keyword research, search intent analysis, campaign structure, ad management, conversion tracking and ongoing optimization.",
+      "Based in Kochi, Grehasoft works with businesses across the city, including Western Kochi, as well as businesses across Kerala and other parts of India. Campaigns can also be adapted for selected international markets, depending on the target audience, market conditions, products or services and business objectives.",
+      "From generating enquiries and phone calls to supporting online sales and lead generation, campaigns are structured around measurable business actions rather than clicks alone."
+    ],
+    "visual": {
+      "id": 5773,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/sem.webp",
+      "alt": "Google Ads and PPC campaign management, search intent targeting, and conversion tracking by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    },
+    "items": [
+      {
+        "title": "Search Intent",
+        "text": "Understand what potential customers are searching for and identify relevant opportunities based on their needs and commercial intent.",
+        "icon": "Search"
+      },
+      {
+        "title": "Structured Campaigns",
+        "text": "Organize campaigns, ad groups and keywords around clearly defined products, services and customer journeys.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Relevant Advertising",
+        "text": "Connect search queries with clear ad messaging that reflects the business offering and intended action.",
+        "icon": "Target"
+      },
+      {
+        "title": "Conversion Measurement",
+        "text": "Track meaningful actions such as enquiries, calls, purchases, bookings and other defined conversions.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "sem-why-grehasoft",
+      "eyebrow": "WHY GREHASOFT",
+      "heading": "Why Choose Grehasoft for Google Ads Management?",
+      "intro": "Effective Google Ads management involves more than creating advertisements and setting a daily budget. Campaign structure, keyword relevance, search terms, targeting, bidding, ad messaging, landing pages and conversion measurement all influence how paid advertising supports a business.\n\nGrehasoft approaches PPC as an ongoing marketing process. Campaign planning begins with understanding the business, its customers, market and objectives, followed by implementation, measurement and continuous refinement.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business-Focused Campaign Planning",
+        "text": "Campaigns are planned around the business model, products or services, target audience, locations and desired customer actions.",
+        "icon": "Target"
+      },
+      {
+        "title": "Intent-Based Keyword Research",
+        "text": "Relevant search terms are researched and grouped according to their relationship to the products or services being promoted and the intent behind those searches.",
+        "icon": "Search"
+      },
+      {
+        "title": "Conversion-Focused Advertising",
+        "text": "Campaigns are connected to meaningful actions such as enquiries, calls, purchases, bookings or other defined conversions.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Ongoing Campaign Management",
+        "text": "Keywords, search terms, advertisements, targeting, bidding and budgets can be reviewed and refined as performance data becomes available.",
+        "icon": "Sliders"
+      },
+      {
+        "title": "Performance Measurement",
+        "text": "Relevant campaign metrics are reviewed to understand traffic quality, conversions, advertising spend and other business outcomes.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Continuous Optimization",
+        "text": "Paid search performance changes over time. Ongoing analysis helps identify opportunities to improve targeting, traffic quality, conversion performance and budget allocation.",
+        "icon": "RefreshCw"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "sem-paid-search-strategy",
+      "eyebrow": "PAID SEARCH STRATEGY",
+      "heading": "Strategic Google Ads & PPC Campaign Management",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": "<p>A strong paid search campaign connects four important elements:</p><p><strong>CORE RELATIONSHIP: Search Intent → Advertisement → Landing Page → Conversion</strong></p><p>Grehasoft builds PPC campaigns around this relationship.</p><p>Keyword research identifies relevant search opportunities. Campaign structure keeps related themes organized. Ad messaging addresses the searcher’s needs, while landing pages provide the next step toward conversion.</p><p>Once campaigns are active, performance data can be used to identify opportunities involving keywords, search terms, advertisements, bidding, budgets, targeting and landing-page relevance.</p><p>This creates an ongoing management process rather than treating campaign setup as a one-time activity.</p>"
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "sem-services",
+      "eyebrow": "OUR SERVICES",
+      "heading": "Google Ads & PPC Services We Provide",
+      "intro": "Different businesses need different campaign formats and advertising strategies. The appropriate combination depends on the business model, target audience, market and conversion objective.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Google Search Ads",
+        "text": "Reach people actively searching for products or services related to your business with targeted Search campaigns built around relevant keywords and commercial intent.",
+        "icon": "Search"
+      },
+      {
+        "title": "PPC Campaign Management",
+        "text": "Manage campaign structure, ad groups, keywords, search terms, targeting, bidding, budgets and ongoing optimization.",
+        "icon": "Sliders"
+      },
+      {
+        "title": "Google Ads Audit & Account Management",
+        "text": "Review an existing Google Ads account to identify opportunities across campaign structure, keywords, search terms, targeting, conversion tracking, bidding, budgets and landing-page alignment.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Google Display Advertising",
+        "text": "Use visual advertising to support audience reach, awareness and remarketing objectives across suitable Google advertising placements.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Google Shopping Ads",
+        "text": "For e-commerce businesses, promote products through product-focused advertising connected to relevant purchasing journeys.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Performance Max Campaigns",
+        "text": "Use goal-based Google Ads campaigns that can access Google’s advertising inventory across multiple surfaces when appropriate for the campaign objective.",
+        "icon": "Zap"
+      },
+      {
+        "title": "YouTube Advertising",
+        "text": "Use video advertising to reach relevant audiences and support awareness, consideration, traffic or conversion objectives.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Remarketing Campaigns",
+        "text": "Reconnect with people who have previously interacted with your website or business and guide them toward a relevant next action.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Landing Page Optimization",
+        "text": "Improve the connection between advertisements and destination pages through relevant messaging, clear calls to action and a smoother conversion path.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Conversion Tracking & Analytics",
+        "text": "Measure relevant business actions such as enquiries, calls, purchases and bookings through suitable conversion tracking and analytics implementations.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "sem-ppc-performance",
+      "eyebrow": "PPC PERFORMANCE",
+      "heading": "Why Professional PPC Management Matters",
+      "intro": "Paid advertising can generate traffic, but traffic alone does not necessarily create business value.\n\nProfessional PPC management focuses on the relationship between advertising activity, search relevance, visitor behaviour and business outcomes.\n\nA structured campaign can help businesses:",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Reach Relevant Searchers",
+        "text": "Connect advertisements with searches related to the products or services being promoted.",
+        "icon": "Search"
+      },
+      {
+        "title": "Generate Enquiries",
+        "text": "Build campaigns around enquiry forms, calls, consultations, bookings and other defined lead actions.",
+        "icon": "Target"
+      },
+      {
+        "title": "Support Online Sales",
+        "text": "Use relevant advertising formats and measurement systems for businesses with e-commerce or online sales objectives.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Reduce Irrelevant Traffic",
+        "text": "Review search terms and targeting to identify opportunities to reduce searches that do not support the campaign objective.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Understand Campaign Performance",
+        "text": "Use conversion data to understand which parts of a campaign are contributing to meaningful customer actions.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Improve Campaign Efficiency",
+        "text": "Refine keywords, search terms, advertisements, targeting, bidding and budgets based on available data.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "sem-local-ppc",
+      "eyebrow": "LOCAL PPC",
+      "heading": "Local Google Ads & PPC Campaigns in Kochi",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": [
+      "Grehasoft helps businesses targeting customers in Kochi and nearby service areas with locally focused Google Ads and PPC campaigns.",
+      "Campaigns can be structured around local search intent, service areas, mobile users, phone calls, website enquiries and other actions relevant to the business.",
+      "Local campaign planning can consider the area a business serves, how customers search for its services and which conversion actions matter most.",
+      "For businesses with wider service areas, the same campaign principles can be adapted beyond Kochi according to the target market."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "sem-google-ads-strategy",
+      "eyebrow": "GOOGLE ADS STRATEGY",
+      "heading": "Our Google Ads Strategy",
+      "intro": "Every business has a different customer journey, competitive environment and advertising objective. A useful PPC strategy begins by understanding those differences.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Understanding Search Intent",
+        "text": "We identify what potential customers are looking for and distinguish relevant commercial opportunities from searches that are less aligned with the campaign objective.",
+        "icon": "Search"
+      },
+      {
+        "title": "Keyword Research",
+        "text": "Relevant keywords are researched and organized according to products, services, locations and user intent.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Campaign Planning",
+        "text": "Campaigns and ad groups are structured around clear themes so that keywords, advertisements and landing pages remain closely related.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Ad Copy Development",
+        "text": "Ad messaging is developed around the searcher’s needs, the business offering and the intended action.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Geographic Targeting",
+        "text": "Campaign locations are selected according to the actual service areas and target markets of the business.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Bidding & Budget Management",
+        "text": "Bidding and budget decisions are considered alongside campaign objectives, available data, market competition and advertising requirements.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Search-Term Analysis",
+        "text": "Actual search behaviour can reveal irrelevant traffic, new opportunities and areas where campaign targeting can be refined.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Negative Keyword Management",
+        "text": "Relevant negative keywords can be used to reduce unwanted search traffic when campaign data shows that certain searches are not commercially useful.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Conversion Tracking",
+        "text": "Important actions such as enquiries, calls, purchases, bookings and other defined conversion events can be measured where suitable tracking is available.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Landing-Page Alignment",
+        "text": "The landing page should match the expectation created by the advertisement and provide a clear route toward the intended action.",
+        "icon": "LayoutGrid"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "sem-process",
+      "eyebrow": "OUR PPC WORKFLOW",
+      "heading": "How Our Google Ads Management Process Works",
+      "intro": "Our process combines business understanding, research, campaign planning, implementation, measurement and ongoing optimization.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Business & Campaign Discovery",
+        "text": "We review the business model, products or services, target customers, locations, market, existing campaigns and advertising objectives.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "02",
+        "title": "Keyword Research & Planning",
+        "text": "Relevant search terms are researched, evaluated and grouped according to intent and campaign relevance.",
+        "icon": "Search"
+      },
+      {
+        "number": "03",
+        "title": "Campaign Setup",
+        "text": "Campaign settings, ad groups, keywords, advertisements, assets, targeting, budgets and conversion actions are configured according to the campaign plan.",
+        "icon": "Sliders"
+      },
+      {
+        "number": "04",
+        "title": "Conversion Tracking",
+        "text": "Relevant business actions are identified and tracking is implemented where appropriate.",
+        "icon": "Target"
+      },
+      {
+        "number": "05",
+        "title": "Campaign Launch",
+        "text": "Campaign structure, targeting, advertisements, keyword relevance, tracking and landing-page alignment are reviewed before launch.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "06",
+        "title": "Performance Monitoring",
+        "text": "Campaign data is reviewed to understand search terms, keyword performance, advertising activity, conversions and spend.",
+        "icon": "Eye"
+      },
+      {
+        "number": "07",
+        "title": "Ongoing Optimization",
+        "text": "Campaigns can be refined through changes to keywords, search terms, advertisements, targeting, bidding, budgets and landing-page alignment.",
+        "icon": "RefreshCw"
+      },
+      {
+        "number": "08",
+        "title": "Reporting & Review",
+        "text": "Performance reporting can focus on impressions, clicks, conversions, advertising spend, cost per conversion and other business-relevant indicators.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "sem-industries",
+      "eyebrow": "WHO WE HELP",
+      "heading": "PPC & Google Ads for Different Business Types",
+      "intro": "Search behaviour, competition and conversion journeys differ across industries. Campaign strategy should reflect the specific business rather than rely on a single template.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Local & Service Businesses",
+        "text": "For businesses that depend on phone calls, enquiries, appointments, bookings or customers within defined service areas.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "IT & Software",
+        "text": "For businesses and technology companies looking to reach people searching for software, technology and digital solutions.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Healthcare & Clinics",
+        "text": "For relevant healthcare services looking to reach people actively searching for specific services, subject to applicable advertising requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Real Estate",
+        "text": "For property businesses seeking enquiries around projects, properties, locations and related services.",
+        "icon": "Home"
+      },
+      {
+        "title": "Education & Training",
+        "text": "For institutions and training providers reaching prospective students searching for courses and educational programs.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "E-commerce",
+        "text": "For businesses focused on product discovery, online enquiries and measurable purchases.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Professional Services",
+        "text": "For consultants, agencies and other professional businesses that depend on relevant enquiries and consultations.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Hospitality & Tourism",
+        "text": "For hotels, restaurants, travel businesses and other hospitality providers targeting relevant customers and bookings.",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "sem-experience-proof",
+      "eyebrow": "EXPERIENCE & PROOF",
+      "heading": "Google Ads Experience & Campaign Work",
+      "intro": "Effective PPC management is best understood through the work behind the campaigns.\n\nWhere client information and performance data can be disclosed, Grehasoft can showcase selected Google Ads projects covering the campaign objective, target market, campaign type, strategy, tracking setup and measured outcome.",
+      "background": "tint",
+      "variant": "icon",
+      "cta": {
+        "title": "View Google Ads Case Studies",
+        "url": "/portfolio"
+      }
+    },
+    "items": [
+      {
+        "title": "Campaign Objective",
+        "text": "What the business wanted to achieve.",
+        "icon": "Target"
+      },
+      {
+        "title": "Target Market",
+        "text": "Where the campaign was running and which audience it was designed to reach.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Campaign Approach",
+        "text": "How keywords, campaign structure, advertisements, targeting and bidding were planned.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Conversion Measurement",
+        "text": "How enquiries, calls, purchases or other valuable actions were tracked.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Optimization",
+        "text": "What was reviewed or refined as campaign data became available.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Measured Outcome",
+        "text": "Verified campaign results that can be publicly disclosed.",
+        "icon": "CheckSquare"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "sem-ppc-vs-seo",
+      "eyebrow": "PPC & SEARCH ENGINE MARKETING",
+      "heading": "Where PPC Fits Within Search Engine Marketing",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": "<p>Search Engine Marketing is a broader term associated with marketing through search engines, while PPC focuses on paid advertising activity.</p><p><strong>CORE RELATIONSHIP: Search Intent → Paid Advertisement → Relevant Landing Page → Conversion</strong></p><p>Google Ads is a major platform used for paid search advertising, while PPC describes the pay-per-click advertising model.</p><p>This page focuses specifically on Google Ads, PPC and paid search management.</p><p><a href=\"/seo\">Grehasoft’s separate SEO service</a> focuses on improving organic search visibility, so the two services address different parts of the search journey.</p><p>Businesses may use paid search and SEO together when appropriate, but each channel requires its own strategy, measurement and optimization approach.</p>"
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "sem-cost",
+      "eyebrow": "PPC COST",
+      "heading": "How Much Does Google Ads & PPC Advertising Cost?",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<p>There is no single PPC budget that applies to every business.</p><p>Advertising costs can vary according to:</p><ul><li>Industry competition</li><li>Keyword demand</li><li>Target market</li><li>Geographic targeting</li><li>Products or services promoted</li><li>Campaign type</li><li>Conversion objectives</li><li>Available advertising budget</li><li>Landing-page relevance</li><li>Existing account performance</li></ul><p>The Google Ads advertising budget and PPC management fee are separate costs.</p><p>A suitable budget should be considered in relation to available search demand, market competition, expected conversion value and the overall customer-acquisition objective.</p><p>The goal is not simply to spend more. It is to create a campaign that can be measured, reviewed and improved using reliable data.</p>"
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "sem-results-expectations",
+      "eyebrow": "RESULTS & EXPECTATIONS",
+      "heading": "How Quickly Can Google Ads Generate Results?",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": [
+      "Once an approved campaign is active, it can begin receiving impressions and clicks. However, traffic and conversion performance depend on factors such as search demand, competition, budget, targeting, keyword relevance, ad messaging, landing-page experience and conversion tracking.",
+      "New campaigns also require reliable data before deeper optimization decisions can be made.",
+      "For this reason, Google Ads management should be treated as an ongoing process of testing, measurement and refinement rather than a one-time setup.",
+      "No responsible campaign strategy should promise a fixed number of leads, guaranteed ROI or a specific ranking position."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "sem-measurement",
+      "eyebrow": "MEASUREMENT",
+      "heading": "Measuring Google Ads Performance",
+      "intro": "Campaign performance should be evaluated using metrics that relate to the actual business objective.\n\nDepending on the campaign, relevant measurements can include:",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Impressions",
+        "text": "How often advertisements were shown.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Clicks",
+        "text": "The number of visits generated through advertising.",
+        "icon": "Target"
+      },
+      {
+        "title": "Click-Through Rate",
+        "text": "An indication of how often users clicked after seeing an advertisement.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Conversions",
+        "text": "Completed actions that have been defined as valuable to the business.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Conversion Rate",
+        "text": "The proportion of interactions that resulted in a measured conversion.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Cost Per Conversion",
+        "text": "The advertising cost associated with generating a measured conversion.",
+        "icon": "Sliders"
+      },
+      {
+        "title": "Advertising Spend",
+        "text": "The amount used for paid advertising.",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "Conversion Value & Sales",
+        "text": "Where reliable sales or revenue tracking is available, campaign performance can also be evaluated against conversion value.",
+        "icon": "Award"
+      }
+    ],
+    "note": "The appropriate metrics depend on the business model and campaign objective."
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "sem-final-cta",
+      "eyebrow": "READY TO GET STARTED?",
+      "heading": "Build a More Focused Google Ads Strategy",
+      "background": "navy",
+      "cta": {
+        "title": "Get Your Google Ads Strategy",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Our PPC Team",
+        "url": "https://wa.me/918921540183"
+      }
+    },
+    "body": [
+      "Looking for a Google Ads agency in Kochi to plan, launch or manage your paid advertising?",
+      "Grehasoft can help with keyword research, campaign planning, Google Ads setup, PPC management, account audits, conversion tracking, remarketing, landing-page alignment and ongoing optimization.",
+      "Whether you are launching your first campaign, reviewing an existing Google Ads account, expanding across Kerala or India, or entering a selected international market, the strategy should begin with a clear understanding of your audience, search intent and business goals."
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "sem-faq",
+      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "heading": "Frequently Asked Questions About Google Ads & PPC",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does a Google Ads agency do?",
+        "answer": "A Google Ads agency plans, manages and optimizes paid advertising campaigns on Google’s advertising platform. Services can include keyword research, campaign setup, ad management, bidding, search-term analysis, conversion tracking, reporting and ongoing optimization."
+      },
+      {
+        "question": "Does Grehasoft provide Google Ads services in Kochi?",
+        "answer": "Yes. Grehasoft provides Google Ads and PPC management services from Kochi for businesses targeting local, regional, national and selected international markets."
+      },
+      {
+        "question": "What is PPC?",
+        "answer": "PPC stands for pay-per-click. It is a digital advertising model in which advertisers can pay when users click an advertisement, depending on the advertising platform and campaign setup."
+      },
+      {
+        "question": "Is Google Ads the same as PPC?",
+        "answer": "Not exactly. PPC describes an advertising model, while Google Ads is Google’s advertising platform. Google Ads supports several advertising formats, including Search, Display, Shopping, Performance Max and YouTube."
+      },
+      {
+        "question": "What Google Ads services does Grehasoft provide?",
+        "answer": "Services include Google Search Ads, PPC campaign management, Google Ads audits and account management, Display advertising, Shopping Ads, Performance Max campaigns, YouTube advertising, remarketing, landing-page optimization and conversion tracking."
+      },
+      {
+        "question": "How much does Google Ads cost?",
+        "answer": "The cost depends on factors such as keyword demand, competition, target market, campaign type, advertising budget and conversion objectives. The advertising budget is separate from any campaign management fee."
+      },
+      {
+        "question": "How quickly can Google Ads generate traffic?",
+        "answer": "An approved and active campaign can begin receiving impressions and clicks, but traffic volume and conversion performance depend on search demand, targeting, competition, budget, advertisements, landing pages and other campaign factors."
+      },
+      {
+        "question": "Can Google Ads generate leads for local businesses?",
+        "answer": "Yes. Paid search can be useful for businesses that depend on local enquiries, calls, consultations, bookings or website leads when targeting and conversion tracking are configured appropriately."
+      },
+      {
+        "question": "Can you audit an existing Google Ads account?",
+        "answer": "Yes. An existing account can be reviewed for campaign structure, keywords, search terms, advertisements, targeting, budgets, conversion tracking and optimization opportunities."
+      },
+      {
+        "question": "Can you manage an existing Google Ads account?",
+        "answer": "Yes. Existing campaigns can be managed and optimized based on search terms, keyword performance, advertising activity, targeting, bidding, budgets and conversion data."
+      },
+      {
+        "question": "Do you provide conversion tracking?",
+        "answer": "Yes. Conversion tracking can be configured for relevant business actions such as enquiry forms, phone calls, purchases, bookings and other defined conversion events."
+      },
+      {
+        "question": "What is the difference between PPC and SEO?",
+        "answer": "PPC uses paid advertising to gain visibility, while SEO focuses on unpaid organic visibility in search results. They serve different functions and can be used together when appropriate."
+      },
+      {
+        "question": "Can Grehasoft manage campaigns outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi and can structure campaigns for businesses targeting other parts of Kerala, customers across India and selected international markets."
+      },
+      {
+        "question": "Can Google Ads target specific locations?",
+        "answer": "Yes. Geographic targeting can be configured according to the campaign objective, business service area and intended audience."
+      },
+      {
+        "question": "Can you optimize landing pages for Google Ads?",
+        "answer": "Landing-page alignment can be reviewed to improve relevance, messaging, calls to action and the path from advertisement to conversion."
+      },
+      {
+        "question": "Do you provide ongoing Google Ads management?",
+        "answer": "Yes. Campaigns can be reviewed and optimized on an ongoing basis based on search terms, keywords, advertisements, targeting, bidding, budgets and conversion data."
+      }
+    ]
+  }
+]

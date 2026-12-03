@@ -1,0 +1,509 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Frontend Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Frontend Development Company in Kochi, Kerala",
+    "subtitle": "Build responsive, accessible and performance-conscious websites and web applications with interfaces designed around your users and business goals.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Frontend Development", "url": "/frontend-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "frontend-intro",
+      "eyebrow": "Custom Frontend Development",
+      "heading": "Frontend Development Services in Kochi for Modern Web Applications",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a frontend development company in Kochi, Grehasoft builds responsive user interfaces for business websites, SaaS platforms, customer portals, dashboards and web applications. We turn project requirements and approved UI/UX designs into functional frontends using technologies such as React.js, Next.js, JavaScript, TypeScript, HTML and CSS.",
+      "Our frontend development services focus on clear navigation, reusable interface components, responsive layouts, accessibility-aware implementation and maintainable code. Whether you are launching a new digital product or improving an existing interface, we plan the frontend around your functionality, users and technical requirements.",
+      "Based in Kochi, Kerala, Grehasoft serves businesses across Kerala and India, as well as international markets."
+    ],
+    "visual": {
+      "id": 5782,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/frontend-development1.webp",
+      "alt": "Responsive frontend development and modern web application interfaces by Grehasoft in Kochi, Kerala",
+      "width": 1086,
+      "height": 1448
+    },
+    "items": [
+      {
+        "title": "10+ Years",
+        "text": "Software development experience",
+        "icon": "Award"
+      },
+      {
+        "title": "Responsive by Design",
+        "text": "Layouts for mobile, tablet and desktop",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Modern Frontend Stack",
+        "text": "Technologies selected for project needs",
+        "icon": "Code2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "frontend-engineering",
+      "eyebrow": "Built Around User Needs",
+      "heading": "Frontend Engineering Focused on Usability and Maintainability",
+      "intro": "A well-developed frontend helps people navigate a website, understand information and interact with its features. Grehasoft combines interface implementation with practical engineering principles to create digital experiences that suit the requirements of each project. Our approach considers how components are structured, how pages behave on different devices, how users complete important actions and how the interface can be maintained as the application evolves.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Mobile-First Responsive Design",
+        "text": "We develop layouts that adapt to different screen sizes, with readable content, practical navigation and appropriately sized interactive elements for touch-based devices.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Reusable UI Components",
+        "text": "We organize interfaces into reusable components where appropriate, supporting consistent design patterns and making future enhancements easier to manage.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Accessibility-Aware Development",
+        "text": "We consider semantic HTML, keyboard navigation, meaningful form labels, readable contrast and clear interaction states to improve interface usability.",
+        "icon": "CheckCircle2"
+      },
+      {
+        "title": "Cross-Browser Compatibility",
+        "text": "We test the interface across relevant browsers and devices to identify layout inconsistencies, rendering differences and interaction issues.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Performance-Conscious Implementation",
+        "text": "We consider asset sizes, JavaScript usage, rendering behaviour and loading priorities to help reduce unnecessary delays and improve responsiveness.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Maintainable Frontend Architecture",
+        "text": "We structure frontend code according to project requirements so that components and implementation decisions can be understood, updated and extended.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "frontend-local-global",
+      "eyebrow": "Local Expertise, Global Reach",
+      "heading": "Frontend Development for Kerala, India and International Markets",
+      "background": "white"
+    },
+    "body": [
+      "From our base in Kochi, Kerala, Grehasoft provides frontend development services for businesses with different digital requirements and target audiences. We consider each project's objectives, users, existing technology and delivery needs when planning an interface.",
+      "For businesses serving multiple regions, frontend implementation can account for different screen sizes, navigation requirements, content structures and user journeys. International projects may also require coordination across time zones and integration with existing systems."
+    ],
+    "points": [
+      {
+        "title": "User-Focused Interface Planning",
+        "text": "We organize content, navigation and interactive elements around the tasks users need to complete.",
+        "icon": "Target"
+      },
+      {
+        "title": "Responsive Experiences Across Devices",
+        "text": "We consider mobile, tablet and desktop behaviour throughout implementation rather than treating responsiveness as a final adjustment.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Maintainable Application Architecture",
+        "text": "We choose component structures and implementation patterns that suit the application's functionality and planned enhancements.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Integration With Existing Systems",
+        "text": "Frontend interfaces can connect to existing backend APIs and services according to the available specifications, authentication requirements and project scope.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Performance-Aware Implementation",
+        "text": "We consider rendering behaviour, asset delivery and resource usage to help prevent unnecessary loading delays and interaction problems.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Consistent Interface Patterns",
+        "text": "We use appropriate reusable styles and components to support consistent presentation across relevant screens and application sections.",
+        "icon": "LayoutGrid"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "frontend-capabilities",
+      "eyebrow": "Our Technical Capabilities",
+      "heading": "Frontend Development Services We Offer",
+      "intro": "Grehasoft develops interfaces for websites, web applications, SaaS products and business platforms. Our services cover custom UI development, JavaScript frameworks, responsive layouts and frontend optimization, depending on your project scope.",
+      "background": "tint",
+      "variant": "icon",
+      "cta": {
+        "title": "Discuss Your Frontend Requirements",
+        "url": "/contact-us"
+      }
+    },
+    "items": [
+      {
+        "title": "Custom Frontend Development",
+        "text": "For businesses seeking custom frontend development in Kochi, Grehasoft builds interfaces around specific business requirements, user expectations and product functionality. From individual page components to complete application interfaces, we tailor the implementation to the agreed scope.",
+        "icon": "Code2"
+      },
+      {
+        "title": "React.js Development Services",
+        "text": "We develop React.js interfaces for interactive dashboards, customer portals and web applications. Component-based implementation can support reusable UI patterns and consistent behaviour across application sections.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Next.js Development Services",
+        "text": "We use Next.js where its routing, rendering and application features suit the project. Depending on the implementation, server-side rendering or static generation can help make important page content available to users and search-engine crawlers.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Responsive Website Development",
+        "text": "Our responsive frontend development approach considers layouts, navigation, readable content and interactive elements across common mobile, tablet and desktop screen sizes.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "UI Development and Figma-to-Code",
+        "text": "We translate approved interface designs into functional web components. Implementation may include layouts, typography, design-system elements, interactive states and responsive behaviour.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Frontend Application Development",
+        "text": "For businesses seeking frontend application development in Kochi, we develop interfaces for web applications, dashboards, portals and interactive digital products. The component structure and interaction patterns are selected according to the application's requirements.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Single-Page Application Development",
+        "text": "We build single-page applications (SPAs) for products that need dynamic interface updates and in-app navigation. Routing, state management and rendering are planned around the application's requirements.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Progressive Web App Development",
+        "text": "We develop frontend interfaces for progressive web applications (PWAs) when browser-based access, installability or selected offline capabilities are appropriate. Available features depend on the implementation and browser support.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Frontend Performance Optimization",
+        "text": "We assess issues such as oversized assets, unnecessary JavaScript, rendering delays and layout shifts. Optimization work is guided by identified bottlenecks and measured results.",
+        "icon": "Zap"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "frontend-business-value",
+      "eyebrow": "Business Value",
+      "heading": "How Effective Frontend Development Supports Better User Experiences",
+      "intro": "Your website or web application's frontend shapes how people interact with your business online. Clear layouts, predictable navigation and responsive interface behaviour can reduce friction and make it easier for visitors to complete relevant tasks. Grehasoft considers usability, performance, accessibility and maintainability when developing frontends, supporting businesses that are launching new products or improving existing digital platforms.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Make Important Actions Easier",
+        "text": "Clear navigation, readable information and well-positioned interface elements can help users find the content or functionality they need.",
+        "icon": "Target"
+      },
+      {
+        "title": "Maintain a Consistent Brand Experience",
+        "text": "Reusable UI components and consistent styling help maintain a recognizable visual experience across website sections and devices.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Support Mobile Users",
+        "text": "Responsive layouts and suitable touch interactions help users access information and use interface features on smaller screens.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Establish Technical SEO Foundations",
+        "text": "Semantic HTML, crawlable links, useful page structure and appropriate rendering can support search-engine understanding. Search visibility also depends on content relevance, website architecture and other SEO factors.",
+        "icon": "Search"
+      },
+      {
+        "title": "Plan for Future Enhancements",
+        "text": "Well-organized frontend code can make it easier to refine layouts, introduce components and maintain the interface as a product develops.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "frontend-business-solutions",
+      "eyebrow": "Frontend Solutions for Businesses",
+      "heading": "Frontend Development for Business-Specific Requirements",
+      "intro": "Businesses looking for frontend developers in Kochi need more than attractive layouts. They need interfaces suited to their users, workflows, product features and existing technology. Grehasoft works with businesses on frontend requirements ranging from corporate websites and e-commerce interfaces to SaaS dashboards and customer portals. Our work is planned around the project's scope, the intended user journey and the systems the interface needs to connect with.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Corporate Websites and Business Platforms",
+        "text": "Structured page layouts, clear navigation and responsive components for businesses presenting services and information online.",
+        "icon": "Building2"
+      },
+      {
+        "title": "E-Commerce Interfaces",
+        "text": "Product discovery, product detail and shopping interface components designed around the requirements of an online store and its existing commerce systems.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "SaaS Platforms and Dashboards",
+        "text": "Interactive interfaces for displaying information, navigating workflows and working with application features.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Customer and Business Portals",
+        "text": "Role-appropriate views, navigation and interface elements for portals connected to business operations.",
+        "icon": "Users"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "frontend-strategy",
+      "eyebrow": "Planned Around Your Product",
+      "heading": "Our Frontend Development Strategy",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<p>A successful frontend needs an appropriate implementation approach as well as a considered visual design. We select the development methods and technical patterns according to the product's requirements rather than applying the same solution to every project.</p><ul><li><strong>Requirements before framework selection:</strong> Understand the intended users, business goals, functionality and existing technical environment.</li><li><strong>Structure before components:</strong> Plan pages, navigation, content hierarchy and reusable interface patterns.</li><li><strong>Performance throughout development:</strong> Consider rendering, asset sizes and JavaScript usage during implementation.</li><li><strong>Accessibility during implementation:</strong> Consider semantic structure, keyboard navigation, labels and interface states.</li><li><strong>Testing before release:</strong> Review functionality, responsive behaviour, browser compatibility and identified performance issues.</li></ul><p>This approach helps align the implementation with the agreed requirements while supporting future maintenance.</p>"
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "frontend-process",
+      "eyebrow": "From Planning to Launch",
+      "heading": "How Our Frontend Development Process Works",
+      "intro": "Our process takes a project from requirements and interface planning through development, testing and launch. The exact steps depend on the complexity of the application and the agreed scope.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Stage 01 — Requirement Analysis",
+        "text": "We review business objectives, user needs, functionality, existing systems and the scope of the frontend work.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Stage 02 — UI/UX Planning",
+        "text": "We review available designs or plan the page structure, navigation and interface behaviour needed for the project.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Stage 03 — Frontend Architecture",
+        "text": "We determine the suitable framework, component structure, routing approach and frontend integration requirements.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Stage 04 — Development and Integration",
+        "text": "We implement the frontend and connect relevant components to the required APIs or services according to the agreed specification.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Stage 05 — Performance Review",
+        "text": "We inspect loading behaviour, asset delivery, interaction responsiveness and other relevant performance measures.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Stage 06 — Cross-Device Testing",
+        "text": "We test relevant browsers and screen sizes, reviewing layout, functionality, accessibility and interface consistency.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Stage 07 — Launch and Support",
+        "text": "We prepare the frontend for deployment within the agreed project scope and address subsequent maintenance or enhancement requirements where included.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "frontend-technologies",
+      "eyebrow": "Technology Selected for Your Project",
+      "heading": "Frontend Technologies We Use",
+      "intro": "Grehasoft uses frontend frameworks, programming languages and styling tools according to the needs of each application. The appropriate combination depends on functionality, the existing codebase, integration requirements and future maintenance.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Frameworks and Languages",
+        "text": "React.js, Next.js, JavaScript and TypeScript.",
+        "icon": "Code2",
+        "chips": "React.js, Next.js, JavaScript, TypeScript"
+      },
+      {
+        "title": "Markup and Styling",
+        "text": "HTML5, CSS3, SCSS, Bootstrap and Tailwind CSS.",
+        "icon": "Palette",
+        "chips": "HTML5, CSS3, SCSS, Bootstrap, Tailwind CSS"
+      },
+      {
+        "title": "State Management and Development Tools",
+        "text": "Redux, Context API, Vite, Webpack and Git, where suitable for the project.",
+        "icon": "Layers",
+        "chips": "Redux, Context API, Vite, Webpack, Git"
+      },
+      {
+        "title": "UI/UX Integration",
+        "text": "Figma-to-HTML, Figma-to-React, design-system integration and component-based development.",
+        "icon": "LayoutGrid",
+        "chips": "Figma-to-HTML, Figma-to-React, design-system integration, component-based development"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "frontend-industries",
+      "eyebrow": "Industry-Specific Interfaces",
+      "heading": "Frontend Solutions for Different Industries",
+      "intro": "Different industries require different ways to present information and help users complete tasks. Grehasoft develops frontend interfaces around each project's functionality, audience and operational requirements.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Interfaces for software products, service platforms, technical business applications and customer portals.",
+        "icon": "Code2"
+      },
+      {
+        "title": "SaaS Businesses and Startups",
+        "text": "Interactive product interfaces, account dashboards and application workflows for digital services.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "E-Commerce Businesses",
+        "text": "Responsive product discovery, product detail and shopping interfaces.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Healthcare Organizations",
+        "text": "Information-led websites and application interfaces designed around clarity, usability and the intended user journey.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Interfaces for learning platforms, course information, student portals and educational services.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Real Estate Businesses",
+        "text": "Property listings, enquiry flows and information pages that help users explore available offerings.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Financial Services",
+        "text": "Clear interfaces for service information, customer journeys and business applications, subject to relevant project and regulatory requirements.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Travel and Hospitality",
+        "text": "Responsive interfaces for destinations, accommodation, service information and booking workflows.",
+        "icon": "Plane"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "frontend-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Frontend Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is frontend development?",
+        "answer": "Frontend development is the process of building the visual and interactive parts of a website or web application that users see and use. It includes layouts, navigation, forms, interface components and responsive behaviour."
+      },
+      {
+        "question": "Does Grehasoft provide frontend development services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides frontend development services for business websites, web applications, dashboards and other digital interfaces. The company also serves businesses across Kerala, India and international markets."
+      },
+      {
+        "question": "Which technologies do you use for frontend development?",
+        "answer": "Depending on the project, the frontend technology stack can include React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3, Bootstrap and Tailwind CSS. The final selection depends on the application's functionality and technical requirements."
+      },
+      {
+        "question": "Do you develop React.js and Next.js applications?",
+        "answer": "Yes. Grehasoft's frontend service offering includes React.js and Next.js development for interactive interfaces and web applications where these technologies suit the project."
+      },
+      {
+        "question": "Can you convert Figma designs into functional web interfaces?",
+        "answer": "Yes. Frontend implementation can translate approved Figma designs into HTML, CSS and framework-based components, including responsive layouts and interactive elements, according to the project scope."
+      },
+      {
+        "question": "Do you provide responsive frontend development?",
+        "answer": "Yes. Responsive frontend development considers different screen sizes, navigation behaviour, readable content and interactive elements for mobile, tablet and desktop users."
+      },
+      {
+        "question": "Can frontend development improve SEO?",
+        "answer": "Frontend implementation can support technical SEO through semantic HTML, crawlable links, suitable rendering, responsive design and performance improvements. Rankings also depend on content quality, indexing, relevance, competition and other technical and off-page factors."
+      },
+      {
+        "question": "Can you connect a frontend to an existing backend API?",
+        "answer": "Yes. A frontend can integrate with existing backend APIs to retrieve or submit data, subject to the available API specification, authentication requirements and the agreed scope of integration."
+      },
+      {
+        "question": "Can you redesign an existing website frontend?",
+        "answer": "Yes. Frontend redesign work can address outdated layouts, responsive issues, navigation, interface consistency and identified performance problems. The approach depends on the existing website and the required changes."
+      },
+      {
+        "question": "Does Grehasoft serve businesses outside Kerala?",
+        "answer": "Yes. Grehasoft is based in Kochi and serves businesses across Kerala and India, as well as international markets."
+      },
+      {
+        "question": "How long does frontend development take?",
+        "answer": "The timeline depends on the number of pages and components, design readiness, application complexity, integrations, testing requirements and project scope. We can provide a reliable estimate after reviewing the requirements."
+      },
+      {
+        "question": "Does Grehasoft provide frontend maintenance and support?",
+        "answer": "Grehasoft can scope maintenance and enhancement work to the application's needs, including interface updates, compatibility fixes, and frontend optimisation. The specific support arrangement should be agreed for each project."
+      },
+      {
+        "question": "How do I choose a frontend development agency in Kochi?",
+        "answer": "Review the agency's relevant project examples, technology expertise, development process, communication, testing approach and maintenance arrangements. Ask how the proposed solution will meet your application's requirements and how the team will evaluate the finished implementation."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "frontend-final-cta",
+      "eyebrow": "Start Your Project",
+      "heading": "Let's Plan Your Frontend Development Project",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Planning a new website, building a web application or improving an existing interface? Grehasoft can help define the frontend requirements, select a suitable implementation approach and scope the work around your business objectives. Share your project requirements, expected functionality, design readiness and preferred technologies so we can understand what your frontend project needs."
+  }
+]

@@ -1,0 +1,491 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "smm-hero",
+      "eyebrow": "Social Media Marketing",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Social Media Marketing Agency in Kochi, Kerala",
+    "subtitle": "Build visibility, engage the right audience and turn social media activity into business opportunities.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Digital Marketing", "url": "/digital-marketing" },
+      { "title": "Social Media Marketing", "url": "/social-media-marketing" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "smm-growth-partner",
+      "eyebrow": "SOCIAL MEDIA GROWTH PARTNER",
+      "heading": "Social Media Marketing Services That Help Businesses Grow",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a social media marketing agency in Kochi helping businesses build a stronger digital presence through strategy, content, social media management and paid campaigns. With 10+ years of digital experience, our team brings together creative execution, audience understanding and performance-focused marketing to support different business objectives.",
+      "Based in Kochi, we work with businesses across Kerala, India and international markets, adapting social media campaigns to the audience, platform, industry and business goals.",
+      "From building brand visibility and engaging relevant audiences to generating enquiries and supporting conversions, our approach connects creative content with clear marketing objectives. We combine audience research, platform-specific strategy, content creation, advertising and performance analysis to create campaigns that are purposeful and measurable."
+    ],
+    "visual": {
+      "id": 5774,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/smm.webp",
+      "alt": "Social media marketing strategy, creative content production, and paid campaign management by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    },
+    "items": [
+      {
+        "title": "Strategic SMM Planning",
+        "text": "Plan social media activities around your business objectives, audience and selected platforms.",
+        "icon": "Target"
+      },
+      {
+        "title": "Lead Generation",
+        "text": "Use relevant content and targeted campaigns to connect with potential customers.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Audience Engagement",
+        "text": "Build meaningful interactions through consistent content and active community management.",
+        "icon": "Users"
+      },
+      {
+        "title": "Performance Tracking",
+        "text": "Measure campaign activity using relevant social media and advertising metrics.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "smm-approach",
+      "eyebrow": "OUR APPROACH",
+      "heading": "What Makes Our Social Media Approach Different",
+      "intro": "Effective social media marketing involves more than publishing posts. It requires audience research, relevant content, platform selection, campaign planning and continuous performance analysis.\n\nGrehasoft approaches social media as part of a broader marketing strategy rather than as a standalone posting activity. Campaigns are planned around the business model, audience, platform and intended outcome.\n\nWe combine creative production with audience insights and campaign data so that social media activity remains aligned with the business objective, whether the goal is visibility, engagement, website traffic, lead generation or conversions.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Customized Social Media Strategies",
+        "text": "Strategies are developed around the business model, target audience, industry and marketing objectives.",
+        "icon": "Target"
+      },
+      {
+        "title": "Platform-Specific Marketing",
+        "text": "Content and campaigns are adapted to the way audiences interact with each social platform.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Creative Content Production",
+        "text": "We develop graphics, videos, captions, carousels, Reels and other social media assets based on the campaign objective.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Performance-Based Campaign Management",
+        "text": "Campaign performance is monitored using relevant metrics to identify opportunities for improvement.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "smm-campaign-strategy",
+      "eyebrow": "CAMPAIGN STRATEGY",
+      "heading": "Strategic Campaigns That Support Business Growth",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": [
+      "Every social media campaign should have a clear purpose. Depending on the business, that purpose may include increasing visibility, generating enquiries, driving website traffic, improving engagement or supporting sales.",
+      "Campaign planning begins with audience research, competitor analysis and content planning before moving into execution, optimization and reporting. Performance data helps identify what is working and where adjustments may be needed.",
+      "Whether the objective is brand awareness, lead generation, customer engagement or online sales, campaign activities are structured around the audience and the intended business outcome.",
+      "For campaigns targeting a local audience, the wider Indian market or customers in other countries, the strategy is adapted to the relevant audience, platform and business goal."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "smm-case-studies",
+      "eyebrow": "SELECTED PROJECTS",
+      "heading": "Social Media Marketing Case Studies",
+      "intro": "Explore selected social media campaigns where strategy, creative content and paid advertising were tailored to different audiences, industries and business objectives.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Social Media Campaign Management for KSFE",
+        "text": "We produced creative visuals for KSFE and supported targeted paid advertising campaigns designed to strengthen brand visibility and audience engagement on social media.",
+        "image": {
+          "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/ksfe.png",
+          "alt": "KSFE social media campaign creative visual by Grehasoft"
+        }
+      },
+      {
+        "title": "Event & Community Promotion for Global Business Forum",
+        "text": "We developed video and creative content to promote Global Business Forum's events and community initiatives, supported by targeted campaigns aimed at reaching relevant professional audiences.",
+        "image": {
+          "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/global-bussiness-1.png",
+          "alt": "Global Business Forum event and community promotion campaign visual by Grehasoft"
+        }
+      },
+      {
+        "title": "Travel Brand Storytelling for Holibaba",
+        "text": "For Holibaba, “Your Travel Guru for Authentic Experiences,” we created video content and visuals focused on authentic travel experiences and supported paid campaigns designed to reach travellers planning their next trip.",
+        "image": {
+          "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/holibaba.jpg",
+          "alt": "Holibaba travel brand storytelling social media campaign visual by Grehasoft"
+        }
+      },
+      {
+        "title": "Investor-Focused Video Campaign for Ammypot",
+        "text": "We created a pitch-style video for Ammypot's pizza manufacturing business and supported targeted paid campaigns designed to reach potential investors rather than general consumers.",
+        "image": {
+          "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/ammypot.jpg",
+          "alt": "Ammypot investor-focused video social media campaign visual by Grehasoft"
+        }
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "smm-services",
+      "eyebrow": "OUR SERVICES",
+      "heading": "Social Media Marketing Services",
+      "intro": "Our social media marketing services cover strategy, content creation, platform management, paid advertising and performance analysis. Each service can be adapted to the business model, target audience, industry and platforms most relevant to the campaign.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Instagram Marketing",
+        "text": "Build a consistent Instagram presence through content planning, Reels, Stories, creative campaigns, audience engagement and targeted advertising.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Facebook Marketing",
+        "text": "Reach relevant audiences through Facebook content, community management, campaign creatives and Meta Ads aligned with your campaign objectives.",
+        "icon": "Users"
+      },
+      {
+        "title": "LinkedIn Marketing",
+        "text": "Strengthen B2B visibility through LinkedIn content, company-page management, professional audience targeting and lead-generation campaigns.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "YouTube Marketing",
+        "text": "Use video content and YouTube-focused campaigns to communicate products, services and ideas while reaching audiences interested in your business.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Social Media Advertising",
+        "text": "Reach defined audience segments through paid campaigns across Facebook, Instagram, LinkedIn and other relevant platforms, with targeting and messaging aligned with campaign objectives.",
+        "icon": "Target"
+      },
+      {
+        "title": "Social Media Content Creation",
+        "text": "Create graphics, videos, captions, carousels, Reels and other creative assets that communicate your products, services and brand message across social platforms.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "AI-Assisted Video Creation",
+        "text": "Create engaging AI-assisted video content for product promotions, explainers, social media campaigns, short-form videos and creative marketing concepts, combined with platform-specific editing and messaging.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Reels & Short Video Marketing",
+        "text": "Use short-form videos, Reels and AI-assisted creative workflows to communicate products, services, ideas and brand stories in social media-friendly formats.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Brand Awareness Campaigns",
+        "text": "Build consistent visibility through planned content and campaigns designed to increase audience reach and brand recognition.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Performance Marketing Campaigns",
+        "text": "Combine audience targeting, campaign data and conversion-focused advertising to measure and improve the performance of paid social campaigns.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "smm-why-matters",
+      "eyebrow": "WHY SOCIAL MEDIA MATTERS",
+      "heading": "Why Social Media Marketing Matters for Your Business",
+      "intro": "Social media can help businesses connect with potential customers, communicate their value and maintain ongoing relationships with their audience. However, effective social media activity requires more than posting regularly. Businesses need relevant content, consistent communication, appropriate platform selection and campaigns aligned with measurable objectives.\n\nWhen social media activity is connected with broader marketing goals, it can support visibility, engagement, website traffic, enquiries and customer relationships across different stages of the buying journey.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Increase Brand Awareness",
+        "text": "Expand your reach through consistent content, creative campaigns and platform-specific communication designed around your target audience.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Generate Qualified Leads",
+        "text": "Use audience targeting, conversion-focused content and paid campaigns to connect with potential customers relevant to your business.",
+        "icon": "Target"
+      },
+      {
+        "title": "Improve Customer Engagement",
+        "text": "Maintain meaningful communication through interactive content, timely responses, community management and audience conversations.",
+        "icon": "Users"
+      },
+      {
+        "title": "Drive Website Traffic",
+        "text": "Encourage relevant visitors to explore important website pages through social content, promotional campaigns and clear calls to action.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Support Sales & Conversions",
+        "text": "Connect social media campaigns with offers, landing pages, remarketing and conversion-focused advertising to support the customer journey.",
+        "icon": "ShoppingBag"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "smm-local-reach",
+      "eyebrow": "LOCAL EXPERTISE, BROADER REACH",
+      "heading": "Social Media Marketing for Businesses in Kochi and Beyond",
+      "intro": "Based in Kochi, Grehasoft works with businesses across Kerala and India as well as organizations targeting international audiences. Our social media strategies are adapted to the market, audience, language, platform and business objectives relevant to each campaign.\n\nA local business may need geographically focused campaigns, while a company targeting customers across India or overseas may require broader audience segmentation, platform-specific content and market-focused advertising. We shape the social media approach according to those requirements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Kochi & Kerala Businesses",
+        "text": "Social media strategies for businesses looking to build local visibility, customer engagement and enquiries.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Businesses Across India",
+        "text": "Campaigns designed to reach relevant audiences across different Indian markets and regions.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "International Markets",
+        "text": "Social media strategies for businesses targeting customers, communities and professional audiences beyond India.",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "smm-strategy",
+      "eyebrow": "OUR STRATEGY",
+      "heading": "Our Social Media Marketing Strategy",
+      "intro": "Our strategy begins by understanding the business, target audience, competitors and marketing objectives. These insights help determine the most relevant platforms, content formats, audience segments and campaign activities.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business & Competitor Analysis",
+        "text": "Understand the business environment, competitors, positioning and opportunities before developing the campaign direction.",
+        "icon": "Search"
+      },
+      {
+        "title": "Audience Research & Customer Profiling",
+        "text": "Identify relevant audience groups, their needs, interests and decision-making factors.",
+        "icon": "Users"
+      },
+      {
+        "title": "Platform Selection",
+        "text": "Select social platforms according to audience behaviour, business objectives and campaign requirements.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Content Calendar Planning",
+        "text": "Organize content themes, formats, campaigns and publishing activities around the marketing plan.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Creative Graphic & Video Production",
+        "text": "Develop visual and video assets that communicate the intended message clearly across selected platforms.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Paid Social Advertising",
+        "text": "Plan and manage paid campaigns according to audience, objective, creative and conversion requirements.",
+        "icon": "Target"
+      },
+      {
+        "title": "Performance Analysis",
+        "text": "Review relevant campaign metrics to understand audience response and identify opportunities for optimization.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Ongoing Optimization",
+        "text": "Refine content and campaigns based on performance data and changing business requirements.",
+        "icon": "RefreshCw"
+      }
+    ],
+    "note": "This structured approach connects social media activity with business objectives while providing clear performance indicators for ongoing improvement."
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "smm-process",
+      "eyebrow": "OUR PROCESS",
+      "heading": "How Our Social Media Marketing Process Works",
+      "intro": "Our process connects research, strategy, content creation, campaign execution and performance analysis so that each stage of social media activity supports the overall marketing objective.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Business Discovery",
+        "text": "We understand your business, industry, competitors, target audience and marketing objectives before developing the campaign direction.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "02",
+        "title": "Strategy Development",
+        "text": "We define relevant platforms, content themes, audience segments and campaign objectives based on the business requirements.",
+        "icon": "Target"
+      },
+      {
+        "number": "03",
+        "title": "Content Creation",
+        "text": "We develop graphics, videos, captions, Reels and content calendars aligned with the brand and selected platforms.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "04",
+        "title": "Campaign Launch",
+        "text": "Organic content and paid campaigns are launched across the selected social platforms according to the approved strategy.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "05",
+        "title": "Community Management",
+        "text": "We monitor comments, messages and relevant audience interactions to maintain consistent communication with customers.",
+        "icon": "Users"
+      },
+      {
+        "number": "06",
+        "title": "Performance Optimization",
+        "text": "Campaign data and audience behaviour are analysed to identify opportunities for improving content and advertising performance.",
+        "icon": "RefreshCw"
+      },
+      {
+        "number": "07",
+        "title": "Monthly Reporting",
+        "text": "Reports can include reach, impressions, engagement, audience growth, website traffic, leads and campaign performance, depending on the objectives being measured.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "smm-industries",
+      "eyebrow": "INDUSTRIES WE SERVE",
+      "heading": "Social Media Marketing for Different Industries",
+      "intro": "Different industries have different audiences, customer journeys and communication requirements. Social media strategies should therefore be adapted to the business category, audience and marketing objective.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      { "title": "IT & Software Companies", "text": "", "icon": "Code2" },
+      { "title": "Healthcare & Clinics", "text": "", "icon": "HeartPulse" },
+      { "title": "Educational Institutions", "text": "", "icon": "GraduationCap" },
+      { "title": "Restaurants & Cafés", "text": "", "icon": "Utensils" },
+      { "title": "Real Estate Companies", "text": "", "icon": "Home" },
+      { "title": "Fashion & Lifestyle Brands", "text": "", "icon": "Sparkles" },
+      { "title": "E-commerce Stores", "text": "", "icon": "ShoppingBag" },
+      { "title": "Tourism & Hospitality", "text": "", "icon": "Globe" },
+      { "title": "Professional Service Providers", "text": "", "icon": "Briefcase" },
+      { "title": "Startups & Small Businesses", "text": "", "icon": "Rocket" }
+    ],
+    "note": "From technology and professional services to healthcare, education, hospitality and e-commerce, social media campaigns can be structured around the audience, buying journey and objectives of each business."
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "smm-final-cta",
+      "eyebrow": "BRAND EXPANSION",
+      "heading": "Ready to Grow Your Brand on Social Media?",
+      "intro": "Looking to build a stronger social media presence, reach relevant audiences or generate more business enquiries? Grehasoft can help you plan and manage social media campaigns around your business objectives.",
+      "background": "navy",
+      "cta": {
+        "title": "Get Your Social Media Strategy",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Digital Marketing Services",
+        "url": "/digital-marketing"
+      }
+    },
+    "body": "From strategy and content creation to paid advertising, audience engagement and performance analysis, our team can support the key stages of your social media marketing activity."
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "smm-faq",
+      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "heading": "Frequently Asked Questions About Social Media Marketing",
+      "intro": "Find answers to common questions about social media strategy, management, advertising, content creation, platforms, reporting and campaign targeting.",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does a social media marketing agency do?",
+        "answer": "A social media marketing agency helps businesses plan, create, manage and measure activities across social platforms. This can include strategy, content creation, community management, paid advertising, audience targeting and performance analysis."
+      },
+      {
+        "question": "Which social media platforms does Grehasoft manage?",
+        "answer": "Grehasoft manages social media activities across platforms such as Instagram, Facebook, LinkedIn and YouTube, depending on the business, audience and marketing objectives."
+      },
+      {
+        "question": "Do you provide social media advertising services?",
+        "answer": "Yes. Grehasoft provides paid social advertising campaigns focused on objectives such as brand awareness, website traffic, lead generation, engagement and conversions."
+      },
+      {
+        "question": "Can social media marketing help local businesses?",
+        "answer": "Yes. Social media can help local businesses increase visibility, communicate with relevant audiences, generate enquiries and maintain customer engagement through organic content and targeted campaigns."
+      },
+      {
+        "question": "Do you create Reels and AI-assisted video content?",
+        "answer": "Yes. Social media content services can include Reels, short-form videos, AI-assisted video creation, promotional videos, graphics, captions and other platform-specific creative formats."
+      },
+      {
+        "question": "Do you provide monthly social media reports?",
+        "answer": "Yes. Reports can include metrics such as reach, impressions, engagement, audience growth, website traffic, leads and campaign performance, depending on the objectives being measured."
+      },
+      {
+        "question": "Can you manage campaigns for businesses outside Kerala?",
+        "answer": "Yes. Grehasoft works with businesses beyond its local market, including businesses across India and organizations targeting international audiences. Campaign strategy is adapted to the relevant market, audience, platform and business objective."
+      },
+      {
+        "question": "Do you offer Instagram marketing services?",
+        "answer": "Yes. Instagram marketing can include content planning, creative production, Reels, Stories, audience engagement and paid advertising based on the business goals."
+      },
+      {
+        "question": "How long does social media marketing take to show results?",
+        "answer": "The timeframe varies depending on the industry, audience, campaign objectives, budget, content strategy and starting position. Performance should be evaluated using relevant metrics over a consistent campaign period rather than a single post or short-term result."
+      },
+      {
+        "question": "Do you provide customized social media marketing plans?",
+        "answer": "Yes. Social media plans can be customized according to the business model, target audience, industry, selected platforms, content requirements and campaign objectives."
+      }
+    ]
+  }
+]

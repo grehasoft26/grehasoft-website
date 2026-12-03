@@ -1,0 +1,493 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Backend Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Backend Development Company in Kochi, Kerala",
+    "subtitle": "Grehasoft develops custom backend systems that power web applications, mobile apps, SaaS platforms and enterprise software. From application logic and APIs to database design and system integrations, we build backend solutions around your business requirements.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Backend Development", "url": "/backend-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "backend-intro",
+      "eyebrow": "Custom Backend Development",
+      "heading": "Custom Backend Development Services in Kochi for Web, Mobile and Enterprise Applications",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a backend development company in Kochi, Grehasoft builds server-side systems for web applications, mobile apps, SaaS products and enterprise software. Our backend development services include application logic, API development, database architecture, authentication and system integrations, tailored to each project's functionality and technical requirements.",
+      "The backend connects an application's interface with its data, business rules and connected services. We plan these components around how the application needs to work, how information should be managed and which systems need to communicate. The result is a maintainable technical foundation that can support ongoing development and changing business requirements."
+    ],
+    "visual": {
+      "id": 5327,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/ChatGPT-Image-Jun-9-2026-10_11_48-AM.webp",
+      "alt": "Custom backend development, API engineering and database architecture by Grehasoft in Kochi, Kerala",
+      "width": 1024,
+      "height": 1536
+    },
+    "items": [
+      {
+        "title": "10+ Years of IT Experience",
+        "text": "",
+        "icon": "Award"
+      },
+      {
+        "title": "Application-Focused Architecture",
+        "text": "",
+        "icon": "Layers"
+      },
+      {
+        "title": "API and Database Development",
+        "text": "",
+        "icon": "Database"
+      },
+      {
+        "title": "Maintainable Backend Systems",
+        "text": "",
+        "icon": "Server"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "backend-focus",
+      "eyebrow": "Built Around Your Requirements",
+      "heading": "Backend Engineering Focused on Performance, Security and Maintainability",
+      "intro": "Backend development involves more than writing server-side code. It requires thoughtful decisions about application architecture, data handling, user permissions, integrations and ongoing maintenance. Grehasoft considers these requirements when planning and developing backend systems for different types of digital products. Our approach focuses on choosing suitable technologies, organizing application logic clearly, addressing security requirements and identifying potential performance issues through appropriate testing. Each implementation is shaped by the application's scope rather than a one-size-fits-all technical stack.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Architecture Designed Around Your Application",
+        "text": "Plan application components and business logic around the workflows, functionality and future requirements of your product.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Structured Data and API Design",
+        "text": "Define suitable database relationships, API contracts and data-validation rules to support consistent communication between application components.",
+        "icon": "Database"
+      },
+      {
+        "title": "Security Considered From the Start",
+        "text": "Implement appropriate authentication, authorization, input validation and data-protection controls based on the application's requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Maintainability and Testing",
+        "text": "Use suitable code organization, testing practices and technical documentation to support debugging, future enhancements and ongoing maintenance.",
+        "icon": "CheckSquare"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "backend-local-global",
+      "eyebrow": "Local Expertise, Global Delivery",
+      "heading": "Kochi-Based Development for Businesses Across Kerala, India and Worldwide",
+      "background": "white",
+      "cta": {
+        "title": "Learn About Grehasoft",
+        "url": "/about-us"
+      }
+    },
+    "body": [
+      "Grehasoft is based in Kochi, Kerala, and provides software development services for businesses building and improving digital products. We work with organizations that need a new backend, improvements to an existing application or integrations that connect their business systems.",
+      "Our team considers each project's requirements, existing technology, data workflows and operational priorities before planning the development approach. Businesses in Kochi and across Kerala can discuss their requirements locally, while projects from elsewhere in India and international markets can be evaluated according to scope, delivery needs and technical suitability.",
+      "With more than 10 years of IT and software development experience, where supported by the company's documented history, Grehasoft brings a broader software-development perspective to backend planning and implementation."
+    ],
+    "points": [
+      {
+        "title": "Based in Kochi, Kerala",
+        "text": "",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Serving Businesses Across India",
+        "text": "",
+        "icon": "Building2"
+      },
+      {
+        "title": "International Project Reach",
+        "text": "",
+        "icon": "Globe"
+      },
+      {
+        "title": "Software Development Experience",
+        "text": "",
+        "icon": "Code2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "backend-expertise",
+      "eyebrow": "Our Backend Development Expertise",
+      "heading": "Backend Development Services for Different Application Needs",
+      "intro": "Our backend development services in Kochi cover server-side development, API implementation, database design and application integrations. We select technologies and architecture based on the application's requirements, existing systems, data model and expected workload.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Backend Development",
+        "text": "Develop server-side functionality around your business rules, user roles, data workflows and application requirements. Custom backend development is suitable for business applications, customer portals, internal tools and platforms that need functionality tailored to a specific operating model.",
+        "icon": "Code2"
+      },
+      {
+        "title": "REST API and GraphQL Development",
+        "text": "Build APIs that allow web applications, mobile apps and connected systems to exchange information through clearly defined interfaces. Depending on the project, this can include API endpoint design, data validation, authentication, error handling and technical documentation.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Database Design and Optimization",
+        "text": "Design and organize relational or NoSQL databases around application data, relationships and access patterns. Database work may include schema planning, indexing, query improvements, data integrity and migrations, depending on the existing system and project scope.",
+        "icon": "Database"
+      },
+      {
+        "title": "Node.js Backend Development",
+        "text": "Develop server-side applications and APIs using Node.js when its JavaScript runtime and ecosystem fit the project's requirements. Potential use cases include API services, event-driven workloads, integrations and applications that require real-time functionality.",
+        "icon": "Server"
+      },
+      {
+        "title": "Python Backend Development",
+        "text": "Build backend applications and APIs using Python and suitable frameworks. Python may be appropriate for business applications, data-driven workflows, automation and other server-side functionality, depending on the project's architecture.",
+        "icon": "Terminal"
+      },
+      {
+        "title": "SaaS Backend Development",
+        "text": "Develop backend functionality for subscription-based software products. Features can include account management, user roles, subscription workflows, tenant separation and connections to external services, where required.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Cloud-Ready Backend Development",
+        "text": "Prepare backend applications for suitable deployment environments by considering configuration, environment variables, application monitoring, deployment workflows and operational requirements. Cloud services are selected according to the project's needs and supported infrastructure.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Enterprise Backend Solutions",
+        "text": "Develop backend components for ERP, CRM, workflow automation and other business applications. The architecture considers business rules, access permissions, reporting requirements and integrations with existing systems.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "backend-business-value",
+      "eyebrow": "The Business Value of Backend Engineering",
+      "heading": "What a Well-Designed Backend Helps Your Business Achieve",
+      "intro": "A well-planned backend helps an application manage information, apply business rules and communicate with other systems. The right implementation can also make future improvements easier to plan and maintain.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "More Efficient Data Processing",
+        "text": "Appropriate database structures, queries and application logic can help reduce unnecessary processing and address identified performance bottlenecks.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Better Access and Data Control",
+        "text": "Authentication, authorization and validation controls help enforce application permissions and protect sensitive operations.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Easier System Integration",
+        "text": "Well-defined APIs and integration workflows help applications exchange information with the services and platforms they depend on.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Support for Future Development",
+        "text": "Maintainable architecture can make it easier to introduce features, adjust workflows and connect additional services as requirements evolve.",
+        "icon": "Layers"
+      },
+      {
+        "title": "More Manageable Maintenance",
+        "text": "Suitable testing, logging, monitoring and documentation help development teams investigate issues and maintain application functionality.",
+        "icon": "Wrench"
+      }
+    ],
+    "note": "The actual results depend on the application's design, implementation, infrastructure, workload and ongoing maintenance."
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "backend-integrations",
+      "eyebrow": "Connect Your Technology",
+      "heading": "Backend Integrations That Fit Your Existing Systems",
+      "background": "white",
+      "variant": "split",
+      "cta": {
+        "title": "API Integration Services",
+        "url": "/api-development-integration"
+      }
+    },
+    "body": "<p>Business applications often rely on several interconnected systems, including databases, payment providers, customer management software and external platforms. Backend integration allows these components to exchange information according to defined rules and workflows.</p><p>Grehasoft reviews the available interfaces, authentication requirements, data formats and error-handling needs before implementing an integration. For an existing application, we also consider compatibility with its current architecture and the potential impact on established workflows.</p><p>Depending on project scope, backend integration may include:</p><ul><li>REST APIs and third-party service connections</li><li>Database connections and structured data exchange</li><li>Authentication and authorization workflows</li><li>Payment or business-platform integrations</li><li>Webhooks and event-driven communication</li><li>Error handling and integration documentation</li></ul><p>The scope and feasibility of each integration depend on the systems involved and their available interfaces.</p>"
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "backend-strategy",
+      "eyebrow": "Our Backend Development Strategy",
+      "heading": "How We Design Maintainable Backend Systems",
+      "intro": "A suitable backend architecture begins with understanding the application and its constraints. Before implementation, we consider how data moves through the system, which actions users can perform, which external services are involved and how the application may need to evolve.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Requirements-Led Architecture",
+        "text": "Translate business workflows, functional requirements and operational considerations into a practical backend design.",
+        "icon": "Target"
+      },
+      {
+        "title": "Clear Data Models and Application Components",
+        "text": "Define appropriate data relationships, API interfaces and component responsibilities to make the system easier to understand and maintain.",
+        "icon": "Database"
+      },
+      {
+        "title": "Appropriate Security Controls",
+        "text": "Plan authentication, authorization, validation, environment configuration and error handling according to the application's requirements and risks.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Performance and Reliability Testing",
+        "text": "Identify relevant performance concerns and define testing needs based on expected workloads, data operations and integration behaviour.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Documentation and Technical Maintainability",
+        "text": "Document important interfaces, configurations and design decisions to support updates, troubleshooting and technical handovers.",
+        "icon": "FileText"
+      }
+    ],
+    "note": "No architecture can guarantee the complete absence of vulnerabilities or performance bottlenecks. Our objective is to address technical risks through suitable design, testing and maintenance practices."
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "backend-process",
+      "eyebrow": "From Requirements to Deployment",
+      "heading": "Our Backend Development Process",
+      "intro": "We follow a structured process to align backend implementation with product requirements, existing technology and operational needs. The exact scope and timeline depend on each project.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Step 01 — Business and Technical Analysis",
+        "text": "Understand the business objectives, application requirements, user roles, data flows, external integrations and expected system behaviour. This helps establish the project scope and technical priorities.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Step 02 — Architecture and Database Planning",
+        "text": "Plan the backend structure, database models, API interfaces and relevant security controls. Technology selection reflects the application's requirements and intended deployment environment.",
+        "icon": "Target"
+      },
+      {
+        "title": "Step 03 — Backend Development",
+        "text": "Implement the required server-side functionality, business logic, APIs, authentication and database operations using the technologies selected for the project.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Step 04 — Testing and Performance Review",
+        "text": "Test relevant application flows, validation rules, API responses, access permissions and integrations. Performance and security testing are carried out according to the agreed requirements.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Step 05 — Deployment and Configuration",
+        "text": "Prepare the backend for the target environment, configure required settings and support deployment according to the agreed scope.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Step 06 — Documentation, Support and Maintenance",
+        "text": "Provide relevant technical documentation and discuss updates, troubleshooting, maintenance and future improvements according to the support arrangement.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "backend-technologies",
+      "eyebrow": "Backend Technologies",
+      "heading": "Backend Technologies for Modern Applications",
+      "intro": "The right technology stack depends on application functionality, integration needs, infrastructure and long-term maintenance. Grehasoft evaluates these requirements before choosing suitable programming technologies, frameworks, databases and deployment tools.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Languages and Runtimes",
+        "text": "JavaScript, TypeScript, Python, PHP and Go, where supported by the development team and appropriate for the project.",
+        "icon": "Code2",
+        "chips": "JavaScript, TypeScript, Python, PHP, Go"
+      },
+      {
+        "title": "Frameworks and Backend Platforms",
+        "text": "Node.js, Express.js, Django, Laravel and FastAPI, according to the application's requirements and the team's supported technologies.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Django, Laravel, FastAPI"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "PostgreSQL and MySQL for suitable relational data requirements, and MongoDB, Redis or DynamoDB where the application and infrastructure call for them.",
+        "icon": "Database",
+        "chips": "PostgreSQL, MySQL, MongoDB, Redis, DynamoDB"
+      },
+      {
+        "title": "APIs and Authentication",
+        "text": "REST APIs, GraphQL, OAuth 2.0, JSON Web Tokens (JWT) and webhooks, where appropriate to the integration and access-control design.",
+        "icon": "ShieldCheck",
+        "chips": "REST APIs, GraphQL, OAuth 2.0, JSON Web Tokens (JWT), webhooks"
+      },
+      {
+        "title": "Cloud and Deployment",
+        "text": "AWS, Google Cloud, DigitalOcean, Docker and CI/CD workflows where supported and suitable for the agreed deployment environment.",
+        "icon": "Cloud",
+        "chips": "AWS, Google Cloud, DigitalOcean, Docker, CI/CD workflows"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "backend-industries",
+      "eyebrow": "Industries We Support",
+      "heading": "Backend Development for Different Business Industries",
+      "intro": "Different industries require different application workflows, data models, integrations and access controls. We plan backend solutions according to each project's operational requirements and the functionality it needs to deliver.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Backend functionality for business applications, client portals, software products and connected systems.",
+        "icon": "Code2"
+      },
+      {
+        "title": "SaaS Startups and Technology Businesses",
+        "text": "Server-side components for user accounts, product workflows, subscriptions and platform integrations, as required.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Healthcare and Education",
+        "text": "Application workflows and structured data management with suitable access controls and consideration of applicable requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "E-commerce and Retail",
+        "text": "Backend functionality for product catalogues, customer accounts, order workflows, inventory connections and payment integrations, where required.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Real Estate and Construction",
+        "text": "Application functionality for property information, customer enquiries, booking workflows and internal business processes.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Finance and Business Operations",
+        "text": "Data workflows, access permissions and application logic built around the specific needs of operational or financial software.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Logistics and Supply Chain",
+        "text": "Backend functionality for operational records, order workflows, system integrations and information exchange.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Enterprise Organizations and SMEs",
+        "text": "Custom backend systems that connect applications, support internal processes and accommodate business-specific requirements.",
+        "icon": "Briefcase"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "backend-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Backend Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does backend development include?",
+        "answer": "Backend development covers server-side application logic, APIs, database operations, authentication, data validation, integrations and other functionality that supports a website, mobile app or software platform."
+      },
+      {
+        "question": "Does Grehasoft provide backend development services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides backend development services for businesses according to their project requirements and agreed scope."
+      },
+      {
+        "question": "Can you develop a backend for an existing website or mobile app?",
+        "answer": "Yes, where the existing application's architecture, source code and access arrangements support the work. The process begins by reviewing the current system, required functionality, data model and integrations."
+      },
+      {
+        "question": "Which technologies do you use for backend development?",
+        "answer": "Technology selection depends on the project. Suitable options may include Node.js, Express.js, Python frameworks, relational or NoSQL databases, API technologies and cloud deployment tools supported by the development team."
+      },
+      {
+        "question": "Can you develop custom APIs and integrate third-party services?",
+        "answer": "Yes. Backend projects can include custom APIs and integrations with external platforms, databases and business systems. The method depends on the available interfaces, authentication requirements and data workflows."
+      },
+      {
+        "question": "Can you build backend systems for SaaS applications?",
+        "answer": "Yes, subject to project scope. SaaS backend functionality can include account management, user permissions, subscription workflows, tenant separation and external service integrations."
+      },
+      {
+        "question": "Do you provide database design and optimization?",
+        "answer": "Database services can include schema planning, data relationships, indexing, query optimization, migrations and data-integrity considerations, depending on the requirements of the application."
+      },
+      {
+        "question": "Can you develop backend systems for enterprise software?",
+        "answer": "Grehasoft provides custom software and enterprise application development capabilities. The scope of a backend project depends on the required workflows, integrations, data controls, reporting and existing technology."
+      },
+      {
+        "question": "How long does backend development take?",
+        "answer": "The timeline depends on application complexity, required features, database architecture, integrations, testing and deployment scope. A practical estimate can be prepared after the requirements have been reviewed."
+      },
+      {
+        "question": "Do you provide backend maintenance and support?",
+        "answer": "Maintenance arrangements can include troubleshooting, application updates, compatibility improvements, performance reviews and security-related updates according to the agreed scope."
+      },
+      {
+        "question": "Does Grehasoft serve businesses outside Kochi?",
+        "answer": "Yes. Grehasoft serves businesses across Kerala, India and international markets, subject to project suitability and agreed delivery arrangements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "backend-final-cta",
+      "eyebrow": "Build a Strong Digital Foundation",
+      "heading": "Discuss Your Backend Development Project",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Planning a new application or improving an existing system? Tell us about the functionality you need, the systems you want to connect and the technical challenges you are addressing. Grehasoft can review your backend requirements and discuss a suitable development approach, expected scope and next steps."
+  }
+]

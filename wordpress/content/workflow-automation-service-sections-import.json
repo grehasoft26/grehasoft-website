@@ -1,0 +1,429 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Workflow Automation",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Workflow Automation Company in Kochi, Kerala",
+    "subtitle": "Automate repetitive tasks, streamline approvals and connect business systems with custom workflows designed around your operations.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Workflow Automation", "url": "/workflow-automation" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "workflow-intro",
+      "eyebrow": "Workflow Automation Solutions",
+      "heading": "Workflow Automation Services in Kochi for Connected Business Processes",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a workflow automation company in Kochi, Grehasoft helps businesses streamline repetitive operations, automate approval steps and connect compatible software systems. Our workflow automation solutions are planned around your business processes, existing applications and operational requirements rather than relying on a one-size-fits-all approach.",
+      "From lead assignment and document routing to purchase approvals, HR requests and routine reporting, we identify where manual work can be reduced and how information should move between people, departments and applications. The proposed workflow defines its triggers, rules, responsibilities and exception-handling steps so that employees can understand what happens at each stage.",
+      "Depending on your requirements, a solution may include custom workflow development, business process automation, application integrations, automated notifications, approval rules and process tracking."
+    ],
+    "visual": {
+      "id": 5331,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/workflow.webp",
+      "alt": "Custom business workflow automation and connected system integration services by Grehasoft in Kochi, Kerala",
+      "width": 1086,
+      "height": 1448
+    },
+    "items": [
+      {
+        "title": "Custom Workflows",
+        "text": "Processes designed around your operational requirements.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Connected Systems",
+        "text": "Information exchange between compatible applications.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "workflow-approach",
+      "eyebrow": "Our Approach",
+      "heading": "A Practical Approach to Business Workflow Automation",
+      "intro": "Effective automation starts with understanding how a business operates. Grehasoft assesses the current process, identifies repetitive tasks and integration requirements, and develops an approach that fits the agreed business objectives.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Workflow Design",
+        "text": "Define workflow stages, task ownership, conditional rules and approval requirements according to your team's actual operations.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Business Process Automation",
+        "text": "Convert suitable manual procedures, repetitive administrative activities and disconnected task sequences into structured digital workflows.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Application Integration",
+        "text": "Connect compatible CRM, ERP, HRMS, database and third-party applications using available APIs, webhooks or other supported integration methods.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Approval and Notification Automation",
+        "text": "Route requests to the appropriate people, trigger notifications, track pending actions and define how exceptions should be escalated.",
+        "icon": "Bell"
+      },
+      {
+        "title": "Process Visibility and Access Controls",
+        "text": "Where supported by the solution, provide status visibility, appropriate role-based permissions and relevant activity records.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Testing and Ongoing Improvement",
+        "text": "Test workflow rules, normal and exceptional scenarios, and application connections before deployment. Refine the solution when requirements change, according to the agreed support scope.",
+        "icon": "CheckSquare"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "workflow-services",
+      "eyebrow": "Our Services",
+      "heading": "Custom Workflow Automation Solutions for Business Operations",
+      "intro": "Grehasoft develops workflow automation solutions to help businesses coordinate recurring tasks, manage approvals and improve information flow between applications. The right approach depends on the existing process, software environment and desired outcome.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business Process Automation",
+        "text": "Automate suitable recurring activities such as task assignments, routine data updates, reminders, internal requests and multi-step operational processes. Define rules for when actions should occur and what should happen when exceptions require human attention.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Approval Workflow Automation",
+        "text": "Structure approval processes for purchase requests, invoices, employee leave, expenses, contracts and other internal requests. Route each request according to configured rules and make pending decisions easier to follow.",
+        "icon": "CheckCircle2"
+      },
+      {
+        "title": "CRM Workflow Automation",
+        "text": "Improve the movement of customer enquiries through sales and service processes. Depending on the CRM and available integrations, workflows can assign leads, update records, create follow-up tasks, send notifications and coordinate customer onboarding.",
+        "icon": "Users"
+      },
+      {
+        "title": "ERP and Inventory Workflow Automation",
+        "text": "Automate selected operational activities such as purchase requests, stock notifications, order updates and internal approvals. Implementation depends on the existing ERP or inventory system, data structure and integration capabilities.",
+        "icon": "Package"
+      },
+      {
+        "title": "Document Workflow Automation",
+        "text": "Digitise document submission, routing, review, approval and recordkeeping. Document extraction or classification can be considered where appropriate, with human verification for information that must be checked.",
+        "icon": "FileText"
+      },
+      {
+        "title": "HR Workflow Automation",
+        "text": "Coordinate suitable HR procedures, including employee onboarding, leave requests, recruitment stages, internal requests and administrative approvals. Apply appropriate permissions to employee information.",
+        "icon": "ClipboardCheck"
+      },
+      {
+        "title": "Customer Support Workflow Automation",
+        "text": "Coordinate support ticket assignment, escalation notifications, follow-up tasks and status updates. Integrations can help teams track outstanding requests across compatible systems.",
+        "icon": "Headset"
+      },
+      {
+        "title": "Custom Workflow Automation Software Development",
+        "text": "When existing tools cannot meet specific operational requirements, custom workflow automation software may be appropriate. Depending on the approved scope, development can include business-specific rules, dashboards, user permissions, workflow tracking, integrations and reporting features.",
+        "icon": "Code2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "workflow-efficiency",
+      "eyebrow": "Operational Efficiency",
+      "heading": "What Can Workflow Automation Improve?",
+      "intro": "Workflow automation helps businesses coordinate recurring activities more consistently and reduce avoidable manual handling. Its practical value depends on the process selected, implementation quality and adoption by the people using it.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Reduce Repetitive Manual Work",
+        "text": "Automate suitable data transfers, routine updates, reminders and task assignments so employees can spend less time on repetitive administrative activities.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Make Approval Processes Easier to Track",
+        "text": "Route requests according to defined rules and make pending actions more visible, helping teams identify delays and follow up where necessary.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Improve Process Consistency",
+        "text": "Apply configured validation steps and business rules consistently across recurring activities, reducing reliance on informal manual procedures.",
+        "icon": "CheckCircle2"
+      },
+      {
+        "title": "Connect Existing Business Systems",
+        "text": "Reduce unnecessary switching between applications and duplicate data handling by connecting compatible systems.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Improve Operational Visibility",
+        "text": "Use workflow status updates, notifications and dashboards, where included, to show outstanding tasks and the next required actions.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Support Business Growth",
+        "text": "Build workflows that can be refined as operational needs change. Appropriate automation can help teams manage increasing process volume without proportionately increasing repetitive administrative work.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "workflow-local-global",
+      "eyebrow": "Local Expertise, Wider Reach",
+      "heading": "Workflow Automation for Businesses Across Kerala, India and Worldwide",
+      "background": "navy",
+      "variant": "split"
+    },
+    "body": [
+      "Grehasoft is based in Kochi, Kerala, and provides technology services to businesses across the state, throughout India and in international markets. Our workflow automation approach starts with your business requirements, whether your team operates from one office or coordinates work across multiple departments and locations.",
+      "For businesses seeking a workflow automation company in Kerala, we focus on practical process improvements, suitable application integrations and custom development where required.",
+      "Our work can cover approval automation, digital document routing, recurring business processes, CRM and ERP integrations, and custom workflow applications, depending on the project scope.",
+      "Whether you need to improve one internal process or coordinate work across several applications, we assess the operational requirements and technical constraints before recommending an implementation approach."
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "workflow-process",
+      "eyebrow": "How We Work",
+      "heading": "Our Workflow Automation Implementation Process",
+      "intro": "Grehasoft follows a structured approach from understanding the current process to developing, testing and deploying the agreed solution. The exact stages, timeline and deliverables depend on the project's complexity and requirements.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "01 — Business Process Assessment",
+        "text": "Review the current workflow, understand the business objective and identify repetitive tasks, approval dependencies and operational difficulties.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "02 — Workflow Mapping and Planning",
+        "text": "Map process stages, responsibilities, required information, triggers, decision rules and exceptional scenarios before development begins.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "03 — Solution Design",
+        "text": "Define the workflow logic, application integrations, data requirements, access controls and monitoring approach.",
+        "icon": "Target"
+      },
+      {
+        "title": "04 — Development and Integration",
+        "text": "Build or configure the agreed workflow and connect compatible applications using supported technologies. Develop custom software where required by the approved scope.",
+        "icon": "Code2"
+      },
+      {
+        "title": "05 — Testing and Validation",
+        "text": "Test normal workflow paths, conditional rules, application connections and failure scenarios. Resolve identified issues before release.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "06 — Deployment and Handover",
+        "text": "Deploy the agreed solution and provide handover guidance or team training as specified in the project scope.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "07 — Monitoring and Improvement",
+        "text": "Where ongoing support is included, review reported issues, integration changes and new requirements to identify appropriate updates.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "workflow-technologies",
+      "eyebrow": "Technology and Integration",
+      "heading": "Technologies for Workflow Automation and Business System Integration",
+      "intro": "Workflow automation depends on the systems involved, the rules governing each process and the way information must be handled. Grehasoft selects an appropriate implementation approach after assessing the requirements, existing software and integration options.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Workflow Automation Platforms",
+        "text": "Depending on the project, the solution may use custom-developed workflows, existing automation platforms or a combination of configured tools and custom logic.",
+        "icon": "Workflow",
+        "chips": ""
+      },
+      {
+        "title": "API and Application Integration",
+        "text": "REST APIs, webhooks and other supported connection methods can enable compatible applications to exchange data and trigger workflow actions.",
+        "icon": "Plug",
+        "chips": ""
+      },
+      {
+        "title": "CRM, ERP and Business Applications",
+        "text": "Integrations can connect customer management, inventory, finance, HR and other operational software, subject to the capabilities and access permissions of each system.",
+        "icon": "Building2",
+        "chips": ""
+      },
+      {
+        "title": "Cloud and Infrastructure",
+        "text": "Where suitable, cloud infrastructure and hosted applications can support workflow deployment, data exchange and operational monitoring.",
+        "icon": "Cloud",
+        "chips": ""
+      },
+      {
+        "title": "Custom Software and Databases",
+        "text": "Some projects require bespoke workflow applications, database operations, reporting components or additional business logic. Technologies should be selected according to functionality, security, integration compatibility and maintainability.",
+        "icon": "Database",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "workflow-industries",
+      "eyebrow": "Industries and Applications",
+      "heading": "Workflow Automation Use Cases Across Industries",
+      "intro": "Workflow automation can support organisations in different sectors when recurring tasks, structured approvals or information handoffs create avoidable delays. The specific workflow must be adapted to each organisation's operational and regulatory requirements.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Coordinate internal requests, support tickets, project notifications, approvals and routine reporting across teams.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Healthcare Organisations",
+        "text": "Automate suitable administrative processes, document routing and internal requests, subject to the organisation's privacy and compliance requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Coordinate admission enquiries, document reviews, internal approvals and routine administrative communication.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "E-Commerce and Retail Businesses",
+        "text": "Connect suitable order updates, customer notifications, inventory alerts and fulfilment-related activities across compatible systems.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Finance and Accounting Teams",
+        "text": "Structure invoice routing, document collection, reminders and approval workflows while retaining appropriate financial controls and human review.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Real Estate Businesses",
+        "text": "Coordinate enquiry assignment, appointment-related tasks, document follow-ups and CRM updates.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Manufacturing and Logistics",
+        "text": "Support purchase requests, stock notifications, order processing, internal handoffs and operational reporting.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Small Businesses and Enterprises",
+        "text": "Implement automation at a scale appropriate to the business, from one recurring process to connected workflows across departments.",
+        "icon": "Briefcase"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "workflow-faq",
+      "eyebrow": "FAQs",
+      "heading": "Frequently Asked Questions About Workflow Automation",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is workflow automation?",
+        "answer": "Workflow automation uses software to execute or coordinate recurring business tasks according to defined rules. For example, a workflow may assign an incoming enquiry, notify a team member, create a follow-up task and update a compatible CRM system. The exact steps depend on the business process and available integrations."
+      },
+      {
+        "question": "Do you provide workflow automation services in Kochi?",
+        "answer": "Yes. Grehasoft provides technology services from Kochi, Kerala, and can assess workflow automation requirements for businesses in the region, across India and internationally. The scope may include approval workflows, process automation, system integration and custom development."
+      },
+      {
+        "question": "What business processes can be automated?",
+        "answer": "Suitable processes may include approval requests, document routing, lead assignment, customer follow-ups, HR administration, invoice handling, inventory notifications, support ticket routing and routine reporting. Each process should be assessed to determine which steps can be automated and where human review is necessary."
+      },
+      {
+        "question": "What is the difference between workflow automation and business process automation?",
+        "answer": "Workflow automation generally focuses on coordinating a sequence of tasks, decisions and actions. Business process automation can address a broader process involving multiple tasks, departments or software systems. The terms overlap, and the appropriate solution depends on the business objective."
+      },
+      {
+        "question": "Can Grehasoft develop custom workflow management software?",
+        "answer": "Custom workflow management software may be appropriate when existing tools cannot meet a business's process, reporting, access or integration requirements. Grehasoft can assess these requirements and determine whether custom development, configuration or system integration is the appropriate route."
+      },
+      {
+        "question": "Can workflow automation connect with existing CRM or ERP software?",
+        "answer": "Often, yes. Integration feasibility depends on the applications involved, their APIs or other supported connection methods, data formats, permissions and vendor restrictions. These factors should be reviewed before the solution is finalised."
+      },
+      {
+        "question": "Is AI required for workflow automation?",
+        "answer": "No. Many workflows can be automated through predefined rules, triggers, conditions and integrations. AI may be useful for specific tasks such as document information extraction or text classification when the use case justifies it. Appropriate validation and human review should be retained where needed."
+      },
+      {
+        "question": "How long does workflow automation implementation take?",
+        "answer": "The timeline depends on workflow complexity, the number of integrations, data requirements, testing needs and stakeholder approvals. A realistic estimate can be provided after the requirements and project scope have been assessed."
+      },
+      {
+        "question": "Is workflow automation suitable for small businesses?",
+        "answer": "Yes. Small businesses can consider automating recurring tasks such as enquiry assignment, reminders, document handling, approvals and routine reporting. Starting with one clearly defined process can keep the initial implementation manageable."
+      },
+      {
+        "question": "How much does workflow automation cost?",
+        "answer": "The cost depends on the project scope, workflow complexity, integrations, development requirements and ongoing support arrangements. An estimate should clarify the deliverables, third-party subscription costs where applicable, implementation scope and maintenance terms."
+      },
+      {
+        "question": "Does Grehasoft provide workflow automation services outside Kerala?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and serves businesses across Kerala, India and international markets. Project suitability and delivery arrangements depend on the client's requirements and the agreed scope."
+      },
+      {
+        "question": "Do you provide ongoing workflow automation support?",
+        "answer": "Support can be agreed according to the project requirements. Depending on the arrangement, it may cover troubleshooting, integration updates, workflow adjustments, monitoring and improvements when business needs change."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "workflow-final-cta",
+      "eyebrow": "Let's Make Your Workflow Work Better",
+      "heading": "Ready to Turn Manual Tasks Into Automated Workflows?",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Workflow",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Reduce repetitive work, simplify approvals and connect your business systems with workflow automation designed around your operations. Grehasoft helps you identify automation opportunities and plan a practical solution based on your processes, existing tools and business goals. Tell us what's slowing your team down, and let's explore the right workflow automation approach for your business."
+  }
+]

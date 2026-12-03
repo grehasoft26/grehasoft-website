@@ -59,13 +59,33 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
     settings.id === 'hybrid-app-process' ||
     settings.id === 'ios-app-process' ||
     settings.id === 'utility-app-process' ||
-    settings.id === 'business-app-process';
+    settings.id === 'business-app-process' ||
+    settings.id === 'technology-delivery-process' ||
+    settings.id === 'backend-process' ||
+    settings.id === 'frontend-process' ||
+    settings.id === 'database-process' ||
+    settings.id === 'cloud-process' ||
+    settings.id === 'workflow-process' ||
+    settings.id === 'webapp-process' ||
+    settings.id === 'erp-process' ||
+    settings.id === 'crm-process' ||
+    settings.id === 'lms-process' ||
+    settings.id === 'booking-process' ||
+    settings.id === 'inventory-process' ||
+    settings.id === 'api-process' ||
+    settings.id === 'cbs-process' ||
+    settings.id === 'sem-process';
   const isStaticHtmlProcess =
     settings.id === 'static-html-development-process' ||
     settings.id === 'instagram-strategy-steps' ||
     settings.id === 'experience-approach' ||
     settings.id === 'ui-ux-methodology';
-  const useLeftHeader = isWordPressProcess || isStaticHtmlProcess || isSeoProcess;
+  const useLeftHeader =
+    isWordPressProcess ||
+    isStaticHtmlProcess ||
+    isSeoProcess ||
+    settings.id === 'smm-process' ||
+    settings.id === 'dm-process';
   const hideFloatingNumberBadges = isWordPressProcess || isSeoProcess;
 
   return (

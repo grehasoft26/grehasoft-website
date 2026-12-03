@@ -16,6 +16,240 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
   const dark = tone === 'dark';
   const isLeftAlignedHeader = settings.id === 'wordpress-technologies';
 
+  if (settings.id === 'dm-pricing') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+          {settings.intro && (
+            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-[#444444] md:text-base">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+
+        <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+          {groups.map((group, i) => {
+            const isHighlighted = i === 1;
+            return (
+              <li
+                key={group.title}
+                className={`flex h-full flex-col rounded-[22px] border p-6 shadow-[0_14px_34px_-24px_rgba(5,4,74,0.22)] ${
+                  isHighlighted
+                    ? 'border-primary/40 bg-[#F5F9FF] ring-1 ring-primary/15'
+                    : 'border-[#05044A]/[0.08] bg-white'
+                }`}
+              >
+                <h3 className="text-lg font-bold leading-snug text-[#05044A] xl:text-[19px]">
+                  {group.title}
+                </h3>
+                {group.subtitle && (
+                  <p className="mt-2 text-xl font-extrabold tracking-tight text-[#1AB728] xl:text-[22px]">
+                    {group.subtitle}
+                  </p>
+                )}
+                {group.text && (
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-[#444444]">
+                    {group.text}
+                  </p>
+                )}
+                {group.chips.length > 0 && (
+                  <div className="mt-5 border-t border-[#05044A]/10 pt-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#05044A]">
+                      Typical services may include:
+                    </p>
+                    <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[#444444]">
+                      {group.chips.map((chip) => (
+                        <li key={chip}>{chip}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {section.note && (
+          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+            {section.note}
+          </p>
+        )}
+        {settings.cta && (
+          <div className="mt-7">
+            <CtaLink link={settings.cta} tone={tone} />
+          </div>
+        )}
+      </SectionShell>
+    );
+  }
+
+  if (settings.id === 'dm-industries') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+          {settings.intro && (
+            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-[#444444] md:text-base">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {groups.map((group, i) => {
+            const isGreen = i % 2 === 1;
+            const Icon = getIcon(group.icon, Layers);
+            return (
+              <li
+                key={group.title}
+                className="flex h-full flex-col justify-between rounded-[20px] border border-[#05044A]/[0.08] bg-white p-5 shadow-[0_12px_30px_-24px_rgba(5,4,74,0.2)]"
+              >
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                        isGreen ? 'bg-[#ECFBF0] text-[#1AB728]' : 'bg-[#EEF4FF] text-[#0753F6]'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={2} />
+                    </span>
+                    <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">
+                      {group.title}
+                    </h3>
+                  </div>
+                  {group.text && (
+                    <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#444444]">
+                      {group.text}
+                    </p>
+                  )}
+                </div>
+                {group.chips.length > 0 && (
+                  <div className="mt-4 border-t border-[#05044A]/8 pt-3">
+                    <p className="text-xs font-semibold text-[#05044A]">Relevant services:</p>
+                    <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`${group.title} relevant services`}>
+                      {group.chips.map((chip) => (
+                        <li
+                          key={chip}
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold text-[#05044A] ${
+                            isGreen ? 'bg-[#ECFBF0]' : 'bg-[#EEF4FF]'
+                          }`}
+                        >
+                          {chip}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </SectionShell>
+    );
+  }
+
+  if (settings.id === 'dm-measurement') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+          {settings.intro && (
+            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-[#444444] md:text-base">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+          {groups.map((group, i) => {
+            const isGreen = i % 2 === 1;
+            const Icon = getIcon(group.icon, Layers);
+            const slotClass =
+              groups.length === 5
+                ? i === 0
+                  ? 'lg:col-span-2 lg:col-start-1'
+                  : i === 1
+                    ? 'lg:col-span-2 lg:col-start-3'
+                    : i === 2
+                      ? 'lg:col-span-2 lg:col-start-5'
+                      : i === 3
+                        ? 'lg:col-span-2 lg:col-start-2'
+                        : 'lg:col-span-2 lg:col-start-4'
+                : 'lg:col-span-2';
+            return (
+              <li
+                key={group.title}
+                className={`flex h-full flex-col rounded-[20px] border border-[#05044A]/[0.08] bg-white p-5 shadow-[0_12px_30px_-24px_rgba(5,4,74,0.2)] ${slotClass}`}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                      isGreen ? 'bg-[#ECFBF0] text-[#1AB728]' : 'bg-[#EEF4FF] text-[#0753F6]'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={2} />
+                  </span>
+                  <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">
+                    {group.title}
+                  </h3>
+                </div>
+                {group.chips.length > 0 && (
+                  <ul className="mt-3.5 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[#444444]">
+                    {group.chips.map((metric) => (
+                      <li key={metric}>{metric}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {section.note && (
+          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+            {section.note}
+          </p>
+        )}
+      </SectionShell>
+    );
+  }
+
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
       {isLeftAlignedHeader ? (

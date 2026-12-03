@@ -100,14 +100,18 @@ export default function LogoSliderClient({ logos }: LogoSliderClientProps) {
        {duplicatedLogos.map((logo, index) => (
   <div
     key={`${logo.id}-${index}`}
-    className="group flex h-[150px] w-[260px] md:h-[160px] md:w-[280px] flex-shrink-0 items-center justify-center rounded-box-lg border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+    className="group relative flex h-[150px] w-[260px] md:h-[160px] md:w-[280px] flex-shrink-0 items-center justify-center overflow-hidden rounded-box-lg border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
   >
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 rounded-box-lg bg-gradient-to-r from-primary/5 to-accent/5"
+    />
     <Image
       src={logo.image}
       alt={logo.title}
       width={300}
       height={140}
-      className="max-h-[130px] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+      className="relative z-[1] max-h-[130px] w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
       priority={index < 8}
     />
   </div>

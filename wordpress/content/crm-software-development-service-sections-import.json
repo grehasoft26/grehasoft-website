@@ -1,0 +1,496 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "CRM Software Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "CRM Software Development Company in Kochi, Kerala",
+    "subtitle": "Build a CRM around your sales process, customer data and business workflows. Based in Kochi, Grehasoft develops tailored CRM solutions for businesses across Kerala, India and international markets.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "CRM Software Development", "url": "/crm-software-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "crm-intro",
+      "eyebrow": "CUSTOM CRM SOLUTIONS",
+      "heading": "Custom CRM Software Development in Kochi Built Around Your Business Workflows",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a CRM software development company in Kochi, Grehasoft builds custom CRM software around your business processes, helping you manage leads, customer relationships, sales activities and workflow automation in one centralized system. Each solution is planned around your operational requirements, existing systems and business objectives.",
+      "A custom Customer Relationship Management (CRM) system can bring customer records, sales opportunities, communication history and follow-up activities into a shared workspace. We help businesses define the right features, identify necessary integrations and plan a CRM application around the way their teams work."
+    ],
+    "visual": {
+      "id": 5760,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/crm-system.webp",
+      "alt": "Custom CRM software development and workflow-based customer management solutions by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "Workflow-Based Customization",
+        "text": "",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Centralized Customer Data",
+        "text": "",
+        "icon": "Database"
+      },
+      {
+        "title": "Business System Integration",
+        "text": "",
+        "icon": "Plug"
+      },
+      {
+        "title": "Flexible CRM Modules",
+        "text": "",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "crm-capabilities",
+      "eyebrow": "CORE CRM CAPABILITIES",
+      "heading": "CRM Features for Lead Management, Sales and Customer Service",
+      "intro": "A well-planned CRM brings customer information, sales activities and service interactions into a structured workflow. Depending on your requirements, a CRM system can include the following capabilities.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Customer and Contact Management",
+        "text": "Organize contact details, company accounts, customer histories and interaction records in a centralized workspace.",
+        "icon": "Users"
+      },
+      {
+        "title": "Lead Tracking and Qualification",
+        "text": "Capture enquiries, organize lead information, define qualification stages and manage follow-up activities according to your sales process.",
+        "icon": "Target"
+      },
+      {
+        "title": "Sales Pipeline Management",
+        "text": "Track sales opportunities across defined stages, record important activities and give authorized users visibility into deal progress.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Task and Workflow Automation",
+        "text": "Configure reminders, task assignments, notifications and workflow triggers to support consistent business processes.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Customer Support Management",
+        "text": "Organize customer requests, support interactions, ticket assignments and resolution status within the CRM.",
+        "icon": "Headset"
+      },
+      {
+        "title": "Reporting and Sales Analytics",
+        "text": "Create dashboards and reports that help teams review lead status, sales pipeline activity and relevant performance measures.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Marketing Workflow Management",
+        "text": "Plan customer segmentation, lead nurturing and marketing integrations where those capabilities fit the project.",
+        "icon": "Mail"
+      },
+      {
+        "title": "User Roles and Access Control",
+        "text": "Define permissions and access levels to match team responsibilities and the information different users need.",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "crm-workflows",
+      "eyebrow": "BUILT AROUND BUSINESS REQUIREMENTS",
+      "heading": "CRM Workflows Designed Around the Way Your Teams Operate",
+      "intro": "An effective CRM should reflect how your business captures enquiries, manages opportunities, coordinates customer interactions and reviews performance. The right structure depends on your processes, users and existing business systems.\n\nDuring planning, Grehasoft can assess the following workflow requirements.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Enquiry-to-Sales Handover",
+        "text": "Define how new enquiries move to the right team, how leads are qualified and which activities are required before the next sales stage.",
+        "icon": "GitBranch"
+      },
+      {
+        "title": "Customer Lifecycle Visibility",
+        "text": "Organize relevant customer interactions and activity records so authorized users can understand the status of each relationship.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Team Coordination",
+        "text": "Define responsibilities, task assignments and information-sharing rules between sales, marketing and support teams.",
+        "icon": "Users"
+      },
+      {
+        "title": "Reporting Requirements",
+        "text": "Identify the business metrics, dashboards and reports needed to monitor pipeline activity and operational performance.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Integrations With Existing Systems",
+        "text": "Determine how the CRM should work with the website, ERP, accounting applications or other tools already used by the business.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "crm-services",
+      "eyebrow": "OUR SERVICES",
+      "heading": "CRM Development Services for Your Business Requirements",
+      "intro": "Businesses have different requirements for customer management, sales automation and connected systems. Grehasoft develops CRM solutions that can be scoped around these needs, from individual business modules to integrated customer management applications.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom CRM Software Development",
+        "text": "Develop a CRM application around your business rules, customer records, workflows, reporting needs and operational requirements.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Sales CRM and Lead Management",
+        "text": "Organize enquiries, sales opportunities, pipeline stages, lead assignment and follow-up activities in a structured process.",
+        "icon": "Target"
+      },
+      {
+        "title": "Customer Support CRM Development",
+        "text": "Plan customer service workflows for managing requests, interaction histories, assigned responsibilities and resolution status.",
+        "icon": "Headset"
+      },
+      {
+        "title": "CRM Marketing Automation",
+        "text": "Configure relevant customer segmentation, lead nurturing, notifications and marketing workflow integrations.",
+        "icon": "Zap"
+      },
+      {
+        "title": "CRM Integration Services",
+        "text": "Plan connections with compatible ERP systems, accounting tools, websites, email platforms and other business applications.",
+        "icon": "Plug"
+      },
+      {
+        "title": "CRM Implementation and Data Migration",
+        "text": "Assess existing customer data, define migration requirements, configure CRM modules and plan testing, deployment and user onboarding.",
+        "icon": "Database"
+      },
+      {
+        "title": "CRM Web and Mobile Application Development",
+        "text": "Develop browser-based CRM experiences or mobile CRM applications according to the needs of users and the agreed technical scope.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Cloud CRM Solutions",
+        "text": "Plan cloud deployment, access requirements, data management and maintenance arrangements around the selected CRM architecture.",
+        "icon": "Cloud"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "crm-suitability",
+      "eyebrow": "WHEN CUSTOM CRM MAKES SENSE",
+      "heading": "When Is Custom CRM Software the Right Choice for Your Business?",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<p>Custom CRM development can make sense when standard software does not adequately support your workflows, integrations, permissions or reporting requirements. A tailored solution lets a business prioritize specific functionality and plan future changes around its operational needs.</p><p>Ready-made CRM software may be the more practical choice when its existing features already meet your requirements. The right option depends on your workflow complexity, integration needs, budget and long-term plans.</p><ul><li>Business-Specific Workflows</li><li>Connected Customer Information</li><li>Required Integrations</li><li>Relevant Reporting and Dashboards</li><li>Configurable User Permissions</li><li>Phased Feature Development</li></ul>"
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "crm-planning",
+      "eyebrow": "OUR PLANNING METHODOLOGY",
+      "heading": "How We Define CRM Requirements Before Development",
+      "intro": "Before development starts, the business requirements need to be clear enough to define the functionality, scope and expected deliverables. A structured discovery process helps prioritize important features and reduce avoidable changes later.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business Requirements Discovery",
+        "text": "Identify the operational challenges, business goals, intended users and outcomes the CRM needs to support.",
+        "icon": "Search"
+      },
+      {
+        "title": "Workflow Mapping",
+        "text": "Document relevant processes for enquiries, customer records, sales stages, support activities and internal responsibilities.",
+        "icon": "Workflow"
+      },
+      {
+        "title": "Feature Prioritization",
+        "text": "Separate essential launch functionality from additional features that may be considered for later phases.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Data and Integration Assessment",
+        "text": "Review existing data sources, required integrations, field structures and relevant access requirements.",
+        "icon": "Database"
+      },
+      {
+        "title": "Solution Architecture Planning",
+        "text": "Define the proposed application structure, technical approach, deployment needs and responsibilities.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Scope and Acceptance Criteria",
+        "text": "Agree on project deliverables, milestones and how the completed CRM will be evaluated.",
+        "icon": "CheckSquare"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "crm-technologies",
+      "eyebrow": "CRM TECHNOLOGIES AND INTEGRATIONS",
+      "heading": "CRM Technologies Selected for Your Project Requirements",
+      "intro": "The right technology depends on the CRM's functionality, data structure, integrations, expected usage and deployment requirements. Grehasoft can select an appropriate technical approach based on the project scope and the technologies supported by the development team.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Frontend Technologies",
+        "text": "React.js, Next.js, JavaScript and TypeScript, where appropriate for the application.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, JavaScript, TypeScript"
+      },
+      {
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python, Django, PHP or Laravel, according to the agreed development approach.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "MySQL, PostgreSQL or MongoDB, selected according to the data model and application requirements.",
+        "icon": "Database",
+        "chips": "MySQL, PostgreSQL, MongoDB"
+      },
+      {
+        "title": "Cloud and Deployment Technologies",
+        "text": "AWS, Microsoft Azure, Google Cloud Platform, Docker and Kubernetes where applicable to the project architecture.",
+        "icon": "Cloud",
+        "chips": "AWS, Microsoft Azure, Google Cloud Platform, Docker, Kubernetes"
+      },
+      {
+        "title": "CRM Functionality and Integrations",
+        "text": "Lead management, contact records, sales pipeline tracking, reporting, workflow automation and compatible third-party integrations.",
+        "icon": "Plug",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "crm-process",
+      "eyebrow": "FROM PLANNING TO DEPLOYMENT",
+      "heading": "Our CRM Software Development Process",
+      "intro": "Our CRM development process translates approved business requirements into a working application. The actual delivery schedule depends on the functionality, integrations, migration requirements, testing scope and project complexity.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "Stage 1",
+        "title": "Stage 1 — Business Consultation",
+        "text": "Understand business objectives, workflows, intended users and customer management challenges.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "Stage 2",
+        "title": "Stage 2 — CRM Planning and Architecture",
+        "text": "Define modules, data flows, user permissions, integrations and implementation priorities.",
+        "icon": "Layers"
+      },
+      {
+        "number": "Stage 3",
+        "title": "Stage 3 — UI/UX Design",
+        "text": "Plan interfaces, dashboards and user journeys around the needs of the people using the CRM.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "Stage 4",
+        "title": "Stage 4 — CRM Development",
+        "text": "Build the agreed modules, workflows, integrations and reporting functionality.",
+        "icon": "Code2"
+      },
+      {
+        "number": "Stage 5",
+        "title": "Stage 5 — Testing and Quality Assurance",
+        "text": "Test application functionality, data handling, permissions, integrations and relevant performance requirements.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "Stage 6",
+        "title": "Stage 6 — Deployment and Implementation",
+        "text": "Deploy the solution to the agreed environment and complete data migration or onboarding activities where included in the project scope.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "Stage 7",
+        "title": "Stage 7 — Maintenance and Enhancements",
+        "text": "Provide agreed technical support, updates and improvements according to the project's maintenance arrangement.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "crm-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC CRM REQUIREMENTS",
+      "heading": "Custom CRM Solutions for Different Industries",
+      "intro": "CRM requirements vary according to sales cycles, customer interactions, business processes and reporting needs. Grehasoft can scope CRM functionality around relevant business workflows rather than assuming every industry requires the same system.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Organize business enquiries, company accounts, sales opportunities and customer communication.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Real Estate Firms",
+        "text": "Manage property enquiries, appointments, site visits and sales follow-up activities.",
+        "icon": "Home"
+      },
+      {
+        "title": "Healthcare Organizations",
+        "text": "Plan appropriate enquiry and service workflows with clearly defined data-access and handling requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Organize admissions enquiries, counsellor assignments and communication with prospective students.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Financial Service Providers",
+        "text": "Manage relevant customer enquiries, follow-up processes and account-related activities according to the service requirements.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Manufacturing and Distribution",
+        "text": "Organize business accounts, customer enquiries and sales-related communication.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Retail and E-Commerce Businesses",
+        "text": "Manage customer records, purchase-related interactions and customer support workflows.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Logistics Companies",
+        "text": "Structure customer enquiries, service communication and business account activities.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Startups and SMEs",
+        "text": "Prioritize essential CRM features and plan future modules around evolving business needs.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Enterprise Organizations",
+        "text": "Define workflows, access permissions, reporting and integrations for more complex operational requirements.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "crm-faq",
+      "heading": "Frequently Asked Questions About CRM Software Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is custom CRM software?",
+        "answer": "Custom CRM software is a customer relationship management application developed around a business's particular workflows, data requirements and operational needs. It can help teams manage leads, customer records, sales activities, support requests and reporting within one system."
+      },
+      {
+        "question": "What does a CRM software development company do?",
+        "answer": "A CRM software development company helps businesses plan, design, develop and implement CRM applications. Depending on the agreed scope, services may include workflow customization, integrations, data migration, testing, deployment and maintenance."
+      },
+      {
+        "question": "Does Grehasoft provide CRM software development services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides CRM development services for businesses across Kerala, India and international markets. Project scope and delivery arrangements depend on the requirements."
+      },
+      {
+        "question": "Why choose custom CRM instead of ready-made CRM software?",
+        "answer": "Custom CRM is useful when a business needs workflows, integrations, permissions or reporting that standard software does not adequately support. Ready-made CRM may be more suitable when its existing capabilities already meet the business requirements."
+      },
+      {
+        "question": "Can CRM software integrate with ERP and accounting systems?",
+        "answer": "Yes. CRM applications can connect with compatible ERP platforms, accounting applications, websites, email services and other business systems when suitable APIs or integration methods are available."
+      },
+      {
+        "question": "Can custom CRM software automate lead follow-ups?",
+        "answer": "Yes. Configured CRM workflows can automate activities such as lead assignment, follow-up reminders, notifications and sales-stage updates according to defined business rules."
+      },
+      {
+        "question": "Can existing customer data be migrated into a new CRM?",
+        "answer": "Existing data may be migrated after assessing its format, quality, duplicates, field structure and compatibility with the new application. The migration scope should be agreed before development or implementation."
+      },
+      {
+        "question": "How long does custom CRM software development take?",
+        "answer": "The timeline depends on the required modules, workflow complexity, integrations, migration needs and testing scope. A realistic delivery estimate can be prepared after requirements discovery."
+      },
+      {
+        "question": "How much does custom CRM software development cost?",
+        "answer": "The cost depends on the required features, development complexity, integrations, deployment requirements and support arrangements. A project-specific estimate should follow an assessment of the business requirements."
+      },
+      {
+        "question": "Does Grehasoft provide CRM implementation and ongoing support?",
+        "answer": "Implementation and support can be included according to the project agreement. Depending on the agreed scope, this may cover configuration, migration, deployment, user onboarding, maintenance and enhancements."
+      },
+      {
+        "question": "Can a CRM application be accessed on mobile devices?",
+        "answer": "Yes. A CRM can use a responsive web interface or include dedicated mobile application functionality, depending on the project's technical requirements and user needs."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "crm-final-cta",
+      "eyebrow": "LET'S PLAN YOUR CRM PROJECT",
+      "heading": "Discuss Your Custom CRM Software Project",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your CRM Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": [
+      "Grehasoft develops custom CRM software in Kochi for businesses across Kerala, India and worldwide. From lead management to sales automation and system integrations, we tailor CRM solutions to your business needs.",
+      "Share your requirements to explore the right CRM solution for your business."
+    ]
+  }
+]

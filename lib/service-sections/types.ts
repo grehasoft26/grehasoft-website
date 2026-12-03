@@ -43,6 +43,10 @@ export interface TitledItem {
   text: string;
   /** Lucide icon name (resolved through the section icon map). */
   icon?: string;
+  /** Optional item-level image (used by scoped image-backed card grids such as case studies). */
+  image?: { url: string; alt: string };
+  /** Optional item-level CTA link (used by scoped service-card grids such as dm-services). */
+  cta?: SectionLink;
 }
 
 interface Base<L extends string, V extends string = never> {
@@ -79,12 +83,16 @@ export interface TextBandSection extends Base<'text_band', 'split' | 'centred'> 
 }
 export interface IconGridSection extends Base<'icon_grid', '5-col' | '4-col' | 'index'> {
   items: TitledItem[];
+  /** Optional closing note rendered below the grid when supported by exact section ID. */
+  note?: string;
 }
 export interface ProcessStepsSection extends Base<'process_steps', 'stepper' | 'vertical'> {
   steps: TitledItem[];
 }
 export interface TechGroupsSection extends Base<'tech_groups'> {
-  groups: (TitledItem & { chips: string[] })[];
+  groups: (TitledItem & { chips: string[]; subtitle?: string })[];
+  /** Optional closing note rendered below the grid when supported by exact section ID. */
+  note?: string;
 }
 export interface ProofSection extends Base<'proof'> {
   statValue?: string;

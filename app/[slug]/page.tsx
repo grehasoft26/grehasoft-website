@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getLogoGallery } from '@/lib/api';
 import { getService } from '@/lib/backend-api';
 import { buildPageMetadata } from '@/lib/seo';
 import { resolveFlexibleLayoutForService } from '@/lib/service-sections/wordpress';
@@ -94,11 +95,25 @@ export default async function Page({
     if (flexible.issues.length > 0) {
       console.warn(`[service/${slug}] skipped flexible section rows:`, flexible.issues);
     }
+    const logoGallery = acf.show_logo_gallery ? await getLogoGallery() : undefined;
+    const seoCaseStudies =
+      acf.digital_marketing?.seo_case_studies &&
+      typeof acf.digital_marketing.seo_case_studies === 'object'
+        ? acf.digital_marketing.seo_case_studies
+        : undefined;
     return (
       <>
         {schemaScript}
         <main className="min-h-screen bg-white">
-          <ServiceSections sections={flexible.sections} />
+          {logoGallery || seoCaseStudies ? (
+            <ServiceSections
+              sections={flexible.sections}
+              {...(logoGallery ? { logoGallery } : {})}
+              {...(seoCaseStudies ? { seoCaseStudies } : {})}
+            />
+          ) : (
+            <ServiceSections sections={flexible.sections} />
+          )}
         </main>
       </>
     );

@@ -1,0 +1,515 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "LMS Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "LMS Development Company in Kochi, Kerala",
+    "subtitle": "Build a custom Learning Management System around your courses, learners and operational workflows. Grehasoft develops LMS platforms for organizations across Kerala, India and international markets.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "LMS Development", "url": "/lms-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "lms-intro",
+      "eyebrow": "EdTech & Digital Classrooms",
+      "heading": "Custom LMS Development in Kochi for Education and Business",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As an LMS development company in Kochi, Grehasoft builds custom Learning Management Systems for educational institutions, training providers and businesses. Our LMS software can bring course management, learner enrollment, assessments, progress tracking and reporting into one platform tailored to your organization's requirements. Based in Kochi, Kerala, we serve clients across Kerala, India and international markets.",
+      "A custom learning management system helps organizations organize digital courses, manage learners and simplify training workflows. Depending on the project scope, an LMS can include instructor dashboards, course modules, quizzes, assignments, certificates, notifications and learning analytics.",
+      "From launching an online course platform to organizing employee training, LMS software development begins with understanding your audience, learning objectives, user roles and existing business systems. This helps establish a clear feature scope and development roadmap."
+    ],
+    "visual": {
+      "id": 5761,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/lms-platform.webp",
+      "alt": "Custom Learning Management System (LMS) platform development for education and business by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "lms-approach",
+      "eyebrow": "A Thoughtful Development Approach",
+      "heading": "What Makes Our LMS Development Approach Different",
+      "intro": "An effective Learning Management System should do more than host online courses. It needs to help administrators organize learning activities, give instructors suitable teaching tools and enable learners to access content and monitor their progress.\n\nGrehasoft plans LMS platforms around each organization's learning model, user experience, administrative workflows, integration requirements and future needs. This approach establishes a practical development scope based on real requirements rather than an unnecessary list of features.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Personalized Learning Experiences",
+        "text": "Organize course modules, learning paths and learner dashboards around your programs, user roles and intended learning outcomes.",
+        "icon": "Users"
+      },
+      {
+        "title": "Scalable LMS Architecture",
+        "text": "Plan application architecture, databases and infrastructure according to expected usage, workload requirements and future expansion.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Interactive Course Management",
+        "text": "Manage video lessons, documents, presentations, assignments, quizzes and other learning resources within structured courses.",
+        "icon": "BookOpen"
+      },
+      {
+        "title": "Learning Analytics and Progress Reports",
+        "text": "Track relevant learning indicators, including enrollment, course completion, assessment results and learner activity through suitable reports.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Mobile-Friendly Learning Access",
+        "text": "Provide responsive interfaces that enable learners and instructors to access supported learning activities across desktop, tablet and mobile devices.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Role-Based Access and Security Controls",
+        "text": "Define appropriate permissions for learners, instructors, administrators and other user groups based on the platform's actual requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Third-Party LMS Integrations",
+        "text": "Plan integrations with supported video-conferencing platforms, payment gateways, CRM systems, HR systems and other business applications.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Flexible Platform Configuration",
+        "text": "Configure branding, workflows, course structures and administrative features around the organization's approved requirements.",
+        "icon": "Sliders"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "lms-learning-models",
+      "eyebrow": "Learning Across Different Environments",
+      "heading": "LMS Solutions for Different Learning Models",
+      "intro": "Learning requirements vary between academic education, employee training and customer education. A suitable LMS should reflect how users access content, complete learning activities and interact with instructors or administrators.\n\nGrehasoft plans learning platforms around these differences, with features and integrations defined according to the organization's requirements.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Academic Learning Programs",
+        "text": "Organise subjects, lessons, assignments, assessments and learning resources around institutional teaching workflows.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Corporate Training Programs",
+        "text": "Plan employee onboarding, assigned learning modules, training activities and progress reporting around internal objectives.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Coaching and Professional Education",
+        "text": "Structure course material, practice tests, recorded lessons, assignments and learner progress for coaching and professional training providers.",
+        "icon": "Award"
+      },
+      {
+        "title": "Customer and Partner Education",
+        "text": "Deliver product tutorials, onboarding resources and structured learning material for customers and business partners.",
+        "icon": "Users"
+      },
+      {
+        "title": "Multi-Organization Learning Environments",
+        "text": "Plan a shared platform for multiple organizations or departments, where required, with suitable permissions and data separation.",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "lms-services",
+      "eyebrow": "Our LMS Offerings",
+      "heading": "LMS Software Development Services for Education and Business",
+      "intro": "Grehasoft provides LMS software development in Kochi for organisations seeking a learning platform tailored to their operational and educational requirements. Depending on the project, development can cover learning modules, learner portals, assessments, reporting, integrations and administrative tools.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom LMS Development",
+        "text": "Develop a Learning Management System around your course structure, learner roles, teaching workflows and administrative requirements.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Course and Content Management",
+        "text": "Organize lessons, videos, documents, assignments and quizzes into structured courses that instructors and administrators can manage.",
+        "icon": "BookOpen"
+      },
+      {
+        "title": "Educational LMS Development",
+        "text": "Build learning platforms for schools, colleges, universities, coaching institutes and other educational organisations.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Online Course Platform Development",
+        "text": "Create a digital learning environment for educators, training providers and course businesses to organise programs and deliver educational content online.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Customer Training Portal Development",
+        "text": "Develop learning portals for product education, customer onboarding, instructional resources and customer training programs.",
+        "icon": "Users"
+      },
+      {
+        "title": "Assessment and Certification Management",
+        "text": "Configure quizzes, examinations, assessment results, completion criteria and certificate workflows according to the project scope.",
+        "icon": "Award"
+      },
+      {
+        "title": "LMS Application Development",
+        "text": "Plan responsive web access and, where required, dedicated mobile applications for Android or iOS according to the intended user experience and technical requirements.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Multi-Tenant LMS Development",
+        "text": "Design a learning platform that can serve multiple organisations or departments through appropriate data separation, user permissions and administration.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "lms-benefits",
+      "eyebrow": "Built Around Your Requirements",
+      "heading": "Why Choose a Custom Learning Management System?",
+      "intro": "A custom learning management system can be useful when an organization's learning workflows, branding, integrations or reporting needs are not adequately supported by an existing platform.\n\nCustom development allows the project scope to be planned around specific objectives and operational requirements. The decision should also account for budget, maintenance, infrastructure and suitable off-the-shelf alternatives.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Centralize Learning Resources",
+        "text": "Manage course materials, structured learning content and relevant resources within one organized environment.",
+        "icon": "Database"
+      },
+      {
+        "title": "Simplify Learning Administration",
+        "text": "Support workflows for enrollment, course assignment, user management and completion tracking.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Monitor Learner Progress",
+        "text": "Use relevant reports to review course completion, assessment performance and participation.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Automate Suitable Workflows",
+        "text": "Configure selected notifications, enrollment processes, assessment activities and certification workflows where appropriate.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Support Different Learning Models",
+        "text": "Adapt course structures, user roles and learning experiences for education, employee training and customer education.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Improve Operational Visibility",
+        "text": "Give administrators useful information for reviewing learning activity and identifying areas that may need attention.",
+        "icon": "Eye"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "lms-planning",
+      "eyebrow": "Requirements Before Development",
+      "heading": "How We Plan an LMS Around Your Requirements",
+      "intro": "A successful LMS project starts with understanding what learners, instructors and administrators need to accomplish. Requirements planning helps define essential features, technical constraints, integrations and operational priorities before implementation begins.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Learning Objectives",
+        "text": "Establish what users should learn, which activities they need to complete and how progress will be evaluated.",
+        "icon": "Target"
+      },
+      {
+        "title": "User Roles and Permissions",
+        "text": "Identify the access and workflows required for learners, instructors, administrators and other user groups.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Course Structure",
+        "text": "Plan modules, lessons, learning paths, assignments, assessments and certificates as applicable.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Integration Requirements",
+        "text": "Identify the business systems and third-party tools the LMS may need to connect with, including integration constraints.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Technical Requirements",
+        "text": "Define performance, accessibility, hosting, data protection and availability expectations relevant to the project.",
+        "icon": "Server"
+      },
+      {
+        "title": "Future Enhancements",
+        "text": "Identify likely future features and reporting requirements so the proposed architecture can account for them where reasonable.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "lms-technologies",
+      "eyebrow": "Technologies We Use for LMS Development",
+      "heading": "LMS Technology Stack and Integration Options",
+      "intro": "An LMS needs a technology foundation that suits its functionality, integrations, infrastructure and expected usage. Grehasoft should select the technology stack according to the approved project requirements instead of assuming every LMS requires the same tools.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Frontend Technologies",
+        "text": "React.js, Next.js, JavaScript, TypeScript, HTML5 and CSS3, where appropriate for the interface and application architecture.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3"
+      },
+      {
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python, Django, PHP or Laravel, depending on the required architecture and the technologies supported by the development team.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "PostgreSQL, MySQL or MongoDB, selected according to data structure, access patterns and system requirements.",
+        "icon": "Database",
+        "chips": "PostgreSQL, MySQL, MongoDB"
+      },
+      {
+        "title": "Cloud Infrastructure and Deployment",
+        "text": "AWS, Microsoft Azure or Google Cloud Platform may be considered according to hosting and deployment needs. Docker or Kubernetes may suit projects that require containerization and orchestration.",
+        "icon": "Cloud",
+        "chips": "AWS, Microsoft Azure, Google Cloud Platform, Docker, Kubernetes"
+      },
+      {
+        "title": "Third-Party Integrations",
+        "text": "Potential integrations include Zoom, Microsoft Teams, Google Meet, payment gateways, CRM systems and HR management systems, subject to API availability and project scope.",
+        "icon": "Plug",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "lms-process",
+      "eyebrow": "From Discovery to Deployment",
+      "heading": "How Our LMS Development Process Works",
+      "intro": "The LMS development process turns learning requirements into a defined software solution. Each stage establishes the scope, validates implementation decisions and prepares the platform for testing, deployment and ongoing support.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "Stage 01",
+        "title": "Stage 01 — Learning Requirement Analysis",
+        "text": "Identify the target learners, learning objectives, course structure, user roles and operational workflows to establish the project scope.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "Stage 02",
+        "title": "Stage 02 — LMS Planning and Architecture",
+        "text": "Plan the platform structure, required modules, database requirements, integrations and technical architecture.",
+        "icon": "Layers"
+      },
+      {
+        "number": "Stage 03",
+        "title": "Stage 03 — UI/UX Design",
+        "text": "Design learner, instructor and administrator interfaces around their workflows and supported devices.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "Stage 04",
+        "title": "Stage 04 — LMS Software Development",
+        "text": "Implement the agreed features, such as course management, enrollment, learner portals, assessments and reporting.",
+        "icon": "Code2"
+      },
+      {
+        "number": "Stage 05",
+        "title": "Stage 05 — Testing and Quality Assurance",
+        "text": "Validate core workflows, permissions, integrations and performance against the agreed acceptance criteria.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "Stage 06",
+        "title": "Stage 06 — Deployment and Launch",
+        "text": "Prepare the production environment, configure required settings and support the launch according to the project scope.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "Stage 07",
+        "title": "Stage 07 — Maintenance and Continuous Improvement",
+        "text": "Ongoing support can include agreed software updates, issue resolution, performance improvements and feature enhancements.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "lms-industries",
+      "eyebrow": "Industries We Serve",
+      "heading": "Custom LMS Development for Different Industries",
+      "intro": "Different sectors have distinct learning and training requirements. Grehasoft plans LMS features around the intended learners, course types, permissions, reporting needs and administrative workflows.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Educational Institutions",
+        "text": "",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Corporate Organizations",
+        "text": "",
+        "icon": "Building2"
+      },
+      {
+        "title": "Healthcare Providers",
+        "text": "",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "IT and Software Companies",
+        "text": "",
+        "icon": "Code2"
+      },
+      {
+        "title": "Training Institutes",
+        "text": "",
+        "icon": "BookOpen"
+      },
+      {
+        "title": "Manufacturing Companies",
+        "text": "",
+        "icon": "Factory"
+      },
+      {
+        "title": "Financial Services",
+        "text": "",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Government Organizations",
+        "text": "",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Startups and SMEs",
+        "text": "",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Enterprise Businesses",
+        "text": "",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "lms-faq",
+      "heading": "Frequently Asked Questions About LMS Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is a Learning Management System (LMS)?",
+        "answer": "A Learning Management System is software used to create, organize, deliver and track educational courses or training programs. Depending on its configuration, an LMS may include course management, learner enrollment, assessments, progress tracking, reporting and certification features."
+      },
+      {
+        "question": "What does an LMS development company do?",
+        "answer": "An LMS development company plans and builds learning software around an organization's requirements. The work may include requirements analysis, UI/UX design, course management, user permissions, integrations, testing, deployment and maintenance."
+      },
+      {
+        "question": "Does Grehasoft provide LMS development services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and offers LMS development services to organizations across Kerala, India and international markets."
+      },
+      {
+        "question": "Can you develop a custom learning management system?",
+        "answer": "Yes. A custom LMS can be planned around your courses, learner roles, administrative workflows, assessments, reporting needs and required integrations. The final features depend on the agreed project scope."
+      },
+      {
+        "question": "What features can a custom LMS include?",
+        "answer": "Depending on the requirements, an LMS can include course creation, lesson management, learner enrollment, instructor dashboards, quizzes, assignments, assessments, certificates, notifications, progress tracking and analytics."
+      },
+      {
+        "question": "Can an LMS integrate with CRM, ERP and HR systems?",
+        "answer": "Yes, where the relevant systems provide suitable integration methods. The project team should evaluate API availability, authentication, licensing restrictions, data requirements and synchronization needs before confirming the integration scope."
+      },
+      {
+        "question": "Can you develop an LMS application for mobile users?",
+        "answer": "Yes. An LMS project may include a responsive web platform and, where required, dedicated mobile applications for supported devices. The appropriate approach depends on target users and required functionality."
+      },
+      {
+        "question": "How much does custom LMS development cost in India?",
+        "answer": "The cost depends on features, user roles, integrations, design complexity, hosting needs and maintenance scope. Defining the required functionality is the first step toward preparing a meaningful project estimate."
+      },
+      {
+        "question": "How long does LMS development take?",
+        "answer": "The timeline depends on the project's features, complexity, integrations, design requirements and testing needs. A realistic schedule can be prepared after requirements analysis and scope definition."
+      },
+      {
+        "question": "Can an LMS support multiple institutions or organizations?",
+        "answer": "Yes. A multi-tenant LMS can serve multiple organizations or departments through appropriate data separation, permissions and administrative controls. The implementation must be designed and tested against the project's requirements."
+      },
+      {
+        "question": "What is the difference between a custom LMS and an off-the-shelf LMS?",
+        "answer": "An off-the-shelf LMS provides existing features that you can often configure. A custom LMS is developed around specific workflows and requirements. The right choice depends on the functionality needed, available budget, integrations and long-term maintenance capacity."
+      },
+      {
+        "question": "Do you provide ongoing LMS maintenance?",
+        "answer": "Maintenance can be included in the agreed service scope. It may cover software updates, issue resolution, performance improvements, security-related updates and feature enhancements."
+      },
+      {
+        "question": "Can Grehasoft develop LMS platforms for international clients?",
+        "answer": "Grehasoft offers services to organisations across Kerala, India, and international markets. Project requirements, communication arrangements, hosting and applicable data requirements should be agreed during planning."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "lms-final-cta",
+      "eyebrow": "Let's Build Your Learning Platform",
+      "heading": "Start Planning Your LMS Development Project",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your LMS Project",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": [
+      "Tell us about your learning objectives, target users and essential features. Grehasoft can help define the scope for a custom Learning Management System that fits your organization's teaching, training and operational requirements.",
+      "Whether you are planning a new platform or improving an existing system, start by discussing the functionality, integrations and deployment needs of your project."
+    ]
+  }
+]

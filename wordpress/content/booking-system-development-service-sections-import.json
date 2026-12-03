@@ -1,0 +1,475 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "hero",
+      "eyebrow": "Booking System Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Booking System Development Company in Kochi",
+    "subtitle": "Custom booking and reservation software built around your business workflow.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Services", "url": "/services" },
+      { "title": "Booking System Development", "url": "/booking-system-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "booking-intro",
+      "eyebrow": "CUSTOM BOOKING SOLUTIONS",
+      "heading": "Custom Booking Software in Kochi Built Around Your Workflow",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a booking system development company in Kochi, Grehasoft develops custom booking and reservation software for businesses that need to manage appointments, availability, scheduling, payments and customer bookings. We build tailored solutions for businesses across Kerala, India and international markets, based on their operational requirements and customer booking journeys.",
+      "A booking platform connects the customer's booking journey with the administrative tasks that happen behind the scenes. Customers can browse available services, select suitable time slots, submit their details and complete the required booking steps. Meanwhile, authorised staff can manage schedules, reservation statuses, resource allocation and customer records through a centralised interface.",
+      "Every business follows different booking rules. A hotel may need room availability and guest reservation management, while a service business may need staff scheduling, appointment reminders and rescheduling options. Grehasoft plans the functionality, booking rules and integrations around the intended workflow, rather than relying on a generic feature set that may not suit the business."
+    ],
+    "visual": {
+      "id": 5763,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/booking-system.webp",
+      "alt": "Custom booking and reservation system development for appointments, scheduling, and payments by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "booking-features",
+      "eyebrow": "CORE BOOKING FEATURES",
+      "heading": "Booking Features That Simplify Scheduling and Reservations",
+      "intro": "An effective online booking system should make reservations straightforward for customers and manageable for the business. The features included in each solution depend on the booking workflow, user roles, operational requirements and integrations agreed for the project.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Online Scheduling and Availability Management",
+        "text": "Allow customers to view available dates, time slots, services or resources before submitting a booking. Configure business hours, booking windows, buffer periods, capacity and unavailable dates according to the agreed rules.",
+        "icon": "Clock"
+      },
+      {
+        "title": "Reservation and Booking Management",
+        "text": "Manage booking records, reservation statuses, customer details and booking changes through a centralised administrative interface.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Online Payment Integration",
+        "text": "Integrate suitable payment gateways to support agreed payment workflows, such as deposits or full payments, subject to the selected provider's capabilities.",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "Customer Self-Service Booking",
+        "text": "Allow customers to submit bookings online and, where required, view, cancel or reschedule reservations according to configured policies.",
+        "icon": "Users"
+      },
+      {
+        "title": "Booking Confirmations and Reminders",
+        "text": "Configure confirmations, reminders and status notifications through supported email, SMS or other messaging integrations.",
+        "icon": "Bell"
+      },
+      {
+        "title": "Mobile-Friendly Booking Interface",
+        "text": "Build responsive booking forms and customer interfaces that adapt to mobile phones, tablets and desktop screens.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Staff and Resource Management",
+        "text": "Manage staff availability, resource allocation and access permissions according to the business's operational requirements.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Centralised Booking Administration",
+        "text": "Provide authorised users with access to booking records, schedules, reservation statuses and relevant operational reports.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "booking-experience",
+      "eyebrow": "CUSTOMER BOOKING EXPERIENCE",
+      "heading": "A Booking Journey That Connects Customers and Your Team",
+      "intro": "A well-planned booking workflow gives customers a clear path from selecting a service to completing a reservation. Behind the interface, the system needs to apply the relevant availability rules, collect the required details and handle confirmations or payment steps correctly.\n\nThe administrative side is equally important. Staff and managers need appropriate visibility into bookings, schedules, cancellations and resource allocation. Planning both sides of the booking journey helps ensure that the customer experience and the business's daily operations work together.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Browse Services and Availability",
+        "text": "Present the relevant services, bookable resources, available dates and time slots in a clear customer interface.",
+        "icon": "Search"
+      },
+      {
+        "title": "Submit Booking Details",
+        "text": "Collect the necessary customer information and apply the validation rules required for the booking process.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Confirm and Update Reservations",
+        "text": "Support the agreed confirmation, payment, cancellation and rescheduling workflows.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Manage Bookings from One Interface",
+        "text": "Give authorised staff the tools needed to review reservations, update records and coordinate schedules.",
+        "icon": "LayoutGrid"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "booking-services",
+      "eyebrow": "OUR BOOKING DEVELOPMENT SERVICES",
+      "heading": "Booking System Development Services",
+      "intro": "Grehasoft develops booking software for businesses with different appointment, reservation and resource-management requirements. Our booking software development approach covers the customer booking journey and the operational tasks required to manage reservations.\n\nProjects can range from a focused online booking portal to a more complex platform with multiple users, locations, resource rules and integrations. The development scope is defined according to the business model, required functionality and intended users.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Appointment Booking System Development",
+        "text": "Develop appointment scheduling software for businesses that require service selection, available time slots, staff schedules, booking confirmations and appointment changes.",
+        "icon": "Clock"
+      },
+      {
+        "title": "Online Reservation System Development",
+        "text": "Build reservation systems for rooms, facilities, services or other bookable resources, with suitable availability controls, reservation records and administration.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Hotel and Accommodation Booking Systems",
+        "text": "Create booking platforms for hotels and resorts that require room availability, guest reservation management, booking records and relevant payment workflows.",
+        "icon": "Home"
+      },
+      {
+        "title": "Salon and Spa Booking Software",
+        "text": "Support service selection, staff availability, appointment scheduling and customer booking management for salons, spas and wellness businesses.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Event Booking and Registration Platforms",
+        "text": "Develop event registration systems for conferences, workshops and other events that require attendee records, capacity management or ticketing-related workflows.",
+        "icon": "Users"
+      },
+      {
+        "title": "Service Booking Applications",
+        "text": "Build booking portals or applications for customers who need to schedule consultations, inspections, repairs, maintenance visits and other time-based services.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Multi-Vendor Booking Platforms",
+        "text": "Develop marketplace-style booking platforms where multiple vendors can manage their services, availability and reservations under defined platform rules.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Custom Booking Management Software",
+        "text": "Build a tailored booking management system when off-the-shelf software does not adequately support the business's booking rules, permissions, integrations or administrative needs.",
+        "icon": "Code2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "booking-business-value",
+      "eyebrow": "BUSINESS VALUE",
+      "heading": "Why Businesses Choose Custom Booking Software",
+      "intro": "Manual booking processes can involve repeated phone calls, messages, calendar updates and confirmation tasks. When information is spread across separate tools, it can become harder to track availability, coordinate schedules and manage booking changes consistently.\n\nCustom booking software can bring relevant activities into a connected workflow. Depending on the implementation, it can help reduce repetitive administration, organise reservation information and provide customers with a more direct way to submit and manage bookings.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Reduce Repetitive Administrative Tasks",
+        "text": "Automate suitable steps such as booking confirmations, reminders and status notifications.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Manage Availability More Consistently",
+        "text": "Apply defined availability and scheduling rules to help staff coordinate reservations, time slots and resources.",
+        "icon": "Clock"
+      },
+      {
+        "title": "Improve the Customer Booking Experience",
+        "text": "Provide a clear process for customers to check availability, submit booking details and receive updates.",
+        "icon": "Users"
+      },
+      {
+        "title": "Connect Booking and Business Operations",
+        "text": "Connect booking information with supported calendars, payment services or other business applications where required.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Adapt to Changing Requirements",
+        "text": "Plan for additional services, users, locations and booking rules as business requirements evolve, within the capabilities of the agreed architecture.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "booking-architecture",
+      "eyebrow": "SOLUTION ARCHITECTURE",
+      "heading": "What We Define Before Booking System Development",
+      "intro": "A booking platform needs clear rules for availability, resource allocation, user permissions and booking changes. These requirements influence the application design, data structure, integrations and administrative functionality.\n\nBefore development begins, defining these requirements helps establish the essential features, project scope and expected deliverables. It also helps identify technical dependencies and distinguish launch requirements from potential future enhancements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Booking Rules and Availability",
+        "text": "Define operating hours, time slots, capacity limits, booking windows, unavailable dates and cancellation rules.",
+        "icon": "Clock"
+      },
+      {
+        "title": "Users, Roles and Permissions",
+        "text": "Identify what customers, staff, vendors and administrators can do and the information each role needs to access.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Resources and Reservation Data",
+        "text": "Map relevant relationships between customers, appointments, services, staff, rooms, equipment, payments and booking statuses.",
+        "icon": "Database"
+      },
+      {
+        "title": "Integration Requirements",
+        "text": "Determine how the booking platform should exchange information with suitable payment gateways, calendars, CRM systems or other applications through available APIs and permissions.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Reporting and Administration",
+        "text": "Define the booking records, status summaries and operational reports needed for day-to-day management.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "booking-technologies",
+      "eyebrow": "TECHNOLOGY AND INTEGRATIONS",
+      "heading": "Technologies Used to Build Booking Platforms",
+      "intro": "The right technology stack depends on the booking workflow, application architecture, integration requirements and expected usage. Grehasoft selects suitable technologies according to the agreed project scope and the team's supported capabilities.\n\nA booking platform may require a responsive customer interface, backend services for booking logic, a suitable data store and connections with external systems. These components should be planned together to support the intended functionality and ongoing maintenance requirements.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Frontend Technologies",
+        "text": "React.js, Next.js, JavaScript and TypeScript, where appropriate for the project.",
+        "icon": "LayoutGrid",
+        "chips": "React.js, Next.js, JavaScript, TypeScript"
+      },
+      {
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python, Django, PHP or Laravel, according to the agreed architecture and supported capabilities.",
+        "icon": "Server",
+        "chips": "Node.js, Express.js, Python, Django, PHP, Laravel"
+      },
+      {
+        "title": "Database Technologies",
+        "text": "PostgreSQL, MySQL or MongoDB, selected according to the application's data model and operational needs.",
+        "icon": "Database",
+        "chips": "PostgreSQL, MySQL, MongoDB"
+      },
+      {
+        "title": "Cloud and Deployment Infrastructure",
+        "text": "Select suitable hosting and deployment technologies based on the project's availability, performance, security and maintenance requirements.",
+        "icon": "Cloud",
+        "chips": ""
+      },
+      {
+        "title": "Third-Party Integrations",
+        "text": "Integrate suitable payment gateways, email and SMS services, calendar tools, CRM platforms or ERP systems where required and technically supported.",
+        "icon": "Plug",
+        "chips": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "booking-process",
+      "eyebrow": "STEP-BY-STEP DEVELOPMENT",
+      "heading": "How Our Booking System Development Process Works",
+      "intro": "Booking system development requires a clear understanding of customer journeys, availability rules, administrative tasks, integrations and the conditions under which reservations can be changed. These requirements shape the development plan.\n\nGrehasoft follows a structured process from discovery and planning through design, development, testing and deployment. Deliverables, timelines and post-launch responsibilities are agreed according to the project's complexity and scope.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "Stage 01",
+        "title": "Stage 01 — Discovery and Consultation",
+        "text": "Identify intended users, booking scenarios, business objectives, scheduling constraints and required integrations.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "Stage 02",
+        "title": "Stage 02 — Requirements and Architecture Planning",
+        "text": "Define booking rules, application components, data relationships, user roles and integration requirements.",
+        "icon": "Layers"
+      },
+      {
+        "number": "Stage 03",
+        "title": "Stage 03 — UI/UX Design",
+        "text": "Plan the customer booking journey and administration interface, considering navigation, form clarity and responsive layouts.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "Stage 04",
+        "title": "Stage 04 — Development and Integration",
+        "text": "Implement the agreed functionality and integrate the third-party services required for the project.",
+        "icon": "Code2"
+      },
+      {
+        "number": "Stage 05",
+        "title": "Stage 05 — Testing and Quality Assurance",
+        "text": "Test booking journeys, availability rules, booking changes, permissions, integration behaviour and responsive layouts.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "Stage 06",
+        "title": "Stage 06 — Deployment and Launch",
+        "text": "Prepare the production environment, configure agreed integrations and follow the project deployment plan.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "Stage 07",
+        "title": "Stage 07 — Maintenance and Enhancements",
+        "text": "Define post-launch maintenance, issue resolution, updates and future improvements according to the project agreement.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "booking-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC BOOKING SOLUTIONS",
+      "heading": "Industries We Build Booking Systems For",
+      "intro": "Different industries have different scheduling, reservation and resource-management needs. We consider these operational differences when defining the booking rules, user permissions, integrations and administrative features required for each platform.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Healthcare and Appointment-Based Services",
+        "text": "Support appointment requests, scheduling and administrative booking workflows according to the provider's operational and privacy requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Hotels and Resorts",
+        "text": "Manage room availability, guest reservations, booking records and relevant payment workflows.",
+        "icon": "Home"
+      },
+      {
+        "title": "Salons, Spas and Wellness Centres",
+        "text": "Support service selection, staff availability, appointments and customer booking administration.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Education and Training",
+        "text": "Develop booking workflows for classes, training sessions, consultations and scheduled learning activities.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Events and Conferences",
+        "text": "Manage attendee registrations, event capacity, scheduled sessions and related booking records.",
+        "icon": "Users"
+      },
+      {
+        "title": "Travel and Tourism",
+        "text": "Develop reservation workflows for tours, activities, travel-related services and other bookable experiences.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Professional and Home Services",
+        "text": "Help customers schedule consultations, inspections, repairs, maintenance visits and other time-based services.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Startups, SMEs and Enterprises",
+        "text": "Plan booking platforms according to business workflows, users, resource requirements and operational complexity.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "booking-faq",
+      "heading": "Frequently Asked Questions About Booking System Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is a booking management system?",
+        "answer": "A booking management system is software that helps businesses manage appointments, reservations, schedules, availability and booking records through a central platform. Depending on the requirements, it can also support payments, notifications, administration and reporting."
+      },
+      {
+        "question": "Does Grehasoft provide booking system development services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and develops custom booking systems for businesses across Kerala, India and international markets. Functionality and delivery scope depend on each project's requirements."
+      },
+      {
+        "question": "Can Grehasoft develop custom appointment booking software?",
+        "answer": "Yes. Appointment booking software can be designed around available services, time slots, staff schedules, booking confirmations, cancellation rules and customer self-service requirements."
+      },
+      {
+        "question": "Can an online booking system accept payments?",
+        "answer": "Yes, where suitable payment gateways and integrations are available. The platform can support agreed payment workflows, such as deposits or full payments, depending on the business model and provider capabilities."
+      },
+      {
+        "question": "Can a booking platform support multiple branches or vendors?",
+        "answer": "Yes. Multi-branch and multi-vendor capabilities can be included when required. The project scope should define booking ownership, availability rules, user permissions and administrative requirements."
+      },
+      {
+        "question": "Can customers cancel or reschedule bookings online?",
+        "answer": "Yes. Customer self-service cancellation and rescheduling can be developed with eligibility rules, availability checks and applicable payment or approval conditions."
+      },
+      {
+        "question": "Can booking software integrate with calendars or CRM systems?",
+        "answer": "Yes, where the required APIs, permissions and integration capabilities are available. Calendar synchronisation and CRM connections can be scoped according to the required data flow."
+      },
+      {
+        "question": "How long does booking system development take?",
+        "answer": "The timeline depends on the features, booking rules, integrations, user roles and testing requirements. A project-specific estimate can be prepared after discovery and scope definition."
+      },
+      {
+        "question": "How much does custom booking software development cost?",
+        "answer": "The cost depends on functionality, application complexity, design requirements, integrations and maintenance arrangements. A project-specific estimate should be prepared after reviewing the requirements."
+      },
+      {
+        "question": "Does Grehasoft provide maintenance after launch?",
+        "answer": "Post-launch maintenance and enhancements can be defined according to the project agreement. The scope should clarify support arrangements, updates, issue resolution and ongoing responsibilities."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "booking-final-cta",
+      "eyebrow": "PLAN YOUR BOOKING PLATFORM",
+      "heading": "Let's Plan a Booking System Around Your Business",
+      "background": "navy",
+      "cta": {
+        "title": "Contact Grehasoft",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Tell us what your customers need to book, how availability is managed and which integrations your business requires. Grehasoft can review your requirements and discuss a suitable booking-system development scope."
+  }
+]

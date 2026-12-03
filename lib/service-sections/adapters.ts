@@ -63,7 +63,17 @@ export function toVisual(v: unknown): SectionVisual | undefined {
 const toItems = (v: unknown): TitledItem[] =>
   arr(v)
     .filter(isObj)
-    .map((it) => ({ title: str(it.title), text: str(it.text), ...(opt(it.icon) ? { icon: str(it.icon) } : {}) }))
+    .map((it) => {
+      const img = isObj(it.image) && str(it.image.url) ? { url: str(it.image.url), alt: str(it.image.alt) } : undefined;
+      const cta = toLink(it.cta);
+      return {
+        title: str(it.title),
+        text: str(it.text),
+        ...(opt(it.icon) ? { icon: str(it.icon) } : {}),
+        ...(img ? { image: img } : {}),
+        ...(cta ? { cta } : {}),
+      };
+    })
     .filter((it) => it.title);
 
 function toSettings(raw: Raw): SectionSettings & { variant?: string } {
@@ -131,7 +141,8 @@ export function adaptSection(raw: unknown): ServiceSection | string {
     case 'icon_grid': {
       const items = toItems(raw.items);
       if (!items.length) return 'icon_grid: no items';
-      return { layout, settings, variant: v(['5-col', '4-col', 'index'], '5-col'), items };
+      const note = opt(raw.note);
+      return { layout, settings, variant: v(['5-col', '4-col', 'index'], '5-col'), items, ...(note ? { note } : {}) };
     }
     case 'process_steps': {
       const steps = toItems(raw.steps);
@@ -141,10 +152,23 @@ export function adaptSection(raw: unknown): ServiceSection | string {
     case 'tech_groups': {
       const groups = arr(raw.groups)
         .filter(isObj)
-        .map((g) => ({ title: str(g.title), text: str(g.text), ...(opt(g.icon) ? { icon: str(g.icon) } : {}), chips: str(g.chips).split(',').map((c) => c.trim()).filter(Boolean) }))
+        .map((g) => {
+          const chips = Array.isArray(g.chips)
+            ? g.chips.map(str).filter(Boolean)
+            : str(g.chips).split(',').map((c) => c.trim()).filter(Boolean);
+          const subtitle = opt(g.subtitle ?? g.price);
+          return {
+            title: str(g.title),
+            text: str(g.text),
+            ...(opt(g.icon) ? { icon: str(g.icon) } : {}),
+            ...(subtitle ? { subtitle } : {}),
+            chips,
+          };
+        })
         .filter((g) => g.title);
       if (!groups.length) return 'tech_groups: no groups';
-      return { layout, settings, groups };
+      const note = opt(raw.note);
+      return { layout, settings, groups, ...(note ? { note } : {}) };
     }
     case 'proof': {
       const body = toRichText(raw.body);
