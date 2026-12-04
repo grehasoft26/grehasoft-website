@@ -6,8 +6,20 @@ import React from 'react';
 // @ts-expect-error -- react-dom/server has no @types/react-dom installed
 import { renderToStaticMarkup } from 'react-dom/server';
 import { parseServiceSectionsJson } from '../lib/service-sections/adapters';
+import {
+  extractFeaturedMediaFromRecord,
+  fetchWordPressServiceSectionsById,
+  resolveFlexibleLayoutForService,
+} from '../lib/service-sections/wordpress';
+import {
+  resolveWebsiteDesignIntroSection,
+  WEBSITE_DESIGN_INTRO_FALLBACK_ALT,
+  WEBSITE_DESIGN_INTRO_SECTION_ID,
+} from '../components/service-sections/ServiceSections';
+import { Visual } from '../components/service-sections/parts';
 import CardGrid from '../components/service-sections/sections/CardGrid';
 import IconGrid from '../components/service-sections/sections/IconGrid';
+import IntroSplit from '../components/service-sections/sections/IntroSplit';
 import ProcessSteps from '../components/service-sections/sections/ProcessSteps';
 import ServiceHero from '../components/service-sections/sections/ServiceHero';
 
@@ -305,4 +317,194 @@ test('Website Design hero renders without right-side visual or empty visual colu
   assert.ok(otherHeroHtml.includes('xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]'));
   assert.ok(otherHeroHtml.includes('role="img"'));
   assert.ok(otherHeroHtml.includes('Other service hero illustration'));
+});
+
+test('Website Design Intro dynamically resolves WordPress Featured Image, falls back cleanly when alt or media is missing, and leaves Website Development and other IntroSplit pages unchanged', async () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const wdPayloadRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections.json'),
+    'utf8',
+  );
+  const wdPayload = JSON.parse(wdPayloadRaw) as { acf?: { service_sections_json?: string } };
+
+  // Local Website Design files have no obsolete website-workspace illustration and preserve copy & CTA
+  for (const raw of [wdImportRaw, wdPayload.acf?.service_sections_json ?? '']) {
+    const { sections, issues } = parseServiceSectionsJson(raw);
+    assert.deepEqual(issues, []);
+    assert.equal(sections.length, 17);
+    assert.equal(sections[0].layout, 'service_hero');
+    if (sections[0].layout === 'service_hero') {
+      assert.equal(sections[0].visual, undefined);
+    }
+    const intro = sections[1];
+    assert.equal(intro.layout, 'intro_split');
+    if (intro.layout === 'intro_split') {
+      assert.equal(intro.settings.id, WEBSITE_DESIGN_INTRO_SECTION_ID);
+      assert.equal(intro.visual, undefined);
+      assert.equal(intro.settings.eyebrow, 'Web Design Strategy');
+      assert.equal(intro.settings.heading, 'Website Design Built Around Your Business and Your Customers');
+      assert.deepEqual(intro.settings.cta, { label: 'Discuss Your Website Project', href: '/contact-us' });
+    }
+  }
+
+  // Dynamic Featured Image extraction from WordPress/NestJS record (with empty alt -> approved fallback)
+  const wpRecordWithLegacyWorkspace = {
+    id: 4737,
+    slug: 'website-design',
+    featured_media: 5524,
+    acf: {
+      layout_type: 'flexible',
+      service_sections_json: JSON.stringify(
+        (JSON.parse(wdImportRaw) as Array<Record<string, unknown>>).map((row, idx) =>
+          idx === 1
+            ? { ...row, visual: { illustration: 'website-workspace', label: 'Legacy workspace SVG' } }
+            : row,
+        ),
+      ),
+    },
+    _embedded: {
+      'wp:featuredmedia': [
+        {
+          id: 5524,
+          source_url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/website-design.webp',
+          alt_text: '',
+          media_details: { width: 1122, height: 1402 },
+        },
+      ],
+    },
+  };
+
+  const extracted = extractFeaturedMediaFromRecord(wpRecordWithLegacyWorkspace);
+  assert.deepEqual(extracted, {
+    id: 5524,
+    url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/website-design.webp',
+    alt: '',
+    width: 1122,
+    height: 1402,
+  });
+
+  const flexible = resolveFlexibleLayoutForService(wpRecordWithLegacyWorkspace);
+  assert.equal(flexible.useFlexible, true);
+  assert.deepEqual(flexible.featuredMedia, extracted);
+
+  // fetchWordPressServiceSectionsById with includeFeaturedMedia: true requests _embed and extracts featuredMedia
+  let requestedUrl = '';
+  const fetched = await fetchWordPressServiceSectionsById(4737, {
+    baseUrl: 'https://cms.grehasoft.com',
+    includeFeaturedMedia: true,
+    fetchImpl: (async (input: string | URL | Request) => {
+      requestedUrl = String(input);
+      return new Response(JSON.stringify(wpRecordWithLegacyWorkspace), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }) as typeof fetch,
+  });
+  assert.ok(requestedUrl.includes('_embed=wp:featuredmedia'));
+  assert.deepEqual(fetched.featuredMedia, extracted);
+
+  // Helper to collect React elements of a given component type from a rendered element tree
+  const findElementsByType = (
+    node: React.ReactNode,
+    targetType: unknown,
+    acc: React.ReactElement<Record<string, unknown>>[] = [],
+  ): React.ReactElement<Record<string, unknown>>[] => {
+    if (!node || typeof node !== 'object') return acc;
+    if (Array.isArray(node)) {
+      node.forEach((child) => findElementsByType(child, targetType, acc));
+      return acc;
+    }
+    const el = node as React.ReactElement<Record<string, unknown>>;
+    if (el.type === targetType) acc.push(el);
+    if (el.props?.children) findElementsByType(el.props.children as React.ReactNode, targetType, acc);
+    return acc;
+  };
+
+  // Even when live WordPress JSON still has website-workspace, exact-ID resolver replaces it with Featured Image
+  const wdIntro = flexible.sections[1];
+  assert.equal(wdIntro.layout, 'intro_split');
+  if (wdIntro.layout === 'intro_split') {
+    const resolvedWithFallbackAlt = resolveWebsiteDesignIntroSection(wdIntro, flexible.featuredMedia);
+    assert.deepEqual(resolvedWithFallbackAlt.visual, {
+      kind: 'image',
+      url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/website-design.webp',
+      alt: WEBSITE_DESIGN_INTRO_FALLBACK_ALT,
+      width: 1122,
+      height: 1402,
+    });
+    const renderedTreeWithFeatured = IntroSplit({
+      section: resolvedWithFallbackAlt,
+      headingId: 'website-design-strategy-heading',
+    });
+    const visualsWithFeatured = findElementsByType(renderedTreeWithFeatured, Visual);
+    assert.equal(visualsWithFeatured.length, 1);
+    assert.deepEqual(visualsWithFeatured[0].props.visual, {
+      kind: 'image',
+      url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/website-design.webp',
+      alt: WEBSITE_DESIGN_INTRO_FALLBACK_ALT,
+      width: 1122,
+      height: 1402,
+    });
+
+    // Non-empty WordPress alt text is preserved verbatim
+    const resolvedWithCustomAlt = resolveWebsiteDesignIntroSection(wdIntro, {
+      id: 5524,
+      url: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/website-design.webp',
+      alt: 'Custom WordPress Featured Alt',
+      width: 1122,
+      height: 1402,
+    });
+    assert.equal(resolvedWithCustomAlt.visual?.kind, 'image');
+    if (resolvedWithCustomAlt.visual?.kind === 'image') {
+      assert.equal(resolvedWithCustomAlt.visual.alt, 'Custom WordPress Featured Alt');
+    }
+
+    // Missing featured media suppresses website-workspace instead of restoring it
+    const resolvedNoMedia = resolveWebsiteDesignIntroSection(wdIntro, undefined);
+    assert.equal(resolvedNoMedia.visual, undefined);
+    const renderedTreeNoMedia = IntroSplit({
+      section: resolvedNoMedia,
+      headingId: 'website-design-strategy-heading',
+    });
+    assert.equal(findElementsByType(renderedTreeNoMedia, Visual).length, 0);
+  }
+
+  // Website Development still renders its configured website-workspace illustration untouched
+  const wdevRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-development-service-sections-import.json'),
+    'utf8',
+  );
+  const wdevIntro = parseServiceSectionsJson(wdevRaw).sections[1];
+  assert.equal(wdevIntro.layout, 'intro_split');
+  if (wdevIntro.layout === 'intro_split') {
+    const resolvedWdev = resolveWebsiteDesignIntroSection(wdevIntro, extracted);
+    assert.deepEqual(resolvedWdev, wdevIntro);
+    assert.equal(resolvedWdev.visual?.kind, 'illustration');
+    const wdevTree = IntroSplit({ section: resolvedWdev, headingId: 'wdev-intro-heading' });
+    const wdevVisuals = findElementsByType(wdevTree, Visual);
+    assert.equal(wdevVisuals.length, 1);
+    assert.equal(
+      (wdevVisuals[0].props.visual as { kind?: string; name?: string })?.name,
+      'website-workspace',
+    );
+  }
+
+  // Other IntroSplit pages with configured images retain their existing visual behavior
+  const twitterRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/twitter-sections-import.json'),
+    'utf8',
+  );
+  const twitterIntro = parseServiceSectionsJson(twitterRaw).sections[1];
+  assert.equal(twitterIntro.layout, 'intro_split');
+  if (twitterIntro.layout === 'intro_split') {
+    const resolvedTwitter = resolveWebsiteDesignIntroSection(twitterIntro, extracted);
+    assert.deepEqual(resolvedTwitter, twitterIntro);
+    assert.equal(resolvedTwitter.visual?.kind, 'image');
+    if (resolvedTwitter.visual?.kind === 'image') {
+      assert.ok(resolvedTwitter.visual.url.includes('twitter-marketing.webp'));
+    }
+  }
 });

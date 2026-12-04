@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import type { Logo } from '@/types/logo';
-import type { ServiceSection, TextBandSection } from '@/lib/service-sections/types';
+import type { IntroSplitSection, ServiceSection, TextBandSection } from '@/lib/service-sections/types';
+import type { WordPressFeaturedMedia } from '@/lib/service-sections/wordpress';
 import LogoSliderClient from '@/components/service/digital-marketing/LogoSliderClient';
 
 const SeoCaseStudiesSection = dynamic(
@@ -93,6 +94,41 @@ export function formatLogoProjectAlt(rawTitle: string): string {
   return `${titleCased} logo design project by Grehasoft`;
 }
 
+export const WEBSITE_DESIGN_INTRO_SECTION_ID = 'website-design-strategy';
+export const WEBSITE_DESIGN_INTRO_FALLBACK_ALT = 'Website design services in Kochi, Kerala by Grehasoft';
+
+/**
+ * Website Design Intro (`website-design-strategy`): replace the obsolete `website-workspace` SVG
+ * illustration (or missing visual) with the post's live WordPress Featured Image. If the Featured
+ * Image is unavailable, suppress the illustration rather than falling back to `website-workspace`.
+ * All other `intro_split` sections are returned completely unchanged.
+ */
+export function resolveWebsiteDesignIntroSection(
+  section: IntroSplitSection,
+  featuredMedia?: WordPressFeaturedMedia,
+): IntroSplitSection {
+  if (section.settings.id !== WEBSITE_DESIGN_INTRO_SECTION_ID) return section;
+  if (section.visual?.kind === 'image') return section;
+
+  if (featuredMedia?.url) {
+    return {
+      ...section,
+      visual: {
+        kind: 'image',
+        url: featuredMedia.url,
+        alt: featuredMedia.alt.trim() || WEBSITE_DESIGN_INTRO_FALLBACK_ALT,
+        ...(featuredMedia.width ? { width: featuredMedia.width } : {}),
+        ...(featuredMedia.height ? { height: featuredMedia.height } : {}),
+      },
+    };
+  }
+
+  return {
+    ...section,
+    visual: undefined,
+  };
+}
+
 /**
  * Flexible service-page renderer: renders the given (already adapted and validated) sections in order. Each section
  * gets a stable heading id for aria-labelledby. A page renders only the sections it has, in whatever order it lists
@@ -102,10 +138,12 @@ export default function ServiceSections({
   sections,
   logoGallery,
   seoCaseStudies,
+  featuredMedia,
 }: {
   sections: ServiceSection[];
   logoGallery?: Logo[];
   seoCaseStudies?: Record<string, unknown>;
+  featuredMedia?: WordPressFeaturedMedia;
 }) {
   const rendered: ReactNode[] = [];
 
@@ -236,7 +274,15 @@ export default function ServiceSections({
 
     switch (section.layout) {
       case 'service_hero': rendered.push(<ServiceHero key={key} section={section} />); break;
-      case 'intro_split': rendered.push(<IntroSplit key={key} section={section} headingId={headingId} />); break;
+      case 'intro_split':
+        rendered.push(
+          <IntroSplit
+            key={key}
+            section={resolveWebsiteDesignIntroSection(section, featuredMedia)}
+            headingId={headingId}
+          />,
+        );
+        break;
       case 'card_grid': rendered.push(<CardGrid key={key} section={section} headingId={headingId} />); break;
       case 'media_features': rendered.push(<MediaFeatures key={key} section={section} headingId={headingId} />); break;
       case 'text_band': rendered.push(<TextBand key={key} section={section} headingId={headingId} />); break;

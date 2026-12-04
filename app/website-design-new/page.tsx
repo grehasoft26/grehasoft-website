@@ -22,6 +22,7 @@ export const revalidate = 300;
 export default async function WebsiteDesignPreviewPage() {
   const result = await fetchWordPressServiceSectionsById(WEBSITE_DESIGN_SERVICE_ID, {
     revalidate,
+    includeFeaturedMedia: true,
   });
 
   if (result.issues.length > 0) {
@@ -65,7 +66,10 @@ export default async function WebsiteDesignPreviewPage() {
       data-service-id={String(result.serviceId ?? WEBSITE_DESIGN_SERVICE_ID)}
       data-sections-count={String(result.sections.length)}
     >
-      <ServiceSections sections={result.sections} />
+      <ServiceSections
+        sections={result.sections}
+        {...(result.featuredMedia ? { featuredMedia: result.featuredMedia } : {})}
+      />
     </main>
   );
 }

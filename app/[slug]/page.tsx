@@ -105,11 +105,12 @@ export default async function Page({
       <>
         {schemaScript}
         <main className="min-h-screen bg-white">
-          {logoGallery || seoCaseStudies ? (
+          {logoGallery || seoCaseStudies || flexible.featuredMedia ? (
             <ServiceSections
               sections={flexible.sections}
               {...(logoGallery ? { logoGallery } : {})}
               {...(seoCaseStudies ? { seoCaseStudies } : {})}
+              {...(flexible.featuredMedia ? { featuredMedia: flexible.featuredMedia } : {})}
             />
           ) : (
             <ServiceSections sections={flexible.sections} />

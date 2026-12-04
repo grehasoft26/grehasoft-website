@@ -5,12 +5,33 @@ const DEFAULT_WP_API_BASE = 'https://cms.grehasoft.com';
 const DEFAULT_REVALIDATE_SECONDS = 300;
 const DEFAULT_TIMEOUT_MS = 10_000;
 
+export interface WordPressFeaturedMedia {
+  id?: number;
+  url: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
 export interface WordPressServiceSectionsRecord {
   id: number;
   slug: string;
+  featured_media?: number;
   acf?: {
     layout_type?: string;
     service_sections_json?: unknown;
+    [key: string]: unknown;
+  };
+  _embedded?: {
+    'wp:featuredmedia'?: Array<{
+      id?: number;
+      source_url?: string;
+      alt_text?: string;
+      media_details?: {
+        width?: number;
+        height?: number;
+      };
+    }>;
     [key: string]: unknown;
   };
 }
@@ -22,6 +43,7 @@ export interface FlexibleSectionsResult {
   serviceId?: number;
   slug?: string;
   layoutType?: string;
+  featuredMedia?: WordPressFeaturedMedia;
   seoCaseStudies?: Record<string, unknown>;
   error?: string;
 }
@@ -31,6 +53,35 @@ export interface FetchServiceSectionsOptions {
   revalidate?: number;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
+  includeFeaturedMedia?: boolean;
+}
+
+/**
+ * Extract the WordPress Featured Image (`_embedded['wp:featuredmedia'][0]`) from a service record.
+ * Returns undefined when no valid featured media URL is present.
+ */
+export function extractFeaturedMediaFromRecord(
+  record: WordPressServiceSectionsRecord | null | undefined
+): WordPressFeaturedMedia | undefined {
+  const media = record?._embedded?.['wp:featuredmedia']?.[0];
+  if (!media || typeof media !== 'object') return undefined;
+  const url = typeof media.source_url === 'string' ? media.source_url.trim() : '';
+  if (!url) return undefined;
+  const id = typeof media.id === 'number' && media.id > 0
+    ? media.id
+    : typeof record?.featured_media === 'number' && record.featured_media > 0
+      ? record.featured_media
+      : undefined;
+  const alt = typeof media.alt_text === 'string' ? media.alt_text.trim() : '';
+  const width = Number(media.media_details?.width) || undefined;
+  const height = Number(media.media_details?.height) || undefined;
+  return {
+    ...(id ? { id } : {}),
+    url,
+    alt,
+    ...(width ? { width } : {}),
+    ...(height ? { height } : {}),
+  };
 }
 
 function getWordPressApiBase(override?: string): string {
@@ -92,6 +143,8 @@ export function resolveServiceSectionsFromRecord(
       ? (rawCaseStudies as Record<string, unknown>)
       : undefined;
 
+  const featuredMedia = extractFeaturedMediaFromRecord(record);
+
   return {
     source: 'wordpress',
     sections,
@@ -99,6 +152,7 @@ export function resolveServiceSectionsFromRecord(
     serviceId: record.id,
     slug: record.slug,
     layoutType,
+    ...(featuredMedia ? { featuredMedia } : {}),
     ...(seoCaseStudies ? { seoCaseStudies } : {}),
   };
 }
@@ -115,7 +169,10 @@ export async function fetchWordPressServiceSectionsById(
   options: FetchServiceSectionsOptions = {}
 ): Promise<FlexibleSectionsResult> {
   const baseUrl = getWordPressApiBase(options.baseUrl);
-  const url = `${baseUrl}/wp-json/wp/v2/services/${encodeURIComponent(String(serviceId))}?_fields=id,slug,acf`;
+  const query = options.includeFeaturedMedia
+    ? '_fields=id,slug,featured_media,acf,_links,_embedded&_embed=wp:featuredmedia'
+    : '_fields=id,slug,acf';
+  const url = `${baseUrl}/wp-json/wp/v2/services/${encodeURIComponent(String(serviceId))}?${query}`;
   const fetchFn = options.fetchImpl ?? fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const revalidate = options.revalidate ?? DEFAULT_REVALIDATE_SECONDS;
@@ -178,7 +235,7 @@ export async function fetchWordPressServiceSectionsById(
  */
 export function resolveFlexibleLayoutForService(
   service: WordPressServiceSectionsRecord | null | undefined
-): { useFlexible: boolean; sections: ServiceSection[]; issues: string[] } {
+): { useFlexible: boolean; sections: ServiceSection[]; issues: string[]; featuredMedia?: WordPressFeaturedMedia } {
   if (service?.acf?.layout_type !== 'flexible') {
     return { useFlexible: false, sections: [], issues: [] };
   }
@@ -186,5 +243,6 @@ export function resolveFlexibleLayoutForService(
   if (sections.length === 0) {
     return { useFlexible: false, sections: [], issues };
   }
-  return { useFlexible: true, sections, issues };
+  const featuredMedia = extractFeaturedMediaFromRecord(service);
+  return { useFlexible: true, sections, issues, ...(featuredMedia ? { featuredMedia } : {}) };
 }
