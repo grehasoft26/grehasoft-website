@@ -20,16 +20,32 @@ const DEFAULT_STEP_ICONS = [
   'Headset',
 ] as const;
 
-/** 8-column desktop slots for 7 steps: 4 equal cards on row 1, 3 equal centered cards on row 2. */
-const SEVEN_STEP_SLOTS = [
-  'lg:col-span-2 lg:col-start-1',
-  'lg:col-span-2 lg:col-start-3',
-  'lg:col-span-2 lg:col-start-5',
-  'lg:col-span-2 lg:col-start-7',
-  'lg:col-span-2 lg:col-start-2',
-  'lg:col-span-2 lg:col-start-4',
-  'lg:col-span-2 lg:col-start-6',
-];
+/**
+ * 8-column desktop slot classes for centering incomplete stepper rows (1, 2, or 3 cards)
+ * while keeping full 4-card rows evenly distributed across all 8 tracks.
+ * Static class strings ensure Tailwind JIT preserves every utility class.
+ */
+const DESKTOP_ROW_SLOTS: Record<1 | 2 | 3 | 4, readonly string[]> = {
+  1: ['lg:col-span-2 lg:col-start-4'],
+  2: ['lg:col-span-2 lg:col-start-3', 'lg:col-span-2 lg:col-start-5'],
+  3: ['lg:col-span-2 lg:col-start-2', 'lg:col-span-2 lg:col-start-4', 'lg:col-span-2 lg:col-start-6'],
+  4: [
+    'lg:col-span-2 lg:col-start-1',
+    'lg:col-span-2 lg:col-start-3',
+    'lg:col-span-2 lg:col-start-5',
+    'lg:col-span-2 lg:col-start-7',
+  ],
+};
+
+function getDesktopStepperSlot(index: number, total: number): string {
+  const rem = (total % 4) as 0 | 1 | 2 | 3;
+  if (rem === 0) return '';
+  const fullRowItems = Math.floor(total / 4) * 4;
+  if (index < fullRowItems) {
+    return DESKTOP_ROW_SLOTS[4][index % 4];
+  }
+  return DESKTOP_ROW_SLOTS[rem][index - fullRowItems];
+}
 
 /**
  * Process steps section driven by ACF `steps` and `variant`:
@@ -141,7 +157,7 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
           />
           {settings.intro && (
             <p
-              className={`mt-3 max-w-5xl text-[15px] leading-[1.68] md:text-base ${
+              className={`mt-3 w-full max-w-none text-[15px] leading-[1.68] md:text-base ${
                 dark ? 'text-white/75' : 'text-[#444444]'
               }`}
             >
@@ -254,10 +270,10 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
           })}
         </ol>
       ) : (
-        /* Stepper: 4-col desktop (or 8-col centered 4+3 when n === 7), 2-col tablet, 1-col mobile */
+        /* Stepper: 4-col desktop when divisible by 4, or 8-col desktop with centered incomplete final rows (1, 2, or 3 cards); 2-col tablet with centered odd final card; 1-col mobile */
         <ol
           className={`grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-7 md:gap-y-9 lg:gap-x-7 lg:gap-y-10 ${
-            n === 7 ? 'lg:grid-cols-8' : 'lg:grid-cols-4'
+            n % 4 !== 0 ? 'lg:grid-cols-8' : 'lg:grid-cols-4'
           }`}
         >
           {steps.map((step, i) => {
@@ -265,7 +281,11 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
             const isLast = i === n - 1;
             const endOfTabletRow = (i + 1) % 2 === 0 || isLast;
             const endOfDesktopRow = (i + 1) % 4 === 0 || isLast;
-            const sevenStepSlot = n === 7 ? SEVEN_STEP_SLOTS[i] : '';
+            const desktopSlot = getDesktopStepperSlot(i, n);
+            const tabletOddLast =
+              n % 2 === 1 && isLast
+                ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-0.875rem)] lg:mx-0 lg:w-full'
+                : '';
             const Icon = getIcon(step.icon || DEFAULT_STEP_ICONS[i % DEFAULT_STEP_ICONS.length]);
 
             const isBlueHighlight = !dark && n >= 3 && i === 1;
@@ -302,7 +322,7 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
                 key={step.title}
                 className={`relative flex flex-col rounded-[20px] border transition-[border-color,box-shadow] duration-300 ${
                   hideFloatingNumberBadges ? 'px-5 py-5 xl:px-6 xl:py-6' : 'px-5 pt-7 pb-5 xl:px-6 xl:pt-7 xl:pb-6'
-                } ${cardClasses} ${sevenStepSlot}`}
+                } ${cardClasses} ${tabletOddLast} ${desktopSlot}`}
               >
                 {/* Floating top-edge number badge (omitted when step titles already carry internal numbering) */}
                 {!hideFloatingNumberBadges && (
@@ -359,7 +379,7 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
 
       {settings.id === 'landing-process' && section.note && (
         <p
-          className={`mt-6 max-w-5xl text-[15px] font-medium leading-relaxed md:text-base ${
+          className={`mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed md:text-base ${
             dark ? 'text-white/85' : 'text-[#05044A]'
           }`}
         >

@@ -28,8 +28,8 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
         <div className="relative mx-auto max-w-3xl text-center">
           <Eyebrow tone={tone} className="justify-center">{settings.eyebrow}</Eyebrow>
           <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
-          {settings.intro && <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-dark md:text-xl">{settings.intro}</p>}
-          {body && <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-text-gray md:text-base">{body}</p>}
+          {settings.intro && <p className="mx-auto mt-4 w-full max-w-none text-lg leading-relaxed text-dark md:text-xl">{settings.intro}</p>}
+          {body && <p className="mx-auto mt-4 w-full max-w-none text-[15px] leading-relaxed text-text-gray md:text-base">{body}</p>}
           {(settings.cta || settings.ctaSecondary) && (
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <CtaLink link={settings.cta} tone={tone} />

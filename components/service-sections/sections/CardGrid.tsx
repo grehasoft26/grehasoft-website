@@ -115,39 +115,34 @@ function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compa
         return (
           <li
             key={item.title}
-            className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border ${
-              compact ? 'p-4 md:p-5' : 'p-5'
-            } backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
-              isGreen
+            className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border ${compact ? 'p-4 md:p-5' : 'p-5'
+              } backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${isGreen
                 ? 'border-[#1AB728]/40 bg-[linear-gradient(160deg,rgba(26,183,40,0.14)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(26,183,40,0.45),inset_0_1px_0_rgba(134,239,172,0.22)] hover:border-[#1AB728]/70'
                 : 'border-[#2563EB]/45 bg-[linear-gradient(160deg,rgba(7,83,246,0.18)_0%,rgba(8,21,62,0.78)_42%,rgba(4,12,42,0.88)_100%)] shadow-[0_0_24px_-10px_rgba(7,83,246,0.5),inset_0_1px_0_rgba(147,197,253,0.22)] hover:border-[#38BDF8]/70'
-            } ${
-              useBalanced3Plus2 || useBalanced4Plus3
+              } ${useBalanced3Plus2 || useBalanced4Plus3
                 ? `${isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 lg:mx-0 lg:w-full' : ''} ${denseSlot}`
                 : isCenteredLastTablet
                   ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full'
                   : ''
-            }`}
+              }`}
           >
             {/* Subtle bottom edge glow line */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-x-5 bottom-0 h-[2px] rounded-full opacity-75 ${
-                isGreen
-                  ? 'bg-gradient-to-r from-transparent via-[#1AB728] to-transparent'
-                  : 'bg-gradient-to-r from-transparent via-[#02A8FA] to-transparent'
-              }`}
+              className={`pointer-events-none absolute inset-x-5 bottom-0 h-[2px] rounded-full opacity-75 ${isGreen
+                ? 'bg-gradient-to-r from-transparent via-[#1AB728] to-transparent'
+                : 'bg-gradient-to-r from-transparent via-[#02A8FA] to-transparent'
+                }`}
             />
 
             {compact ? (
               <>
                 <div className="flex items-center gap-3">
                   <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-white ${
-                      isGreen
-                        ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_14px_rgba(26,183,40,0.42)]'
-                        : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_14px_rgba(7,83,246,0.42)]'
-                    }`}
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-white ${isGreen
+                      ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_14px_rgba(26,183,40,0.42)]'
+                      : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_14px_rgba(7,83,246,0.42)]'
+                      }`}
                   >
                     <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
                   </span>
@@ -165,11 +160,10 @@ function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compa
               <>
                 {/* Prominent glowing icon badge resolved from item.icon */}
                 <span
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border text-white ${
-                    isGreen
-                      ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_18px_rgba(26,183,40,0.45)]'
-                      : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_18px_rgba(7,83,246,0.45)]'
-                  }`}
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border text-white ${isGreen
+                    ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_18px_rgba(26,183,40,0.45)]'
+                    : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_18px_rgba(7,83,246,0.45)]'
+                    }`}
                 >
                   <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
                 </span>
@@ -238,20 +232,20 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
             <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
             {settings.intro && (
-              <p className={`mt-4 max-w-[40rem] text-base md:text-[17px] lg:text-lg leading-[1.7] ${tone === 'dark' ? 'text-white/75' : 'text-[#444444]'}`}>{settings.intro}</p>
+              <p className={`mt-4 w-full max-w-none text-base md:text-[17px] lg:text-lg leading-[1.7] ${tone === 'dark' ? 'text-white/75' : 'text-[#444444]'}`}>{settings.intro}</p>
             )}
             {(settings.id === 'why-choose-grehasoft-seo' ||
-          settings.id === 'sem-measurement' ||
-          settings.id === 'smm-strategy' ||
-          settings.id === 'dm-results-timelines' ||
-          settings.id === 'landing-conversion-ux' ||
-          settings.id === 'landing-strategy') &&
-          section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
-            {section.note}
-          </p>
-        )}
-        {ctas}
+              settings.id === 'sem-measurement' ||
+              settings.id === 'smm-strategy' ||
+              settings.id === 'dm-results-timelines' ||
+              settings.id === 'landing-conversion-ux' ||
+              settings.id === 'landing-strategy') &&
+              section.note && (
+                <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+                  {section.note}
+                </p>
+              )}
+            {ctas}
           </div>
           {section.visual && (
             <div className="mx-auto w-full max-w-[600px] lg:max-w-none">
@@ -304,7 +298,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           )}
           <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
-            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-text-gray md:text-base">
+            <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-text-gray md:text-base">
               {settings.intro}
             </p>
           )}
@@ -365,7 +359,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           )}
           <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
-            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-text-gray md:text-base">
+            <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-text-gray md:text-base">
               {settings.intro}
             </p>
           )}
@@ -447,9 +441,8 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         background="navy"
         labelledBy={headingId}
         guides={false}
-        className={`!bg-[#040B29] bg-[radial-gradient(ellipse_at_75%_26%,#0D2468_0%,#050C35_50%,#030620_100%)] ${
-          isStaticHtmlSeo ? '!py-10 md:!py-14' : 'py-14 md:py-20'
-        }`}
+        className={`!bg-[#040B29] bg-[radial-gradient(ellipse_at_75%_26%,#0D2468_0%,#050C35_50%,#030620_100%)] ${isStaticHtmlSeo ? '!py-10 md:!py-14' : 'py-14 md:py-20'
+          }`}
       >
         {/* Scoped ambient glowing corner accents */}
         <div
@@ -492,7 +485,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             </svg>
 
             {settings.intro && (
-              <p className="mt-3.5 max-w-5xl text-[15px] leading-[1.68] text-white/80 md:text-base">
+              <p className="mt-3.5 w-full max-w-none text-[15px] leading-[1.68] text-white/80 md:text-base">
                 {settings.intro}
               </p>
             )}
@@ -555,7 +548,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           <DarkGlassCards items={items} compact={isStaticHtmlSeo} />
         </div>
         {(settings.id === 'dm-local-seo' || settings.id === 'landing-business-achievements') && section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-white/85 md:text-base">
+          <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-white/85 md:text-base">
             {section.note}
           </p>
         )}
@@ -564,10 +557,10 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           settings.id === 'backend-business-value' ||
           settings.id === 'backend-strategy') &&
           section.note && (
-          <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3.5 text-sm leading-relaxed text-white/80">
-            {section.note}
-          </p>
-        )}
+            <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3.5 text-sm leading-relaxed text-white/80">
+              {section.note}
+            </p>
+          )}
 
         {(settings.id === 'why-choose-grehasoft-seo' ||
           settings.id === 'sem-measurement' ||
@@ -576,10 +569,10 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           settings.id === 'landing-conversion-ux' ||
           settings.id === 'landing-strategy') &&
           section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
-            {section.note}
-          </p>
-        )}
+            <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+              {section.note}
+            </p>
+          )}
         {ctas}
       </SectionShell>
     );
@@ -587,7 +580,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
 
   if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies') {
     return (
-      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+      <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId} className="!py-10 md:!py-14">
         <header className="mb-6 text-left md:mb-7">
           <Eyebrow tone={tone}>
             {settings.eyebrow}
@@ -597,9 +590,8 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           </SectionHeading>
           {settings.intro && (
             <p
-              className={`mt-3 text-[15px] leading-relaxed md:text-base ${
-                tone === 'dark' ? 'text-white/75' : 'text-[#444444]'
-              }`}
+              className={`mt-3 text-[15px] leading-relaxed md:text-base ${tone === 'dark' ? 'text-white/75' : 'text-[#444444]'
+                }`}
             >
               {settings.intro}
             </p>
@@ -867,7 +859,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     return (
       <SectionShell
         id={settings.id}
-        background={settings.background}
+        background={tone === 'dark' ? 'navy' : 'white'}
         labelledBy={headingId}
         className={isStaticHtmlTech ? '!py-10 md:!py-14' : undefined}
       >
@@ -876,11 +868,10 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] ${
-                isStaticHtmlTech
-                  ? '!text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]'
-                  : '!text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]'
-              }`}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] ${isStaticHtmlTech
+                ? '!text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]'
+                : '!text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]'
+                }`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
@@ -899,7 +890,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
               const introParas = lines.filter((l) => !l.startsWith('• '));
               const bullets = lines.filter((l) => l.startsWith('• ')).map((l) => l.slice(2).trim());
               return (
-                <div className={`mt-3 max-w-5xl space-y-2.5 text-[15px] leading-[1.68] md:text-base ${tone === 'dark' ? 'text-white/75' : 'text-text-gray'}`}>
+                <div className={`mt-3 w-full max-w-none space-y-2.5 text-[15px] leading-[1.68] md:text-base ${tone === 'dark' ? 'text-white/75' : 'text-text-gray'}`}>
                   {introParas.map((p, idx) => (
                     <p key={idx} className={idx > 0 ? 'font-semibold text-[#05044A]' : undefined}>
                       {p}
@@ -915,7 +906,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                 </div>
               );
             })() : (
-              <p className={`mt-3 max-w-5xl text-[15px] leading-[1.68] md:text-base ${tone === 'dark' ? 'text-white/75' : 'text-text-gray'}`}>
+              <p className={`mt-3 w-full max-w-none text-[15px] leading-[1.68] md:text-base ${tone === 'dark' ? 'text-white/75' : 'text-text-gray'}`}>
                 {settings.intro}
               </p>
             ))}
@@ -925,56 +916,56 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           tone={tone}
           columns={
             settings.id === 'brochure-types' ||
-            settings.id === 'ui-ux-solutions' ||
-            settings.id === 'mobile-app-industries' ||
-            settings.id === 'android-app-services' ||
-            settings.id === 'android-app-capabilities' ||
-            settings.id === 'hybrid-cross-platform-approach' ||
-            settings.id === 'hybrid-app-services' ||
-            settings.id === 'ios-app-expertise' ||
-            settings.id === 'ios-app-industries' ||
-            settings.id === 'pwa-approach' ||
-            settings.id === 'pwa-services' ||
-            settings.id === 'pwa-industries' ||
-            settings.id === 'utility-app-approach' ||
-            settings.id === 'utility-app-services' ||
-            settings.id === 'backend-expertise' ||
-            settings.id === 'database-services' ||
-            settings.id === 'cloud-services' ||
-            settings.id === 'workflow-services' ||
-            settings.id === 'webapp-approach' ||
-            settings.id === 'webapp-expertise' ||
-            settings.id === 'erp-services' ||
-            settings.id === 'erp-modules' ||
-            settings.id === 'crm-capabilities' ||
-            settings.id === 'crm-services' ||
-            settings.id === 'lms-approach' ||
-            settings.id === 'lms-services' ||
-            settings.id === 'booking-features' ||
-            settings.id === 'booking-experience' ||
-            settings.id === 'booking-services' ||
-            settings.id === 'booking-architecture' ||
-            settings.id === 'inventory-challenges' ||
-            settings.id === 'inventory-features' ||
-            settings.id === 'inventory-why-grehasoft' ||
-            settings.id === 'api-capabilities' ||
-            settings.id === 'api-environments' ||
-            settings.id === 'cbs-approach' ||
-            settings.id === 'cbs-services' ||
-            settings.id === 'sem-services' ||
-            settings.id === 'sem-google-ads-strategy' ||
-            settings.id === 'sem-measurement' ||
-            settings.id === 'smm-approach' ||
-            settings.id === 'smm-services' ||
-            settings.id === 'smm-strategy' ||
-            settings.id === 'dm-why-grehasoft' ||
-            settings.id === 'redesign-services' ||
-            settings.id === 'redesign-signs' ||
-            settings.id === 'landing-conversion-ux' ||
-            settings.id === 'landing-services' ||
-            settings.id === 'landing-technical' ||
-            settings.id === 'shopify-services' ||
-            settings.id === 'shopify-technologies'
+              settings.id === 'ui-ux-solutions' ||
+              settings.id === 'mobile-app-industries' ||
+              settings.id === 'android-app-services' ||
+              settings.id === 'android-app-capabilities' ||
+              settings.id === 'hybrid-cross-platform-approach' ||
+              settings.id === 'hybrid-app-services' ||
+              settings.id === 'ios-app-expertise' ||
+              settings.id === 'ios-app-industries' ||
+              settings.id === 'pwa-approach' ||
+              settings.id === 'pwa-services' ||
+              settings.id === 'pwa-industries' ||
+              settings.id === 'utility-app-approach' ||
+              settings.id === 'utility-app-services' ||
+              settings.id === 'backend-expertise' ||
+              settings.id === 'database-services' ||
+              settings.id === 'cloud-services' ||
+              settings.id === 'workflow-services' ||
+              settings.id === 'webapp-approach' ||
+              settings.id === 'webapp-expertise' ||
+              settings.id === 'erp-services' ||
+              settings.id === 'erp-modules' ||
+              settings.id === 'crm-capabilities' ||
+              settings.id === 'crm-services' ||
+              settings.id === 'lms-approach' ||
+              settings.id === 'lms-services' ||
+              settings.id === 'booking-features' ||
+              settings.id === 'booking-experience' ||
+              settings.id === 'booking-services' ||
+              settings.id === 'booking-architecture' ||
+              settings.id === 'inventory-challenges' ||
+              settings.id === 'inventory-features' ||
+              settings.id === 'inventory-why-grehasoft' ||
+              settings.id === 'api-capabilities' ||
+              settings.id === 'api-environments' ||
+              settings.id === 'cbs-approach' ||
+              settings.id === 'cbs-services' ||
+              settings.id === 'sem-services' ||
+              settings.id === 'sem-google-ads-strategy' ||
+              settings.id === 'sem-measurement' ||
+              settings.id === 'smm-approach' ||
+              settings.id === 'smm-services' ||
+              settings.id === 'smm-strategy' ||
+              settings.id === 'dm-why-grehasoft' ||
+              settings.id === 'redesign-services' ||
+              settings.id === 'redesign-signs' ||
+              settings.id === 'landing-conversion-ux' ||
+              settings.id === 'landing-services' ||
+              settings.id === 'landing-technical' ||
+              settings.id === 'shopify-services' ||
+              settings.id === 'shopify-technologies'
               ? 2
               : 'auto'
           }
@@ -1009,10 +1000,10 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           settings.id === 'landing-conversion-ux' ||
           settings.id === 'landing-strategy') &&
           section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
-            {section.note}
-          </p>
-        )}
+            <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+              {section.note}
+            </p>
+          )}
         {ctas}
       </SectionShell>
     );
@@ -1021,7 +1012,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
   const isFullWidthHeader = settings.id === 'wordpress-development-services';
 
   return (
-    <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+    <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId}>
       {isFullWidthHeader ? (
         <header className="mb-8 w-full max-w-none md:mb-10">
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>

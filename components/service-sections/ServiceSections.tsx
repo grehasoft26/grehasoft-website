@@ -173,7 +173,7 @@ export default function ServiceSections({
                 </span>
               </h2>
             )}
-            <RichTextBlock text={combinedBody} tone="light" className="mt-4 max-w-5xl" />
+            <RichTextBlock text={combinedBody} tone="light" className="mt-4 w-full max-w-none" />
           </header>
           {formattedLogos.length > 0 && (
             <div className="mt-8">
@@ -221,7 +221,7 @@ export default function ServiceSections({
             <RichTextBlock
               text={section.body}
               tone="light"
-              className="mt-4 w-full max-w-[72rem] !text-[15px] !leading-[1.68] text-pretty md:!text-[16px]"
+              className="mt-4 w-full max-w-none !text-[15px] !leading-[1.68] text-pretty md:!text-[16px]"
             />
           </header>
           {seoCaseStudies && (

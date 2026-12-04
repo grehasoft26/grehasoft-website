@@ -299,7 +299,7 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
         {settings.intro && <p className={`mt-4 text-lg leading-relaxed ${dark ? 'text-white/80' : 'text-dark'}`}>{settings.intro}</p>}
         {paragraphs ? (
           !showCenterVisual ? (
-            <p className={`mt-4 max-w-4xl text-base leading-relaxed ${dark ? 'text-white/75' : 'text-text-gray'}`}>
+            <p className={`mt-4 w-full max-w-none text-base leading-relaxed ${dark ? 'text-white/75' : 'text-text-gray'}`}>
               {paragraphs.join(' ')}
             </p>
           ) : (

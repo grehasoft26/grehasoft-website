@@ -60,7 +60,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     return (
       <SectionShell
         id={settings.id}
-        background={settings.background}
+        background={dark ? 'navy' : 'white'}
         labelledBy={headingId}
         className={isCompactHeader ? '!py-10 md:!py-14' : undefined}
       >
@@ -81,33 +81,64 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             </h2>
           )}
           {settings.intro && (
-            <p className={`mt-3 max-w-5xl text-[15px] leading-[1.68] md:text-base ${dark ? 'text-white/75' : 'text-text-gray'}`}>
+            <p className={`mt-3 w-full max-w-none text-[15px] leading-[1.68] md:text-base ${dark ? 'text-white/75' : 'text-text-gray'}`}>
               {settings.intro}
             </p>
           )}
         </header>
         <ul className={gridClasses}>
-          {items.map((item) => (
-            <li
-              key={item.title}
-              className={`h-full rounded-[18px] p-5 ${
-                dark
-                  ? 'bg-white/[0.05] ring-1 ring-white/10'
-                  : 'border border-dark/[0.08] bg-white shadow-[0_6px_22px_-16px_rgba(5,4,74,0.16)]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <ItemIcon name={item.icon} tone={tone} size="sm" />
-                <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
-              </div>
-              {item.text && (
-                <p className={`mt-2.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
-              )}
-            </li>
-          ))}
+          {items.map((item, i) => {
+            const isEven = i % 2 === 1;
+            const n = items.length;
+            const isLast = i === n - 1;
+            const fullRowSpan =
+              !dark && isLast
+                ? isFacebookAdsIndustries
+                  ? n === 1 || n % 2 === 1
+                    ? 'md:col-span-2'
+                    : ''
+                  : isStaticHtmlBusinessTypes
+                    ? n === 1
+                      ? 'md:col-span-2 lg:col-span-3'
+                      : n % 2 === 1
+                        ? 'md:col-span-2 lg:col-span-1'
+                        : ''
+                    : isSmmIndustries
+                      ? n === 1
+                        ? 'sm:col-span-2 lg:col-span-5'
+                        : n % 2 === 1
+                          ? 'sm:col-span-2 lg:col-span-1'
+                          : ''
+                      : n === 1
+                        ? `sm:col-span-2 md:col-span-3 ${variant === '4-col' ? 'lg:col-span-4' : 'lg:col-span-5'}`
+                        : n % 2 === 1
+                          ? 'sm:col-span-2 md:col-span-1'
+                          : ''
+                : '';
+            return (
+              <li
+                key={item.title}
+                className={`h-full rounded-[18px] p-5 ${
+                  dark
+                    ? 'bg-white/[0.05] ring-1 ring-white/10'
+                    : isEven
+                      ? 'border border-[#C9E8D1] bg-[#EAF8EE] shadow-[0_6px_22px_-16px_rgba(5,4,74,0.16)]'
+                      : 'border border-[#C9DCFF] bg-[#EAF2FF] shadow-[0_6px_22px_-16px_rgba(5,4,74,0.16)]'
+                } ${fullRowSpan}`}
+              >
+                <div className="flex items-center gap-3">
+                  <ItemIcon name={item.icon} tone={tone} size="sm" />
+                  <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+                </div>
+                {item.text && (
+                  <p className={`mt-2.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                )}
+              </li>
+            );
+          })}
         </ul>
         {isSmmIndustries && section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+          <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}
           </p>
         )}
@@ -141,16 +172,38 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
   }
 
   return (
-    <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+    <SectionShell id={settings.id} background={dark ? 'navy' : 'white'} labelledBy={headingId}>
       <SectionHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} align="center" className="mb-8" />
       <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`}>
-        {items.map((item) => (
-          <li key={item.title} className={`rounded-[18px] p-5 ${dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
-            <ItemIcon name={item.icon} tone={tone} size="sm" />
-            <h3 className={`mt-4 text-base font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
-            <p className={`mt-1.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
-          </li>
-        ))}
+        {items.map((item, i) => {
+          const isEven = i % 2 === 1;
+          const n = items.length;
+          const isLast = i === n - 1;
+          const fullRowSpan =
+            !dark && isLast
+              ? n === 1
+                ? `sm:col-span-2 md:col-span-3 ${variant === '4-col' ? 'lg:col-span-4' : 'lg:col-span-5'}`
+                : n % 2 === 1
+                  ? 'sm:col-span-2 md:col-span-1'
+                  : ''
+              : '';
+          return (
+            <li
+              key={item.title}
+              className={`rounded-[18px] p-5 ${
+                dark
+                  ? 'bg-white/[0.05] ring-1 ring-white/10'
+                  : isEven
+                    ? 'border border-[#C9E8D1] bg-[#EAF8EE]'
+                    : 'border border-[#C9DCFF] bg-[#EAF2FF]'
+              } ${fullRowSpan}`}
+            >
+              <ItemIcon name={item.icon} tone={tone} size="sm" />
+              <h3 className={`mt-4 text-base font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+              <p className={`mt-1.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+            </li>
+          );
+        })}
       </ul>
     </SectionShell>
   );

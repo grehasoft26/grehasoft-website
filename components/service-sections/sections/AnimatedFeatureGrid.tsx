@@ -36,6 +36,7 @@ export default function AnimatedFeatureGrid({
       } ${className}`}
     >
       {items.map((item, i) => {
+        const isEven = i % 2 === 1;
         const isCenteredOddLast =
           centerOddLast && !useThreeColsDesktop && items.length % 2 === 1 && i === items.length - 1;
         return (
@@ -56,7 +57,9 @@ export default function AnimatedFeatureGrid({
             className={`flex h-full flex-col rounded-[16px] p-5 transition-[border-color,box-shadow] duration-200 ${
               dark
                 ? 'bg-white/[0.05] ring-1 ring-white/10 hover:ring-white/20'
-                : 'border border-dark/[0.08] bg-white shadow-[0_12px_28px_-24px_rgba(5,4,74,0.35)] hover:border-primary/25 hover:shadow-[0_16px_34px_-22px_rgba(5,4,74,0.28)]'
+                : isEven
+                  ? 'border border-[#C9E8D1] bg-[#EAF8EE] shadow-[0_12px_28px_-24px_rgba(5,4,74,0.35)] hover:border-[#1AB728]/45 hover:shadow-[0_16px_34px_-22px_rgba(5,4,74,0.28)]'
+                  : 'border border-[#C9DCFF] bg-[#EAF2FF] shadow-[0_12px_28px_-24px_rgba(5,4,74,0.35)] hover:border-primary/35 hover:shadow-[0_16px_34px_-22px_rgba(5,4,74,0.28)]'
             } ${isCenteredOddLast ? 'md:col-span-2 md:mx-auto md:w-full md:max-w-[calc(50%-0.625rem)]' : ''}`}
           >
             <div className="flex items-center gap-3">

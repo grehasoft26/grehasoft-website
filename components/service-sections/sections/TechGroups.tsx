@@ -34,7 +34,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           )}
           <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
-            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-[#444444] md:text-base">
+            <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-[#444444] md:text-base">
               {settings.intro}
             </p>
           )}
@@ -83,7 +83,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
         </ul>
 
         {section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+          <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}
           </p>
         )}
@@ -113,7 +113,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           )}
           <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
-            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-[#444444] md:text-base">
+            <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-[#444444] md:text-base">
               {settings.intro}
             </p>
           )}
@@ -190,7 +190,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           )}
           <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
-            <p className="mt-3 max-w-5xl text-[15px] leading-[1.68] text-[#444444] md:text-base">
+            <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-[#444444] md:text-base">
               {settings.intro}
             </p>
           )}
@@ -243,7 +243,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
         </ul>
 
         {section.note && (
-          <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+          <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}
           </p>
         )}
@@ -267,7 +267,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
             </h2>
           )}
           {settings.intro && (
-            <p className={`mt-2.5 max-w-5xl text-[15px] leading-[1.68] md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
+            <p className={`mt-2.5 w-full max-w-none text-[15px] leading-[1.68] md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
               {settings.intro}
             </p>
           )}
@@ -281,7 +281,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
             {settings.heading}
           </SectionHeading>
           {settings.intro && (
-            <p className={`mx-auto mt-3 max-w-3xl text-[15px] leading-relaxed md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
+            <p className={`mx-auto mt-3 w-full max-w-none text-[15px] leading-relaxed md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
               {settings.intro}
             </p>
           )}
@@ -361,7 +361,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
 
       {settings.id === 'woocommerce-technologies' && section.note && (
         <p
-          className={`mt-6 max-w-5xl text-[15px] font-medium leading-relaxed md:text-base ${
+          className={`mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed md:text-base ${
             dark ? 'text-white/85' : 'text-[#05044A]'
           }`}
         >
