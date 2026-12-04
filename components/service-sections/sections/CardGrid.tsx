@@ -243,7 +243,9 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             {(settings.id === 'why-choose-grehasoft-seo' ||
           settings.id === 'sem-measurement' ||
           settings.id === 'smm-strategy' ||
-          settings.id === 'dm-results-timelines') &&
+          settings.id === 'dm-results-timelines' ||
+          settings.id === 'landing-conversion-ux' ||
+          settings.id === 'landing-strategy') &&
           section.note && (
           <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}
@@ -432,7 +434,12 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'database-benefits' ||
       settings.id === 'erp-local-global' ||
       settings.id === 'smm-why-matters' ||
-      settings.id === 'dm-local-seo';
+      settings.id === 'dm-local-seo' ||
+      settings.id === 'redesign-improvements' ||
+      settings.id === 'landing-why-grehasoft' ||
+      settings.id === 'landing-business-achievements' ||
+      settings.id === 'shopify-why-grehasoft' ||
+      settings.id === 'woocommerce-engineering';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -547,7 +554,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         <div className={isStaticHtmlSeo ? 'mt-6 md:mt-8' : 'mt-10 md:mt-12'}>
           <DarkGlassCards items={items} compact={isStaticHtmlSeo} />
         </div>
-        {settings.id === 'dm-local-seo' && section.note && (
+        {(settings.id === 'dm-local-seo' || settings.id === 'landing-business-achievements') && section.note && (
           <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-white/85 md:text-base">
             {section.note}
           </p>
@@ -565,7 +572,9 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         {(settings.id === 'why-choose-grehasoft-seo' ||
           settings.id === 'sem-measurement' ||
           settings.id === 'smm-strategy' ||
-          settings.id === 'dm-results-timelines') &&
+          settings.id === 'dm-results-timelines' ||
+          settings.id === 'landing-conversion-ux' ||
+          settings.id === 'landing-strategy') &&
           section.note && (
           <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}
@@ -576,7 +585,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  if (variant === 'icon' && items.length === 4) {
+  if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies') {
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
         <header className="mb-6 text-left md:mb-7">
@@ -716,7 +725,21 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     settings.id === 'smm-local-reach' ||
     settings.id === 'smm-strategy' ||
     settings.id === 'dm-why-grehasoft' ||
-    settings.id === 'dm-results-timelines'
+    settings.id === 'dm-results-timelines' ||
+    settings.id === 'redesign-why-grehasoft' ||
+    settings.id === 'redesign-services' ||
+    settings.id === 'redesign-signs' ||
+    settings.id === 'redesign-seo-protection' ||
+    settings.id === 'redesign-platforms' ||
+    settings.id === 'landing-conversion-ux' ||
+    settings.id === 'landing-services' ||
+    settings.id === 'landing-strategy' ||
+    settings.id === 'landing-technical' ||
+    settings.id === 'shopify-services' ||
+    settings.id === 'shopify-technologies' ||
+    settings.id === 'woocommerce-custom-store' ||
+    settings.id === 'woocommerce-projects' ||
+    settings.id === 'woocommerce-services'
   ) {
     const isStaticHtmlTech =
       settings.id === 'static-html-technologies' ||
@@ -826,7 +849,21 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'smm-local-reach' ||
       settings.id === 'smm-strategy' ||
       settings.id === 'dm-why-grehasoft' ||
-      settings.id === 'dm-results-timelines';
+      settings.id === 'dm-results-timelines' ||
+      settings.id === 'redesign-why-grehasoft' ||
+      settings.id === 'redesign-services' ||
+      settings.id === 'redesign-signs' ||
+      settings.id === 'redesign-seo-protection' ||
+      settings.id === 'redesign-platforms' ||
+      settings.id === 'landing-conversion-ux' ||
+      settings.id === 'landing-services' ||
+      settings.id === 'landing-strategy' ||
+      settings.id === 'landing-technical' ||
+      settings.id === 'shopify-services' ||
+      settings.id === 'shopify-technologies' ||
+      settings.id === 'woocommerce-custom-store' ||
+      settings.id === 'woocommerce-projects' ||
+      settings.id === 'woocommerce-services';
     return (
       <SectionShell
         id={settings.id}
@@ -930,14 +967,22 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             settings.id === 'smm-approach' ||
             settings.id === 'smm-services' ||
             settings.id === 'smm-strategy' ||
-            settings.id === 'dm-why-grehasoft'
+            settings.id === 'dm-why-grehasoft' ||
+            settings.id === 'redesign-services' ||
+            settings.id === 'redesign-signs' ||
+            settings.id === 'landing-conversion-ux' ||
+            settings.id === 'landing-services' ||
+            settings.id === 'landing-technical' ||
+            settings.id === 'shopify-services' ||
+            settings.id === 'shopify-technologies'
               ? 2
               : 'auto'
           }
           centerOddLast={
             settings.id === 'facebook-ads-core-services' ||
             settings.id === 'booking-architecture' ||
-            settings.id === 'dm-why-grehasoft'
+            settings.id === 'dm-why-grehasoft' ||
+            settings.id === 'landing-technical'
           }
           className="mt-0"
         />
@@ -960,7 +1005,9 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         {(settings.id === 'why-choose-grehasoft-seo' ||
           settings.id === 'sem-measurement' ||
           settings.id === 'smm-strategy' ||
-          settings.id === 'dm-results-timelines') &&
+          settings.id === 'dm-results-timelines' ||
+          settings.id === 'landing-conversion-ux' ||
+          settings.id === 'landing-strategy') &&
           section.note && (
           <p className="mt-6 max-w-5xl text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}

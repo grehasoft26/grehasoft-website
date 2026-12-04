@@ -88,6 +88,8 @@ export interface IconGridSection extends Base<'icon_grid', '5-col' | '4-col' | '
 }
 export interface ProcessStepsSection extends Base<'process_steps', 'stepper' | 'vertical'> {
   steps: TitledItem[];
+  /** Optional closing note rendered below the steps when supported by exact section ID. */
+  note?: string;
 }
 export interface TechGroupsSection extends Base<'tech_groups'> {
   groups: (TitledItem & { chips: string[]; subtitle?: string })[];

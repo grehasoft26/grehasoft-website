@@ -169,12 +169,18 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
       {/* Level 2: Two-column intro content + top-aligned sticky visual */}
       <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14">
         <div className={`min-w-0 lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
-          {settings.intro && (
+          {settings.intro && settings.id !== 'shopify-solutions' && (
             <p className={`mb-4 text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
               {settings.intro}
             </p>
           )}
           <RichTextBlock text={body} tone={tone} />
+          {settings.intro && settings.id === 'shopify-solutions' && (
+            <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-[#1AB728]/30 bg-[#F2FCF5] px-4 py-2.5 text-[15px] font-bold text-[#05044A]">
+              <ItemIcon name="BadgeCheck" tone="light" size="sm" />
+              <span>{settings.intro}</span>
+            </div>
+          )}
           <ul className={`mt-6 border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
             {items.map((item) => (
               <li key={item.title} className={`flex gap-4 border-b py-5 ${dark ? 'border-white/10' : 'border-dark/10'}`}>

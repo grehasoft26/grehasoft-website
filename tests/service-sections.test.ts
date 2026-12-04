@@ -10459,6 +10459,228 @@ test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.dig
   assert.ok(carouselSrc.includes('caseStudiesData'));
 });
 
+
+
+test('Website Redesign Services Page: 13-section JSON parses cleanly with exact order, Media ID 5528, 8 services, 7 process stages, 7 industries, 12 FAQs, approved CTAs, layout guards, and technology production regression check', () => {
+  const jsonPath = path.resolve(
+    process.cwd(),
+    'wordpress/content/website-redesign-services-sections-import.json',
+  );
+  const rawStr = fs.readFileSync(jsonPath, 'utf8');
+  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
+
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+
+  assert.deepEqual(issues, []);
+  assert.equal(rawRows.length, 13);
+  assert.equal(sections.length, 13);
+
+  const ids = sections.map((s) => s.settings.id);
+  assert.equal(new Set(ids).size, 13);
+  assert.deepEqual(ids, [
+    'redesign-hero',
+    'redesign-intro',
+    'redesign-why-grehasoft',
+    'redesign-performance',
+    'redesign-services',
+    'redesign-improvements',
+    'redesign-signs',
+    'redesign-seo-protection',
+    'redesign-process',
+    'redesign-platforms',
+    'redesign-industries',
+    'redesign-faq',
+    'redesign-final-cta',
+  ]);
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'media_features',
+      'card_grid',
+      'text_band',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'process_steps',
+      'card_grid',
+      'icon_grid',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Website Redesign Services in Kochi for Growing Businesses');
+    assert.equal(
+      hero.subtitle,
+      'Modernise your existing website with better usability, responsive design and an SEO-aware structure.',
+    );
+  }
+
+  // 2. Intro (Media ID 5528, 3 paragraphs, 4 highlights)
+  const intro = sections[1];
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5528);
+  assert.equal(intro.layout, 'media_features');
+  if (intro.layout === 'media_features') {
+    assert.equal(intro.items.length, 4);
+    assert.equal(intro.body?.kind, 'paragraphs');
+    if (intro.body?.kind === 'paragraphs') assert.equal(intro.body.paragraphs.length, 3);
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(
+        intro.visual.url,
+        'https://cms.grehasoft.com/wp-content/uploads/2026/06/website-redesign.webp',
+      );
+      assert.equal(intro.visual.width, 1147);
+      assert.equal(intro.visual.height, 1372);
+      assert.ok(intro.visual.alt.length > 10);
+    }
+  }
+
+  // 5 & 7. Services (8 cards) & Signs (8 cards) -> 2-column layout
+  for (const idx of [4, 6]) {
+    const sec = sections[idx];
+    assert.equal(sec.layout, 'card_grid');
+    if (sec.layout === 'card_grid') {
+      assert.equal(sec.items.length, 8);
+      const html = renderToStaticMarkup(
+        React.createElement(CardGrid, {
+          headingId: `red-g-${idx}`,
+          section: { ...sec, settings: { ...sec.settings, eyebrow: undefined } },
+        }),
+      );
+      assert.ok(html.includes('md:grid-cols-2'));
+      assert.ok(!html.includes('lg:grid-cols-3'));
+    }
+  }
+
+  // 6. Business Improvement (5 dark cards -> balanced 3+2)
+  const improvements = sections[5];
+  assert.equal(improvements.layout, 'card_grid');
+  if (improvements.layout === 'card_grid') {
+    assert.equal(improvements.variant, 'dark');
+    assert.equal(improvements.items.length, 5);
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'red-imp-h',
+        section: { ...improvements, settings: { ...improvements.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+  }
+
+  // 9. Process (7 stages numbered 01-07, no duplicated Stage 01 — prefix, 4+3 layout)
+  const proc = sections[8];
+  const rawSteps = rawRows[8].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06', '07'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 7);
+    for (const step of proc.steps) {
+      assert.ok(!/^(Stage\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'red-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-8'));
+    assert.ok(html.includes('01'));
+    assert.ok(html.includes('07'));
+  }
+
+  // 11. Industries (7 cards with descriptions in 2-col layout)
+  const industries = sections[10];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 7);
+    for (const item of industries.items) {
+      assert.ok(item.text.length > 10);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'red-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
+  }
+
+  // 12. FAQ (12 exact Q&As, blank eyebrow, includeInSchema=false)
+  const faq = sections[11];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.settings.eyebrow, undefined);
+    assert.equal(faq.items.length, 12);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What is website redesign?');
+    assert.equal(faq.items[11].question, 'Can website redesign help improve conversions?');
+  }
+
+  // 13. Final CTA (approved destinations)
+  const finalCta = sections[12];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Request a Website Redesign Consultation',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Explore Grehasoft Services',
+      href: '/services',
+    });
+  }
+
+  // Production regression: post 5352 retains layout_type 'technology'
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5352,
+    slug: 'website-redesign-services',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+test('Website Redesign Services Page: /website-redesign-services-new preview fetches post 5352, stays noindex/nofollow, canonical /website-redesign-services, and uses approved 8-item OfferCatalog schema', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/website-redesign-services-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('REDESIGN_SERVICE_ID = 5352'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/website-redesign-services')"));
+  assert.ok(previewSrc.includes('Website Redesign Services in Kochi, Kerala | Grehasoft'));
+  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
+  assert.ok(previewSrc.includes("'@type': 'Service'"));
+  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(previewSrc.includes('#localbusiness'));
+  assert.ok(previewSrc.includes('#website'));
+  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
+  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
+  assert.ok(!previewSrc.includes('hostingersite.com'));
+  assert.ok(!previewSrc.includes('#organization'));
+  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
+  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
+  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
+  assert.ok(!previewSrc.includes('schema_json'));
+  assert.ok(!previewSrc.includes('TechnologyTemplate'));
+});
+
+
+
 test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact copy, Media ID 5686, 7 service CTAs, 8 process steps, 3 pricing packages, 12 industries, 5 measurement groups, 12 FAQs, and main production regression check', () => {
   const jsonPath = path.resolve(
     process.cwd(),
@@ -10848,6 +11070,228 @@ test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.dig
   assert.ok(carouselSrc.includes('embedded = false'));
   assert.ok(carouselSrc.includes('caseStudiesData'));
 });
+
+
+
+test('Website Redesign Services Page: 13-section JSON parses cleanly with exact order, Media ID 5528, 8 services, 7 process stages, 7 industries, 12 FAQs, approved CTAs, layout guards, and technology production regression check', () => {
+  const jsonPath = path.resolve(
+    process.cwd(),
+    'wordpress/content/website-redesign-services-sections-import.json',
+  );
+  const rawStr = fs.readFileSync(jsonPath, 'utf8');
+  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
+
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+
+  assert.deepEqual(issues, []);
+  assert.equal(rawRows.length, 13);
+  assert.equal(sections.length, 13);
+
+  const ids = sections.map((s) => s.settings.id);
+  assert.equal(new Set(ids).size, 13);
+  assert.deepEqual(ids, [
+    'redesign-hero',
+    'redesign-intro',
+    'redesign-why-grehasoft',
+    'redesign-performance',
+    'redesign-services',
+    'redesign-improvements',
+    'redesign-signs',
+    'redesign-seo-protection',
+    'redesign-process',
+    'redesign-platforms',
+    'redesign-industries',
+    'redesign-faq',
+    'redesign-final-cta',
+  ]);
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'media_features',
+      'card_grid',
+      'text_band',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'process_steps',
+      'card_grid',
+      'icon_grid',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Website Redesign Services in Kochi for Growing Businesses');
+    assert.equal(
+      hero.subtitle,
+      'Modernise your existing website with better usability, responsive design and an SEO-aware structure.',
+    );
+  }
+
+  // 2. Intro (Media ID 5528, 3 paragraphs, 4 highlights)
+  const intro = sections[1];
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5528);
+  assert.equal(intro.layout, 'media_features');
+  if (intro.layout === 'media_features') {
+    assert.equal(intro.items.length, 4);
+    assert.equal(intro.body?.kind, 'paragraphs');
+    if (intro.body?.kind === 'paragraphs') assert.equal(intro.body.paragraphs.length, 3);
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(
+        intro.visual.url,
+        'https://cms.grehasoft.com/wp-content/uploads/2026/06/website-redesign.webp',
+      );
+      assert.equal(intro.visual.width, 1147);
+      assert.equal(intro.visual.height, 1372);
+      assert.ok(intro.visual.alt.length > 10);
+    }
+  }
+
+  // 5 & 7. Services (8 cards) & Signs (8 cards) -> 2-column layout
+  for (const idx of [4, 6]) {
+    const sec = sections[idx];
+    assert.equal(sec.layout, 'card_grid');
+    if (sec.layout === 'card_grid') {
+      assert.equal(sec.items.length, 8);
+      const html = renderToStaticMarkup(
+        React.createElement(CardGrid, {
+          headingId: `red-g-${idx}`,
+          section: { ...sec, settings: { ...sec.settings, eyebrow: undefined } },
+        }),
+      );
+      assert.ok(html.includes('md:grid-cols-2'));
+      assert.ok(!html.includes('lg:grid-cols-3'));
+    }
+  }
+
+  // 6. Business Improvement (5 dark cards -> balanced 3+2)
+  const improvements = sections[5];
+  assert.equal(improvements.layout, 'card_grid');
+  if (improvements.layout === 'card_grid') {
+    assert.equal(improvements.variant, 'dark');
+    assert.equal(improvements.items.length, 5);
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'red-imp-h',
+        section: { ...improvements, settings: { ...improvements.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+  }
+
+  // 9. Process (7 stages numbered 01-07, no duplicated Stage 01 — prefix, 4+3 layout)
+  const proc = sections[8];
+  const rawSteps = rawRows[8].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06', '07'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 7);
+    for (const step of proc.steps) {
+      assert.ok(!/^(Stage\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'red-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-8'));
+    assert.ok(html.includes('01'));
+    assert.ok(html.includes('07'));
+  }
+
+  // 11. Industries (7 cards with descriptions in 2-col layout)
+  const industries = sections[10];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 7);
+    for (const item of industries.items) {
+      assert.ok(item.text.length > 10);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'red-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
+  }
+
+  // 12. FAQ (12 exact Q&As, blank eyebrow, includeInSchema=false)
+  const faq = sections[11];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.settings.eyebrow, undefined);
+    assert.equal(faq.items.length, 12);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What is website redesign?');
+    assert.equal(faq.items[11].question, 'Can website redesign help improve conversions?');
+  }
+
+  // 13. Final CTA (approved destinations)
+  const finalCta = sections[12];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Request a Website Redesign Consultation',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Explore Grehasoft Services',
+      href: '/services',
+    });
+  }
+
+  // Production regression: post 5352 retains layout_type 'technology'
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5352,
+    slug: 'website-redesign-services',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+test('Website Redesign Services Page: /website-redesign-services-new preview fetches post 5352, stays noindex/nofollow, canonical /website-redesign-services, and uses approved 8-item OfferCatalog schema', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/website-redesign-services-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('REDESIGN_SERVICE_ID = 5352'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/website-redesign-services')"));
+  assert.ok(previewSrc.includes('Website Redesign Services in Kochi, Kerala | Grehasoft'));
+  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
+  assert.ok(previewSrc.includes("'@type': 'Service'"));
+  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(previewSrc.includes('#localbusiness'));
+  assert.ok(previewSrc.includes('#website'));
+  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
+  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
+  assert.ok(!previewSrc.includes('hostingersite.com'));
+  assert.ok(!previewSrc.includes('#organization'));
+  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
+  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
+  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
+  assert.ok(!previewSrc.includes('schema_json'));
+  assert.ok(!previewSrc.includes('TechnologyTemplate'));
+});
+
+
 
 test('Social Media Marketing Service Page: 13-section JSON parses cleanly with exact copy, Media ID 5774, 4 image-backed case studies, 10 services, 7 process steps, 10 industries, 10 FAQs, and digital-marketing production regression check', () => {
   const jsonPath = path.resolve(
@@ -11541,4 +11985,896 @@ test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.dig
   );
   assert.ok(carouselSrc.includes('embedded = false'));
   assert.ok(carouselSrc.includes('caseStudiesData'));
+});
+
+test('Website Redesign Services Page: 13-section JSON parses cleanly with exact order, Media ID 5528, 8 services, 7 process stages, 7 industries, 12 FAQs, approved CTAs, layout guards, and technology production regression check', () => {
+  const jsonPath = path.resolve(
+    process.cwd(),
+    'wordpress/content/website-redesign-services-sections-import.json',
+  );
+  const rawStr = fs.readFileSync(jsonPath, 'utf8');
+  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
+
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+
+  assert.deepEqual(issues, []);
+  assert.equal(rawRows.length, 13);
+  assert.equal(sections.length, 13);
+
+  const ids = sections.map((s) => s.settings.id);
+  assert.equal(new Set(ids).size, 13);
+  assert.deepEqual(ids, [
+    'redesign-hero',
+    'redesign-intro',
+    'redesign-why-grehasoft',
+    'redesign-performance',
+    'redesign-services',
+    'redesign-improvements',
+    'redesign-signs',
+    'redesign-seo-protection',
+    'redesign-process',
+    'redesign-platforms',
+    'redesign-industries',
+    'redesign-faq',
+    'redesign-final-cta',
+  ]);
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'media_features',
+      'card_grid',
+      'text_band',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'process_steps',
+      'card_grid',
+      'icon_grid',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Website Redesign Services in Kochi for Growing Businesses');
+    assert.equal(
+      hero.subtitle,
+      'Modernise your existing website with better usability, responsive design and an SEO-aware structure.',
+    );
+  }
+
+  // 2. Intro (Media ID 5528, 3 paragraphs, 4 highlights)
+  const intro = sections[1];
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5528);
+  assert.equal(intro.layout, 'media_features');
+  if (intro.layout === 'media_features') {
+    assert.equal(intro.items.length, 4);
+    assert.equal(intro.body?.kind, 'paragraphs');
+    if (intro.body?.kind === 'paragraphs') assert.equal(intro.body.paragraphs.length, 3);
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(
+        intro.visual.url,
+        'https://cms.grehasoft.com/wp-content/uploads/2026/06/website-redesign.webp',
+      );
+      assert.equal(intro.visual.width, 1147);
+      assert.equal(intro.visual.height, 1372);
+      assert.ok(intro.visual.alt.length > 10);
+    }
+  }
+
+  // 5 & 7. Services (8 cards) & Signs (8 cards) -> 2-column layout
+  for (const idx of [4, 6]) {
+    const sec = sections[idx];
+    assert.equal(sec.layout, 'card_grid');
+    if (sec.layout === 'card_grid') {
+      assert.equal(sec.items.length, 8);
+      const html = renderToStaticMarkup(
+        React.createElement(CardGrid, {
+          headingId: `red-g-${idx}`,
+          section: { ...sec, settings: { ...sec.settings, eyebrow: undefined } },
+        }),
+      );
+      assert.ok(html.includes('md:grid-cols-2'));
+      assert.ok(!html.includes('lg:grid-cols-3'));
+    }
+  }
+
+  // 6. Business Improvement (5 dark cards -> balanced 3+2)
+  const improvements = sections[5];
+  assert.equal(improvements.layout, 'card_grid');
+  if (improvements.layout === 'card_grid') {
+    assert.equal(improvements.variant, 'dark');
+    assert.equal(improvements.items.length, 5);
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'red-imp-h',
+        section: { ...improvements, settings: { ...improvements.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+  }
+
+  // 9. Process (7 stages numbered 01-07, no duplicated Stage 01 — prefix, 4+3 layout)
+  const proc = sections[8];
+  const rawSteps = rawRows[8].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06', '07'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 7);
+    for (const step of proc.steps) {
+      assert.ok(!/^(Stage\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'red-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-8'));
+    assert.ok(html.includes('01'));
+    assert.ok(html.includes('07'));
+  }
+
+  // 11. Industries (7 cards with descriptions in 2-col layout)
+  const industries = sections[10];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 7);
+    for (const item of industries.items) {
+      assert.ok(item.text.length > 10);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'red-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
+  }
+
+  // 12. FAQ (12 exact Q&As, blank eyebrow, includeInSchema=false)
+  const faq = sections[11];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.settings.eyebrow, undefined);
+    assert.equal(faq.items.length, 12);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What is website redesign?');
+    assert.equal(faq.items[11].question, 'Can website redesign help improve conversions?');
+  }
+
+  // 13. Final CTA (approved destinations)
+  const finalCta = sections[12];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Request a Website Redesign Consultation',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Explore Grehasoft Services',
+      href: '/services',
+    });
+  }
+
+  // Production regression: post 5352 retains layout_type 'technology'
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5352,
+    slug: 'website-redesign-services',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+test('Website Redesign Services Page: /website-redesign-services-new preview fetches post 5352, stays noindex/nofollow, canonical /website-redesign-services, and uses approved 8-item OfferCatalog schema', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/website-redesign-services-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('REDESIGN_SERVICE_ID = 5352'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/website-redesign-services')"));
+  assert.ok(previewSrc.includes('Website Redesign Services in Kochi, Kerala | Grehasoft'));
+  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
+  assert.ok(previewSrc.includes("'@type': 'Service'"));
+  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(previewSrc.includes('#localbusiness'));
+  assert.ok(previewSrc.includes('#website'));
+  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
+  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
+  assert.ok(!previewSrc.includes('hostingersite.com'));
+  assert.ok(!previewSrc.includes('#organization'));
+  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
+  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
+  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
+  assert.ok(!previewSrc.includes('schema_json'));
+  assert.ok(!previewSrc.includes('TechnologyTemplate'));
+});
+
+
+
+
+
+test('Landing Page Design: 12-section import JSON preserves exact order, verbatim caveats, ProcessSteps note guard, CardGrid/IconGrid layouts, and production regression safety', () => {
+  const rawStr = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/landing-page-design-sections-import.json'),
+    'utf8',
+  );
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  assert.ok(Array.isArray(rawRows));
+  assert.equal(rawRows.length, 12);
+  assert.ok(!rawStr.includes('hostingersite.com'));
+  assert.ok(!rawStr.includes('List only technologies and integrations that Grehasoft actually supports and can deliver.'));
+
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+  assert.deepEqual(issues, []);
+  assert.equal(sections.length, 12);
+
+  assert.deepEqual(
+    sections.map((s) => [s.settings.id, s.layout]),
+    [
+      ['landing-hero', 'service_hero'],
+      ['landing-campaign-goals', 'media_features'],
+      ['landing-why-grehasoft', 'card_grid'],
+      ['landing-conversion-ux', 'card_grid'],
+      ['landing-services', 'card_grid'],
+      ['landing-business-achievements', 'card_grid'],
+      ['landing-strategy', 'card_grid'],
+      ['landing-process', 'process_steps'],
+      ['landing-technical', 'card_grid'],
+      ['landing-industries', 'icon_grid'],
+      ['landing-final-cta', 'final_cta'],
+      ['landing-faq', 'faq'],
+    ],
+  );
+
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Landing Page Design Services in Kochi for Lead Generation');
+    assert.equal(hero.variant, 'centred');
+  }
+
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5527);
+  const goals = sections[1];
+  assert.equal(goals.layout, 'media_features');
+  if (goals.layout === 'media_features') {
+    assert.equal(goals.variant, 'visual-right');
+    assert.equal(goals.items.length, 4);
+    assert.equal(goals.body?.kind, 'paragraphs');
+    if (goals.body?.kind === 'paragraphs') {
+      assert.equal(goals.body.paragraphs.length, 3);
+    }
+    assert.equal(goals.visual?.kind, 'image');
+    if (goals.visual?.kind === 'image') {
+      assert.equal(goals.visual.url, 'https://cms.grehasoft.com/wp-content/uploads/2026/06/landing-page.webp');
+      assert.equal(goals.visual.width, 1162);
+      assert.equal(goals.visual.height, 1354);
+    }
+  }
+
+  const why = sections[2];
+  assert.equal(why.layout, 'card_grid');
+  if (why.layout === 'card_grid') {
+    assert.equal(why.variant, 'dark');
+    assert.equal(why.items.length, 5);
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'lp-why-h',
+        section: { ...why, settings: { ...why.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+  }
+
+  const ux = sections[3];
+  assert.equal(ux.layout, 'card_grid');
+  if (ux.layout === 'card_grid') {
+    assert.equal(ux.variant, 'icon');
+    assert.equal(ux.items.length, 4);
+    assert.ok(ux.note?.includes('cannot guarantee a particular result.'));
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'lp-ux-h',
+        section: { ...ux, settings: { ...ux.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('cannot guarantee a particular result.'));
+  }
+
+  const services = sections[4];
+  assert.equal(services.layout, 'card_grid');
+  if (services.layout === 'card_grid') {
+    assert.equal(services.variant, 'icon');
+    assert.equal(services.items.length, 8);
+  }
+
+  const achievements = sections[5];
+  assert.equal(achievements.layout, 'card_grid');
+  if (achievements.layout === 'card_grid') {
+    assert.equal(achievements.variant, 'dark');
+    assert.equal(achievements.items.length, 5);
+    assert.ok(achievements.note?.includes('actual campaign and conversion data'));
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'lp-ach-h',
+        section: { ...achievements, settings: { ...achievements.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+    assert.ok(html.includes('actual campaign and conversion data'));
+  }
+
+  const strategy = sections[6];
+  assert.equal(strategy.layout, 'card_grid');
+  if (strategy.layout === 'card_grid') {
+    assert.equal(strategy.variant, 'icon');
+    assert.equal(strategy.items.length, 6);
+    assert.ok(strategy.note?.includes('agreed project scope.'));
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'lp-str-h',
+        section: { ...strategy, settings: { ...strategy.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('agreed project scope.'));
+  }
+
+  const proc = sections[7];
+  const rawSteps = rawRows[7].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06', '07'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 7);
+    assert.ok(proc.note?.includes('confirmed before development begins.'));
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'lp-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-8'));
+    assert.ok(html.includes('confirmed before development begins.'));
+    const otherHtml = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'other-proc-h',
+        section: { ...proc, settings: { ...proc.settings, id: 'other-process', eyebrow: undefined } },
+      }),
+    );
+    assert.ok(!otherHtml.includes('confirmed before development begins.'));
+  }
+
+  const technical = sections[8];
+  assert.equal(technical.layout, 'card_grid');
+  if (technical.layout === 'card_grid') {
+    assert.equal(technical.items.length, 5);
+    assert.equal(technical.note, undefined);
+  }
+
+  const industries = sections[9];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 9);
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'lp-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'));
+  }
+
+  const finalCta = sections[10];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Discuss Your Project',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Explore Our Services',
+      href: '/services',
+    });
+  }
+
+  const faq = sections[11];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.items.length, 11);
+    assert.equal(faq.includeInSchema, false);
+  }
+
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5349,
+    slug: 'landing-page-design',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+test('Landing Page Design: /landing-page-design-new preview fetches post 5349, stays noindex/nofollow, canonical /landing-page-design, and uses approved 8-item OfferCatalog schema', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/landing-page-design-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('LANDING_PAGE_SERVICE_ID = 5349'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/landing-page-design')"));
+  assert.ok(previewSrc.includes('Landing Page Design Company in Kochi | Grehasoft'));
+  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
+  assert.ok(previewSrc.includes("'@type': 'Service'"));
+  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(previewSrc.includes('#localbusiness'));
+  assert.ok(previewSrc.includes('#website'));
+  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
+  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
+  assert.ok(!previewSrc.includes('hostingersite.com'));
+  assert.ok(!previewSrc.includes('#organization'));
+  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
+  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
+  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
+  assert.ok(!previewSrc.includes('schema_json'));
+  assert.ok(!previewSrc.includes('TechnologyTemplate'));
+});
+
+test('Shopify Development: 10-section import JSON preserves exact order, separates trust highlight, excludes Shopify Plus, verifies 8 services, 6 stages, 6 industries, 10 FAQs, CTAs, and production regression safety', () => {
+  const rawStr = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/shopify-development-sections-import.json'),
+    'utf8',
+  );
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  assert.ok(Array.isArray(rawRows));
+  assert.equal(rawRows.length, 10);
+  assert.ok(!rawStr.includes('hostingersite.com'));
+  assert.ok(!rawStr.includes('Shopify Plus'));
+  assert.ok(!rawStr.includes('Publish this service only if'));
+
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+  assert.deepEqual(issues, []);
+  assert.equal(sections.length, 10);
+
+  // Exact 10-section ID and layout order (final_cta AFTER faq)
+  assert.deepEqual(
+    sections.map((s) => [s.settings.id, s.layout]),
+    [
+      ['shopify-hero', 'service_hero'],
+      ['shopify-solutions', 'media_features'],
+      ['shopify-why-grehasoft', 'card_grid'],
+      ['shopify-services', 'card_grid'],
+      ['shopify-location', 'location_band'],
+      ['shopify-process', 'process_steps'],
+      ['shopify-technologies', 'card_grid'],
+      ['shopify-industries', 'icon_grid'],
+      ['shopify-faq', 'faq'],
+      ['shopify-final-cta', 'final_cta'],
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Shopify Development Company in Kochi, Kerala');
+    assert.equal(hero.variant, 'centred');
+  }
+
+  // 2. Solutions (Media ID 5526 + 3 paragraphs + separate trust highlight + 6 feature highlights)
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5526);
+  const solutions = sections[1];
+  assert.equal(solutions.layout, 'media_features');
+  if (solutions.layout === 'media_features') {
+    assert.equal(solutions.variant, 'visual-right');
+    assert.equal(solutions.settings.intro, '10+ Years of Software Development Experience');
+    assert.equal(solutions.items.length, 6);
+    assert.equal(solutions.body?.kind, 'paragraphs');
+    if (solutions.body?.kind === 'paragraphs') {
+      assert.equal(solutions.body.paragraphs.length, 3);
+    }
+    assert.equal(solutions.visual?.kind, 'image');
+    if (solutions.visual?.kind === 'image') {
+      assert.equal(solutions.visual.url, 'https://cms.grehasoft.com/wp-content/uploads/2026/06/shopify-2.webp');
+      assert.equal(solutions.visual.width, 1149);
+      assert.equal(solutions.visual.height, 1369);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        headingId: 'sp-sol-h',
+        section: {
+          ...solutions,
+          visual: { kind: 'illustration', name: 'website-design-hero', label: 'Shopify preview' },
+          settings: { ...solutions.settings, eyebrow: undefined },
+        },
+      }),
+    );
+    assert.ok(html.includes('10+ Years of Software Development Experience'));
+    assert.ok(html.indexOf('tailored to your catalogue') < html.indexOf('10+ Years of Software Development Experience'));
+    assert.ok(html.indexOf('10+ Years of Software Development Experience') < html.indexOf('Custom Shopify storefronts'));
+  }
+
+  // 3. Why Grehasoft (dark, 4 cards)
+  const why = sections[2];
+  assert.equal(why.layout, 'card_grid');
+  if (why.layout === 'card_grid') {
+    assert.equal(why.variant, 'dark');
+    assert.equal(why.items.length, 4);
+  }
+
+  // 4. Services (exactly 8 cards, Shopify Plus excluded)
+  const services = sections[3];
+  assert.equal(services.layout, 'card_grid');
+  if (services.layout === 'card_grid') {
+    assert.equal(services.variant, 'icon');
+    assert.equal(services.items.length, 8);
+    assert.deepEqual(
+      services.items.map((it) => it.title),
+      [
+        'Custom Shopify Store Development',
+        'Shopify Website Design and Theme Customization',
+        'Shopify Store Setup and Product Catalogue',
+        'Shopify Payment and Shipping Integration',
+        'Shopify App and API Integration',
+        'Shopify Store Migration',
+        'Shopify SEO and Performance Optimization',
+        'Shopify Maintenance and Support',
+      ],
+    );
+  }
+
+  // 5. Location Band (3 paragraphs + Kochi/Kerala/India/International markets)
+  const location = sections[4];
+  assert.equal(location.layout, 'location_band');
+  if (location.layout === 'location_band') {
+    assert.equal(location.body.kind, 'paragraphs');
+    if (location.body.kind === 'paragraphs') {
+      assert.equal(location.body.paragraphs.length, 3);
+    }
+    assert.deepEqual(location.areas, ['Kochi', 'Kerala', 'India', 'International markets']);
+  }
+
+  // 6. Process (6 stages numbered 01-06)
+  const proc = sections[5];
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 6);
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'sp-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('01'));
+    assert.ok(html.includes('06'));
+  }
+
+  // 7. Technologies (4 cards, 2x2)
+  const tech = sections[6];
+  assert.equal(tech.layout, 'card_grid');
+  if (tech.layout === 'card_grid') {
+    assert.equal(tech.items.length, 4);
+  }
+
+  // 8. Industries (6 cards in 3x2 grid)
+  const industries = sections[7];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 6);
+    assert.ok(industries.items[5].text.includes('selected Shopify configuration and plan'));
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'sp-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'));
+  }
+
+  // 9. FAQ (10 exact Q&As, includeInSchema=false)
+  const faq = sections[8];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.items.length, 10);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What does Shopify website development in Kochi include?');
+    assert.equal(faq.items[9].question, 'Do you provide support after the Shopify store launches?');
+    assert.ok(faq.items[4].answer.includes('rankings cannot be guaranteed.'));
+  }
+
+  // 10. Final CTA (AFTER FAQ, approved destinations)
+  const finalCta = sections[9];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Discuss Your Shopify Project',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Contact Grehasoft',
+      href: '/contact-us',
+    });
+  }
+
+  // Production regression: post 5347 retains layout_type 'technology'
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5347,
+    slug: 'shopify-development',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+test('Shopify Development: /shopify-development-new preview fetches post 5347, stays noindex/nofollow, canonical /shopify-development, and uses approved 8-item OfferCatalog schema without Shopify Plus or FAQPage', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/shopify-development-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('SHOPIFY_SERVICE_ID = 5347'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/shopify-development')"));
+  assert.ok(previewSrc.includes('Shopify Development Company in Kochi, Kerala | Grehasoft'));
+  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
+  assert.ok(previewSrc.includes("'@type': 'Service'"));
+  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(previewSrc.includes('#localbusiness'));
+  assert.ok(previewSrc.includes('#website'));
+  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
+  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
+  assert.ok(!previewSrc.includes('Shopify Plus'));
+  assert.ok(!previewSrc.includes('hostingersite.com'));
+  assert.ok(!previewSrc.includes('#organization'));
+  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
+  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
+  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
+  assert.ok(!previewSrc.includes('schema_json'));
+  assert.ok(!previewSrc.includes('TechnologyTemplate'));
+});
+
+test('WooCommerce Development: 11-section import JSON preserves 100% verbatim copy, Media ID 5525, 3 projects, 9 services, 6 stages, 3 tech groups + note guard, 7 industries, 11 FAQs, CTAs, and production regression safety', () => {
+  const rawStr = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/woocommerce-development-sections-import.json'),
+    'utf8',
+  );
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  assert.ok(Array.isArray(rawRows));
+  assert.equal(rawRows.length, 11);
+  assert.ok(!rawStr.includes('hostingersite.com'));
+  assert.ok(!rawStr.includes('Publish the following project descriptions only after confirming'));
+  assert.ok(!rawStr.includes('Project evidence recommendations'));
+  assert.ok(!rawStr.includes('The following options should be listed only where Grehasoft'));
+
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+  assert.deepEqual(issues, []);
+  assert.equal(sections.length, 11);
+
+  // Exact 11-section ID and layout order
+  assert.deepEqual(
+    sections.map((s) => [s.settings.id, s.layout]),
+    [
+      ['woocommerce-hero', 'service_hero'],
+      ['woocommerce-intro', 'intro_split'],
+      ['woocommerce-custom-store', 'card_grid'],
+      ['woocommerce-engineering', 'card_grid'],
+      ['woocommerce-projects', 'card_grid'],
+      ['woocommerce-services', 'card_grid'],
+      ['woocommerce-process', 'process_steps'],
+      ['woocommerce-technologies', 'tech_groups'],
+      ['woocommerce-industries', 'icon_grid'],
+      ['woocommerce-faq', 'faq'],
+      ['woocommerce-final-cta', 'final_cta'],
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'WooCommerce Development Company in Kochi, Kerala');
+    assert.equal(hero.variant, 'centred');
+  }
+
+  // 2. Intro (4 paragraphs + Media ID 5525)
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5525);
+  const intro = sections[1];
+  assert.equal(intro.layout, 'intro_split');
+  if (intro.layout === 'intro_split') {
+    assert.equal(intro.body.kind, 'paragraphs');
+    if (intro.body.kind === 'paragraphs') {
+      assert.equal(intro.body.paragraphs.length, 4);
+    }
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(intro.visual.url, 'https://cms.grehasoft.com/wp-content/uploads/2026/06/woocommere.webp');
+      assert.equal(intro.visual.width, 1086);
+      assert.equal(intro.visual.height, 1448);
+    }
+  }
+
+  // 3. Custom Store (3 paragraphs + 6 feature cards)
+  const customStore = sections[2];
+  assert.equal(customStore.layout, 'card_grid');
+  if (customStore.layout === 'card_grid') {
+    assert.equal(customStore.items.length, 6);
+    assert.equal((customStore.settings.intro || '').split('\n\n').length, 3);
+  }
+
+  // 4. Engineering (dark 3+2, 5 items, migration preserves 2 paragraphs + caveat)
+  const engineering = sections[3];
+  assert.equal(engineering.layout, 'card_grid');
+  if (engineering.layout === 'card_grid') {
+    assert.equal(engineering.variant, 'dark');
+    assert.equal(engineering.items.length, 5);
+    assert.equal(engineering.items[2].text.split('\n\n').length, 2);
+    assert.ok(engineering.items[2].text.includes('Rankings cannot be guaranteed during a migration.'));
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'wc-eng-h',
+        section: { ...engineering, settings: { ...engineering.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+  }
+
+  // 5. Projects (all 3 verbatim projects)
+  const projects = sections[4];
+  assert.equal(projects.layout, 'card_grid');
+  if (projects.layout === 'card_grid') {
+    assert.equal(projects.items.length, 3);
+    assert.deepEqual(
+      projects.items.map((it) => it.title),
+      [
+        'Krysta by Kelvin International — Jewellery E-commerce',
+        'Neoflex Safety Products — B2B Industrial E-commerce',
+        'Saundarya Boutique n Designz — Fashion E-commerce',
+      ],
+    );
+  }
+
+  // 6. Services (all 9 verbatim services, including CCAvenue, wholesale/subscriptions/multi-vendor)
+  const services = sections[5];
+  assert.equal(services.layout, 'card_grid');
+  if (services.layout === 'card_grid') {
+    assert.equal(services.items.length, 9);
+    assert.ok(services.items[3].text.includes('CCAvenue'));
+    assert.equal(services.items[7].title, 'Wholesale, Subscription and Marketplace Development');
+  }
+
+  // 7. Process (6 stages numbered 01-06, no duplicated numeric prefixes)
+  const proc = sections[6];
+  const rawSteps = rawRows[6].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 6);
+    for (const step of proc.steps) {
+      assert.ok(!/^\d+\.\s/.test(step.title), `step title should not duplicate prefix: ${step.title}`);
+    }
+  }
+
+  // 8. Technologies (3 groups: 4 + 4 + 6 = 14 chips + closing React/Next.js note rendered ONLY for woocommerce-technologies)
+  const tech = sections[7];
+  assert.equal(tech.layout, 'tech_groups');
+  if (tech.layout === 'tech_groups') {
+    assert.equal(tech.groups.length, 3);
+    assert.deepEqual(
+      tech.groups.map((g) => g.chips.length),
+      [4, 4, 6],
+    );
+    assert.ok(tech.note?.includes('not mandatory components of every standard WooCommerce store.'));
+    const html = renderToStaticMarkup(
+      React.createElement(TechGroups, {
+        headingId: 'wc-tech-h',
+        section: { ...tech, settings: { ...tech.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('not mandatory components of every standard WooCommerce store.'));
+    const otherHtml = renderToStaticMarkup(
+      React.createElement(TechGroups, {
+        headingId: 'other-tech-h',
+        section: { ...tech, settings: { ...tech.settings, id: 'other-technologies', eyebrow: undefined } },
+      }),
+    );
+    assert.ok(!otherHtml.includes('not mandatory components of every standard WooCommerce store.'));
+  }
+
+  // 9. Industries (7 categories in 2-col layout)
+  const industries = sections[8];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 7);
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'wc-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
+  }
+
+  // 10. FAQ (11 exact Q&As, includeInSchema=false)
+  const faq = sections[9];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.items.length, 11);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What is WooCommerce development?');
+    assert.equal(faq.items[10].question, 'Do you provide WooCommerce development outside Kerala?');
+  }
+
+  // 11. Final CTA (2 paragraphs + approved CTA destinations)
+  const finalCta = sections[10];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.ok(finalCta.settings.intro?.includes('product discovery and checkout'));
+    assert.ok(finalCta.body?.includes('Tell Grehasoft about your products'));
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Discuss Your Project',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Contact Grehasoft',
+      href: '/contact-us',
+    });
+  }
+
+  // Production regression: post 5345 retains layout_type 'technology'
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5345,
+    slug: 'woocommerce-development',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+test('WooCommerce Development: /woocommerce-development-new preview fetches post 5345, stays noindex/nofollow, canonical /woocommerce-development, and uses approved 9-item OfferCatalog schema', () => {
+  const previewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'app/woocommerce-development-new/page.tsx'),
+    'utf8',
+  );
+  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
+  assert.ok(previewSrc.includes('WOOCOMMERCE_SERVICE_ID = 5345'));
+  assert.ok(previewSrc.includes('index: false, follow: false'));
+  assert.ok(previewSrc.includes("absoluteUrl('/woocommerce-development')"));
+  assert.ok(previewSrc.includes('WooCommerce Development Company in Kochi, Kerala | Grehasoft'));
+  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
+  assert.ok(previewSrc.includes("'@type': 'Service'"));
+  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
+  assert.ok(previewSrc.includes('#localbusiness'));
+  assert.ok(previewSrc.includes('#website'));
+  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
+  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 9);
+  assert.ok(!previewSrc.includes('hostingersite.com'));
+  assert.ok(!previewSrc.includes('#organization'));
+  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
+  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
+  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
+  assert.ok(!previewSrc.includes('schema_json'));
+  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });

@@ -85,7 +85,11 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
     isStaticHtmlProcess ||
     isSeoProcess ||
     settings.id === 'smm-process' ||
-    settings.id === 'dm-process';
+    settings.id === 'dm-process' ||
+    settings.id === 'redesign-process' ||
+    settings.id === 'landing-process' ||
+    settings.id === 'shopify-process' ||
+    settings.id === 'woocommerce-process';
   const hideFloatingNumberBadges = isWordPressProcess || isSeoProcess;
 
   return (
@@ -351,6 +355,16 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
             );
           })}
         </ol>
+      )}
+
+      {settings.id === 'landing-process' && section.note && (
+        <p
+          className={`mt-6 max-w-5xl text-[15px] font-medium leading-relaxed md:text-base ${
+            dark ? 'text-white/85' : 'text-[#05044A]'
+          }`}
+        >
+          {section.note}
+        </p>
       )}
 
       {settings.cta && (

@@ -14,7 +14,8 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
   const { settings, groups } = section;
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const dark = tone === 'dark';
-  const isLeftAlignedHeader = settings.id === 'wordpress-technologies';
+  const isLeftAlignedHeader =
+    settings.id === 'wordpress-technologies' || settings.id === 'woocommerce-technologies';
 
   if (settings.id === 'dm-pricing') {
     return (
@@ -357,6 +358,16 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           );
         })}
       </ul>
+
+      {settings.id === 'woocommerce-technologies' && section.note && (
+        <p
+          className={`mt-6 max-w-5xl text-[15px] font-medium leading-relaxed md:text-base ${
+            dark ? 'text-white/85' : 'text-[#05044A]'
+          }`}
+        >
+          {section.note}
+        </p>
+      )}
 
       {settings.cta && (
         <div className="mt-10 text-center">

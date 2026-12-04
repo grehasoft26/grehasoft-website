@@ -1,0 +1,369 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "shopify-hero",
+      "eyebrow": "SHOPIFY STORE DEVELOPMENT",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Shopify Development Company in Kochi, Kerala",
+    "subtitle": "Premium, scalable Shopify stores designed for seamless shopping experiences, secure integrations, and conversion-focused performance.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Shopify Development", "url": "/shopify-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "shopify-solutions",
+      "eyebrow": "CUSTOM SHOPIFY SOLUTIONS",
+      "heading": "Shopify Development Company in Kochi for Custom Online Stores",
+      "intro": "10+ Years of Software Development Experience",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "As a Shopify development company in Kochi, Grehasoft helps businesses launch new online stores, redesign existing storefronts and customize Shopify functionality around their products, customers and business goals. Our Shopify website development services cover store setup, theme customization, product catalogue organisation and relevant integrations for businesses across Kerala, India and international markets.",
+      "Every project is planned around the business model, target audience and operational requirements. We focus on creating a straightforward shopping experience for customers while making the storefront practical for the business to manage.",
+      "Whether you are starting a new online business or improving an existing store, the development scope can be tailored to your catalogue, required functionality and plans."
+    ],
+    "visual": {
+      "id": 5526,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/shopify-2.webp",
+      "alt": "Custom Shopify store development and responsive eCommerce design services by Grehasoft in Kochi, Kerala",
+      "width": 1149,
+      "height": 1369
+    },
+    "items": [
+      {
+        "title": "Custom Shopify storefronts",
+        "text": "",
+        "icon": "Store"
+      },
+      {
+        "title": "Responsive design for mobile and desktop",
+        "text": "",
+        "icon": "MonitorSmartphone"
+      },
+      {
+        "title": "Product and collection organization",
+        "text": "",
+        "icon": "Layers"
+      },
+      {
+        "title": "Payment, shipping and app integrations",
+        "text": "",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "Search-friendly website structure",
+        "text": "",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Practical store-management workflows",
+        "text": "",
+        "icon": "Settings"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "shopify-why-grehasoft",
+      "eyebrow": "BUILT AROUND YOUR BUSINESS",
+      "heading": "Why Choose Grehasoft for Shopify Development?",
+      "intro": "Developing a Shopify store involves more than choosing a theme and adding products. The store structure, customer journey, integrations and technical requirements should work together to support the business.\n\nGrehasoft approaches each project by understanding the requirements first and then defining a suitable development scope. Our wider software-development experience supports a practical approach to implementation, maintainability and integration planning.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Business-Focused Store Planning",
+        "text": "We consider your products, target customers, operational requirements and business objectives before defining the store structure and functionality.",
+        "icon": "Target"
+      },
+      {
+        "title": "Custom Storefront Design",
+        "text": "We tailor Shopify themes, layouts and storefront components to your brand and product range rather than relying solely on a generic page structure.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "title": "Technical and Integration Planning",
+        "text": "We assess the required applications, APIs and business workflows to determine suitable implementation options and avoid unnecessary technical complexity.",
+        "icon": "Plug"
+      },
+      {
+        "title": "SEO-Aware Development",
+        "text": "We consider crawlable content, page metadata, internal links, product organization and relevant performance checks within the agreed development scope.",
+        "icon": "SearchCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "shopify-services",
+      "eyebrow": "SERVICES BUILT AROUND YOUR STORE",
+      "heading": "Shopify Development Services for Every Stage of Growth",
+      "intro": "Grehasoft offers Shopify development services for businesses preparing to launch an online store, improve an existing storefront or extend its functionality. Each project is scoped according to the products, design requirements, integrations and operational needs of the business.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Shopify Store Development",
+        "text": "We develop Shopify storefronts around your brand identity, products, target customers and business requirements. The scope can include store structure, page layouts, product presentation and custom functionality suited to the project.",
+        "icon": "Store"
+      },
+      {
+        "title": "Shopify Website Design and Theme Customization",
+        "text": "We customize Shopify themes, layouts, navigation and storefront components to create a consistent visual experience. Design decisions account for brand identity, product discovery, mobile usability and the needs of your customers.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Shopify Store Setup and Product Catalogue",
+        "text": "We help configure the store structure, navigation, product listings, collections, variants and relevant store settings. Product imports and catalog organization can be planned around the volume and complexity of your inventory.",
+        "icon": "Package"
+      },
+      {
+        "title": "Shopify Payment and Shipping Integration",
+        "text": "We configure suitable payment, shipping and related settings according to your target market and operational requirements. Available options depend on provider support, merchant eligibility and the services supported for your store.",
+        "icon": "Truck"
+      },
+      {
+        "title": "Shopify App and API Integration",
+        "text": "We integrate suitable applications and supported APIs to connect Shopify with relevant business systems, including inventory tools, customer relationship management platforms, fulfilment services and marketing tools.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Shopify Store Migration",
+        "text": "We plan migrations from platforms such as WooCommerce, Magento, OpenCart and other existing systems to Shopify. Depending on the source platform, the scope can include product and content transfer, URL mapping, redirects and post-migration checks.",
+        "icon": "ArrowRightLeft"
+      },
+      {
+        "title": "Shopify SEO and Performance Optimization",
+        "text": "We improve relevant technical and on-page SEO foundations, including metadata, internal linking, product and collection organization, image optimization and performance issues within the agreed scope. Search visibility and traffic outcomes depend on factors beyond development alone.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Shopify Maintenance and Support",
+        "text": "We provide scoped support for store improvements, troubleshooting, integration issues and agreed technical updates. The support arrangement should clarify the services covered, duration and response expectations.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "location_band",
+    "section_settings": {
+      "section_id": "shopify-location",
+      "eyebrow": "BASED IN KOCHI. SERVING BUSINESSES BEYOND KERALA.",
+      "heading": "Shopify Development Across Kochi, Kerala, India and Global Markets",
+      "background": "white"
+    },
+    "body": [
+      "Grehasoft is based in Kochi, Kerala, and works with businesses seeking Shopify development support across the region and beyond. Project requirements can be scoped for companies in Kochi, businesses elsewhere in Kerala, organizations across India and international clients.",
+      "For businesses in Kerala, a Shopify project may involve launching a new online store, improving a product catalogue or expanding sales beyond a physical location. Businesses targeting customers across India or overseas may also need suitable payment options, shipping arrangements, currency settings and market-specific shopping experiences.",
+      "Our approach is to plan the store around its customers, product range and operational requirements rather than using the same implementation for every business."
+    ],
+    "areas": "Kochi, Kerala, India, International markets"
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "shopify-process",
+      "eyebrow": "FROM PLANNING TO LAUNCH",
+      "heading": "Our Shopify Store Development Process",
+      "intro": "A clear development process helps define the project scope, review key requirements and prepare the store for launch. The timeline depends on the complexity of the store, required functionality, available content and integrations.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Requirements and Project Planning",
+        "text": "We discuss your products, target customers, business objectives, existing systems and required functionality to establish the project scope.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "02",
+        "title": "Store Structure and User Experience",
+        "text": "We plan the navigation, collections, product pages and important shopping journeys around the catalog and the way customers are expected to use the store.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "number": "03",
+        "title": "Design and Development",
+        "text": "We develop the storefront using a suitable Shopify theme and the customizations required by the agreed scope. The implementation considers brand identity, responsive layouts and usability.",
+        "icon": "Code2"
+      },
+      {
+        "number": "04",
+        "title": "Configuration and Integrations",
+        "text": "We configure relevant store settings and integrate the required payment, shipping, inventory or other business systems, subject to compatibility and provider availability.",
+        "icon": "Plug"
+      },
+      {
+        "number": "05",
+        "title": "Testing and Launch Preparation",
+        "text": "We review important pages, navigation, responsive layouts, integrations, metadata and agreed launch requirements. Migration projects also require checks for transferred content and planned redirects.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "06",
+        "title": "Handover and Support",
+        "text": "We explain the agreed store-management workflow and clarify post-launch support arrangements so your team understands how routine updates and future improvements will be handled.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "shopify-technologies",
+      "eyebrow": "THE TECHNOLOGY BEHIND YOUR STORE",
+      "heading": "Shopify Technologies and Integrations",
+      "intro": "We select Shopify features, development tools and integrations according to the store's requirements. The aim is to implement the functionality needed without introducing unnecessary technical complexity.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Shopify Themes and Liquid",
+        "text": "Theme settings, Liquid-based customization and supporting front-end technologies can be used to adapt storefront components and layouts to the needs of the business.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Shopify Apps and APIs",
+        "text": "Suitable apps and APIs can extend store functionality and connect Shopify with other business systems, depending on supported features and technical compatibility.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Payment, Shipping and Inventory Systems",
+        "text": "Relevant integrations can support payment collection, shipping configuration and inventory workflows according to the store's market and operational model.",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "Analytics and Marketing Integrations",
+        "text": "Suitable analytics and marketing tools can help businesses understand website activity and customer interactions when correctly configured.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "shopify-industries",
+      "eyebrow": "SOLUTIONS FOR DIFFERENT PRODUCT CATALOGS",
+      "heading": "Shopify Stores for Retail, Product and B2B Businesses",
+      "intro": "Different businesses need different ways to organize products, present information and manage orders. Shopify storefronts should reflect the characteristics of the product catalog, target audience and operational requirements.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Fashion and Apparel Stores",
+        "text": "Product collections, size and colour variants, product imagery and clear browsing pathways for clothing and apparel businesses.",
+        "icon": "Shirt"
+      },
+      {
+        "title": "Beauty and Personal Care Stores",
+        "text": "Organized product categories and clear product information to help customers explore relevant beauty and personal-care products.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Home, Lifestyle and Gift Stores",
+        "text": "Storefront layouts and collection structures that help shoppers browse products, compare options and find suitable items.",
+        "icon": "Home"
+      },
+      {
+        "title": "Electronics and Accessories Stores",
+        "text": "Product categorization, specifications and navigation designed to help shoppers find products with relevant features.",
+        "icon": "Cpu"
+      },
+      {
+        "title": "Specialty Products and Consumer Goods",
+        "text": "Store structures planned around the characteristics of the product range, the needs of the target audience and the business's operational workflow.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Wholesale and B2B Stores",
+        "text": "Where supported by the selected Shopify configuration and plan, stores can be scoped for wholesale catalogues, business customers and suitable operational workflows.",
+        "icon": "Building2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "shopify-faq",
+      "eyebrow": "SHOPIFY DEVELOPMENT FAQs",
+      "heading": "Frequently Asked Questions About Shopify Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does Shopify website development in Kochi include?",
+        "answer": "Shopify website development can include store setup, storefront design, theme customization, product catalog organization, integrations, payment and shipping configuration, and technical SEO foundations. The exact scope depends on the business's requirements."
+      },
+      {
+        "question": "How much does Shopify store development cost in Kerala?",
+        "answer": "The cost depends on the complexity of the store, number of products, customization requirements, integrations and support needs. A project estimate should be prepared after assessing the requirements and agreeing on the scope."
+      },
+      {
+        "question": "How long does it take to develop a Shopify website?",
+        "answer": "The timeline depends on design requirements, catalogue size, custom functionality, integrations and content readiness. A defined project scope helps establish a realistic delivery schedule."
+      },
+      {
+        "question": "Can you redesign an existing Shopify store?",
+        "answer": "Yes. A redesign can include storefront layouts, theme customization, navigation, product presentation and usability improvements. Existing integrations and functionality that must be retained should be considered during planning."
+      },
+      {
+        "question": "Can you migrate my existing website to Shopify?",
+        "answer": "Migration can include supported product and content transfer, relevant data migration, URL mapping and redirects. The process depends on the source platform and available data. Careful migration planning can reduce avoidable disruption, but rankings cannot be guaranteed."
+      },
+      {
+        "question": "Can a Shopify store be optimized for Google?",
+        "answer": "Yes. Optimization can include useful page content, metadata, technical checks, product and collection organization, internal linking and performance improvements. Search visibility also depends on competition, content usefulness, authority and other factors."
+      },
+      {
+        "question": "Can I accept online payments through Shopify in India?",
+        "answer": "Payment options depend on the store's location, business eligibility, available providers and applicable requirements. The appropriate configuration should be assessed according to the business and its target customers."
+      },
+      {
+        "question": "Will I be able to manage products and orders myself?",
+        "answer": "Shopify provides store-management tools for activities such as product updates and order management. A suitable handover can help your team understand the workflows needed to manage routine store activities."
+      },
+      {
+        "question": "Does Grehasoft provide Shopify development outside Kochi?",
+        "answer": "Grehasoft can scope Shopify development projects for businesses across Kerala, India and international markets. Functionality, communication arrangements and delivery requirements depend on the project."
+      },
+      {
+        "question": "Do you provide support after the Shopify store launches?",
+        "answer": "Post-launch support can be arranged for troubleshooting, improvements and agreed maintenance activities. The specific scope, duration and response arrangements should be agreed as part of the project."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "shopify-final-cta",
+      "eyebrow": "READY TO PLAN YOUR STORE?",
+      "heading": "Planning a Shopify Store? Let's Discuss Your Requirements",
+      "intro": "Tell us about your products, target customers and business goals. Grehasoft can help define the right Shopify development scope for your business, from a new store setup to a customized storefront or improvements to an existing store.",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Shopify Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Contact Grehasoft",
+        "url": "/contact-us"
+      }
+    }
+  }
+]

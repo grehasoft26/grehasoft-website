@@ -32,14 +32,18 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'booking-industries' ||
     settings.id === 'inventory-industries' ||
     settings.id === 'api-industries' ||
-    settings.id === 'sem-industries';
+    settings.id === 'sem-industries' ||
+    settings.id === 'redesign-industries' ||
+    settings.id === 'woocommerce-industries';
   const isStaticHtmlBusinessTypes =
     settings.id === 'static-html-business-types' ||
     settings.id === 'seo-industries' ||
     settings.id === 'youtube-industries' ||
     settings.id === 'business-app-industries' ||
     settings.id === 'erp-industries' ||
-    settings.id === 'cbs-functions';
+    settings.id === 'cbs-functions' ||
+    settings.id === 'landing-industries' ||
+    settings.id === 'shopify-industries';
   const isSmmIndustries = settings.id === 'smm-industries';
   const isLeftAlignedHorizontalCards =
     settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries;

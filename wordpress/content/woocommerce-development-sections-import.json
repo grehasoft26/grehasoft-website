@@ -1,0 +1,427 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "woocommerce-hero",
+      "eyebrow": "WooCommerce Development",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "WooCommerce Development Company in Kochi, Kerala",
+    "subtitle": "Custom WooCommerce stores built around your products, business workflows and customers, serving businesses across Kerala, India and international markets.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "WooCommerce Development", "url": "/woocommerce-development" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "woocommerce-intro",
+      "eyebrow": "WORDPRESS-POWERED E-COMMERCE",
+      "heading": "Professional WooCommerce Website Development in Kochi for Businesses",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft is a WooCommerce development company in Kochi, Kerala, providing custom WooCommerce website development for businesses that need an online store tailored to their products, customers and operational requirements. Our services include storefront design, product catalogue setup, payment gateway integration and custom functionality, depending on each project's needs.",
+      "WooCommerce is an e-commerce platform built on WordPress that supports different online-store requirements through its core features, compatible extensions and custom development.",
+      "Whether you are launching a new store, improving an existing WooCommerce website or planning a migration from another e-commerce platform, our development approach begins with understanding your business model, product structure, target customers and required functionality.",
+      "Based in Kochi, Kerala, Grehasoft works with businesses across Kerala, elsewhere in India and international markets. Each project is planned according to its technical requirements, target market and operational needs."
+    ],
+    "visual": {
+      "id": 5525,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/woocommere.webp",
+      "alt": "Custom WooCommerce store development and WordPress eCommerce services by Grehasoft in Kochi, Kerala",
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "woocommerce-custom-store",
+      "eyebrow": "CUSTOM STORE DESIGN AND FUNCTIONALITY",
+      "heading": "Custom WooCommerce Store Development",
+      "intro": "An online store should reflect the way your business sells. Its navigation, product information, shopping cart, checkout and integrations need to work together to provide a consistent shopping experience.\n\nGrehasoft develops WooCommerce storefronts around your business requirements. Depending on the project scope, custom development can include product page layouts, product variations, category structures, attribute-based filtering and tailored shopping workflows.\n\nThe store architecture should also be practical to manage after launch, helping your team maintain products, organise categories and handle everyday e-commerce activities.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Responsive storefront design",
+        "text": "",
+        "icon": "MonitorSmartphone"
+      },
+      {
+        "title": "Product and category architecture",
+        "text": "",
+        "icon": "Layers"
+      },
+      {
+        "title": "Product variations and attribute-based filters",
+        "text": "",
+        "icon": "SlidersHorizontal"
+      },
+      {
+        "title": "Shopping cart and checkout configuration",
+        "text": "",
+        "icon": "ShoppingCart"
+      },
+      {
+        "title": "Payment, shipping and inventory setup",
+        "text": "",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "Custom functionality for specific business requirements",
+        "text": "",
+        "icon": "Settings"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "woocommerce-engineering",
+      "eyebrow": "WOOCOMMERCE-SPECIFIC ENGINEERING",
+      "heading": "Technical Expertise for WooCommerce Stores",
+      "intro": "The technical foundation of a WooCommerce store affects its maintainability, integration options and performance. The appropriate implementation depends on the store's features, hosting environment and business requirements.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Plugin Architecture and Custom Development",
+        "text": "We assess available WooCommerce extensions against your requirements before adding plugins or developing custom functionality. Where an existing extension is suitable, it can reduce unnecessary development. When standard functionality does not meet a specific business need, custom development can be evaluated.",
+        "icon": "Puzzle"
+      },
+      {
+        "title": "WooCommerce REST API Integration",
+        "text": "The WooCommerce REST API can connect authorised store data with compatible business applications. Depending on available endpoints and external systems, integrations may support products, orders, inventory and other required workflows.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Platform Migration and URL Management",
+        "text": "Migrating from Shopify, Magento, OpenCart, Wix or another compatible platform requires a plan for transferable data and destination URLs. Depending on the source platform, migration may include products, categories, customer records, order history and relevant website content.\n\nRedirect mapping, metadata and indexation settings should be reviewed where URLs change, helping reduce avoidable disruption to organic visibility. Rankings cannot be guaranteed during a migration.",
+        "icon": "ArrowRightLeft"
+      },
+      {
+        "title": "Store Performance and Technical SEO",
+        "text": "Technical reviews can include image delivery, caching, page resources, mobile usability, crawlable product links and indexation settings. Performance improvements should be based on measurements from the actual website and hosting environment.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Security and Maintainability",
+        "text": "Appropriate maintenance practices may include software updates, access controls, backups, secure configuration and compatibility checks. The measures required depend on the store's architecture, hosting arrangements and agreed support scope.",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "woocommerce-projects",
+      "eyebrow": "SELECTED E-COMMERCE PROJECTS",
+      "heading": "WooCommerce Solutions for Different Business Models",
+      "intro": "Different businesses need different online-store structures. A jewellery store may prioritise product presentation and collections, while a B2B business may need technical product information and business-oriented ordering workflows.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Krysta by Kelvin International — Jewellery E-commerce",
+        "text": "A jewellery storefront featuring a product catalogue, shopping cart, wishlist, checkout and seasonal campaign pages. The project illustrates how product presentation and catalogue organisation can support a specialist retail experience.",
+        "icon": "Gem"
+      },
+      {
+        "title": "Neoflex Safety Products — B2B Industrial E-commerce",
+        "text": "A B2B e-commerce project featuring industrial personal protective equipment and safety products for the Qatar market. The project focuses on organised product categories and useful technical product information.",
+        "icon": "HardHat"
+      },
+      {
+        "title": "Saundarya Boutique n Designz — Fashion E-commerce",
+        "text": "A fashion boutique store covering sarees, bridal wear and children's clothing, with product collections and shopping features suited to different product categories.",
+        "icon": "Shirt"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "woocommerce-services",
+      "eyebrow": "END-TO-END E-COMMERCE SERVICES",
+      "heading": "WooCommerce Development Services We Provide",
+      "intro": "Grehasoft offers WooCommerce development services for businesses launching a new store, customising an existing website or extending their e-commerce operations. The service scope depends on required features, integrations and business requirements.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "WooCommerce Store Setup and Development",
+        "text": "Configure the store's structure, navigation, catalogue, cart, checkout and customer-account functionality around the business model.",
+        "icon": "Store"
+      },
+      {
+        "title": "WooCommerce Theme Development and Customisation",
+        "text": "Customise storefront layouts, product pages, category pages and navigation to reflect your brand and support a consistent shopping experience across devices.",
+        "icon": "Palette"
+      },
+      {
+        "title": "WooCommerce Plugin Development",
+        "text": "Extend store functionality using appropriate existing plugins or custom-developed features where standard extensions do not meet a specific requirement.",
+        "icon": "Puzzle"
+      },
+      {
+        "title": "WooCommerce Payment Gateway Integration",
+        "text": "Configure suitable payment providers according to your target market, merchant account and required payment methods. Options may include Razorpay, Stripe, PayPal or CCAvenue where available and appropriate.",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "WooCommerce Shipping and Inventory Integration",
+        "text": "Configure applicable shipping methods, delivery rules and inventory workflows according to product, location, fulfilment and external-system requirements.",
+        "icon": "Truck"
+      },
+      {
+        "title": "WooCommerce Migration Services",
+        "text": "Plan the transfer of eligible store data from supported e-commerce platforms. Where required, include URL mapping, redirects, metadata review and post-migration technical checks.",
+        "icon": "ArrowRightLeft"
+      },
+      {
+        "title": "WooCommerce API and Business System Integration",
+        "text": "Connect WooCommerce with compatible CRM, ERP, accounting, shipping, inventory or other business systems where the relevant integration methods support the required workflows.",
+        "icon": "Plug"
+      },
+      {
+        "title": "Wholesale, Subscription and Marketplace Development",
+        "text": "Configure suitable extensions or custom functionality for wholesale pricing, recurring purchases, memberships or multi-vendor marketplaces where these features fit the business model.",
+        "icon": "Building2"
+      },
+      {
+        "title": "WooCommerce Maintenance and Support",
+        "text": "Maintenance can include agreed updates, backups, compatibility checks, troubleshooting and planned technical improvements.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "woocommerce-process",
+      "eyebrow": "FROM REQUIREMENTS TO LAUNCH",
+      "heading": "Our WooCommerce Development Process",
+      "intro": "A structured development process helps establish requirements, technical priorities and testing needs before a store goes live.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Requirements and Scope Planning",
+        "text": "We review the business model, products, target customers, required functionality, integrations and project constraints to establish the initial scope.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "02",
+        "title": "Store Architecture and User Experience",
+        "text": "We plan categories, navigation, storefront layouts and the customer journey according to the catalogue and the way customers are expected to shop.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "number": "03",
+        "title": "Development and Integration",
+        "text": "We configure WooCommerce, customise the storefront and implement the agreed features and integrations.",
+        "icon": "Code2"
+      },
+      {
+        "number": "04",
+        "title": "Testing and Technical Validation",
+        "text": "We test essential shopping journeys, product variations, cart and checkout behaviour, responsive layouts and agreed integrations. Applicable technical SEO and performance checks are also completed.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "05",
+        "title": "Launch and Handover",
+        "text": "We complete the agreed deployment checks and verify essential store functionality before handover. Migration projects may require additional URL redirect and data validation.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "06",
+        "title": "Maintenance and Improvement",
+        "text": "Where included in the project agreement, support can cover updates, compatibility checks, troubleshooting and planned improvements.",
+        "icon": "Headset"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "woocommerce-technologies",
+      "eyebrow": "TECHNOLOGY BEHIND YOUR STORE",
+      "heading": "WooCommerce Technologies and Integrations",
+      "intro": "We select technologies according to the store's functionality, external dependencies and maintenance requirements.",
+      "background": "tint"
+    },
+    "groups": [
+      {
+        "title": "Core E-commerce Platform",
+        "text": "",
+        "icon": "Database",
+        "chips": [
+          "WordPress",
+          "WooCommerce",
+          "PHP",
+          "MySQL"
+        ]
+      },
+      {
+        "title": "Frontend Technologies",
+        "text": "",
+        "icon": "Code2",
+        "chips": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "React.js or Next.js for suitable custom or headless storefront projects"
+        ]
+      },
+      {
+        "title": "APIs and Business Integrations",
+        "text": "",
+        "icon": "Plug",
+        "chips": [
+          "WooCommerce REST API",
+          "Compatible CRM and ERP systems",
+          "Inventory and accounting systems",
+          "Shipping and fulfilment platforms",
+          "Supported payment gateways",
+          "Other relevant third-party APIs"
+        ]
+      }
+    ],
+    "note": "React.js and Next.js are relevant to suitable project architectures; they are not mandatory components of every standard WooCommerce store."
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "woocommerce-industries",
+      "eyebrow": "ECOMMERCE FOR DIFFERENT INDUSTRIES",
+      "heading": "WooCommerce Solutions for Different Industries",
+      "intro": "WooCommerce can be configured around different product types, customer needs and business workflows. The features selected for each store depend on its catalogue, operating model and required integrations.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "Fashion and Apparel",
+        "text": "Product categories, size and colour variations, collection pages and product imagery for fashion brands and boutiques.",
+        "icon": "Shirt"
+      },
+      {
+        "title": "Jewellery and Lifestyle Products",
+        "text": "Organised catalogues, product presentation and suitable shopping features for jewellery and lifestyle retailers.",
+        "icon": "Gem"
+      },
+      {
+        "title": "Electronics and Consumer Products",
+        "text": "Product specifications, attributes and category structures to help customers navigate product ranges.",
+        "icon": "Cpu"
+      },
+      {
+        "title": "B2B, Wholesale and Manufacturing",
+        "text": "Technical product information, organised catalogues and suitable wholesale or business-ordering workflows.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Beauty and Personal Care",
+        "text": "Product descriptions, category structures and relevant product information for beauty and personal-care brands.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Grocery and Retail",
+        "text": "Product, stock and delivery configurations according to the store's inventory and fulfilment model.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Digital Products and Subscriptions",
+        "text": "Supported downloadable products, memberships or recurring purchases where appropriate extensions and payment arrangements are available.",
+        "icon": "Download"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "woocommerce-faq",
+      "heading": "Frequently Asked Questions About WooCommerce Development",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is WooCommerce development?",
+        "answer": "WooCommerce development involves building, configuring or customising an online store using WooCommerce, the e-commerce platform for WordPress. It can include storefront design, product catalogues, checkout configuration, payment integration, custom functionality and ongoing technical maintenance."
+      },
+      {
+        "question": "Do you provide WooCommerce website development in Kochi?",
+        "answer": "Yes. Grehasoft provides WooCommerce development services from Kochi, Kerala, for businesses planning a new online store, custom store functionality, integrations or improvements to an existing WooCommerce website."
+      },
+      {
+        "question": "Can you develop a custom WooCommerce store for my business?",
+        "answer": "Yes. Depending on the agreed scope, development can include customised storefront layouts, product variations, category structures, checkout workflows and third-party integrations. The features are planned around your products, business requirements and budget."
+      },
+      {
+        "question": "Which payment gateways can be integrated with WooCommerce?",
+        "answer": "Depending on the target market, merchant account and provider compatibility, gateways such as Razorpay, Stripe, PayPal or CCAvenue may be suitable. Availability, supported payment methods and transaction terms must be confirmed for each project."
+      },
+      {
+        "question": "Can you migrate my existing store to WooCommerce?",
+        "answer": "Migration can be planned from platforms such as Shopify, Magento, OpenCart, Wix and other compatible systems. The transferable data depends on the source platform and available access. URL mapping, redirects, metadata and indexation settings should also be reviewed where required."
+      },
+      {
+        "question": "Is WooCommerce suitable for SEO?",
+        "answer": "WooCommerce can provide a suitable technical foundation for e-commerce SEO, but rankings are not automatic. Results depend on crawlability, product and category content, URL structure, internal linking, technical performance, competition and ongoing optimisation."
+      },
+      {
+        "question": "How much does WooCommerce website development cost in Kochi?",
+        "answer": "The cost depends on store design, catalogue size, custom functionality, integrations, migration requirements and support arrangements. A project estimate should be based on an agreed scope rather than a generic price that may not reflect the actual requirements."
+      },
+      {
+        "question": "How long does WooCommerce development take?",
+        "answer": "The timeline depends on catalogue size, design complexity, custom features, integrations, content readiness and whether an existing store must be migrated. We can establish a realistic delivery schedule after reviewing the requirements."
+      },
+      {
+        "question": "Can WooCommerce support wholesale, subscriptions and multi-vendor marketplaces?",
+        "answer": "Yes. Suitable extensions or custom development can support wholesale pricing, recurring purchases, memberships and multi-vendor marketplace functionality. Implementation depends on the business model, available integrations, and required workflows."
+      },
+      {
+        "question": "Do you offer WooCommerce maintenance after launch?",
+        "answer": "Maintenance can be arranged according to the project agreement. Depending on the agreed scope, it may include updates, backups, troubleshooting, compatibility checks and planned technical improvements."
+      },
+      {
+        "question": "Do you provide WooCommerce development outside Kerala?",
+        "answer": "Grehasoft serves businesses beyond Kerala, including projects elsewhere in India and international markets, subject to project requirements and agreed delivery arrangements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "woocommerce-final-cta",
+      "eyebrow": "PLAN YOUR NEXT E-COMMERCE PROJECT",
+      "heading": "Let's Discuss Your WooCommerce Development Project",
+      "intro": "Your online store should reflect how your business operates, from product discovery and checkout to order management and future improvements.",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Contact Grehasoft",
+        "url": "/contact-us"
+      }
+    },
+    "body": "Tell Grehasoft about your products, target customers, required features and preferred integrations. We can discuss a suitable development scope for your WooCommerce project."
+  }
+]

@@ -1,0 +1,516 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "redesign-hero",
+      "eyebrow": "Website Redesign",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Website Redesign Services in Kochi for Growing Businesses",
+    "subtitle": "Modernise your existing website with better usability, responsive design and an SEO-aware structure.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Website Redesign", "url": "/website-redesign-services" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "redesign-intro",
+      "eyebrow": "A BETTER WEBSITE EXPERIENCE",
+      "heading": "Professional Website Redesign Services in Kochi for Better User Experience",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft provides website redesign services in Kochi for businesses looking to improve their existing website's design, user experience, mobile responsiveness and search visibility. We evaluate your current website structure, navigation, content and technical setup to identify improvements that align with your business goals. Based in Kochi, Kerala, we serve businesses across Kerala, India and international markets.",
+      "Your website should help visitors understand your business, find relevant information and take the next step. Outdated layouts, complicated navigation, confusing page structures or difficult-to-use mobile pages can make this process harder than necessary.",
+      "Our redesign approach considers visual design, content organisation, usability and technical requirements together. The scope is based on your existing platform, audience and business objectives."
+    ],
+    "visual": {
+      "id": 5528,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/website-redesign.webp",
+      "alt": "Website redesign services improving usability, responsive layout, and SEO-aware structure by Grehasoft in Kochi, Kerala",
+      "width": 1147,
+      "height": 1372
+    },
+    "items": [
+      {
+        "title": "10+ Years of Experience",
+        "text": "",
+        "icon": "BadgeCheck"
+      },
+      {
+        "title": "Responsive Website Design",
+        "text": "",
+        "icon": "MonitorSmartphone"
+      },
+      {
+        "title": "SEO-Aware Redesign Planning",
+        "text": "",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Business-Focused User Experience",
+        "text": "",
+        "icon": "Target"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "redesign-why-grehasoft",
+      "eyebrow": "WHY WORK WITH GREHASOFT",
+      "heading": "Why Choose Grehasoft for Website Redesign?",
+      "intro": "Website redesign is more than updating colours and layouts. It involves understanding what works on your existing website, identifying what needs improvement and planning changes that support your business objectives.\n\nGrehasoft reviews your website's structure, functionality and user experience before determining an appropriate redesign approach. Each project is planned according to its requirements rather than applying the same solution to every website.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Clearer Website Navigation",
+        "text": "Organise menus, page content and important links so visitors can locate relevant information and services more easily.",
+        "icon": "Route"
+      },
+      {
+        "title": "User-Focused Interface Design",
+        "text": "Improve page layouts, visual hierarchy and interaction patterns to make important information easier to understand.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "title": "Mobile-Responsive Experience",
+        "text": "Improve layouts, buttons, forms and navigation across supported smartphone, tablet and desktop screen sizes.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "SEO-Aware Website Structure",
+        "text": "Consider existing URLs, content, page metadata, internal links and technical requirements when planning the redesign.",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Performance-Focused Improvements",
+        "text": "Identify opportunities to improve loading performance, optimise page assets and address unnecessary technical complexity.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Conversion-Focused Page Design",
+        "text": "Create clearer customer journeys through useful service information, relevant calls to action and straightforward enquiry paths.",
+        "icon": "MousePointerClick"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "redesign-performance",
+      "eyebrow": "PERFORMANCE OPTIMISATION",
+      "heading": "Improve Website Performance, Usability and Mobile Experience",
+      "background": "white",
+      "variant": "split"
+    },
+    "body": [
+      "A website should be easy to navigate, usable across supported devices and structured around the needs of its visitors. Poor layouts, oversized images, complicated interactions and technical issues can make the experience less effective.",
+      "During a redesign, we assess relevant usability and performance problems and identify improvements suited to the existing website. Depending on the project, this may involve reviewing image delivery, scripts, stylesheets, mobile layouts, navigation and technical implementation.",
+      "We also consider accessibility, content clarity and conversion paths so that visual improvements support the practical needs of your business.",
+      "Actual results depend on the website's starting condition and the changes implemented. Performance should be measured rather than promised."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "redesign-services",
+      "eyebrow": "REDESIGN SOLUTIONS",
+      "heading": "Our Website Redesign Services",
+      "intro": "Grehasoft provides website redesign solutions for businesses that need to modernise an existing website, improve usability or adapt to changing business requirements. The scope depends on the current platform, page structure, content and required functionality.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Complete Website Redesign",
+        "text": "Rework an existing website's visual design, page layouts, navigation and content presentation to create a more consistent online experience aligned with your business identity and objectives.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "UI/UX Redesign Services",
+        "text": "Improve how visitors interact with your website through clearer layouts, intuitive navigation, consistent interface elements and simpler user journeys.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Responsive Website Redesign",
+        "text": "Update the website to support different screen sizes and devices. Review mobile navigation, text readability, buttons, forms and interactive elements to improve usability.",
+        "icon": "MonitorSmartphone"
+      },
+      {
+        "title": "SEO-Friendly Website Redesign",
+        "text": "Review existing URLs, page titles, metadata, heading structure, internal links, content and technical SEO requirements. When URLs change, plan appropriate redirects and check the redesigned pages before launch.",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Website Speed and Performance Optimisation",
+        "text": "Identify opportunities to address loading delays, optimise page assets and improve technical efficiency. The appropriate changes depend on the existing platform and issues found during assessment.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Website Rebranding and Visual Refresh",
+        "text": "Update your website's design and presentation to reflect changes in your brand identity, messaging, services or target audience while retaining relevant existing brand elements.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Conversion-Focused Website Redesign",
+        "text": "Improve the journey from website visit to enquiry or purchase through clearer service information, appropriate calls to action, usable forms and better-organised page content.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "CMS and Custom Website Redesign",
+        "text": "Redesign supported WordPress websites, Shopify stores and custom-built websites. Assess the existing technology and functionality before deciding whether to improve the current platform or undertake a broader rebuild.",
+        "icon": "Code2"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "redesign-improvements",
+      "eyebrow": "BUSINESS IMPROVEMENT",
+      "heading": "What Can a Professional Website Redesign Improve?",
+      "intro": "A redesign provides an opportunity to address problems that make your website harder to use or less suitable for current business requirements. The most useful improvements depend on your website's actual condition.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Improve User Experience",
+        "text": "Organise information, simplify navigation and make important pages easier to find.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "title": "Make Customer Enquiries Easier",
+        "text": "Improve the visibility of contact options and simplify the path from service information to an enquiry form.",
+        "icon": "MousePointerClick"
+      },
+      {
+        "title": "Support Mobile Visitors",
+        "text": "Review mobile layouts, readability, navigation and interactive elements so visitors can use your website across supported devices.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Address Website Performance Issues",
+        "text": "Identify relevant technical problems and measure the results of performance improvements.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Support Organic Search Visibility",
+        "text": "Preserve valuable content and review technical SEO requirements during the redesign. Careful planning can reduce avoidable SEO risks, although rankings cannot be guaranteed.",
+        "icon": "Search"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "redesign-signs",
+      "eyebrow": "WEBSITE HEALTH CHECK",
+      "heading": "Signs Your Website Needs a Redesign",
+      "intro": "An existing website may no longer reflect your business or meet customers' expectations. These common signs can help you decide whether a redesign assessment is worthwhile.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "The Website Design Looks Outdated",
+        "text": "The layout, imagery or visual presentation no longer reflects your current business identity or service offering.",
+        "icon": "Palette"
+      },
+      {
+        "title": "The Website Is Difficult to Use on Mobile",
+        "text": "Text, menus, buttons or forms are difficult to use on smartphones or other smaller screens.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Pages Load Slowly",
+        "text": "Visitors experience loading delays or slow interactions. A technical review can help identify possible causes involving images, scripts, hosting or other implementation issues.",
+        "icon": "Clock"
+      },
+      {
+        "title": "Visitors Struggle to Find Information",
+        "text": "Important services, products or contact details are difficult to locate because of unclear navigation or poorly organised content.",
+        "icon": "Route"
+      },
+      {
+        "title": "Organic Search Performance Has Declined",
+        "text": "Search impressions, clicks or relevant keyword positions have fallen. Investigate technical issues, content relevance and other possible causes before deciding whether a redesign is necessary.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "The Website Generates Fewer Enquiries",
+        "text": "Visitors reach your website but do not complete intended actions. Review your forms, calls to action, page content and conversion tracking.",
+        "icon": "Target"
+      },
+      {
+        "title": "The Website No Longer Reflects Your Business",
+        "text": "Your services, brand identity or target audience have changed, but the website still communicates outdated information.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "The Existing Platform Is Difficult to Maintain",
+        "text": "Updating pages, managing functionality or supporting integrations has become unnecessarily difficult. A technical review can determine whether redesigning or rebuilding is appropriate.",
+        "icon": "Wrench"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "redesign-seo-protection",
+      "eyebrow": "SEARCH VISIBILITY & MIGRATION PLANNING",
+      "heading": "How We Protect Existing SEO During a Website Redesign",
+      "intro": "Redesigning an established website can affect its organic search visibility when URLs change, valuable content is removed, internal links break or technical indexing settings are configured incorrectly. A redesign plan should consider these risks before the new website goes live.\n\nGrehasoft considers your existing website's search performance and technical structure when planning relevant redesign work. The exact tasks depend on the project scope and condition of the current website.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Audit Existing Pages and Search Performance",
+        "text": "Identify important URLs, relevant queries, organic landing pages, existing metadata, internal links and technical issues. Where available, use Google Search Console and analytics data to identify pages that need particular attention.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Map Existing URLs to the New Structure",
+        "text": "Keep established URLs wherever practical. When a URL needs to change, map it to the most relevant replacement and implement an appropriate permanent redirect. Avoid redirecting unrelated pages to the homepage.",
+        "icon": "ArrowRightLeft"
+      },
+      {
+        "title": "Review Titles, Headings and Metadata",
+        "text": "Check that important titles, meta descriptions, headings and page content remain relevant following the redesign. Ensure that each service page communicates a distinct purpose.",
+        "icon": "Heading"
+      },
+      {
+        "title": "Maintain Internal Links and Crawlability",
+        "text": "Review navigation menus, contextual links, canonical URLs, indexing directives and XML sitemap entries. Important pages should remain accessible through crawlable links.",
+        "icon": "Link2"
+      },
+      {
+        "title": "Test Before Launch",
+        "text": "Check page rendering, mobile layouts, redirects, forms, canonical tags, metadata, broken links and indexing settings before publishing the redesigned website.",
+        "icon": "CheckSquare"
+      },
+      {
+        "title": "Monitor Search Performance After Launch",
+        "text": "Use Google Search Console and analytics to monitor indexing, organic clicks, relevant queries and potential errors. Investigate unexpected declines rather than assuming every change is caused by the redesign.",
+        "icon": "SearchCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "redesign-process",
+      "eyebrow": "OUR WORKING PROCESS",
+      "heading": "How Our Website Redesign Process Works",
+      "intro": "We follow a structured approach to understand the existing website, plan the changes, implement the redesign and test the result. The scope and timeline depend on the website's complexity and agreed requirements.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Website Evaluation",
+        "text": "Review the design, navigation, content, performance and technical limitations of the current website.",
+        "icon": "ClipboardList"
+      },
+      {
+        "number": "02",
+        "title": "Strategy and Planning",
+        "text": "Define the business objectives, audience requirements, project scope, important pages and technical needs.",
+        "icon": "Target"
+      },
+      {
+        "number": "03",
+        "title": "UI/UX Design",
+        "text": "Plan the visual direction, page layouts, content hierarchy and user journeys.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "04",
+        "title": "Development and Integration",
+        "text": "Implement the approved design, update the required functionality and configure agreed integrations.",
+        "icon": "Code2"
+      },
+      {
+        "number": "05",
+        "title": "SEO and Performance Checks",
+        "text": "Review metadata, headings, internal links, redirects, canonical tags and relevant performance issues.",
+        "icon": "SearchCheck"
+      },
+      {
+        "number": "06",
+        "title": "Testing and Quality Assurance",
+        "text": "Test supported browsers and devices, check forms and links, and verify that the website functions as expected.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "07",
+        "title": "Launch and Support",
+        "text": "Publish the redesigned website after the agreed checks are complete. Post-launch monitoring, maintenance and further optimisation can be provided according to the project agreement.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "redesign-platforms",
+      "eyebrow": "TECHNICAL CAPABILITIES",
+      "heading": "Website Redesign for CMS and Custom-Built Platforms",
+      "intro": "The right approach depends on the existing platform, required functionality and future maintenance needs. Some websites can be improved within their current CMS, while others may require a more substantial rebuild.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "CMS and eCommerce Platforms",
+        "text": "For supported platforms such as WordPress, headless WordPress and Shopify, work may include redesigning page layouts, refining navigation, reorganising content and updating existing themes or components.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Custom Website Development",
+        "text": "For custom-built websites, the approach depends on the existing architecture, application requirements, integrations and maintenance needs. Where appropriate, suitable technologies such as JavaScript frameworks and Node.js-based implementations can be considered.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Technical SEO and Performance Tools",
+        "text": "Depending on the project, relevant checks may include Google Search Console, analytics integration, sitemap validation, metadata reviews, image optimisation and performance measurements.",
+        "icon": "Gauge"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "redesign-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC REQUIREMENTS",
+      "heading": "Website Redesign Solutions for Different Business Needs",
+      "intro": "Different organisations require different website structures, functionality and customer journeys. We plan the redesign around the website's audience and the information it needs to communicate.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Organise service descriptions, solution pages, technical information and enquiry paths to help prospective customers understand your capabilities.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Present course information, admissions details, programmes and important notices in a clear and accessible structure.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Healthcare Organisations",
+        "text": "Make service information, practitioner details, locations and appointment-related information easier to navigate while respecting applicable privacy and accessibility requirements.",
+        "icon": "Stethoscope"
+      },
+      {
+        "title": "Real Estate and Construction Businesses",
+        "text": "Organise project portfolios, property information, services and enquiry options so customers can evaluate relevant offerings.",
+        "icon": "Building2"
+      },
+      {
+        "title": "eCommerce and Retail Businesses",
+        "text": "Improve product discovery, category navigation, mobile shopping usability and the purchase journey.",
+        "icon": "ShoppingCart"
+      },
+      {
+        "title": "Manufacturing and Industrial Businesses",
+        "text": "Present product specifications, capabilities, applications and enquiry information in a structure that supports business customers.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Startups and Growing Businesses",
+        "text": "Update the website to reflect current services, market positioning and business objectives while allowing room for future development.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "redesign-faq",
+      "heading": "Frequently Asked Questions About Website Redesign",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is website redesign?",
+        "answer": "Website redesign involves improving an existing website's design, layout, navigation, usability, content presentation or functionality. Depending on the current platform and project requirements, it can involve targeted changes or a complete rebuild."
+      },
+      {
+        "question": "Do you provide website redesign services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides website redesign services for businesses looking to improve their existing website's design, usability and technical structure."
+      },
+      {
+        "question": "Do you provide website redesign services across Kerala and India?",
+        "answer": "Yes. Grehasoft works with businesses across Kerala and India. International projects can also be discussed according to the required scope, functionality and project arrangements."
+      },
+      {
+        "question": "Will website redesign affect SEO?",
+        "answer": "It can. Changes to URLs, content, internal links, metadata or technical settings may affect organic search visibility. Auditing the existing website, planning appropriate redirects and testing the redesigned version can reduce avoidable risks, but rankings cannot be guaranteed."
+      },
+      {
+        "question": "Can you redesign WordPress and custom-built websites?",
+        "answer": "The appropriate solution depends on the existing platform and required functionality. Grehasoft can assess supported CMS and custom-built websites to determine whether targeted updates, a redesign or a broader rebuild is appropriate."
+      },
+      {
+        "question": "Will my redesigned website be mobile-friendly?",
+        "answer": "Responsive design can be included in the project scope. The implementation should be tested across supported devices, focusing on navigation, readability, buttons, forms and interactive elements."
+      },
+      {
+        "question": "Can website redesign improve loading speed?",
+        "answer": "A redesign may improve loading performance when it addresses underlying technical issues involving page assets, scripts, stylesheets or other implementation factors. Actual results depend on the existing website and changes made."
+      },
+      {
+        "question": "Do you provide website rebranding services?",
+        "answer": "Website rebranding can be included when a project requires changes to the visual presentation, messaging or online brand identity. The scope depends on your business objectives and existing brand elements."
+      },
+      {
+        "question": "How long does a website redesign take?",
+        "answer": "The timeline depends on website size, content, design requirements, functionality, integrations and technical complexity. After reviewing your website and requirements, the project team can establish a realistic schedule."
+      },
+      {
+        "question": "Do you provide maintenance after website redesign?",
+        "answer": "Post-launch maintenance and further optimisation can be discussed according to your needs and the agreed project scope. Services may include technical updates, monitoring, fixes and additional improvements."
+      },
+      {
+        "question": "How do I get started with a website redesign project?",
+        "answer": "Share your current website URL and explain the improvements you want to make. Grehasoft can review the requirements and discuss a suitable approach for your redesign project."
+      },
+      {
+        "question": "Can website redesign help improve conversions?",
+        "answer": "A redesign can create opportunities to improve customer journeys, clarify calls to action and simplify forms. Whether this increases conversions depends on the starting problems, the changes implemented and the results measured."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "redesign-final-cta",
+      "eyebrow": "START YOUR WEBSITE REDESIGN",
+      "heading": "Let's Plan Your Website Redesign",
+      "background": "navy",
+      "cta": {
+        "title": "Request a Website Redesign Consultation",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Grehasoft Services",
+        "url": "/services"
+      }
+    },
+    "body": "Tell us about your existing website, the challenges you face and the improvements you want to make. Our team can discuss the scope, technical considerations and next steps for your project."
+  }
+]

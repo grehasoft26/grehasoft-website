@@ -147,7 +147,8 @@ export function adaptSection(raw: unknown): ServiceSection | string {
     case 'process_steps': {
       const steps = toItems(raw.steps);
       if (!steps.length) return 'process_steps: no steps';
-      return { layout, settings, variant: v(['stepper', 'vertical'], 'stepper'), steps };
+      const note = opt(raw.note);
+      return { layout, settings, variant: v(['stepper', 'vertical'], 'stepper'), steps, ...(note ? { note } : {}) };
     }
     case 'tech_groups': {
       const groups = arr(raw.groups)

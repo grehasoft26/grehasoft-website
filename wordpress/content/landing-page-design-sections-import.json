@@ -1,0 +1,497 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "landing-hero",
+      "eyebrow": "Landing Page Design",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Landing Page Design Services in Kochi for Lead Generation",
+    "subtitle": "Campaign-focused landing pages designed to present your offer clearly, guide visitors towards the right action, and support your marketing objectives.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Landing Page Design", "url": "/landing-page-design" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "landing-campaign-goals",
+      "eyebrow": "BUILT AROUND YOUR CAMPAIGN GOALS",
+      "heading": "Landing Page Design in Kochi Built Around Your Campaign Goals",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "If you are looking for landing page design in Kochi, Grehasoft provides landing page design and development services for businesses that want to turn relevant website traffic into enquiries, registrations, bookings, or sales. Each page is planned around its campaign objective, target audience, key message, and intended conversion action.",
+      "Our approach combines clear messaging, mobile-responsive design, visual hierarchy, and relevant calls to action. Whether you are promoting a service, launching a product, or collecting leads through digital advertising, the page structure should support the specific goal of that campaign.",
+      "Based in Kochi, Kerala, Grehasoft works with businesses serving local, national, and international audiences. Design, content, functionality, and integrations are planned according to each project's requirements."
+    ],
+    "visual": {
+      "id": 5527,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/landing-page.webp",
+      "alt": "Campaign-focused responsive landing page design and development services by Grehasoft in Kochi, Kerala",
+      "width": 1162,
+      "height": 1354
+    },
+    "items": [
+      {
+        "title": "One Clear Objective",
+        "text": "Structure the page around its intended action, such as an enquiry, registration, booking, or purchase.",
+        "icon": "Target"
+      },
+      {
+        "title": "Mobile-Responsive Layout",
+        "text": "Present important information, forms, and calls to action clearly across suitable screen sizes.",
+        "icon": "MonitorSmartphone"
+      },
+      {
+        "title": "Campaign-Ready Structure",
+        "text": "Keep the landing page message aligned with the advertisement, offer, and visitor expectations.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "title": "Measurement Options",
+        "text": "Plan suitable analytics and conversion tracking according to the agreed project scope.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "landing-why-grehasoft",
+      "eyebrow": "OUR APPROACH",
+      "heading": "Why Choose Grehasoft for Landing Page Design?",
+      "intro": "A landing page needs to do more than look attractive. It should communicate the offer clearly, answer visitors' immediate questions, and make the next step easy to understand.\n\nGrehasoft brings together design, development, and digital marketing considerations to plan pages around business objectives. Each project can be adapted to the brand identity, audience, campaign requirements, and functionality needed.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Campaign-Focused Design",
+        "text": "Organise content around the offer, the intended audience, and the main conversion objective.",
+        "icon": "Target"
+      },
+      {
+        "title": "Clear Calls to Action",
+        "text": "Make it easy for visitors to understand how to enquire, register, book, or purchase.",
+        "icon": "MousePointerClick"
+      },
+      {
+        "title": "Responsive User Experience",
+        "text": "Plan layouts for mobile, tablet, and desktop visitors.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Search-Friendly Structure",
+        "text": "Use relevant page titles, descriptive headings, useful content, and crawlable links to help search engines understand the page.",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Integration and Tracking Options",
+        "text": "Where required, plan enquiry forms, analytics, advertising tracking, CRM connections, and lead notifications around the project's needs.",
+        "icon": "Plug"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "landing-conversion-ux",
+      "eyebrow": "CONVERSION-FOCUSED UX",
+      "heading": "How Conversion-Focused Landing Page Design Works",
+      "intro": "A landing page connects the visitor's expectations with the offer and the action presented on the page. The headline, supporting message, visual hierarchy, forms, and calls to action should work together to provide a clear and coherent journey.\n\nA useful design presents essential information without unnecessary distractions. Relevant supporting details, straightforward form fields, and consistency between the advertisement and the landing page can help visitors understand what is being offered and what to do next.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Clear Message Hierarchy",
+        "text": "Present the main offer and its relevance before secondary details.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Relevant Campaign Content",
+        "text": "Align the page message with the advertisement, audience, and visitor intent.",
+        "icon": "FileText"
+      },
+      {
+        "title": "Straightforward Enquiry Journey",
+        "text": "Ask for the information needed to handle the enquiry without introducing unnecessary steps.",
+        "icon": "ClipboardCheck"
+      },
+      {
+        "title": "Consistent Calls to Action",
+        "text": "Use relevant CTA wording that matches the action visitors are expected to complete.",
+        "icon": "ArrowRightCircle"
+      }
+    ],
+    "note": "Landing page performance also depends on traffic quality, offer relevance, pricing, usability, and campaign execution. Design can support the conversion journey but cannot guarantee a particular result."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "landing-services",
+      "eyebrow": "OUR SERVICES",
+      "heading": "Landing Page Design and Development Services",
+      "intro": "Grehasoft develops landing pages based on campaign objectives, user needs, brand requirements, and the action visitors are expected to take. The right page type depends on the purpose of your marketing activity.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Lead Generation Landing Pages",
+        "text": "Collect relevant business enquiries through forms, calls, consultation requests, appointment bookings, and other appropriate contact options. Page structure and form fields can be planned around the information your team needs to follow up with potential customers.",
+        "icon": "Users"
+      },
+      {
+        "title": "Google Ads Landing Page Design",
+        "text": "Create dedicated destinations for Google Ads campaigns with messaging that matches the search intent, advertisement, and offer. Relevant page content, a clear conversion action, and mobile usability help maintain consistency between the search advertisement and the landing page.",
+        "icon": "Search"
+      },
+      {
+        "title": "Facebook and Instagram Ads Landing Pages",
+        "text": "Give visitors a clear continuation of the offer they saw on Facebook or Instagram. The content, visuals, and CTA should reflect the campaign and help visitors understand what happens when they respond.",
+        "icon": "Share2"
+      },
+      {
+        "title": "Service-Based Landing Pages",
+        "text": "Present an individual business service with a focused value proposition, relevant service information, answers to common questions, and a clear enquiry option. A dedicated page can provide a more relevant destination for a specific campaign than a general homepage.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Product Landing Pages",
+        "text": "Showcase a product's features, intended uses, benefits, visuals, and relevant purchase or enquiry options. The content and functionality depend on the product, target audience, and sales process.",
+        "icon": "Package"
+      },
+      {
+        "title": "Event and Webinar Registration Landing Pages",
+        "text": "Present event details, session information, registration fields, and next steps in one accessible location. These pages can support webinars, workshops, conferences, training sessions, and other registration activities.",
+        "icon": "CalendarCheck"
+      },
+      {
+        "title": "Sales Landing Pages",
+        "text": "Present an offer in a structured format that helps visitors understand its features, terms, benefits, and next steps. Depending on the project, this may include pricing, supporting evidence, FAQs, and purchase or enquiry options.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Landing Page Redesign and Optimisation",
+        "text": "Review an existing page's messaging, structure, mobile usability, forms, visual hierarchy, and technical performance. Where analytics data is available, it can help identify elements of the visitor journey that may benefit from further testing.",
+        "icon": "RefreshCw"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "landing-business-achievements",
+      "eyebrow": "SUPPORT YOUR MARKETING GOALS",
+      "heading": "What Can a Dedicated Landing Page Help Your Business Achieve?",
+      "intro": "A dedicated landing page gives a campaign a relevant destination built around a specific offer or action. Instead of directing every visitor to a general homepage, businesses can present information tailored to an advertisement, product, service, or audience.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Support Lead Generation",
+        "text": "Make it easier for interested visitors to submit an enquiry, request a consultation, or book an appointment.",
+        "icon": "UserPlus"
+      },
+      {
+        "title": "Create a Relevant Advertising Experience",
+        "text": "Connect the advertisement's message with the landing page headline, offer details, and call to action.",
+        "icon": "Megaphone"
+      },
+      {
+        "title": "Present Offers Clearly",
+        "text": "Organise important features, benefits, requirements, and next steps so visitors can evaluate the offer.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Improve Mobile Usability",
+        "text": "Make essential information, forms, and buttons accessible across different screen sizes.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Measure Campaign Actions",
+        "text": "With suitable analytics and tracking, businesses can measure selected actions and use the data to inform future improvements.",
+        "icon": "LineChart"
+      }
+    ],
+    "note": "The results depend on the offer, audience, traffic, user experience, and ongoing optimisation. Assess performance using actual campaign and conversion data rather than assumptions based on design alone."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "landing-strategy",
+      "eyebrow": "RESEARCH-LED PLANNING",
+      "heading": "Our Landing Page Design Strategy for Business Campaigns",
+      "intro": "Every landing page starts with an understanding of the business objective and the people the campaign is intended to reach. The planning process identifies the offer, the visitor's likely questions, the information needed to support a decision, and the action the page should encourage.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Campaign Objective Definition",
+        "text": "Identify the intended result, such as a qualified enquiry, registration, appointment, or purchase.",
+        "icon": "Target"
+      },
+      {
+        "title": "Audience and Intent Research",
+        "text": "Understand the target audience, traffic source, offer expectations, and information visitors need.",
+        "icon": "Users"
+      },
+      {
+        "title": "Content and Message Planning",
+        "text": "Plan the headline, supporting message, essential details, and content hierarchy around the campaign.",
+        "icon": "FileEdit"
+      },
+      {
+        "title": "User Journey and CTA Placement",
+        "text": "Arrange page sections and calls to action so visitors can understand the offer and find the next step.",
+        "icon": "Route"
+      },
+      {
+        "title": "Mobile and Performance Considerations",
+        "text": "Review responsive layouts, image requirements, form usability, and technical performance.",
+        "icon": "Gauge"
+      },
+      {
+        "title": "Measurement Planning",
+        "text": "Identify relevant analytics events and conversion tracking requirements before launch.",
+        "icon": "Activity"
+      }
+    ],
+    "note": "The final strategy depends on the campaign, available evidence, audience, and agreed project scope."
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "landing-process",
+      "eyebrow": "FROM BRIEF TO LAUNCH",
+      "heading": "Our Landing Page Design and Development Process",
+      "intro": "We use a structured process to turn campaign requirements into a functional landing page. The scope and timeline depend on design complexity, content readiness, integrations, and the feedback process.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Campaign Discovery",
+        "text": "Identify the business objective, offer, audience, traffic source, and intended conversion action.",
+        "icon": "Compass"
+      },
+      {
+        "number": "02",
+        "title": "Content Planning and Wireframing",
+        "text": "Organise the page sections, content hierarchy, CTA placement, and intended visitor journey.",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "number": "03",
+        "title": "UI/UX Design",
+        "text": "Prepare a design that reflects the brand and presents the offer clearly across relevant screen sizes.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "04",
+        "title": "Landing Page Development",
+        "text": "Implement the approved design using suitable technologies and a platform that meets the project's requirements.",
+        "icon": "Code2"
+      },
+      {
+        "number": "05",
+        "title": "Forms and Integrations",
+        "text": "Where required, configure enquiry forms, CRM connections, email notifications, analytics, and advertising conversion tracking.",
+        "icon": "Plug"
+      },
+      {
+        "number": "06",
+        "title": "Testing and Quality Checks",
+        "text": "Review responsive layouts, links, form behaviour, usability, loading performance, and relevant technical SEO elements.",
+        "icon": "CheckSquare"
+      },
+      {
+        "number": "07",
+        "title": "Launch and Improvement",
+        "text": "Prepare the landing page for launch after approval. When campaign data becomes available, further improvements can be guided by measured visitor behaviour and conversion events.",
+        "icon": "Rocket"
+      }
+    ],
+    "note": "The exact deliverables, integrations, testing scope, and delivery date should be confirmed before development begins."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "landing-technical",
+      "eyebrow": "TECHNICAL IMPLEMENTATION",
+      "heading": "Landing Page Development, Integrations and Tracking",
+      "intro": "A landing page's technical setup should support the user experience, campaign requirements, and the way a business manages enquiries. The implementation approach depends on project scope, required functionality, integrations, and performance requirements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Frontend Development",
+        "text": "Responsive HTML, CSS, JavaScript, and suitable frontend frameworks can be used to implement page layouts and interactive elements, as required.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Website Platforms and CMS",
+        "text": "Depending on the project, landing pages can be developed using a suitable website platform, CMS, or custom development approach. Platform choices should be confirmed against actual technical requirements.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Analytics and Advertising Tracking",
+        "text": "Where required, the page can be configured to work with tools such as Google Analytics, Google Tag Manager, Meta Pixel, and relevant conversion events.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "CRM and Lead Management Integrations",
+        "text": "Enquiry forms can be connected to supported CRM or notification systems so submitted information reaches the appropriate team or workflow.",
+        "icon": "Database"
+      },
+      {
+        "title": "Performance and Technical SEO",
+        "text": "Implementation checks can cover responsive rendering, crawlable links, appropriate metadata, semantic HTML, and page performance.",
+        "icon": "Gauge"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "landing-industries",
+      "eyebrow": "INDUSTRIES WE SUPPORT",
+      "heading": "Landing Page Design for Different Business Industries",
+      "intro": "Landing page requirements differ according to the offer, target audience, buying journey, and campaign objective. Grehasoft plans page content and functionality around these differences rather than relying on a single generic layout for every business.",
+      "background": "tint",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT and Software Companies",
+        "text": "Present software services, product features, demonstration requests, and consultation options.",
+        "icon": "Laptop"
+      },
+      {
+        "title": "Educational Institutions",
+        "text": "Support course enquiries, admissions campaigns, webinar sign-ups, and information requests.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Healthcare Businesses",
+        "text": "Organise service information, appointment requests, and relevant contact details in a clear, accessible layout.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Real Estate Companies",
+        "text": "Present property details, project information, location details, and site-visit or enquiry options.",
+        "icon": "Building2"
+      },
+      {
+        "title": "E-commerce Businesses",
+        "text": "Highlight selected products, offers, product features, and appropriate purchase or enquiry actions.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Financial Services",
+        "text": "Present service information and enquiry options using accurate language and any disclosures required for the service.",
+        "icon": "Landmark"
+      },
+      {
+        "title": "Tourism and Hospitality",
+        "text": "Promote destinations, packages, accommodation, experiences, and booking enquiries.",
+        "icon": "Plane"
+      },
+      {
+        "title": "Manufacturing and B2B Businesses",
+        "text": "Communicate product capabilities, specifications, service information, and business enquiry options.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Startups and SMEs",
+        "text": "Create campaign-specific pages for product launches, lead generation, service enquiries, and other defined marketing activities.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "landing-final-cta",
+      "eyebrow": "PLAN YOUR NEXT CAMPAIGN",
+      "heading": "Ready to Launch a Landing Page for Your Next Campaign?",
+      "intro": "Whether you are preparing for Google Ads, Meta Ads, an event registration campaign, or a product launch, Grehasoft can help plan a landing page around your objectives, target audience, and required conversion action.",
+      "background": "navy",
+      "cta": {
+        "title": "Discuss Your Project",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Our Services",
+        "url": "/services"
+      }
+    },
+    "body": "Discuss the offer you want to promote, the information your visitors need, and the functionality required. We can then define a suitable design and development scope for your business."
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "landing-faq",
+      "eyebrow": "LANDING PAGE DESIGN FAQS",
+      "heading": "Frequently Asked Questions About Landing Page Design",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What is a landing page?",
+        "answer": "A landing page is a dedicated web page built around a specific offer or action, such as submitting an enquiry, booking an appointment, registering for an event, or purchasing a product. Unlike a general homepage, it focuses on a particular visitor objective."
+      },
+      {
+        "question": "Do you provide landing page design services in Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and provides landing page design and development services for businesses in Kochi and across Kerala. Projects serving businesses elsewhere in India or international markets can also be discussed."
+      },
+      {
+        "question": "What is included in a landing page design service?",
+        "answer": "Depending on the project scope, a landing page service can include content structure, UI/UX design, responsive development, enquiry forms, calls to action, analytics, conversion tracking, and relevant third-party integrations. The final deliverables should be agreed before the project begins."
+      },
+      {
+        "question": "Can you design landing pages for Google Ads and Meta Ads?",
+        "answer": "Yes. Landing pages can be designed for Google Ads, Facebook Ads, and Instagram Ads campaigns. The page content and CTA should align with the advertisement and the offer visitors expect to find."
+      },
+      {
+        "question": "Can you create a custom landing page for my business?",
+        "answer": "Yes. A custom landing page can be tailored to your brand, audience, campaign objectives, content requirements, and functionality. The design and development scope depends on your specific requirements."
+      },
+      {
+        "question": "Are landing pages mobile-friendly?",
+        "answer": "Mobile responsiveness can be included in the development scope so content, buttons, forms, and visuals work across suitable screen sizes. The finished page should be tested on relevant mobile, tablet, and desktop layouts before launch."
+      },
+      {
+        "question": "Can a landing page integrate with my CRM?",
+        "answer": "CRM integration may be available depending on the system and its supported integration methods. The requirements should be reviewed before development to confirm how enquiries will be captured, transferred, and managed."
+      },
+      {
+        "question": "How long does landing page development take?",
+        "answer": "The timeline depends on design complexity, content readiness, functionality, integrations, and the feedback process. Grehasoft should confirm the delivery timeline after reviewing the project requirements instead of promising the same turnaround for every landing page."
+      },
+      {
+        "question": "Can you redesign an existing landing page?",
+        "answer": "Yes. A redesign can review the content hierarchy, user journey, visual design, forms, mobile experience, and technical performance of an existing page. Where analytics data is available, it can help identify areas for further testing and improvement."
+      },
+      {
+        "question": "Can landing page performance be tracked?",
+        "answer": "Yes. Depending on the agreed setup, analytics and conversion tracking can measure selected actions, such as form submissions, button clicks, calls, or registrations. Tracking should be tested to confirm that reported events correspond to the intended user actions."
+      },
+      {
+        "question": "Do you provide landing page services outside Kerala?",
+        "answer": "Grehasoft can discuss projects from across India and international markets. The service scope, communication requirements, integrations, and delivery arrangements can be confirmed during project discovery."
+      }
+    ]
+  }
+]
