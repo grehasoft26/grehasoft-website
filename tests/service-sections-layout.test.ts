@@ -9,6 +9,7 @@ import { parseServiceSectionsJson } from '../lib/service-sections/adapters';
 import CardGrid from '../components/service-sections/sections/CardGrid';
 import IconGrid from '../components/service-sections/sections/IconGrid';
 import ProcessSteps from '../components/service-sections/sections/ProcessSteps';
+import ServiceHero from '../components/service-sections/sections/ServiceHero';
 
 test('Global paragraph width, alternating card backgrounds, and pure white section backgrounds on CardGrid/AnimatedFeatureGrid and IconGrid', () => {
   const wcRaw = fs.readFileSync(
@@ -251,4 +252,57 @@ test('IconGrid dynamic full-width final-card span: 1, 3, 5, 7 cards span full ro
   );
   assert.ok(!indexSingle.includes('col-span-2'));
   assert.ok(!indexSingle.includes('col-span-5'));
+});
+
+test('Website Design hero renders without right-side visual or empty visual column while preserving hero visuals on other service pages', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const wdPayloadRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections.json'),
+    'utf8',
+  );
+  const wdPayload = JSON.parse(wdPayloadRaw) as { acf?: { service_sections_json?: string } };
+
+  for (const raw of [wdImportRaw, wdPayload.acf?.service_sections_json ?? '']) {
+    const { sections, issues } = parseServiceSectionsJson(raw);
+    assert.deepEqual(issues, []);
+    const hero = sections[0];
+    assert.equal(hero.layout, 'service_hero');
+    if (hero.layout === 'service_hero') {
+      assert.equal(hero.visual, undefined);
+      const html = renderToStaticMarkup(React.createElement(ServiceHero, { section: hero }));
+      assert.ok(html.includes('Website Design Company in Kochi, Kerala'));
+      assert.ok(html.includes('Discuss Your Website Project'));
+      assert.ok(html.includes('w-full text-left'));
+      assert.ok(html.includes('max-w-[1380px]'));
+      assert.ok(!html.includes('lg:grid-cols-'));
+      assert.ok(!html.includes('xl:grid-cols-'));
+      assert.ok(!html.includes('role="img"'));
+      assert.ok(!html.includes('<img'));
+    }
+  }
+
+  // Other service pages with a configured hero visual still render the 2-column split with their visual
+  const otherHeroHtml = renderToStaticMarkup(
+    React.createElement(ServiceHero, {
+      section: {
+        layout: 'service_hero',
+        variant: 'split-visual',
+        settings: { background: 'navy', cta: { label: 'Start Project', href: '/contact-us' } },
+        h1: 'Other Service Hero',
+        subtitle: 'Service with configured hero visual.',
+        breadcrumb: [{ label: 'Home', href: '/' }],
+        visual: {
+          kind: 'illustration',
+          name: 'website-design-hero',
+          label: 'Other service hero illustration',
+        },
+      },
+    }),
+  );
+  assert.ok(otherHeroHtml.includes('xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]'));
+  assert.ok(otherHeroHtml.includes('role="img"'));
+  assert.ok(otherHeroHtml.includes('Other service hero illustration'));
 });

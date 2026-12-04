@@ -1163,11 +1163,25 @@ test('ServiceHero global visual rule: no-image heroes align left across variants
   assert.ok(!noImageCentredStr.includes('text-center'));
   assert.ok(!noImageCentredStr.includes('justify-center'));
 
-  // 3. Website Design split-visual hero WITH visual -> unchanged 2-column split layout
+  // 3. Website Design hero WITHOUT visual -> single-column left-aligned layout with no right-side visual
   const wdesHero = adaptSections(websiteDesignSections).sections[0];
   assert.equal(wdesHero.layout, 'service_hero');
   if (wdesHero.layout === 'service_hero') {
-    const splitVisualTree = ServiceHero({ section: wdesHero });
+    assert.equal(wdesHero.visual, undefined);
+    const wdesTree = ServiceHero({ section: wdesHero });
+    const wdesStr = collectClasses(wdesTree);
+    assert.ok(wdesStr.includes('w-full text-left'));
+    assert.ok(wdesStr.includes('w-full max-w-none lg:text-wrap'));
+    assert.ok(!wdesStr.includes('xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]'));
+    assert.equal(findElementsByType(wdesTree, Visual).length, 0);
+
+    // 3b. Split-visual hero WITH visual on other service pages -> unchanged 2-column split layout
+    const splitVisualTree = ServiceHero({
+      section: {
+        ...wdesHero,
+        visual: { kind: 'illustration', name: 'website-design-hero', label: 'Hero visual' },
+      },
+    });
     const splitVisualStr = collectClasses(splitVisualTree);
     assert.ok(splitVisualStr.includes('xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]'));
     assert.ok(splitVisualStr.includes('xl:max-w-[42rem]'));

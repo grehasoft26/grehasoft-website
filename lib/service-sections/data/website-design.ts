@@ -14,7 +14,6 @@ export const websiteDesignSections: unknown[] = [
     section_settings: { background: 'navy', variant: 'split-visual', cta: { title: 'Discuss Your Website Project', url: '/contact-us' } },
     h1: 'Website Design Company in Kochi, Kerala',
     subtitle: 'Responsive, SEO-ready websites designed around your brand, customers and business goals',
-    visual: { illustration: 'website-design-hero', label: 'Illustration of a responsive website layout on desktop and mobile screens' },
     breadcrumb: [
       { title: 'Home', url: '/' },
       { title: 'Services', url: '/services' },
