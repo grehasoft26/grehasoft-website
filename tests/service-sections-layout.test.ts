@@ -20,8 +20,17 @@ import { Visual } from '../components/service-sections/parts';
 import CardGrid from '../components/service-sections/sections/CardGrid';
 import IconGrid from '../components/service-sections/sections/IconGrid';
 import IntroSplit from '../components/service-sections/sections/IntroSplit';
+import LocationBand from '../components/service-sections/sections/LocationBand';
+import MediaFeatures from '../components/service-sections/sections/MediaFeatures';
 import ProcessSteps from '../components/service-sections/sections/ProcessSteps';
 import ServiceHero from '../components/service-sections/sections/ServiceHero';
+import TextBand from '../components/service-sections/sections/TextBand';
+import WebDesignSolutionsSlider, {
+  getNextSlideIndex,
+  getPrevSlideIndex,
+  WEB_DESIGN_SLIDER_AUTOPLAY_MS,
+} from '../components/service-sections/sections/WebDesignSolutionsSlider';
+import ShowcaseCarousel from '../components/service-sections/sections/ShowcaseCarousel';
 
 test('Global paragraph width, alternating card backgrounds, and pure white section backgrounds on CardGrid/AnimatedFeatureGrid and IconGrid', () => {
   const wcRaw = fs.readFileSync(
@@ -507,4 +516,359 @@ test('Website Design Intro dynamically resolves WordPress Featured Image, falls 
       assert.ok(resolvedTwitter.visual.url.includes('twitter-marketing.webp'));
     }
   }
+});
+
+test('Web Design Solutions (custom-website-design) uses centered single-column header, removes right illustration and card thumbnails, adds accessible looping slider, and leaves other showcase sections unchanged', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdImportRaw);
+  const solutions = sections[2];
+  assert.equal(solutions.layout, 'card_grid');
+  if (solutions.layout === 'card_grid') {
+    assert.equal(solutions.settings.id, 'custom-website-design');
+    assert.equal(solutions.variant, 'showcase');
+
+    // Verify CardGrid React tree: centered eyebrow/heading, no Visual illustration, uses WebDesignSolutionsSlider
+    const cardGridTree = CardGrid({ section: solutions, headingId: 'custom-website-design-heading' });
+    const collectAll = (
+      node: React.ReactNode,
+      match: (el: React.ReactElement<Record<string, unknown>>) => boolean,
+      acc: React.ReactElement<Record<string, unknown>>[] = [],
+    ): React.ReactElement<Record<string, unknown>>[] => {
+      if (!node || typeof node !== 'object') return acc;
+      if (Array.isArray(node)) {
+        node.forEach((child) => collectAll(child, match, acc));
+        return acc;
+      }
+      const el = node as React.ReactElement<Record<string, unknown>>;
+      if (match(el)) acc.push(el);
+      if (el.props?.children) collectAll(el.props.children as React.ReactNode, match, acc);
+      return acc;
+    };
+
+    assert.equal(collectAll(cardGridTree, (el) => el.type === Visual).length, 0);
+    assert.equal(collectAll(cardGridTree, (el) => el.type === ShowcaseCarousel).length, 0);
+    assert.equal(collectAll(cardGridTree, (el) => el.type === WebDesignSolutionsSlider).length, 1);
+
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        section: { ...solutions, settings: { ...solutions.settings, eyebrow: undefined } },
+        headingId: 'custom-website-design-heading',
+      }),
+    );
+
+    // Centered single-column header: single-line desktop heading, full-width ~3-line paragraph, no right illustration
+    assert.ok(html.includes('Custom Website Design for Different Business Goals'));
+    assert.ok(html.includes('w-full text-center'));
+    assert.ok(html.includes('lg:whitespace-nowrap'));
+    assert.ok(html.includes('max-w-[1120px]'));
+    assert.ok(!html.includes('lg:grid-cols-2'));
+    assert.ok(!html.includes('Illustration of a business website shown on a laptop'));
+
+    // Slider cards use ~95% Dark Navy (#05044a) with subtle ~5% Green (#1ab728) bottom-right radial accent and white contrast text
+    assert.ok(html.includes('background-color:#05044a'));
+    assert.ok(html.includes('radial-gradient(ellipse 42% 38% at 100% 100%, rgba(26, 183, 40, 0.72) 0%, rgba(26, 183, 40, 0.24) 45%, transparent 100%)'));
+    assert.ok(!html.includes('#0753f6'));
+    assert.ok(html.includes('text-white/90'));
+    assert.ok(!html.includes('sc-marquee'));
+    assert.ok(!html.includes('viewBox="0 0 130 94"'));
+    assert.ok(html.includes('aria-label="Previous service"'));
+    assert.ok(html.includes('aria-label="Next service"'));
+    assert.ok(html.includes('transition-transform duration-500 ease-out'));
+    for (const item of solutions.items) {
+      assert.ok(html.includes(item.title), `missing card title: ${item.title}`);
+      assert.ok(html.includes(item.text), `missing card description for: ${item.title}`);
+    }
+  }
+
+  // Seamless looping math & autoplay interval
+  assert.equal(WEB_DESIGN_SLIDER_AUTOPLAY_MS, 4500);
+  assert.equal(getNextSlideIndex(4, 5), 0);
+  assert.equal(getNextSlideIndex(0, 5), 1);
+  assert.equal(getPrevSlideIndex(0, 5), 4);
+  assert.equal(getPrevSlideIndex(2, 5), 1);
+
+  // Other service pages using CardGrid variant="showcase" remain unchanged (still use ShowcaseCarousel)
+  const otherShowcaseHtml = renderToStaticMarkup(
+    React.createElement(CardGrid, {
+      headingId: 'other-showcase-heading',
+      section: {
+        layout: 'card_grid',
+        variant: 'showcase',
+        settings: {
+          id: 'other-service-showcase',
+          heading: 'Other Showcase Section',
+          background: 'tint',
+          intro: 'Other service showcase intro.',
+        },
+        items: [
+          { icon: 'Globe', title: 'Item One', text: 'First item' },
+          { icon: 'Layers', title: 'Item Two', text: 'Second item' },
+        ],
+      },
+    }),
+  );
+  assert.ok(otherShowcaseHtml.includes('sc-marquee'));
+  assert.ok(!otherShowcaseHtml.includes('aria-label="Previous service"'));
+});
+
+test('Website Design and Web Development Working Together (website-design-and-development) renders single-line desktop heading above top-aligned two-column content while leaving other TextBand sections unchanged', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdImportRaw);
+  const ddSection = sections.find(
+    (s) => s.layout === 'text_band' && s.settings.id === 'website-design-and-development',
+  );
+  assert.ok(ddSection && ddSection.layout === 'text_band');
+  if (ddSection && ddSection.layout === 'text_band') {
+    const html = renderToStaticMarkup(
+      React.createElement(TextBand, {
+        section: { ...ddSection, settings: { ...ddSection.settings, eyebrow: undefined } },
+        headingId: 'website-design-and-development-heading',
+      }),
+    );
+
+    // Full-width left-aligned header preserving original H2 font sizes & balanced natural wrapping (no forced nowrap/shrinking)
+    assert.ok(html.includes('<header class="w-full text-left">'));
+    assert.ok(html.includes('Website Design and Web Development Working Together'));
+    assert.ok(html.includes('text-[1.875rem] sm:text-[2.125rem] md:text-[2rem] lg:text-[2.375rem] xl:text-[2.5rem]'));
+    assert.ok(html.includes('w-full max-w-none text-left'));
+    assert.ok(!html.includes('lg:whitespace-nowrap'));
+
+    // Balanced 2-column content row below header with text + CTA left, compact illustration + raised timeline right
+    assert.ok(html.includes('mt-5 grid grid-cols-1 items-center gap-8 md:mt-6 md:grid-cols-12'));
+    assert.ok(html.includes('max-w-[300px] select-none'));
+    assert.ok(html.includes('lg:max-w-[400px]'));
+    assert.ok(html.includes('mt-2 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-3 sm:grid-cols-4'));
+    assert.ok(html.includes('Website design and web development address different parts of the same digital project.'));
+    assert.ok(html.includes('Grehasoft can align design requirements with development requirements'));
+    assert.ok(html.includes('Explore Web Development'));
+    assert.ok(html.includes('Design to deployment workflow'));
+    assert.ok(html.includes('dd-sync-bg'));
+  }
+
+  // Other TextBand split sections with visual remain untouched
+  const otherTextBandHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'other-text-band-heading',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'other-service-text-band',
+          heading: 'Other Service Band',
+          background: 'navy',
+        },
+        body: { kind: 'paragraphs', paragraphs: ['First paragraph.', 'Second paragraph.'] },
+        visual: { kind: 'illustration', name: 'design-development', label: 'Other visual' },
+      },
+    }),
+  );
+  assert.ok(otherTextBandHtml.includes('grid grid-cols-1 items-center gap-10 md:grid-cols-12'));
+  assert.ok(!otherTextBandHtml.includes('lg:whitespace-nowrap'));
+});
+
+test('Website Redesign Services in Kochi (website-redesign) combines both intro paragraphs into one full-width paragraph under the full-width original-size H2 while keeping cards and other compare sections unchanged', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdImportRaw);
+  const redesignSection = sections.find(
+    (s) => s.layout === 'media_features' && s.settings.id === 'website-redesign',
+  );
+  assert.ok(redesignSection && redesignSection.layout === 'media_features');
+  if (redesignSection && redesignSection.layout === 'media_features') {
+    const html = renderToStaticMarkup(
+      React.createElement(MediaFeatures, {
+        section: { ...redesignSection, settings: { ...redesignSection.settings, eyebrow: undefined } },
+        headingId: 'website-redesign-heading',
+      }),
+    );
+
+    // Full-width single-column header preserving original H2 scale and removing 3-col dividers
+    assert.ok(html.includes('<header class="w-full text-left">'));
+    assert.ok(html.includes('Website Redesign Services in Kochi'));
+    assert.ok(html.includes('text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]'));
+    assert.ok(!html.includes('lg:grid-cols-3'));
+    assert.ok(!html.includes('lg:border-l lg:border-[#1AB728]/35'));
+
+    // Both original paragraphs combined verbatim into one continuous paragraph
+    const expectedCombined =
+      "An existing website may no longer reflect a company&#x27;s brand, services, audience or business objectives. It may also have outdated layouts, poor mobile usability, complicated navigation or a content structure that no longer fits the business. Grehasoft provides website redesign services for businesses looking to modernise their websites while improving usability, responsiveness, visual consistency and content organisation.";
+    assert.ok(html.includes(expectedCombined));
+
+    // All 5 service cards below remain intact
+    for (const item of redesignSection.items) {
+      assert.ok(html.includes(item.title), `missing card: ${item.title}`);
+    }
+  }
+
+  // Other compare MediaFeatures sections keep their 3-column header unchanged
+  const otherCompareHtml = renderToStaticMarkup(
+    React.createElement(MediaFeatures, {
+      headingId: 'other-compare-heading',
+      section: {
+        layout: 'media_features',
+        variant: 'compare',
+        settings: { id: 'other-compare-section', heading: 'Other Compare Heading', background: 'white' },
+        body: { kind: 'paragraphs', paragraphs: ['First column text.', 'Second column text.'] },
+        items: [{ icon: 'Globe', title: 'Feature One', text: 'Description one.' }],
+      },
+    }),
+  );
+  assert.ok(otherCompareHtml.includes('lg:grid-cols-3'));
+  assert.ok(otherCompareHtml.includes('lg:border-l lg:border-[#1AB728]/35'));
+});
+
+test('Industry-Focused Design (industry-website-design) places full-width original-size H2 and intro paragraph above the preserved 2-column hairline industry list while leaving other index IconGrids unchanged', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdImportRaw);
+  const industrySection = sections.find(
+    (s) => s.layout === 'icon_grid' && s.settings.id === 'industry-website-design',
+  );
+  assert.ok(industrySection && industrySection.layout === 'icon_grid');
+  if (industrySection && industrySection.layout === 'icon_grid') {
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        section: { ...industrySection, settings: { ...industrySection.settings, eyebrow: undefined } },
+        headingId: 'industry-website-design-heading',
+      }),
+    );
+
+    // Full-width top header with original H2 scale and full-width intro paragraph, no narrow lg:col-span-4 split
+    assert.ok(html.includes('<header class="mb-8 w-full max-w-none text-left">'));
+    assert.ok(html.includes('Website Design for Different Business Needs'));
+    assert.ok(html.includes('text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(html.includes('Different industries have different audiences, information priorities and customer journeys.'));
+    assert.ok(!html.includes('lg:col-span-4'));
+    assert.ok(!html.includes('lg:col-span-8'));
+
+    // Compact white cards in a 2-column grid with no horizontal dividers, Grehasoft green headings (#1AB728), subtle hover lift, and all 10 industry items
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
+    assert.ok(html.includes('rounded-[18px] border border-dark/[0.08] bg-white p-5'));
+    assert.ok(html.includes('hover:-translate-y-0.5'));
+    assert.ok(html.includes('text-base font-bold leading-snug text-[#1AB728]'));
+    assert.ok(!html.includes('border-t border-[#05044A]'));
+    assert.ok(!html.includes('border-b border-[#05044A]'));
+    assert.ok(!html.includes('bg-[#EAF2FF]'));
+    for (const item of industrySection.items) {
+      assert.ok(html.includes(item.title), `missing industry item: ${item.title}`);
+    }
+  }
+
+  // Other IconGrid variant="index" sections keep their sticky left column unchanged
+  const otherIndexHtml = renderToStaticMarkup(
+    React.createElement(IconGrid, {
+      headingId: 'other-index-heading',
+      section: {
+        layout: 'icon_grid',
+        variant: 'index',
+        settings: { id: 'other-index-section', heading: 'Other Index', background: 'tint', intro: 'Other intro.' },
+        items: [{ icon: 'Globe', title: 'Other Industry', text: 'Description.' }],
+      },
+    }),
+  );
+  assert.ok(otherIndexHtml.includes('lg:col-span-4'));
+  assert.ok(otherIndexHtml.includes('lg:col-span-8'));
+});
+
+test('Why Businesses Work With Grehasoft for Website Design (why-grehasoft-website-design) places left-aligned original-size H2 above full-width intro paragraph and preserves all 5 dark feature cards', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdImportRaw);
+  const whySection = sections.find(
+    (s) => s.layout === 'card_grid' && s.settings.id === 'why-grehasoft-website-design',
+  );
+  assert.ok(whySection && whySection.layout === 'card_grid');
+  if (whySection && whySection.layout === 'card_grid') {
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        section: { ...whySection, settings: { ...whySection.settings, eyebrow: undefined } },
+        headingId: 'why-grehasoft-website-design-heading',
+      }),
+    );
+
+    // Full-width left-aligned header with original H2 scale, full-width paragraph, and no 2-col divider
+    assert.ok(html.includes('<header class="w-full max-w-none text-left">'));
+    assert.ok(html.includes('Why Businesses Work With Grehasoft for Website Design'));
+    assert.ok(html.includes('text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]'));
+    assert.ok(html.includes('mt-5 w-full max-w-none text-[15px] leading-[1.7] text-white/80 md:text-base'));
+    assert.ok(!html.includes('lg:border-l lg:border-white/15'));
+
+    // Preserved 5 dark glassmorphism feature cards (non-compact original styling)
+    assert.ok(html.includes('mt-10 md:mt-12'));
+    for (const item of whySection.items) {
+      assert.ok(html.includes(item.title), `missing card title: ${item.title}`);
+    }
+  }
+
+  // Other non-compact dark CardGrid sections keep their 2-col header + vertical divider unchanged
+  const otherDarkHtml = renderToStaticMarkup(
+    React.createElement(CardGrid, {
+      headingId: 'other-dark-heading',
+      section: {
+        layout: 'card_grid',
+        variant: 'dark',
+        settings: { id: 'other-dark-section', heading: 'Other Dark Section', background: 'navy', intro: 'Other intro.' },
+        items: [{ icon: 'Globe', title: 'Card One', text: 'Description.' }],
+      },
+    }),
+  );
+  assert.ok(otherDarkHtml.includes('lg:border-l lg:border-white/15'));
+});
+
+test('LocationBand (website-design-kochi-kerala) places full-width original-size H2 above vertically aligned paragraphs and proportionally smaller Kerala map while leaving other LocationBands unchanged', () => {
+  const wdImportRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-design-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdImportRaw);
+  const locSection = sections.find(
+    (s) => s.layout === 'location_band' && s.settings.id === 'website-design-kochi-kerala',
+  );
+  assert.ok(locSection && locSection.layout === 'location_band');
+  if (locSection && locSection.layout === 'location_band') {
+    const html = renderToStaticMarkup(
+      React.createElement(LocationBand, {
+        section: { ...locSection, settings: { ...locSection.settings, eyebrow: undefined } },
+        headingId: 'website-design-kochi-kerala-heading',
+      }),
+    );
+
+    // Full-width top header with original H2 scale above 2-col stretch row and non-breaking final two words ("Across Kerala")
+    assert.ok(html.includes('<header class="w-full max-w-none text-left">'));
+    assert.ok(html.includes('Website Design Company in Kochi Serving Businesses Across\u00A0Kerala'));
+    assert.ok(html.includes('text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]'));
+    assert.ok(html.includes('mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-stretch'));
+    // Proportionally smaller Kerala map aligned with paragraphs + preserved address
+    assert.ok(html.includes('max-w-[320px] sm:max-w-[360px] lg:max-w-[350px]'));
+    assert.ok(html.includes('Infopark Phase 1, Kakkanad, Kochi, Kerala'));
+    assert.ok(html.includes('Based in Kochi, Kerala, Grehasoft provides website design services'));
+  }
+
+  // Other LocationBand sections keep their original 2-column layout and map size unchanged
+  const otherLocHtml = renderToStaticMarkup(
+    React.createElement(LocationBand, {
+      headingId: 'other-location-heading',
+      section: {
+        layout: 'location_band',
+        settings: { id: 'other-service-location', heading: 'Other Location Band', background: 'tint' },
+        body: { kind: 'paragraphs', paragraphs: ['Location description.'] },
+        address: 'Infopark Phase 1, Kakkanad, Kochi',
+        areas: ['Kochi', 'Kerala'],
+      },
+    }),
+  );
+  assert.ok(otherLocHtml.includes('max-w-[440px] lg:max-w-[520px]'));
+  assert.ok(!otherLocHtml.includes('<header class="w-full max-w-none text-left">'));
 });

@@ -151,6 +151,50 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
   }
 
   if (variant === 'index') {
+    if (settings.id === 'industry-website-design') {
+      return (
+        <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+          <header className="mb-8 w-full max-w-none text-left">
+            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+            {settings.intro && (
+              <p className={`mt-4 w-full max-w-none text-base leading-relaxed md:text-[17px] ${dark ? 'text-white/70' : 'text-text-gray'}`}>
+                {settings.intro}
+              </p>
+            )}
+            {settings.cta && (
+              <div className="mt-6">
+                <CtaLink link={settings.cta} tone={tone} />
+              </div>
+            )}
+          </header>
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+            {items.map((item) => (
+              <li
+                key={item.title}
+                className="flex h-full items-start gap-4 rounded-[18px] border border-dark/[0.08] bg-white p-5 shadow-[0_10px_24px_-20px_rgba(5,4,74,0.22)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_14px_28px_-20px_rgba(5,4,74,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <ItemIcon name={item.icon} tone={tone} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+                  <p className={`mt-1.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </SectionShell>
+      );
+    }
+
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">

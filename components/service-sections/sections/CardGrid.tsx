@@ -6,6 +6,7 @@ import CtaLink from '../CtaLink';
 import { getIcon, ItemIcon, Visual } from '../parts';
 import LayoutThumb from './LayoutThumb';
 import ShowcaseCarousel from './ShowcaseCarousel';
+import WebDesignSolutionsSlider from './WebDesignSolutionsSlider';
 import AnimatedFeatureGrid from './AnimatedFeatureGrid';
 
 /** Bento: the first two items are wide feature cards (from 1024px), the rest share the next row. */
@@ -223,6 +224,38 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     </div>
   );
 
+  if (variant === 'showcase' && settings.id === 'custom-website-design') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+        <div className="w-full text-center">
+          <Eyebrow tone={tone} className="justify-center">
+            {settings.eyebrow}
+          </Eyebrow>
+          <SectionHeading
+            id={headingId}
+            tone={tone}
+            className="mx-auto w-full max-w-none text-center [text-wrap:wrap] lg:whitespace-nowrap lg:!text-[2rem] xl:!text-[2.35rem]"
+          >
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p
+              className={`mx-auto mt-4 w-full max-w-[1120px] text-center text-base leading-[1.7] md:text-[17px] lg:text-[17.5px] ${
+                tone === 'dark' ? 'text-white/75' : 'text-[#444444]'
+              }`}
+            >
+              {settings.intro}
+            </p>
+          )}
+          {ctas && <div className="flex justify-center [&>div]:justify-center">{ctas}</div>}
+        </div>
+        <div className="mt-8 md:mt-10">
+          <WebDesignSolutionsSlider items={items} label={settings.heading} />
+        </div>
+      </SectionShell>
+    );
+  }
+
   if (variant === 'showcase') {
     return (
       // overflow-x-clip: the carousel runs edge to edge of the viewport; clip (not hidden) adds no scroll container.
@@ -438,6 +471,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'pinterest-why-grehasoft' ||
       settings.id === 'pinterest-business-value' ||
       settings.id === 'twitter-strategy';
+    const isWhyGrehasoftWebsiteDesign = settings.id === 'why-grehasoft-website-design';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -458,7 +492,43 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.32)_0%,rgba(7,83,246,0.2)_55%,transparent_75%)] blur-2xl"
         />
 
-        {isStaticHtmlSeo ? (
+        {isWhyGrehasoftWebsiteDesign ? (
+          <header className="w-full max-w-none text-left">
+            {settings.eyebrow && (
+              <div className="mb-3 flex items-center gap-3">
+                <Eyebrow tone="dark" className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
+
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+
+            {/* Subtle curved green accent stroke below H2 */}
+            <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-3 h-2.5 w-24">
+              <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
+            </svg>
+
+            {settings.intro && (
+              <p className="mt-5 w-full max-w-none text-[15px] leading-[1.7] text-white/80 md:text-base">
+                {settings.intro}
+              </p>
+            )}
+          </header>
+        ) : isStaticHtmlSeo ? (
           <header className="w-full max-w-none text-left">
             {settings.eyebrow && (
               <div className="mb-2.5 flex items-center gap-3">

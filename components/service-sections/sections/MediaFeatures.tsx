@@ -372,12 +372,15 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
   const fiveCardLayout = n === 5;
   const paragraphs = body?.kind === 'paragraphs' ? body.paragraphs : null;
 
+  const combinedRedesignParagraph =
+    settings.id === 'website-redesign' && paragraphs && paragraphs.length > 0
+      ? paragraphs.map((p) => p.trim()).filter(Boolean).join(' ')
+      : null;
+
   return (
     <>
-      {/* Three Equal Columns (Top-Aligned) */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-0">
-        {/* Column 1 – Eyebrow & Heading */}
-        <div className="text-left md:col-span-2 lg:col-span-1 lg:pr-8">
+      {settings.id === 'website-redesign' ? (
+        <header className="w-full text-left">
           <div className="mb-3 flex items-center gap-3">
             <Eyebrow tone={tone} className="!mb-0">
               {settings.eyebrow}
@@ -391,7 +394,7 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS} text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]`}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:wrap] text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
@@ -403,40 +406,92 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
           <svg aria-hidden="true" viewBox="0 0 130 10" fill="none" className="mt-3 h-2.5 w-32">
             <path d="M 2 7 Q 58 1 128 5" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
           </svg>
-        </div>
 
-        {/* Column 2 – First Paragraph */}
-        <div className="border-t border-[#1AB728]/25 pt-4 md:border-t-0 md:pt-0 lg:border-l lg:border-[#1AB728]/35 lg:px-8">
           {settings.intro && (
-            <p className="mb-3 text-base font-medium leading-relaxed text-[#05044A]">
+            <p className="mt-4 w-full max-w-none text-base font-medium leading-relaxed text-[#05044A]">
               {settings.intro}
             </p>
           )}
-          {paragraphs && paragraphs[0] ? (
-            <p className="text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
-              {paragraphs[0]}
+
+          {combinedRedesignParagraph ? (
+            <p className="mt-4 w-full max-w-none text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
+              {combinedRedesignParagraph}
             </p>
           ) : (
-            body && <RichTextBlock text={body} tone={tone} />
+            body && <RichTextBlock text={body} tone={tone} className="mt-4 w-full max-w-none" />
           )}
-        </div>
 
-        {/* Column 3 – Second Paragraph */}
-        <div className="border-t border-[#1AB728]/25 pt-4 md:border-t-0 md:border-l md:border-[#1AB728]/35 md:pl-6 md:pt-0 lg:border-l lg:border-[#1AB728]/35 lg:pl-8">
-          {paragraphs && paragraphs.length > 1 && (
-            <div className="space-y-4 text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
-              {paragraphs.slice(1).map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          )}
           {settings.cta && (
             <div className="mt-5">
               <CtaLink link={settings.cta} variant="text" tone={tone} />
             </div>
           )}
+        </header>
+      ) : (
+        /* Three Equal Columns (Top-Aligned) */
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-0">
+          {/* Column 1 – Eyebrow & Heading */}
+          <div className="text-left md:col-span-2 lg:col-span-1 lg:pr-8">
+            <div className="mb-3 flex items-center gap-3">
+              <Eyebrow tone={tone} className="!mb-0">
+                {settings.eyebrow}
+              </Eyebrow>
+              <span
+                aria-hidden="true"
+                className="hidden h-[1.5px] w-14 bg-gradient-to-r from-[#0753F6]/45 to-transparent sm:inline-block"
+              />
+            </div>
+
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS} text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+
+            {/* Subtle curved green accent stroke */}
+            <svg aria-hidden="true" viewBox="0 0 130 10" fill="none" className="mt-3 h-2.5 w-32">
+              <path d="M 2 7 Q 58 1 128 5" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
+            </svg>
+          </div>
+
+          {/* Column 2 – First Paragraph */}
+          <div className="border-t border-[#1AB728]/25 pt-4 md:border-t-0 md:pt-0 lg:border-l lg:border-[#1AB728]/35 lg:px-8">
+            {settings.intro && (
+              <p className="mb-3 text-base font-medium leading-relaxed text-[#05044A]">
+                {settings.intro}
+              </p>
+            )}
+            {paragraphs && paragraphs[0] ? (
+              <p className="text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
+                {paragraphs[0]}
+              </p>
+            ) : (
+              body && <RichTextBlock text={body} tone={tone} />
+            )}
+          </div>
+
+          {/* Column 3 – Second Paragraph */}
+          <div className="border-t border-[#1AB728]/25 pt-4 md:border-t-0 md:border-l md:border-[#1AB728]/35 md:pl-6 md:pt-0 lg:border-l lg:border-[#1AB728]/35 lg:pl-8">
+            {paragraphs && paragraphs.length > 1 && (
+              <div className="space-y-4 text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
+                {paragraphs.slice(1).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            )}
+            {settings.cta && (
+              <div className="mt-5">
+                <CtaLink link={settings.cta} variant="text" tone={tone} />
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Compact Service Cards (3 + 2 Centred on Desktop, 2-col Tablet, 1-col Mobile) */}
       <ul

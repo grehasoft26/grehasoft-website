@@ -21,16 +21,26 @@ const WORKFLOW_STEPS = [
 ] as const;
 
 /** Built-in visual for the `design-development` illustration key only. */
-function DesignDevelopmentVisual({ label }: { label?: string }) {
+function DesignDevelopmentVisual({ label, compact = false }: { label?: string; compact?: boolean }) {
   return (
-    <div className="relative mx-auto w-full max-w-[360px] md:max-w-[420px] lg:max-w-[520px]">
+    <div
+      className={
+        compact
+          ? 'relative mx-auto w-full max-w-[360px] md:max-w-[420px] lg:max-w-[480px]'
+          : 'relative mx-auto w-full max-w-[360px] md:max-w-[420px] lg:max-w-[520px]'
+      }
+    >
       <svg
         viewBox="0 0 540 340"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-label={label || 'Website design and web development working together'}
-        className="h-auto w-full select-none drop-shadow-[0_18px_40px_rgba(2,10,40,0.65)]"
+        className={
+          compact
+            ? 'mx-auto h-auto w-full max-w-[300px] select-none drop-shadow-[0_18px_40px_rgba(2,10,40,0.65)] md:max-w-[350px] lg:max-w-[400px]'
+            : 'h-auto w-full select-none drop-shadow-[0_18px_40px_rgba(2,10,40,0.65)]'
+        }
       >
         <defs>
           <radialGradient id="dd-ambient-blue" cx="50%" cy="50%" r="50%">
@@ -247,7 +257,11 @@ function DesignDevelopmentVisual({ label }: { label?: string }) {
 
       <ol
         aria-label="Design to deployment workflow"
-        className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-7 sm:grid-cols-4 sm:gap-2"
+        className={
+          compact
+            ? 'mt-2 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-3 sm:grid-cols-4 sm:gap-2'
+            : 'mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-7 sm:grid-cols-4 sm:gap-2'
+        }
       >
         {WORKFLOW_STEPS.map(({ label: stepLabel, Icon }, index) => (
           <li key={stepLabel} className="relative flex flex-col items-center text-center">
@@ -386,79 +400,159 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
           </>
         )}
 
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
-          {/* Left Column: Eyebrow, Heading, Copy, CTA */}
-          <div className="text-left md:col-span-6 lg:col-span-6">
-            {settings.eyebrow && (
-              <div className="mb-3 flex items-center gap-3">
-                <Eyebrow tone={tone} className="!mb-0">
-                  {settings.eyebrow}
-                </Eyebrow>
-                <span
-                  aria-hidden="true"
-                  className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
-                />
-              </div>
-            )}
+        {settings.id === 'website-design-and-development' ? (
+          <>
+            {/* Full-width top header: Eyebrow + Single-line desktop Heading above the two-column row */}
+            <header className="w-full text-left">
+              {settings.eyebrow && (
+                <div className="mb-3 flex items-center gap-3">
+                  <Eyebrow tone={tone} className="!mb-0">
+                    {settings.eyebrow}
+                  </Eyebrow>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                  />
+                </div>
+              )}
 
-            {settings.heading && (
-              <h2
-                id={headingId}
-                className={`${SECTION_H2_CLASS} text-[1.875rem] sm:text-[2.125rem] md:text-[2rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
-              >
-                <span
-                  className="box-decoration-slice bg-clip-text text-transparent"
-                  style={dark ? DARK_HEADING_GRADIENT : LOGO_GRADIENT_TEXT}
+              {settings.heading && (
+                <h2
+                  id={headingId}
+                  className={`${SECTION_H2_CLASS} w-full max-w-none text-left text-[1.875rem] sm:text-[2.125rem] md:text-[2rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
                 >
-                  {settings.heading}
-                </span>
-              </h2>
-            )}
+                  <span
+                    className="box-decoration-slice bg-clip-text text-transparent"
+                    style={dark ? DARK_HEADING_GRADIENT : LOGO_GRADIENT_TEXT}
+                  >
+                    {settings.heading}
+                  </span>
+                </h2>
+              )}
+            </header>
 
-            {combinedParagraphs ? (
-              <div
-                className={`mt-5 space-y-4 text-[15px] leading-[1.7] md:text-base ${
-                  dark ? 'text-white/80' : 'text-text-gray'
-                }`}
-              >
-                {combinedParagraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            ) : (
-              <>
-                {settings.intro && (
-                  <p
-                    className={`mt-5 text-lg font-medium leading-relaxed lg:text-[19px] ${
-                      dark ? 'text-white' : 'text-dark'
+            {/* Two-column content row: balanced text on the left, compact illustration + raised timeline on the right */}
+            <div className="mt-5 grid grid-cols-1 items-center gap-8 md:mt-6 md:grid-cols-12 md:gap-8 lg:gap-12">
+              <div className="text-left md:col-span-6 lg:col-span-6">
+                {combinedParagraphs ? (
+                  <div
+                    className={`space-y-4 text-[15px] leading-[1.72] md:text-base ${
+                      dark ? 'text-white/80' : 'text-text-gray'
                     }`}
                   >
-                    {settings.intro}
-                  </p>
+                    {combinedParagraphs.map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    {settings.intro && (
+                      <p
+                        className={`text-lg font-medium leading-relaxed lg:text-[19px] ${
+                          dark ? 'text-white' : 'text-dark'
+                        }`}
+                      >
+                        {settings.intro}
+                      </p>
+                    )}
+                    <RichTextBlock text={body} tone={tone} className={settings.intro ? 'mt-4' : ''} />
+                  </>
                 )}
-                <RichTextBlock text={body} tone={tone} className={settings.intro ? 'mt-4' : 'mt-5'} />
-              </>
-            )}
 
-            {(settings.cta || settings.ctaSecondary) && (
-              <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row">
-                <CtaLink link={settings.cta} tone={tone} />
-                <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+                {(settings.cta || settings.ctaSecondary) && (
+                  <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+                    <CtaLink link={settings.cta} tone={tone} />
+                    <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
-          {/* Right Column: Explicit `design-development` visual or generic shared Visual (ACF image / illustration) */}
-          <div className="md:col-span-6 lg:col-span-6">
-            {isDesignDevIllustration ? (
-              <DesignDevelopmentVisual label={visual.label} />
-            ) : (
-              <div className="relative mx-auto w-full max-w-[520px]">
-                <Visual visual={visual} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 520px" />
+              <div className="md:col-span-6 lg:col-span-6">
+                {isDesignDevIllustration ? (
+                  <DesignDevelopmentVisual label={visual.label} compact />
+                ) : (
+                  <div className="relative mx-auto w-full max-w-[520px]">
+                    <Visual visual={visual} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 520px" />
+                  </div>
+                )}
               </div>
-            )}
+            </div>
+          </>
+        ) : (
+          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+            {/* Left Column: Eyebrow, Heading, Copy, CTA */}
+            <div className="text-left md:col-span-6 lg:col-span-6">
+              {settings.eyebrow && (
+                <div className="mb-3 flex items-center gap-3">
+                  <Eyebrow tone={tone} className="!mb-0">
+                    {settings.eyebrow}
+                  </Eyebrow>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                  />
+                </div>
+              )}
+
+              {settings.heading && (
+                <h2
+                  id={headingId}
+                  className={`${SECTION_H2_CLASS} text-[1.875rem] sm:text-[2.125rem] md:text-[2rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+                >
+                  <span
+                    className="box-decoration-slice bg-clip-text text-transparent"
+                    style={dark ? DARK_HEADING_GRADIENT : LOGO_GRADIENT_TEXT}
+                  >
+                    {settings.heading}
+                  </span>
+                </h2>
+              )}
+
+              {combinedParagraphs ? (
+                <div
+                  className={`mt-5 space-y-4 text-[15px] leading-[1.7] md:text-base ${
+                    dark ? 'text-white/80' : 'text-text-gray'
+                  }`}
+                >
+                  {combinedParagraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  {settings.intro && (
+                    <p
+                      className={`mt-5 text-lg font-medium leading-relaxed lg:text-[19px] ${
+                        dark ? 'text-white' : 'text-dark'
+                      }`}
+                    >
+                      {settings.intro}
+                    </p>
+                  )}
+                  <RichTextBlock text={body} tone={tone} className={settings.intro ? 'mt-4' : 'mt-5'} />
+                </>
+              )}
+
+              {(settings.cta || settings.ctaSecondary) && (
+                <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row">
+                  <CtaLink link={settings.cta} tone={tone} />
+                  <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+                </div>
+              )}
+            </div>
+
+            {/* Right Column: Explicit `design-development` visual or generic shared Visual (ACF image / illustration) */}
+            <div className="md:col-span-6 lg:col-span-6">
+              {isDesignDevIllustration ? (
+                <DesignDevelopmentVisual label={visual.label} />
+              ) : (
+                <div className="relative mx-auto w-full max-w-[520px]">
+                  <Visual visual={visual} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 520px" />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </SectionShell>
     );
   }

@@ -20,12 +20,18 @@ const KERALA_LABEL_SLOTS = [
  * Kerala-specific map infographic used ONLY when the ACF `areas` data explicitly includes both Kochi and Kerala.
  * All pill labels are driven directly from the supplied `areas` array (never hardcoded).
  */
-function KeralaReachMap({ areas }: { areas: string[] }) {
+function KeralaReachMap({ areas, compact = false }: { areas: string[]; compact?: boolean }) {
   const centre = areas.find((a) => a.toLowerCase() === 'kochi') ?? areas[0];
   const surrounding = areas.filter((a) => a !== centre);
 
   return (
-    <div className="relative mx-auto w-full max-w-[440px] lg:max-w-[520px]">
+    <div
+      className={
+        compact
+          ? 'relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[350px]'
+          : 'relative mx-auto w-full max-w-[440px] lg:max-w-[520px]'
+      }
+    >
       <svg
         viewBox="0 42 540 412"
         fill="none"
@@ -264,86 +270,171 @@ export default function LocationBand({ section, headingId }: { section: Location
         className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.14)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
       />
 
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left Column: Eyebrow, Heading, Paragraphs with Icons */}
-        <div className="lg:col-span-6">
-          {settings.eyebrow && (
-            <div className="mb-3 flex items-center gap-3">
-              <Eyebrow tone="light" className="!mb-0">
-                {settings.eyebrow}
-              </Eyebrow>
-              <span
-                aria-hidden="true"
-                className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#1AB728]/70 to-transparent sm:inline-block"
-              />
+      {settings.id === 'website-design-kochi-kerala' ? (
+        <>
+          <header className="w-full max-w-none text-left">
+            {settings.eyebrow && (
+              <div className="mb-3 flex items-center gap-3">
+                <Eyebrow tone="light" className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#1AB728]/70 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
+
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:pretty] text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading.replace(/\s+([^\s]+)\s+([^\s]+)$/, ' $1\u00A0$2')}
+                </span>
+              </h2>
+            )}
+
+            <div aria-hidden="true" className="mt-4 h-[3px] w-14 rounded-full bg-[#1AB728]" />
+          </header>
+
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+            <div className="flex flex-col justify-between lg:col-span-6">
+              {paragraphs ? (
+                <div className="space-y-4">
+                  {paragraphs.map((paragraph, i) => {
+                    const Icon = PARAGRAPH_ICONS[i % PARAGRAPH_ICONS.length];
+                    return (
+                      <div key={i} className="flex items-start gap-3.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0753F6]/[0.08] text-[#0753F6]"
+                        >
+                          <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                        </span>
+                        <p className="text-[15px] leading-[1.68] text-[#444444]">
+                          {paragraph}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <RichTextBlock text={body} tone={tone} />
+              )}
+
+              {settings.cta && (
+                <div className="mt-6">
+                  <CtaLink link={settings.cta} tone={tone} />
+                </div>
+              )}
             </div>
-          )}
 
-          {settings.heading && (
-            <h2
-              id={headingId}
-              className={`${SECTION_H2_CLASS} text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
-            >
-              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
-                {settings.heading}
-              </span>
-            </h2>
-          )}
-
-          <div aria-hidden="true" className="mt-4 h-[3px] w-14 rounded-full bg-[#1AB728]" />
-
-          {paragraphs ? (
-            <div className="mt-5 space-y-4">
-              {paragraphs.map((paragraph, i) => {
-                const Icon = PARAGRAPH_ICONS[i % PARAGRAPH_ICONS.length];
-                return (
-                  <div key={i} className="flex items-start gap-3.5">
+            {(areas.length > 0 || address) && (
+              <div className="flex flex-col items-center justify-between lg:col-span-6">
+                {areas.length > 0 && (
+                  isKeralaAreas ? <KeralaReachMap areas={areas} compact /> : <GenericReachRings areas={areas} />
+                )}
+                {address && (
+                  <address className="mt-2 inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-[#1AB728]/20 bg-[linear-gradient(90deg,#FFFFFF_0%,#F1FBF3_100%)] px-4 py-2.5 not-italic shadow-[0_10px_28px_-18px_rgba(5,4,74,0.22)] sm:rounded-full sm:pr-6">
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0753F6]/[0.08] text-[#0753F6]"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#05044A] text-[#1AB728]"
                     >
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                      <MapPin className="h-5 w-5" strokeWidth={2} />
                     </span>
-                    <p className="text-[15px] leading-[1.68] text-[#444444]">
-                      {paragraph}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <RichTextBlock text={body} tone={tone} className="mt-5" />
-          )}
+                    <span className="text-[14.5px] font-bold leading-snug text-[#05044A] sm:text-[15px]">
+                      {address}
+                    </span>
+                  </address>
+                )}
+              </div>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Eyebrow, Heading, Paragraphs with Icons */}
+          <div className="lg:col-span-6">
+            {settings.eyebrow && (
+              <div className="mb-3 flex items-center gap-3">
+                <Eyebrow tone="light" className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#1AB728]/70 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
 
-          {settings.cta && (
-            <div className="mt-6">
-              <CtaLink link={settings.cta} tone={tone} />
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS} text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+
+            <div aria-hidden="true" className="mt-4 h-[3px] w-14 rounded-full bg-[#1AB728]" />
+
+            {paragraphs ? (
+              <div className="mt-5 space-y-4">
+                {paragraphs.map((paragraph, i) => {
+                  const Icon = PARAGRAPH_ICONS[i % PARAGRAPH_ICONS.length];
+                  return (
+                    <div key={i} className="flex items-start gap-3.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0753F6]/[0.08] text-[#0753F6]"
+                      >
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                      </span>
+                      <p className="text-[15px] leading-[1.68] text-[#444444]">
+                        {paragraph}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <RichTextBlock text={body} tone={tone} className="mt-5" />
+            )}
+
+            {settings.cta && (
+              <div className="mt-6">
+                <CtaLink link={settings.cta} tone={tone} />
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Dynamic Service Reach Visual + Centered Office Address Card */}
+          {(areas.length > 0 || address) && (
+            <div className="flex flex-col items-center lg:col-span-6">
+              {areas.length > 0 && (
+                isKeralaAreas ? <KeralaReachMap areas={areas} /> : <GenericReachRings areas={areas} />
+              )}
+              {address && (
+                <address className="mt-3 inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-[#1AB728]/20 bg-[linear-gradient(90deg,#FFFFFF_0%,#F1FBF3_100%)] px-4 py-2.5 not-italic shadow-[0_10px_28px_-18px_rgba(5,4,74,0.22)] sm:rounded-full sm:pr-6">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#05044A] text-[#1AB728]"
+                  >
+                    <MapPin className="h-5 w-5" strokeWidth={2} />
+                  </span>
+                  <span className="text-[14.5px] font-bold leading-snug text-[#05044A] sm:text-[15px]">
+                    {address}
+                  </span>
+                </address>
+              )}
             </div>
           )}
         </div>
-
-        {/* Right Column: Dynamic Service Reach Visual + Centered Office Address Card */}
-        {(areas.length > 0 || address) && (
-          <div className="flex flex-col items-center lg:col-span-6">
-            {areas.length > 0 && (
-              isKeralaAreas ? <KeralaReachMap areas={areas} /> : <GenericReachRings areas={areas} />
-            )}
-            {address && (
-              <address className="mt-3 inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-[#1AB728]/20 bg-[linear-gradient(90deg,#FFFFFF_0%,#F1FBF3_100%)] px-4 py-2.5 not-italic shadow-[0_10px_28px_-18px_rgba(5,4,74,0.22)] sm:rounded-full sm:pr-6">
-                <span
-                  aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#05044A] text-[#1AB728]"
-                >
-                  <MapPin className="h-5 w-5" strokeWidth={2} />
-                </span>
-                <span className="text-[14.5px] font-bold leading-snug text-[#05044A] sm:text-[15px]">
-                  {address}
-                </span>
-              </address>
-            )}
-          </div>
-        )}
-      </div>
+      )}
     </SectionShell>
   );
 }
