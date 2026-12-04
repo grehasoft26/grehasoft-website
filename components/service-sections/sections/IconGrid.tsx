@@ -34,7 +34,10 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'api-industries' ||
     settings.id === 'sem-industries' ||
     settings.id === 'redesign-industries' ||
-    settings.id === 'woocommerce-industries';
+    settings.id === 'woocommerce-industries' ||
+    settings.id === 'linkedin-industries' ||
+    settings.id === 'pinterest-industries' ||
+    settings.id === 'twitter-industries';
   const isStaticHtmlBusinessTypes =
     settings.id === 'static-html-business-types' ||
     settings.id === 'seo-industries' ||

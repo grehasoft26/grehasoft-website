@@ -1,0 +1,413 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "twitter-hero",
+      "eyebrow": "Twitter Marketing",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Twitter Marketing Services in Kochi, Kerala",
+    "subtitle": "Build a stronger presence on Twitter (X) with strategic content, audience targeting, account management and X Ads campaigns designed around clear business goals.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Twitter Marketing", "url": "/twitter" }
+    ]
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "twitter-intro",
+      "heading": "Twitter Marketing Services in Kochi for Meaningful Business Growth",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Twitter marketing services in Kochi can help businesses build visibility, participate in relevant conversations, connect with defined audiences and support website traffic, enquiries and wider digital marketing goals.",
+      "At Grehasoft, we develop Twitter (X) marketing strategies around your business, audience, industry and campaign objectives. Our approach can combine content strategy, account management, audience research, community engagement, promotion and X Ads depending on what your business needs.",
+      "For businesses in Kochi, across Kerala, throughout India or targeting international markets, we create a structured approach to Twitter (X) marketing rather than treating the platform as a simple posting channel.",
+      "From profile positioning and content planning to paid campaign management and performance analysis, every activity is connected to a defined marketing purpose."
+    ],
+    "visual": {
+      "id": 5490,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/twitter-marketing.webp",
+      "alt": "Twitter (X) marketing, X Ads campaign management, and audience targeting services by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    }
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "twitter-audience-strategy",
+      "heading": "A Twitter (X) Marketing Strategy Built Around Your Audience",
+      "intro": "Effective Twitter marketing starts with understanding the audience, market and conversations that matter to your business.\n\nWe build strategies around the relationship between your brand, your audience and the action you want users to take.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Audience & Market Research",
+        "text": "Identify relevant audience groups, industry interests, customer needs, conversation themes and market opportunities before creating campaigns.",
+        "icon": "Search"
+      },
+      {
+        "title": "Content Pillars & Messaging",
+        "text": "Develop clear content themes that support your brand positioning, services, expertise, campaigns and customer communication.",
+        "icon": "FileText"
+      },
+      {
+        "title": "Organic & Paid Integration",
+        "text": "Coordinate regular Twitter (X) activity with paid campaigns so your content, audience strategy and advertising work together.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Engagement & Community Management",
+        "text": "Monitor relevant interactions, mentions and conversations while maintaining consistent communication around your brand.",
+        "icon": "MessageSquare"
+      },
+      {
+        "title": "Conversion-Focused Campaign Planning",
+        "text": "Connect content and campaigns with appropriate business actions such as website visits, enquiries, registrations, downloads or other measurable goals.",
+        "icon": "Target"
+      },
+      {
+        "title": "Ongoing Performance Optimization",
+        "text": "Use available campaign and engagement data to refine audiences, messaging, creative direction, content themes and campaign settings.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "twitter-services",
+      "eyebrow": "OUR SERVICES",
+      "heading": "Twitter (X) Marketing Services We Provide",
+      "intro": "Grehasoft provides a complete range of Twitter (X) marketing solutions for businesses that want to build their presence, reach relevant audiences or promote specific campaigns.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Twitter (X) Account & Profile Management",
+        "text": "Build a clear and consistent business presence on Twitter (X) with profile positioning, account updates, content coordination and ongoing management.",
+        "icon": "UserCheck"
+      },
+      {
+        "title": "Twitter (X) Content Strategy & Marketing",
+        "text": "Create a structured content plan based on your industry, audience, business goals and campaign priorities. Content can include educational posts, industry insights, service-led content, announcements, promotional campaigns and conversation-focused posts.",
+        "icon": "FileEdit"
+      },
+      {
+        "title": "Twitter (X) Advertising & X Ads Management",
+        "text": "Plan and manage X Ads campaigns around appropriate advertising objectives, audience selection, creative assets, budget and performance measurement. X currently provides a dedicated Ads Manager for planning, managing and reporting on campaigns.",
+        "icon": "Megaphone"
+      },
+      {
+        "title": "Twitter (X) Audience Targeting",
+        "text": "Research and structure relevant audience segments according to your market, customer profile and campaign goal. Targeting can be aligned with available X advertising options and your wider audience strategy.",
+        "icon": "Target"
+      },
+      {
+        "title": "Twitter (X) Promotion Services",
+        "text": "Promote products, services, announcements, campaigns and business content through a combination of organic activity and paid promotion where appropriate.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Twitter (X) Community Management",
+        "text": "Keep your account active and responsive through planned engagement, conversation monitoring, interaction management and audience communication.",
+        "icon": "MessageCircle"
+      },
+      {
+        "title": "Twitter (X) Trend & Conversation Research",
+        "text": "Identify relevant industry topics, discussions, themes and timely content opportunities that align with your audience and brand.",
+        "icon": "Compass"
+      },
+      {
+        "title": "Twitter (X) Analytics & Campaign Optimization",
+        "text": "Review performance indicators such as impressions, clicks, engagement, click-through rate, website actions and conversions where tracking is available, then use those insights to improve campaign performance.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "twitter-business-value",
+      "eyebrow": "BUSINESS VALUE",
+      "heading": "Why Businesses Use Twitter (X) Marketing",
+      "intro": "Twitter (X) can support different stages of the customer journey, from brand discovery and industry visibility to website visits and campaign-driven actions.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Build Brand Visibility",
+        "text": "Maintain an active presence around relevant topics, industry conversations and business updates.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Reach Relevant Audiences",
+        "text": "Structure organic and paid activity around the audiences most relevant to your products or services.",
+        "icon": "Users"
+      },
+      {
+        "title": "Communicate Expertise",
+        "text": "Use useful insights, educational content and industry perspectives to strengthen your brand's communication.",
+        "icon": "Award"
+      },
+      {
+        "title": "Support Website Traffic",
+        "text": "Create content and campaigns that guide interested users toward relevant pages, services, resources or conversion points.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Support Lead Generation",
+        "text": "Connect campaign messaging and audience targeting with suitable landing pages, forms and enquiry pathways.",
+        "icon": "UserPlus"
+      },
+      {
+        "title": "Measure Marketing Activity",
+        "text": "Use available platform and website data to understand reach, engagement, traffic and conversion-related activity.",
+        "icon": "LineChart"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "twitter-strategy",
+      "eyebrow": "STRATEGY FIRST",
+      "heading": "Twitter Marketing Strategy for Businesses in Kochi, Kerala & Beyond",
+      "intro": "We structure Twitter (X) marketing around the business objective rather than simply increasing posting frequency.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Business & Competitor Analysis",
+        "text": "Review your business model, market position, competitors, existing digital presence and current Twitter (X) activity.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Audience & Intent Research",
+        "text": "Identify who you want to reach, what they are interested in and what actions are relevant to your business.",
+        "icon": "Search"
+      },
+      {
+        "title": "Profile Positioning",
+        "text": "Align profile messaging, business information, visual identity and account positioning with your target audience.",
+        "icon": "UserCheck"
+      },
+      {
+        "title": "Content Framework",
+        "text": "Define content pillars, messaging themes and publishing priorities that support awareness, engagement and business goals.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Campaign Planning",
+        "text": "Structure organic and paid campaigns around objectives, audiences, creative direction, budget and conversion pathways.",
+        "icon": "Target"
+      },
+      {
+        "title": "Measurement Framework",
+        "text": "Identify the performance indicators that matter for the campaign and establish a clear approach to reviewing results.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Continuous Optimization",
+        "text": "Use performance insights to refine content, campaigns, audience targeting, messaging and future activity.",
+        "icon": "RefreshCw"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "twitter-process",
+      "eyebrow": "OUR PROCESS",
+      "heading": "How Our Twitter (X) Marketing Process Works",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery & Business Audit",
+        "text": "We start by understanding your business, target market, services, existing Twitter (X) presence, competitors and marketing objectives.",
+        "icon": "Compass"
+      },
+      {
+        "number": "02",
+        "title": "Audience Research & Strategy",
+        "text": "We identify relevant audience groups, customer needs, market opportunities and content themes to build the campaign strategy.",
+        "icon": "Search"
+      },
+      {
+        "number": "03",
+        "title": "Content & Creative Planning",
+        "text": "We create a practical content framework based on your brand, audience, industry and campaign priorities.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "04",
+        "title": "Profile & Campaign Setup",
+        "text": "We prepare the account, campaign structure, audience approach, creative requirements and supporting marketing assets.",
+        "icon": "Settings"
+      },
+      {
+        "number": "05",
+        "title": "Launch & Active Management",
+        "text": "Content and campaigns are launched according to the agreed strategy, followed by ongoing account and community management.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "06",
+        "title": "Monitoring & Optimization",
+        "text": "Performance data is reviewed regularly to identify opportunities for improvement across content, targeting and campaign activity.",
+        "icon": "Activity"
+      },
+      {
+        "number": "07",
+        "title": "Reporting & Next-Step Planning",
+        "text": "We organize key findings into actionable reporting and use the results to guide future testing, refinement and growth.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "twitter-industries",
+      "eyebrow": "INDUSTRY EXPERIENCE",
+      "heading": "Twitter (X) Marketing Solutions for Different Industries",
+      "intro": "Twitter (X) marketing can be adapted to different business models, audience types and marketing objectives.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT & Software Businesses",
+        "text": "Promote technology solutions, industry expertise, product updates, insights and thought leadership.",
+        "icon": "Laptop"
+      },
+      {
+        "title": "SaaS & B2B Companies",
+        "text": "Support brand visibility, professional audience engagement, product communication and demand-generation campaigns.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Professional Services",
+        "text": "Communicate expertise, industry knowledge, services and useful information to relevant professional audiences.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Healthcare & Wellness Businesses",
+        "text": "Use informative, responsible content to communicate services, updates and relevant educational topics within applicable communication and advertising requirements.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Education & Training",
+        "text": "Promote programs, educational content, events, announcements and relevant campaigns.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Real Estate",
+        "text": "Support property promotion, market updates, location-focused communication and audience engagement.",
+        "icon": "Building2"
+      },
+      {
+        "title": "E-Commerce & Retail",
+        "text": "Promote products, launches, offers, seasonal campaigns and brand communications.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Hospitality & Travel",
+        "text": "Support destination awareness, promotions, service communication and audience engagement.",
+        "icon": "Plane"
+      },
+      {
+        "title": "Startups & Growing Businesses",
+        "text": "Build a consistent social presence while testing audiences, content themes and campaign opportunities.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "Manufacturing & Industrial Businesses",
+        "text": "Communicate products, capabilities, industry developments and B2B-focused information.",
+        "icon": "Factory"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "twitter-faq",
+      "heading": "Frequently Asked Questions About Twitter (X) Marketing",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What are Twitter (X) marketing services?",
+        "answer": "Twitter (X) marketing services include strategy development, account management, content planning, audience research, community management, promotion, X Ads and performance optimization. The exact service mix depends on the business objective."
+      },
+      {
+        "question": "Do you provide Twitter marketing services in Kochi?",
+        "answer": "Yes. Grehasoft provides Twitter (X) marketing services in Kochi and can also support campaigns targeting audiences across Kerala, India and international markets."
+      },
+      {
+        "question": "What is included in Twitter management services in Kochi?",
+        "answer": "Twitter management can include account and profile management, content planning, publishing coordination, engagement, community management, trend research and performance reporting."
+      },
+      {
+        "question": "Do you provide Twitter Ads services in Kochi?",
+        "answer": "Yes. X Ads campaigns can be planned and managed around suitable campaign objectives, target audiences, creative requirements, budget and performance tracking."
+      },
+      {
+        "question": "What is the difference between Twitter marketing and X Ads?",
+        "answer": "Twitter (X) marketing is the broader strategy covering organic content, account management, engagement, audience development and promotion. X Ads refers specifically to paid advertising activity on the platform."
+      },
+      {
+        "question": "Can you target audiences outside Kochi?",
+        "answer": "Yes. Campaigns can be structured for Kerala, India or international markets based on the business's target audience and campaign objectives."
+      },
+      {
+        "question": "How do you measure Twitter (X) marketing performance?",
+        "answer": "Depending on the campaign, performance can be evaluated through impressions, engagement, clicks, click-through rate, website traffic, conversions and other available campaign indicators."
+      },
+      {
+        "question": "How long does it take to see results from Twitter marketing?",
+        "answer": "Results vary based on the objective, audience, content, campaign structure, market and budget. Paid activity can generate measurable campaign data quickly, while organic growth generally requires consistent activity and testing over time."
+      },
+      {
+        "question": "Can you manage both organic Twitter marketing and paid X Ads?",
+        "answer": "Yes. Organic content, community management and X Ads can be coordinated as part of one marketing strategy when that approach fits the business objective."
+      },
+      {
+        "question": "How should I choose a Twitter marketing company in Kerala?",
+        "answer": "Review the agency's service scope, experience, strategic approach, audience research process, campaign reporting, communication process and relevant work. The focus should be on how clearly the agency connects Twitter (X) activity with your actual business objectives."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "twitter-final-cta",
+      "eyebrow": "START YOUR CAMPAIGN",
+      "heading": "Start Your Twitter (X) Marketing Campaign",
+      "intro": "Whether you want to improve your business presence, reach relevant audiences, promote a campaign or explore X Ads, the right strategy starts with a clear understanding of your business and audience.",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your Campaign",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Our Marketing Team",
+        "url": "/contact-us"
+      }
+    },
+    "body": "Tell us about your goals, target market and services. Grehasoft can help you plan a Twitter (X) marketing strategy for Kochi, Kerala, India or global markets."
+  }
+]

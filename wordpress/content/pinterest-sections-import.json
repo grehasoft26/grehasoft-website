@@ -1,0 +1,450 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "pinterest-hero",
+      "eyebrow": "Pinterest Marketing",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "Pinterest Marketing Services in Kochi, Kerala",
+    "subtitle": "Turn Pinterest discovery into meaningful website traffic, leads and sales with Pinterest SEO, visual content, business account management and targeted advertising.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "Pinterest Marketing", "url": "/pinterest" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "pinterest-strategic-marketing",
+      "eyebrow": "STRATEGIC PINTEREST MARKETING",
+      "heading": "Pinterest Marketing Services in Kochi for Business Growth",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Pinterest Marketing Services in Kochi from Grehasoft help businesses build a structured presence on Pinterest through search-focused content, visual strategy, account management and advertising.",
+      "We combine Pinterest keyword research, content planning, Pin optimization, business account management and campaign strategy around your business objectives. Whether you are targeting customers in Kochi, across Kerala, throughout India, or in international markets, we can adapt the approach to your audience, industry, and market.",
+      "The focus is not simply on publishing Pins. It focuses on creating relevant visual content, improving discoverability, and connecting Pinterest activity to the products, services, website pages, and business goals that matter to your brand."
+    ],
+    "visual": {
+      "id": 5487,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/pinterest_marketing-2.webp",
+      "alt": "Pinterest marketing, visual discovery SEO, and targeted advertising services by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "Kochi-Based Digital Marketing Team",
+        "text": "",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Pinterest Strategy & Marketing",
+        "text": "",
+        "icon": "Target"
+      },
+      {
+        "title": "Kerala • India • Global Markets",
+        "text": "",
+        "icon": "Globe"
+      },
+      {
+        "title": "Integrated Digital Marketing Expertise",
+        "text": "",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pinterest-why-grehasoft",
+      "eyebrow": "WHY GREHASOFT",
+      "heading": "A Search-Focused Pinterest Marketing Approach",
+      "intro": "Effective Pinterest marketing brings together visual creativity, search intent, audience understanding and performance analysis. Our approach considers what your audience is exploring, which topics are relevant to your business, how your content should be organized and how Pinterest can support wider marketing objectives.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Pinterest SEO",
+        "text": "Research relevant search themes and apply appropriate keywords naturally across Pinterest content to support discoverability and relevance.",
+        "icon": "Search"
+      },
+      {
+        "title": "Visual Content Strategy",
+        "text": "Plan Pin concepts around products, services, categories, educational topics, inspiration and customer interests.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Audience Research",
+        "text": "Understand the audiences, interests and content themes most relevant to your business, market and customer journey.",
+        "icon": "Users"
+      },
+      {
+        "title": "Pinterest Advertising",
+        "text": "Develop paid campaign strategies around suitable objectives, audiences, creative assets and destination pages.",
+        "icon": "Megaphone"
+      },
+      {
+        "title": "Performance Analysis",
+        "text": "Review available account and campaign data to understand engagement, website activity and conversion performance and identify opportunities for improvement.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "pinterest-visual-discovery",
+      "eyebrow": "VISUAL DISCOVERY",
+      "heading": "Get Discovered When Customers Search on Pinterest",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": [
+      "People use Pinterest to explore ideas, products, inspiration and things they may want to try, buy or plan. This makes relevance important across the complete content journey—from the topic and visual itself to the Pin title, description and destination page.",
+      "We create Pinterest strategies that connect visual content with relevant search themes and audience interests. This can include product-focused Pins, educational content, service-led visuals, inspirational content and promotional creatives.",
+      "For e-commerce brands, service businesses and visually driven companies, Pinterest can complement SEO, content marketing, social media and paid advertising by creating another path for people to discover and explore a brand."
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pinterest-services",
+      "eyebrow": "PINTEREST SERVICES",
+      "heading": "Pinterest Marketing Services for Your Business",
+      "intro": "Grehasoft provides Pinterest strategy, management, content and advertising services for businesses in Kochi, across Kerala, throughout India and in international markets. Services can be combined into an ongoing Pinterest strategy or selected according to your business requirements.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Pinterest Business Account Setup & Management",
+        "text": "Set up and organize your Pinterest Business presence with appropriate profile information, boards, branding and account structure. Ongoing management can include content planning, publishing, board organization and account optimization.",
+        "icon": "Settings"
+      },
+      {
+        "title": "Pinterest SEO & Pin Optimization",
+        "text": "Optimize relevant boards, Pin titles, descriptions and supporting content around meaningful search topics while keeping the copy natural, useful and relevant to your audience.",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Pinterest Advertising & Campaign Management",
+        "text": "Plan and manage Pinterest advertising campaigns according to your business objective, target audience, creative assets, landing pages and target market.",
+        "icon": "Megaphone"
+      },
+      {
+        "title": "Pinterest Content & Pin Design",
+        "text": "Create Pinterest-ready visuals including product Pins, promotional graphics, educational content, service-focused creatives and branded visual concepts.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Pinterest Audience Targeting",
+        "text": "Research relevant audience segments and align campaign targeting with your business goals, market, customer journey and available Pinterest advertising options.",
+        "icon": "Target"
+      },
+      {
+        "title": "Pinterest Business Account Management in Kerala",
+        "text": "Provide ongoing Pinterest management for businesses across Kerala through structured content planning, publishing, optimization, account maintenance and performance review.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Pinterest Product & Shopping Promotion",
+        "text": "Create product-focused Pinterest content that supports discovery and connects relevant visuals with product pages, categories or online stores where applicable.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Pinterest Trends & Audience Insights",
+        "text": "Use relevant Pinterest trends and audience insights where available to identify topic opportunities, understand audience interests and inform content planning.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Pinterest Analytics & Performance Optimization",
+        "text": "Review available account and campaign data to understand impressions, saves, outbound clicks, engagement and conversion activity and identify opportunities for optimization.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Pinterest Measurement & Conversion Tracking",
+        "text": "Where applicable, align Pinterest campaign measurement with website analytics and business conversion goals so performance can be evaluated beyond visibility and engagement.",
+        "icon": "Activity"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pinterest-business-value",
+      "eyebrow": "BUSINESS VALUE",
+      "heading": "Why Pinterest Marketing Matters for Your Business",
+      "intro": "Pinterest can be useful for businesses where visual discovery, inspiration, product exploration or planning plays an important role in the customer journey. A structured strategy can connect visual content with relevant website pages and wider marketing goals.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Reach Customers During Discovery",
+        "text": "Introduce relevant products, services and ideas while people are exploring topics connected with your business.",
+        "icon": "Compass"
+      },
+      {
+        "title": "Build Searchable Visual Content",
+        "text": "Create organized Pins around relevant themes so your visual content can support a broader discovery strategy.",
+        "icon": "Search"
+      },
+      {
+        "title": "Support Website Traffic",
+        "text": "Connect Pins with relevant product pages, service pages, landing pages, blog content or online stores.",
+        "icon": "Globe"
+      },
+      {
+        "title": "Support Product Discovery",
+        "text": "Use product-focused visual content to help potential customers explore products, categories and related information.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Connect Organic & Paid Activity",
+        "text": "Combine ongoing Pinterest content with paid promotion where advertising supports the wider marketing objective.",
+        "icon": "Layers"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "pinterest-strategy",
+      "eyebrow": "STRATEGY & PLANNING",
+      "heading": "Our Pinterest Marketing Strategy",
+      "intro": "A strong Pinterest strategy starts with the business objective rather than simply deciding how many Pins to publish. We build the strategy around your audience, market, products or services, search themes, content opportunities and desired outcomes.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business & Competitor Research",
+        "text": "Understand the business, market, audience, competitors and existing digital presence to identify relevant opportunities.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Pinterest Keyword Research",
+        "text": "Identify relevant search themes, topics and content opportunities connected to audience interests and business offerings.",
+        "icon": "Search"
+      },
+      {
+        "title": "Pinterest Account & Board Planning",
+        "text": "Create a logical Pinterest structure that organizes content around meaningful categories, topics and audience interests.",
+        "icon": "LayoutGrid"
+      },
+      {
+        "title": "Content & Creative Planning",
+        "text": "Develop Pin ideas and visual concepts around products, services, education, inspiration and promotional opportunities.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Pinterest SEO Implementation",
+        "text": "Apply relevant terminology and contextual information to appropriate Pinterest content without over-optimization or unnecessary keyword repetition.",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Pinterest Trends & Audience Insights",
+        "text": "Use relevant trend and audience information to refine topic selection, content planning and market-specific opportunities.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Advertising Strategy",
+        "text": "Select campaign objectives, audiences, creatives and landing pages according to the business goal and target market.",
+        "icon": "Megaphone"
+      },
+      {
+        "title": "Measurement & Optimization",
+        "text": "Use available account, website and campaign data to evaluate performance and refine content, audiences and campaigns.",
+        "icon": "Gauge"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "pinterest-process",
+      "eyebrow": "OUR PROCESS",
+      "heading": "How Our Pinterest Marketing Process Works",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Business Discovery & Pinterest Audit",
+        "text": "We begin by understanding your business, products or services, audience, competitors and marketing objectives. Where applicable, we also review the existing Pinterest presence.",
+        "icon": "Compass"
+      },
+      {
+        "number": "02",
+        "title": "Pinterest Strategy & Keyword Research",
+        "text": "We identify relevant topics, search themes, audience interests and content opportunities to establish the Pinterest marketing direction.",
+        "icon": "Search"
+      },
+      {
+        "number": "03",
+        "title": "Content Planning & Pin Creation",
+        "text": "We plan Pin topics and develop visual content aligned with your brand, audience and marketing objectives.",
+        "icon": "Palette"
+      },
+      {
+        "number": "04",
+        "title": "Pinterest SEO & Campaign Setup",
+        "text": "We optimize relevant Pinterest elements and prepare paid campaigns where advertising is included in the agreed scope.",
+        "icon": "Settings"
+      },
+      {
+        "number": "05",
+        "title": "Publishing & Campaign Launch",
+        "text": "Content and campaigns are launched according to the agreed strategy, schedule and campaign structure.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "06",
+        "title": "Monitoring & Optimization",
+        "text": "We review available performance information and make relevant adjustments to content, creative, targeting or campaigns.",
+        "icon": "Activity"
+      },
+      {
+        "number": "07",
+        "title": "Reporting & Growth Planning",
+        "text": "We interpret performance information, identify useful insights and use them to guide the next stage of Pinterest activity.",
+        "icon": "BarChart3"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "pinterest-industries",
+      "eyebrow": "INDUSTRIES WE SERVE",
+      "heading": "Pinterest Marketing for Different Business Types",
+      "intro": "Pinterest can be particularly relevant for businesses where visual discovery, product research, inspiration or planning forms part of the customer journey.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "E-commerce & Online Stores",
+        "text": "Product discovery, category promotion, visual merchandising and shopping-focused content.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "title": "Fashion & Lifestyle",
+        "text": "Products, collections, trends, inspiration and visual brand storytelling.",
+        "icon": "Shirt"
+      },
+      {
+        "title": "Home Decor & Interior Design",
+        "text": "Room inspiration, design ideas, projects, products and visual guides.",
+        "icon": "Home"
+      },
+      {
+        "title": "Travel & Tourism",
+        "text": "Destination inspiration, travel planning, ideas and experience-focused visuals.",
+        "icon": "Plane"
+      },
+      {
+        "title": "Food & Restaurants",
+        "text": "Recipes, food inspiration, menu-related content and visual promotions.",
+        "icon": "Utensils"
+      },
+      {
+        "title": "Beauty & Wellness",
+        "text": "Product discovery, educational content, inspiration and service-focused visuals.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Education & Training",
+        "text": "Educational resources, course-related content, guides and informative visuals.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Weddings & Events",
+        "text": "Planning inspiration, themes, ideas, products and service discovery.",
+        "icon": "CalendarHeart"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "pinterest-faq",
+      "eyebrow": "PINTEREST FAQ",
+      "heading": "Frequently Asked Questions About Pinterest Marketing",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What are Pinterest marketing services?",
+        "answer": "Pinterest marketing services help businesses build, manage and promote their Pinterest presence through strategy, keyword research, account management, content planning, Pin optimization, audience targeting, advertising and performance analysis."
+      },
+      {
+        "question": "Do you provide Pinterest marketing services in Kochi?",
+        "answer": "Yes. Grehasoft provides Pinterest marketing services in Kochi and supports businesses across Kerala, India and international markets. Services can include strategy, account management, Pinterest SEO, Pin content, advertising and performance optimization."
+      },
+      {
+        "question": "What does a Pinterest marketing agency do?",
+        "answer": "A Pinterest marketing agency helps businesses plan, create, optimize and promote content on Pinterest. Depending on the business requirement, this can include account management, Pinterest SEO, content creation, audience targeting, advertising and analytics."
+      },
+      {
+        "question": "Do you provide Pinterest advertising services in Kochi?",
+        "answer": "Yes. Grehasoft provides Pinterest advertising support for businesses in Kochi and other target markets. Campaigns can be planned around the business objective, audience, creative assets, landing pages and available advertising options."
+      },
+      {
+        "question": "Do you manage Pinterest Business accounts?",
+        "answer": "Yes. Pinterest Business account management can include profile optimization, board planning, content planning, Pin publishing, account maintenance and ongoing optimization."
+      },
+      {
+        "question": "What is Pinterest SEO?",
+        "answer": "Pinterest SEO is the process of improving the discoverability of Pinterest content through relevant search topics, keywords, board organization, Pin titles, descriptions and useful visual content."
+      },
+      {
+        "question": "Can Pinterest marketing help e-commerce businesses?",
+        "answer": "Yes. Pinterest can be incorporated into an e-commerce marketing strategy through product-focused content, visual discovery, relevant website destinations and advertising where appropriate."
+      },
+      {
+        "question": "Can Pinterest marketing help businesses outside Kochi?",
+        "answer": "Yes. Grehasoft can develop Pinterest marketing strategies for businesses across Kerala, India and international markets. The approach can be adapted according to the target audience, industry, market and business objective."
+      },
+      {
+        "question": "How long does Pinterest marketing take to show results?",
+        "answer": "The timeline varies according to the business, industry, content, audience, website experience and whether organic or paid activity is used. Organic activity generally requires consistent content and optimization, while paid campaigns can generate performance data after launch."
+      },
+      {
+        "question": "How much do Pinterest advertising services cost?",
+        "answer": "Pinterest advertising costs depend on the campaign objective, target market, audience, creative requirements, duration and advertising budget. The appropriate campaign structure should be determined according to the business goal rather than using a fixed one-size-fits-all budget."
+      },
+      {
+        "question": "Do you provide customized Pinterest marketing plans?",
+        "answer": "Yes. Pinterest marketing plans can be tailored around the business objective, target audience, industry, existing Pinterest presence, content requirements and advertising needs."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "pinterest-final-cta",
+      "eyebrow": "LET'S BUILD YOUR PINTEREST PRESENCE",
+      "heading": "Let's Build Your Pinterest Growth Strategy",
+      "intro": "Have a product, service or brand you want more people to discover? Let's discuss how Pinterest SEO, visual content, account management and advertising can fit into your wider digital marketing strategy.",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Explore Digital Marketing Services",
+        "url": "/digital-marketing"
+      }
+    }
+  }
+]

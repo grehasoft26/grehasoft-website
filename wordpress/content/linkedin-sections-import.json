@@ -1,0 +1,587 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "linkedin-hero",
+      "eyebrow": "LinkedIn Marketing",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "h1": "LinkedIn Ads Agency in Kochi, Kerala",
+    "subtitle": "Reach relevant decision-makers with focused LinkedIn advertising and B2B lead generation campaigns designed around your audience, offer and business goals.",
+    "breadcrumb": [
+      { "title": "Home", "url": "/" },
+      { "title": "LinkedIn Marketing", "url": "/linkedin" }
+    ]
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "linkedin-b2b-advertising",
+      "eyebrow": "B2B LINKEDIN ADVERTISING",
+      "heading": "LinkedIn Advertising & B2B Lead Generation Services in Kochi, Kerala",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Grehasoft provides LinkedIn advertising services for businesses that want to reach relevant professional audiences and create measurable B2B opportunities.",
+      "As a LinkedIn Ads Agency in Kochi, we plan, launch, manage and optimize campaigns around your business objectives rather than relying on a one-size-fits-all advertising setup.",
+      "Our approach connects audience research, campaign strategy, ad messaging, creative direction, lead generation, conversion measurement and ongoing optimization. This creates a clearer path between the audience you want to reach and the business action you want them to take.",
+      "We support businesses targeting audiences in Kochi and across Kerala, India and international markets, with campaign planning adapted to the market, sales cycle, Ideal Customer Profile and conversion goal."
+    ],
+    "visual": {
+      "id": 5483,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/05/linkedIn-2.webp",
+      "alt": "LinkedIn advertising and B2B lead generation campaign services by Grehasoft in Kochi, Kerala",
+      "width": 1122,
+      "height": 1402
+    },
+    "items": [
+      {
+        "title": "B2B Lead Generation Campaigns",
+        "text": "Develop campaigns designed to turn relevant professional audiences into enquiries, consultations, registrations, demonstrations or other defined business actions.",
+        "icon": "Users"
+      },
+      {
+        "title": "LinkedIn Campaign Management",
+        "text": "Plan, launch, monitor, test and optimize campaigns through a structured campaign-management process.",
+        "icon": "SlidersHorizontal"
+      },
+      {
+        "title": "Professional Audience Targeting",
+        "text": "Build relevant audience segments using available professional, company and geographic targeting options.",
+        "icon": "Target"
+      },
+      {
+        "title": "Conversion-Focused Advertising",
+        "text": "Align campaign messaging, landing experiences and calls to action around a specific conversion objective.",
+        "icon": "TrendingUp"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "linkedin-why-grehasoft",
+      "eyebrow": "WHY GREHASOFT",
+      "heading": "Why Choose Grehasoft for LinkedIn Advertising?",
+      "intro": "Effective LinkedIn advertising starts with understanding the business, audience and desired outcome behind the campaign. Grehasoft combines campaign strategy, B2B audience research, creative direction, lead generation and performance measurement to build LinkedIn campaigns around clear business objectives.\n\nFrom audience planning and campaign setup to conversion tracking and ongoing optimization, each stage is structured to create a relevant path between your target market and the action you want them to take.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Business-First Strategy",
+        "text": "We align LinkedIn campaign decisions with your business objectives, target market, offer and sales journey rather than focusing only on advertising metrics.",
+        "icon": "Target"
+      },
+      {
+        "title": "B2B Audience Understanding",
+        "text": "We build campaign audiences around your Ideal Customer Profile, considering relevant professional, company and geographic characteristics.",
+        "icon": "Users"
+      },
+      {
+        "title": "Integrated Digital Marketing Experience",
+        "text": "LinkedIn advertising can work alongside SEO, websites, landing pages, content marketing, creative and other digital acquisition activities. Our wider digital marketing experience helps connect these channels where relevant.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Performance-Based Optimization",
+        "text": "We review campaign data, conversion activity and available lead-quality signals to identify opportunities for testing and improvement.",
+        "icon": "LineChart"
+      },
+      {
+        "title": "Clear Campaign Reporting",
+        "text": "We provide structured campaign reporting that helps you understand key performance signals, conversion activity and areas for further optimization.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "10+ Years of Digital Marketing Experience",
+        "text": "With 10+ years of digital marketing experience, Grehasoft brings practical expertise across paid advertising, SEO, social media marketing, lead generation and performance-driven digital strategies. This experience supports our approach to LinkedIn advertising, from audience research and campaign setup to conversion tracking, optimization and reporting.",
+        "icon": "BadgeCheck"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "linkedin-campaign-strategy",
+      "eyebrow": "CAMPAIGN STRATEGY",
+      "heading": "LinkedIn Ads Strategy: Audience, Offer & Conversion",
+      "intro": "Successful B2B advertising depends on the relationship between the audience, message, offer and conversion path.\n\nWe build LinkedIn campaign strategies around a clearly defined Ideal Customer Profile and the action your business wants the audience to take.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Ideal Customer Profile",
+        "text": "Define the companies, professional roles, industries, seniority levels, locations and other characteristics relevant to your target market.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Audience Strategy",
+        "text": "Translate the Ideal Customer Profile into practical LinkedIn audience segments.",
+        "icon": "Users"
+      },
+      {
+        "title": "Offer Strategy",
+        "text": "Give the target audience a clear and relevant reason to respond, whether that is a consultation, demonstration, enquiry, resource, event or another business proposition.",
+        "icon": "Gift"
+      },
+      {
+        "title": "Campaign Objective",
+        "text": "Choose the campaign direction according to the intended user action.",
+        "icon": "Target"
+      },
+      {
+        "title": "Conversion Path",
+        "text": "Plan what should happen after a person engages with the campaign.",
+        "icon": "Route"
+      },
+      {
+        "title": "Measurement Framework",
+        "text": "Identify the campaign and business signals that will be used to evaluate performance.",
+        "icon": "Activity"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "linkedin-services",
+      "eyebrow": "LINKEDIN ADVERTISING SOLUTIONS",
+      "heading": "LinkedIn Advertising Services in Kochi for B2B Growth",
+      "intro": "Grehasoft provides LinkedIn advertising services for businesses that need focused professional-audience reach and measurable campaign activity.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "LinkedIn Ads Management",
+        "text": "Manage campaign planning, setup, launch, monitoring, testing and optimization.",
+        "icon": "SlidersHorizontal"
+      },
+      {
+        "title": "LinkedIn Lead Generation",
+        "text": "Create campaigns designed to generate relevant business enquiries from professional audiences.",
+        "icon": "UserPlus"
+      },
+      {
+        "title": "LinkedIn Lead Gen Forms",
+        "text": "Use LinkedIn Lead Gen Forms where a native form-based conversion is appropriate for the campaign objective.",
+        "icon": "ClipboardList"
+      },
+      {
+        "title": "Sponsored Content Campaigns",
+        "text": "Promote relevant business content, offers and destination pages to selected professional audiences.",
+        "icon": "Megaphone"
+      },
+      {
+        "title": "Audience Targeting & Segmentation",
+        "text": "Build campaign audiences around relevant professional, company and geographic characteristics.",
+        "icon": "Target"
+      },
+      {
+        "title": "Account-Based Advertising",
+        "text": "Develop focused campaign strategies for selected companies, account groups or decision-maker segments where an account-based approach is appropriate.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Retargeting & Matched Audiences",
+        "text": "Reconnect with eligible audiences based on previous interactions and available audience sources.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Conversion Tracking",
+        "text": "Use appropriate conversion measurement to evaluate campaign activity against meaningful website or lead actions.",
+        "icon": "BarChart3"
+      },
+      {
+        "title": "Campaign Testing & Optimization",
+        "text": "Review audience segments, messaging, creative, campaign settings and conversion performance to identify opportunities for improvement.",
+        "icon": "Gauge"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "linkedin-campaign-types",
+      "eyebrow": "CAMPAIGN TYPES & OBJECTIVES",
+      "heading": "LinkedIn Campaign Types for Different B2B Goals",
+      "intro": "A campaign should be selected according to the business objective rather than simply choosing an advertising format.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Lead Generation Campaigns",
+        "text": "Create focused conversion paths for enquiries, registrations, consultations and other business actions.",
+        "icon": "UserPlus"
+      },
+      {
+        "title": "Website Conversion Campaigns",
+        "text": "Direct suitable audiences to a website or landing page where a measurable action can take place.",
+        "icon": "MousePointerClick"
+      },
+      {
+        "title": "Brand Awareness Campaigns",
+        "text": "Build visibility among a defined professional or business audience.",
+        "icon": "Eye"
+      },
+      {
+        "title": "Engagement Campaigns",
+        "text": "Encourage relevant professional audiences to interact with useful business content.",
+        "icon": "MessageSquare"
+      },
+      {
+        "title": "Retargeting Campaigns",
+        "text": "Re-engage eligible audiences who have previously interacted with relevant website or LinkedIn assets.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Account-Focused Campaigns",
+        "text": "Develop focused advertising strategies around selected companies, account lists or defined business segments.",
+        "icon": "Building2"
+      }
+    ],
+    "note": "The appropriate campaign approach depends on the audience, offer, sales cycle, available data and conversion objective."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "linkedin-why-b2b",
+      "eyebrow": "WHY LINKEDIN FOR B2B",
+      "heading": "Why Use LinkedIn Ads for B2B Lead Generation?",
+      "intro": "LinkedIn can be particularly useful for businesses whose target market can be defined through professional or company characteristics.\n\nThe value of LinkedIn advertising comes from connecting the right professional audience with a relevant offer and a clear next action.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Reach Professional Audiences",
+        "text": "Build campaigns around relevant professional and business audience characteristics.",
+        "icon": "Users"
+      },
+      {
+        "title": "Support B2B Lead Generation",
+        "text": "Create focused conversion paths for enquiries, registrations, consultations and other business actions.",
+        "icon": "UserPlus"
+      },
+      {
+        "title": "Develop Professional Visibility",
+        "text": "Stay visible to relevant audiences while communicating your expertise, solutions and business proposition.",
+        "icon": "Award"
+      },
+      {
+        "title": "Support Demand Generation",
+        "text": "Introduce useful content and offers before a prospect is ready for a direct sales conversation.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Measure Campaign Activity",
+        "text": "Evaluate campaign engagement, leads, conversions and other relevant signals according to the campaign objective.",
+        "icon": "BarChart3"
+      }
+    ],
+    "note": "The goal is not simply to reach more people. It is to create greater relevance between the business, audience, message and desired action."
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "linkedin-markets",
+      "eyebrow": "KOCHI TO GLOBAL MARKETS",
+      "heading": "LinkedIn Ads for Kochi, Kerala, India & Global B2B Markets",
+      "intro": "Grehasoft is based in Kochi and supports businesses that need LinkedIn advertising for local, regional, national or international markets.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Kochi & Kakkanad",
+        "text": "Support campaigns for businesses operating within Kochi's commercial and technology ecosystem.",
+        "icon": "MapPin"
+      },
+      {
+        "title": "Kerala",
+        "text": "Build regional campaigns for businesses that want to reach relevant professional audiences across Kerala.",
+        "icon": "Compass"
+      },
+      {
+        "title": "India",
+        "text": "Develop wider campaigns when your target market extends across Indian cities, industries or professional segments.",
+        "icon": "Flag"
+      },
+      {
+        "title": "Global B2B Markets",
+        "text": "Support businesses targeting international professional and company audiences where LinkedIn is relevant to the market.",
+        "icon": "Globe"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "linkedin-campaign-planning",
+      "eyebrow": "CAMPAIGN PLANNING",
+      "heading": "How We Build a LinkedIn Advertising Strategy",
+      "intro": "An effective campaign starts before the first advertisement is launched.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Business Discovery",
+        "text": "Understand the business model, products or services, target market, sales process and campaign objective.",
+        "icon": "Compass"
+      },
+      {
+        "number": "02",
+        "title": "Market & Audience Research",
+        "text": "Study the target market and define the characteristics of the Ideal Customer Profile.",
+        "icon": "Search"
+      },
+      {
+        "number": "03",
+        "title": "Audience Planning",
+        "text": "Translate the target profile into practical campaign audience segments.",
+        "icon": "Users"
+      },
+      {
+        "number": "04",
+        "title": "Campaign Objective Selection",
+        "text": "Choose an objective based on the action the business wants the audience to take.",
+        "icon": "Target"
+      },
+      {
+        "number": "05",
+        "title": "Offer & Messaging",
+        "text": "Develop the core campaign message and offer around audience needs and buying context.",
+        "icon": "MessageSquare"
+      },
+      {
+        "number": "06",
+        "title": "Creative & Conversion Setup",
+        "text": "Prepare ad creative, calls to action, landing experiences or Lead Gen Forms as required.",
+        "icon": "PenTool"
+      },
+      {
+        "number": "07",
+        "title": "Tracking & Measurement",
+        "text": "Set up the appropriate conversion and campaign measurement framework.",
+        "icon": "BarChart3"
+      },
+      {
+        "number": "08",
+        "title": "Testing & Optimization",
+        "text": "Use performance information to refine audiences, messaging, creative and campaign settings.",
+        "icon": "Gauge"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "linkedin-management-process",
+      "eyebrow": "CAMPAIGN MANAGEMENT PROCESS",
+      "heading": "Our LinkedIn Ads Campaign Management Process",
+      "background": "white",
+      "variant": "vertical"
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Strategy & Discovery",
+        "text": "Establish the campaign goal, audience, offer and conversion path.",
+        "icon": "Compass"
+      },
+      {
+        "number": "02",
+        "title": "Campaign Setup",
+        "text": "Structure the campaign, audience, creative assets and relevant tracking requirements.",
+        "icon": "Settings"
+      },
+      {
+        "number": "03",
+        "title": "Launch",
+        "text": "Launch the campaign after the required setup and review.",
+        "icon": "Rocket"
+      },
+      {
+        "number": "04",
+        "title": "Monitoring",
+        "text": "Monitor relevant campaign signals and conversion activity.",
+        "icon": "Activity"
+      },
+      {
+        "number": "05",
+        "title": "Testing",
+        "text": "Evaluate variations in audience, creative, messaging and campaign settings where testing is appropriate.",
+        "icon": "SlidersHorizontal"
+      },
+      {
+        "number": "06",
+        "title": "Optimization",
+        "text": "Refine campaign elements based on actual performance information.",
+        "icon": "TrendingUp"
+      },
+      {
+        "number": "07",
+        "title": "Reporting",
+        "text": "Summarize campaign performance and identify practical next steps.",
+        "icon": "BarChart3"
+      },
+      {
+        "number": "08",
+        "title": "Ongoing Improvement",
+        "text": "Continue refining the campaign as new performance information becomes available.",
+        "icon": "RefreshCw"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "linkedin-industries",
+      "eyebrow": "LINKEDIN ADVERTISING FOR B2B INDUSTRIES",
+      "heading": "LinkedIn Advertising for B2B Industries",
+      "intro": "The right campaign structure depends on the industry, target audience, offer and buying process.",
+      "background": "white",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "title": "IT & Software Companies",
+        "text": "Reach technology professionals and business decision-makers with campaigns built around software, services and technology solutions.",
+        "icon": "Laptop"
+      },
+      {
+        "title": "SaaS Businesses",
+        "text": "Build campaigns around demonstrations, consultations, product enquiries and relevant B2B offers.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Professional Services",
+        "text": "Reach business owners, executives, managers and other professional audiences for consulting and specialist services.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Healthcare Businesses",
+        "text": "Develop appropriate professional and business-focused campaigns where LinkedIn is relevant to the target audience.",
+        "icon": "HeartPulse"
+      },
+      {
+        "title": "Education & Training",
+        "text": "Promote professional programmes, institutional services and business-focused education opportunities.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Consulting Companies",
+        "text": "Connect specialized business expertise with relevant organizations and professional audiences.",
+        "icon": "Users"
+      },
+      {
+        "title": "Real Estate & Commercial Services",
+        "text": "Build professional audience campaigns for suitable commercial and B2B property-related offerings.",
+        "icon": "Building2"
+      },
+      {
+        "title": "Startups & Growing Businesses",
+        "text": "Develop focused campaigns around market entry, demand generation, business development and professional visibility.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "linkedin-final-cta",
+      "eyebrow": "START YOUR CAMPAIGN",
+      "heading": "Ready to Reach the Right B2B Decision-Makers on LinkedIn?",
+      "intro": "Build a focused LinkedIn advertising campaign around your target audience, business goals and conversion objectives. Grehasoft supports B2B businesses in Kochi, across India and global markets with campaign strategy, audience targeting, lead generation and optimization.",
+      "background": "navy",
+      "cta": {
+        "title": "Start Your LinkedIn Campaign",
+        "url": "https://wa.me/918921540183"
+      },
+      "cta_secondary": {
+        "title": "Talk to Our LinkedIn Ads Team",
+        "url": "/contact-us"
+      }
+    }
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "linkedin-faq",
+      "eyebrow": "LINKEDIN ADS FAQ",
+      "heading": "Frequently Asked Questions About LinkedIn Ads in Kochi",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": false,
+    "items": [
+      {
+        "question": "What does a LinkedIn Ads Agency in Kochi do?",
+        "answer": "A LinkedIn Ads Agency plans, launches, manages and optimizes paid LinkedIn campaigns. Services can include audience research, campaign strategy, ad setup, lead generation, conversion tracking, retargeting, testing and performance reporting."
+      },
+      {
+        "question": "Does Grehasoft provide LinkedIn Marketing Services in Kochi?",
+        "answer": "Yes. Grehasoft provides LinkedIn-focused advertising and B2B marketing services for businesses in Kochi and can support campaigns across Kerala, India and international markets."
+      },
+      {
+        "question": "What is the difference between LinkedIn Ads and LinkedIn Marketing?",
+        "answer": "LinkedIn marketing is a broader discipline that can include organic content, company-page activity, thought leadership, professional visibility and paid advertising. LinkedIn Ads specifically refers to paid advertising campaigns on the platform."
+      },
+      {
+        "question": "Can LinkedIn Ads generate B2B leads?",
+        "answer": "LinkedIn Ads can support B2B lead generation when the audience, offer, campaign objective and conversion process are appropriate for the business."
+      },
+      {
+        "question": "Which businesses can use LinkedIn Ads?",
+        "answer": "LinkedIn advertising can be relevant for businesses that sell to professional or company audiences, including technology companies, SaaS businesses, consultants, professional service providers, education businesses and other B2B organizations."
+      },
+      {
+        "question": "Can LinkedIn Ads target audiences in Kochi and Kerala?",
+        "answer": "Yes. Campaign audiences can be structured around available geographic, professional and company-related targeting options, depending on campaign setup and objective."
+      },
+      {
+        "question": "Can LinkedIn Ads target audiences across India?",
+        "answer": "Yes. Campaigns can be planned for India-wide professional and B2B audiences when the business serves a national market."
+      },
+      {
+        "question": "Can Grehasoft manage international LinkedIn campaigns?",
+        "answer": "Yes. International campaign strategies can be developed around the relevant geographic market, audience, business objective and sales model."
+      },
+      {
+        "question": "Do you manage LinkedIn Lead Gen Forms?",
+        "answer": "Yes. Lead Gen Forms can be incorporated into campaigns when they are appropriate for the offer and conversion objective."
+      },
+      {
+        "question": "Can LinkedIn Ads retarget website visitors?",
+        "answer": "Yes. LinkedIn provides website audience and retargeting capabilities that can be incorporated into campaign strategies where the required tracking and audience conditions are available."
+      },
+      {
+        "question": "How does LinkedIn conversion tracking work?",
+        "answer": "LinkedIn's available conversion measurement tools can be used to evaluate actions that occur after users interact with advertising, including website-based conversion activity."
+      },
+      {
+        "question": "How much do LinkedIn Ads cost in India?",
+        "answer": "There is no fixed universal price. Costs depend on factors such as the target market, audience, campaign objective, competition, offer, creative requirements, testing requirements and media budget."
+      },
+      {
+        "question": "How long does it take to see results from LinkedIn Ads?",
+        "answer": "There is no fixed timeframe. Results depend on the audience, offer, campaign structure, budget, competition, creative, conversion experience and sales-cycle length. Early campaign data can help identify what should be tested or refined."
+      },
+      {
+        "question": "Is LinkedIn advertising suitable for every business?",
+        "answer": "No. LinkedIn advertising is generally more relevant when a business can clearly define its professional or B2B audience and has a suitable offer and conversion path for that audience."
+      },
+      {
+        "question": "How do I start a LinkedIn Ads campaign with Grehasoft?",
+        "answer": "Start with your business objective, target audience, market, offer and desired conversion action. These inputs can then be used to define the campaign structure, audience strategy and measurement approach."
+      }
+    ]
+  }
+]

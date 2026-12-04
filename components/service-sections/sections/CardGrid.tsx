@@ -433,7 +433,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'landing-why-grehasoft' ||
       settings.id === 'landing-business-achievements' ||
       settings.id === 'shopify-why-grehasoft' ||
-      settings.id === 'woocommerce-engineering';
+      settings.id === 'woocommerce-engineering' ||
+      settings.id === 'linkedin-why-b2b' ||
+      settings.id === 'pinterest-why-grehasoft' ||
+      settings.id === 'pinterest-business-value' ||
+      settings.id === 'twitter-strategy';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -547,7 +551,9 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         <div className={isStaticHtmlSeo ? 'mt-6 md:mt-8' : 'mt-10 md:mt-12'}>
           <DarkGlassCards items={items} compact={isStaticHtmlSeo} />
         </div>
-        {(settings.id === 'dm-local-seo' || settings.id === 'landing-business-achievements') && section.note && (
+        {(settings.id === 'dm-local-seo' ||
+          settings.id === 'landing-business-achievements' ||
+          settings.id === 'linkedin-why-b2b') && section.note && (
           <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-white/85 md:text-base">
             {section.note}
           </p>
@@ -567,7 +573,8 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           settings.id === 'smm-strategy' ||
           settings.id === 'dm-results-timelines' ||
           settings.id === 'landing-conversion-ux' ||
-          settings.id === 'landing-strategy') &&
+          settings.id === 'landing-strategy' ||
+          settings.id === 'linkedin-campaign-types') &&
           section.note && (
             <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
               {section.note}
@@ -578,7 +585,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies') {
+  if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies' && settings.id !== 'linkedin-markets') {
     return (
       <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId} className="!py-10 md:!py-14">
         <header className="mb-6 text-left md:mb-7">
@@ -731,7 +738,17 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     settings.id === 'shopify-technologies' ||
     settings.id === 'woocommerce-custom-store' ||
     settings.id === 'woocommerce-projects' ||
-    settings.id === 'woocommerce-services'
+    settings.id === 'woocommerce-services' ||
+    settings.id === 'linkedin-why-grehasoft' ||
+    settings.id === 'linkedin-campaign-strategy' ||
+    settings.id === 'linkedin-services' ||
+    settings.id === 'linkedin-campaign-types' ||
+    settings.id === 'linkedin-markets' ||
+    settings.id === 'pinterest-services' ||
+    settings.id === 'pinterest-strategy' ||
+    settings.id === 'twitter-audience-strategy' ||
+    settings.id === 'twitter-services' ||
+    settings.id === 'twitter-business-value'
   ) {
     const isStaticHtmlTech =
       settings.id === 'static-html-technologies' ||
@@ -855,7 +872,17 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'shopify-technologies' ||
       settings.id === 'woocommerce-custom-store' ||
       settings.id === 'woocommerce-projects' ||
-      settings.id === 'woocommerce-services';
+      settings.id === 'woocommerce-services' ||
+      settings.id === 'linkedin-why-grehasoft' ||
+      settings.id === 'linkedin-campaign-strategy' ||
+      settings.id === 'linkedin-services' ||
+      settings.id === 'linkedin-campaign-types' ||
+      settings.id === 'linkedin-markets' ||
+      settings.id === 'pinterest-services' ||
+      settings.id === 'pinterest-strategy' ||
+      settings.id === 'twitter-audience-strategy' ||
+      settings.id === 'twitter-services' ||
+      settings.id === 'twitter-business-value';
     return (
       <SectionShell
         id={settings.id}
@@ -965,7 +992,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
               settings.id === 'landing-services' ||
               settings.id === 'landing-technical' ||
               settings.id === 'shopify-services' ||
-              settings.id === 'shopify-technologies'
+              settings.id === 'shopify-technologies' ||
+              settings.id === 'linkedin-markets' ||
+              settings.id === 'pinterest-services' ||
+              settings.id === 'pinterest-strategy' ||
+              settings.id === 'twitter-services'
               ? 2
               : 'auto'
           }
@@ -998,7 +1029,8 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           settings.id === 'smm-strategy' ||
           settings.id === 'dm-results-timelines' ||
           settings.id === 'landing-conversion-ux' ||
-          settings.id === 'landing-strategy') &&
+          settings.id === 'landing-strategy' ||
+          settings.id === 'linkedin-campaign-types') &&
           section.note && (
             <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
               {section.note}

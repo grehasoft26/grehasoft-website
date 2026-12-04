@@ -105,7 +105,11 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
     settings.id === 'redesign-process' ||
     settings.id === 'landing-process' ||
     settings.id === 'shopify-process' ||
-    settings.id === 'woocommerce-process';
+    settings.id === 'woocommerce-process' ||
+    settings.id === 'linkedin-campaign-planning' ||
+    settings.id === 'linkedin-management-process' ||
+    settings.id === 'pinterest-process' ||
+    settings.id === 'twitter-process';
   const hideFloatingNumberBadges = isWordPressProcess || isSeoProcess;
 
   return (
