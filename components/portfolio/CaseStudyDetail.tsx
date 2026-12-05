@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, CheckCircle2 } from "lucide-react";
@@ -8,6 +9,8 @@ import PageHeader from "@/components/PageHeader";
 import ConsultationPopup from "@/components/ConsultationPopup";
 import Footer from "@/components/Footer";
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import introStyles from '@/components/KochiIntroSection.module.css';
+import { SectionHeading } from '@/components/service-sections/SectionHeader';
 
 // Data is loaded on the server (app/portfolio/[slug]/page.tsx), so the case
 // study is in the initial HTML and unknown projects return a real 404.
@@ -20,6 +23,10 @@ export default function CaseStudyDetail({
 }) {
 
   const acf = data.acf || {};
+
+  // End-of-content marker: the Request Proposal popup opens only when the user scrolls past all the case study
+  // details (summary, image, challenge/solution, results and the sidebar details), just before Related Works.
+  const proposalTriggerRef = useRef<HTMLDivElement>(null);
 
   const image =
     data?._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
@@ -41,7 +48,7 @@ export default function CaseStudyDetail({
       />
 
       {/* HERO */}
-      <section className="pt-18 pb-16 bg-gray-50">
+      <section className="pt-12 pb-10 md:pt-14 md:pb-12 bg-gray-50">
 
         <div className="container-custom">
 
@@ -67,11 +74,13 @@ export default function CaseStudyDetail({
 
               </span>
 
-              <h1 className="text-4xl mt-4 md:text-6xl font-bold text-dark mb-6 leading-tight">
+              <h1 className="mt-3 text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-bold leading-[1.12] tracking-[-0.02em] text-dark break-words">
 
-                {data.title?.rendered || "No Title"}
+                <span className={introStyles.gradientText}>{data.title?.rendered || "No Title"}</span>
 
               </h1>
+
+              <div aria-hidden="true" className="mt-4 mb-4 h-px w-full bg-[linear-gradient(90deg,#05044a_0%,#0753f6_48%,#1ab728_100%)] opacity-60" />
 
               <p className="text-xl text-text-gray max-w-3xl leading-relaxed">
 
@@ -88,21 +97,21 @@ export default function CaseStudyDetail({
       </section>
 
       {/* MAIN CONTENT */}
-      <section className="py-20 bg-white">
+      <section className="pt-12 pb-12 md:pt-14 md:pb-16 bg-white">
 
         <div className="container-custom">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
 
             {/* SIDEBAR */}
             <aside className="lg:col-span-4 order-2 lg:order-1">
 
-              <div className="sticky top-32 space-y-12">
+              <div className="sticky top-32 space-y-8">
 
                 {/* SERVICES */}
                 <div>
 
-                  <h3 className="text-2xl font-bold text-dark mb-8">
+                  <h3 className="text-xl md:text-2xl font-bold leading-snug text-dark mb-4">
                     Services Provided
                   </h3>
 
@@ -120,7 +129,7 @@ export default function CaseStudyDetail({
 
                         <span
                           key={i}
-                          className="px-6 py-3 rounded-full border border-gray-200 text-sm font-bold text-text-gray hover:border-primary hover:text-primary transition-all shadow-sm"
+                          className="px-5 py-2.5 rounded-full border border-gray-200 text-sm font-bold text-text-gray hover:border-primary hover:text-primary transition-all shadow-sm"
                         >
 
                           {service}
@@ -134,9 +143,9 @@ export default function CaseStudyDetail({
                 </div>
 
               {/* STATS */}
-<div className="border-t border-gray-100 pt-10">
+<div className="border-t border-gray-100 pt-8">
 
-  <div className="space-y-8">
+  <div className="space-y-5">
 
     {/* LANGUAGE */}
     <div className="grid grid-cols-[120px_1fr] gap-6 items-start">
@@ -182,7 +191,7 @@ export default function CaseStudyDetail({
   {/* BUTTON */}
   {acf.live_site_url && (
 
-    <div className="mt-10">
+    <div className="mt-8">
 
       <Link
         href={acf.live_site_url}
@@ -207,18 +216,16 @@ export default function CaseStudyDetail({
             </aside>
 
             {/* RIGHT CONTENT */}
-            <article className="lg:col-span-8 order-1 lg:order-2 space-y-20">
+            <article className="lg:col-span-8 order-1 lg:order-2 space-y-12 md:space-y-14">
 
-              <div className="space-y-10">
+              <div className="space-y-6">
 
-                <h2 className="text-4xl font-bold text-dark leading-tight border-l-4 border-primary pl-6">
-
+                <SectionHeading className="border-l-4 border-primary pl-5 md:pl-6">
                   {acf.main_title}
-
-                </h2>
+                </SectionHeading>
 
                 <div
-  className="text-lg text-gray-600 leading-relaxed space-y-6"
+  className="text-[15px] md:text-base leading-[1.68] text-text-gray space-y-4"
   dangerouslySetInnerHTML={{
     __html: acf.short_desc,
   }}
@@ -237,16 +244,16 @@ export default function CaseStudyDetail({
               </div>
 
               {/* CHALLENGE + SOLUTION */}
-              <div className="grid md:grid-cols-2 gap-12">
+              <div className="grid md:grid-cols-2 gap-8 md:gap-10">
 
                 <div>
 
-                  <h3 className="text-2xl font-bold mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold leading-snug text-dark mb-3">
                     The Challenge
                   </h3>
 
                  <div
- className="text-lg text-gray-600 leading-relaxed space-y-6"
+ className="text-[15px] md:text-base leading-[1.68] text-text-gray space-y-4"
   dangerouslySetInnerHTML={{
     __html: acf.challenge,
   }}
@@ -256,12 +263,12 @@ export default function CaseStudyDetail({
 
                 <div>
 
-                  <h3 className="text-2xl font-bold mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold leading-snug text-dark mb-3">
                     Our Solution
                   </h3>
 
                   <div
-                    className="text-lg text-gray-600 leading-relaxed space-y-6"
+                    className="text-[15px] md:text-base leading-[1.68] text-text-gray space-y-4"
                     dangerouslySetInnerHTML={{
                       __html: acf.solution,
                     }}
@@ -272,15 +279,15 @@ export default function CaseStudyDetail({
               </div>
 
               {/* RESULTS */}
-              <div className="bg-gray-50 rounded-box-lg p-8 md:p-16">
+              <div className="bg-gray-50 rounded-box-lg p-6 md:p-10">
 
-                <h3 className="text-3xl font-bold text-center mb-10">
+                <h3 className="text-xl md:text-2xl font-bold leading-snug text-dark text-center mb-6">
 
                   Project Results
 
                 </h3>
 
-                <div className="grid sm:grid-cols-2 gap-8">
+                <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
 
                   {[
                     acf.result_1,
@@ -293,12 +300,12 @@ export default function CaseStudyDetail({
 
                       <div
                         key={i}
-                        className="flex gap-4 p-6 bg-white rounded-box-lg"
+                        className="flex gap-3 p-5 bg-white rounded-box-lg"
                       >
 
-                        <CheckCircle2 className="text-primary" />
+                        <CheckCircle2 className="text-primary shrink-0 mt-0.5" />
 
-                        <p className="font-bold">{r}</p>
+                        <p className="text-[15px] md:text-base font-bold leading-[1.5] text-dark">{r}</p>
 
                       </div>
 
@@ -312,22 +319,21 @@ export default function CaseStudyDetail({
 
           </div>
 
+          {/* END OF CASE STUDY CONTENT: opens the Request Proposal popup */}
+          <div ref={proposalTriggerRef} aria-hidden="true" className="h-px" />
+
         </div>
 
       </section>
 
       {/* RELATED */}
-      <section className="section-padding bg-gray-50">
+      <section className="py-12 md:py-16 bg-gray-50">
 
         <div className="container-custom">
 
-          <h2 className="text-4xl font-bold mb-4">
+          <SectionHeading className="mb-8">Related Works</SectionHeading>
 
-            Related Works
-
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-10">
+          <div className="grid md:grid-cols-2 gap-8">
 
             {related
               .filter((item) => item.id !== data.id)
@@ -349,10 +355,10 @@ export default function CaseStudyDetail({
                       <img
                         src={img}
                         alt={item.title?.rendered}
-                        className="rounded-box-lg mb-6"
+                        className="rounded-box-lg mb-4"
                       />
 
-                      <h3 className="text-2xl font-bold group-hover:text-primary">
+                      <h3 className="text-xl md:text-2xl font-bold leading-snug text-dark mb-1 group-hover:text-primary">
 
                         {item.title?.rendered || "No Title"}
 
@@ -379,7 +385,11 @@ export default function CaseStudyDetail({
       </section>
 
       <CTABottomSection />
-      <ConsultationPopup />
+      <ConsultationPopup
+        key={data.id}
+        triggerRef={proposalTriggerRef}
+        projectTitle={data.title?.rendered}
+      />
      
     </main>
 
