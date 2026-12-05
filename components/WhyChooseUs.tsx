@@ -6,7 +6,6 @@ import {
   HeartHandshake,
   Award,
   Globe,
-  Sparkles,
   ArrowUpRight,
   Quote,
   Users,
@@ -15,6 +14,7 @@ import {
   Target,
   ClipboardCheck,
 } from 'lucide-react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const points = [
   {
@@ -73,7 +73,7 @@ export default function WhyChooseUs() {
               viewport={{ once: true }}
               className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-4"
             >
-              <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
+              <EyebrowMark />
               <span className="text-accent font-black uppercase tracking-wider text-[11px]">
                 Why Grehasoft?
               </span>

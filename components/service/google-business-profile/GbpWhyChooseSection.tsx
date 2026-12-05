@@ -1,6 +1,7 @@
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
 import { BRAND_HEADING_GRADIENT, EYEBROW_CLASS } from './headingStyles';
 import WhyChooseIllustration from './WhyChooseIllustration';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   whyChoose: GoogleBusinessProfileContent['whyChoose'];
@@ -35,6 +36,7 @@ export default function GbpWhyChooseSection({ whyChoose }: Props) {
     <section aria-labelledby="gbp-why-title" className="bg-white py-10 md:py-12 lg:py-14">
       <div className="container-custom">
         <p className={`mb-3 flex items-center gap-3 ${EYEBROW_CLASS}`}>
+          <EyebrowMark />
           {whyChoose.eyebrow}
           <span aria-hidden="true" className="h-px w-10 bg-current sm:w-12" />
         </p>

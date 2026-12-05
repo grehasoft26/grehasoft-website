@@ -9,6 +9,7 @@ import { ArrowRight, Settings, Box, Zap, Cloud } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import Footer from '@/components/Footer';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 /** Featured image alt text from the WordPress Media Library; '' (decorative) when unset. */
 const featuredImageAlt = (post: any): string =>
@@ -168,7 +169,7 @@ technology trends from our team in Kochi"
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
               {/* Left Side: Headline & Decorative Graphic */}
               <div className="lg:col-span-5 lg:sticky lg:top-32">
-                <span className="text-secondary font-bold uppercase tracking-widest text-xs mb-4 block">Trending</span>
+                <span className="text-[#1AB728] font-bold uppercase tracking-widest text-xs mb-4 block"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Trending</span></span>
                 <h2 className="text-5xl font-bold text-dark mb-8 leading-tight">
                   Trending Articles You Need To Read
                 </h2>

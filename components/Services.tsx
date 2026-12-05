@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import * as Icons from "lucide-react";
 import Link from 'next/link';
 import { getServicesList } from '@/lib/backend-api';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -43,8 +44,11 @@ export default function Services() {
     <section id="services" className="section-padding bg-white">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="text-primary font-semibold uppercase tracking-wider text-sm mb-4 block">
+          <span className="text-[#1AB728] font-semibold uppercase tracking-wider text-sm mb-4 block">
+            <span className="inline-flex items-center gap-2.5">
+              <EyebrowMark />
             What We Do
+            </span>
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-dark">
             Comprehensive IT Solutions for Your <span className="text-primary">Digital Transformation</span>

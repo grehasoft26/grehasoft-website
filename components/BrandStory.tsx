@@ -5,6 +5,7 @@ import { History, Target, Users, Rocket, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getPage } from "@/lib/backend-api";
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 export default function BrandStory() {
   const [acf, setAcf] = useState<any>({});
@@ -62,8 +63,11 @@ export default function BrandStory() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-primary font-semibold uppercase tracking-wider text-sm mb-4 block">
+            <span className="text-[#1AB728] font-semibold uppercase tracking-wider text-sm mb-4 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {acf.journey_tag || "Our Journey"}
+              </span>
             </span>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-8 text-dark leading-tight">

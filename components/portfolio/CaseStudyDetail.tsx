@@ -7,6 +7,7 @@ import CTABottomSection from "@/components/CTABottomSection";
 import PageHeader from "@/components/PageHeader";
 import ConsultationPopup from "@/components/ConsultationPopup";
 import Footer from "@/components/Footer";
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Data is loaded on the server (app/portfolio/[slug]/page.tsx), so the case
 // study is in the initial HTML and unknown projects return a real 404.
@@ -59,7 +60,8 @@ export default function CaseStudyDetail({
               animate={{ opacity: 1, y: 0 }}
             >
 
-              <span className="px-4 py-1  rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2.5 px-4 py-1  rounded-full bg-primary/10 text-[#1AB728] text-xs font-bold uppercase tracking-wider">
+                <EyebrowMark />
 
                 {acf.subtitle || "Web Development"}
 

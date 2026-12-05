@@ -3,6 +3,7 @@ import type { GoogleBusinessProfileContent } from '@/types/google-business-profi
 import { BRAND_HEADING_GRADIENT, CENTRED_HEADING_CLASS, EYEBROW_CLASS } from './headingStyles';
 import RevealOnView from './RevealOnView';
 import styles from './EligibleBusinesses.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   eligible: GoogleBusinessProfileContent['eligible'];
@@ -144,6 +145,7 @@ export default function EligibleBusinessesSection({ eligible }: Props) {
             {/* Eyebrow framed by short rules, as in the reference. */}
             <p className={`mb-3 flex items-center justify-center gap-3 ${EYEBROW_CLASS}`}>
               <span aria-hidden="true" className="hidden h-px w-12 bg-current opacity-60 sm:block" />
+              <EyebrowMark />
               {eligible.eyebrow}
               <span aria-hidden="true" className="hidden h-px w-12 bg-current opacity-60 sm:block" />
             </p>

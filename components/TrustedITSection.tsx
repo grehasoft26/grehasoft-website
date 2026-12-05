@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowRight, Globe, Sparkles, Megaphone, Code, Laptop, Workflow } from 'lucide-react';
+import { ArrowRight, Megaphone, Code, Laptop, Workflow } from 'lucide-react';
 import Link from 'next/link';
 import styles from './KochiIntroSection.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const capabilities = [
   { title: 'Website & Technology Solutions', Icon: Laptop },
@@ -46,7 +47,7 @@ export default function TrustedITSection() {
           >
             <div>
               <p className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/20 rounded-full mb-5">
-                <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
+                <EyebrowMark />
                 <span className="text-[11px] font-bold text-accent uppercase tracking-[0.16em]">
                   About Grehasoft
                 </span>
@@ -111,8 +112,8 @@ export default function TrustedITSection() {
 
             <div className="relative z-10 flex flex-col h-full">
               <p className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 border border-white/10 rounded-full mb-5">
-                <Globe aria-hidden="true" className="w-3.5 h-3.5 animate-spin-slow text-accent" />
-                <span className="text-[11px] font-bold text-white uppercase tracking-[0.16em]">
+                <EyebrowMark />
+                <span className="text-[11px] font-bold text-[#1AB728] uppercase tracking-[0.16em]">
                   Global Footprint
                 </span>
               </p>

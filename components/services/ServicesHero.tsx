@@ -14,6 +14,7 @@ import {
 import { ArrowDown, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import ShinyButton from '@/components/ui/shiny-button';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 import styles from './ServicesHero.module.css';
 
 /**
@@ -247,13 +248,10 @@ export default function ServicesHero({ serviceCount, directoryId }: ServicesHero
                 className="relative z-10 flex flex-col text-4xl font-bold uppercase leading-[1.06] tracking-[-0.035em] text-white md:text-5xl lg:col-span-12 lg:text-[3.25rem] lg:leading-[1.05]"
               >
                 <span
-                  className={`${styles.slide} mt-5 inline-flex self-start items-center gap-2.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] py-2 pr-3 pl-2.5 text-[11px] font-semibold leading-normal uppercase tracking-[0.07em] text-white/85 max-[349px]:gap-2 max-[349px]:pr-2.5 max-[349px]:pl-2 max-[349px]:text-[10.5px] max-[349px]:tracking-[0.05em] sm:mt-6 sm:gap-3 sm:whitespace-normal sm:pr-4 sm:pl-3 sm:text-[13px] sm:tracking-[0.16em] lg:mt-7 xl:mt-8`}
+                  className={`${styles.slide} mt-5 inline-flex self-start items-center gap-2.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] py-2 pr-3 pl-2.5 text-[11px] font-semibold leading-normal uppercase tracking-[0.07em] text-[#1AB728] max-[349px]:gap-2 max-[349px]:pr-2.5 max-[349px]:pl-2 max-[349px]:text-[10.5px] max-[349px]:tracking-[0.05em] sm:mt-6 sm:gap-3 sm:whitespace-normal sm:pr-4 sm:pl-3 sm:text-[13px] sm:tracking-[0.16em] lg:mt-7 xl:mt-8`}
                   style={{ '--d': '0.05s' } as CSSProperties}
                 >
-                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                    <span className={`${styles.pulse} absolute inset-0 rounded-full bg-accent/60`} />
-                    <span className="relative h-2 w-2 rounded-full bg-accent" />
-                  </span>
+                  <EyebrowMark />
                   {HEADING}
                 </span>
                 <span className="sr-only">: </span>

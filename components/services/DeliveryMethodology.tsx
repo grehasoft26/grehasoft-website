@@ -2,6 +2,7 @@
 
 import { Code2, LifeBuoy, PenTool, Rocket, Search, ShieldCheck, Target } from 'lucide-react';
 import RadialOrbitalTimeline, { type OrbitalStage } from '@/components/ui/radial-orbital-timeline';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 /** Services page: "Our End-to-End Delivery Methodology" as a radial orbital timeline. */
 
@@ -76,7 +77,7 @@ export default function DeliveryMethodology() {
       <div className="container-custom">
         <header className="mx-auto mb-2 text-center lg:mb-3">
           <span className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <EyebrowMark />
             Our Process
           </span>
           <h2

@@ -2,6 +2,7 @@ import { MapPin, Target, CheckCircle2, ArrowRight, Award } from 'lucide-react';
 import Link from 'next/link';
 import KochiTechPlatform from '@/components/home/KochiTechPlatform';
 import styles from './KochiIntroSection.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 /**
  * "Kochi's Premier IT Leader": a hero after the Syntra composition. A full-width heading block
@@ -37,8 +38,8 @@ export default function KochiIntroSection() {
             group widens past the content column (up to 1640px, keeping 2rem from the viewport edges) so the H1 can
             sit on one line; see `.title` in the module for the matching size. */}
         <header className="text-center min-[1500px]:relative min-[1500px]:left-1/2 min-[1500px]:w-[calc(100vw-4rem)] min-[1500px]:max-w-[1640px] min-[1500px]:-translate-x-1/2">
-          <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary sm:text-xs">
-            <span aria-hidden="true" className={`${styles.dot} size-2 shrink-0 rounded-full bg-accent`} />
+          <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1AB728] sm:text-xs">
+            <EyebrowMark />
             Kochi&apos;s Premier IT Leader
           </p>
 

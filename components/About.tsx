@@ -1,13 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
-import { CheckCircle2, Play, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle2, Play, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import VideoModal from "./videoModal";
 
 import { AboutData } from "@/types/wordpress";
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface AboutProps {
   data?: AboutData | null;
@@ -37,7 +38,7 @@ export default function About({ data }: AboutProps) {
           >
             
   <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-5">
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+              <EyebrowMark />
               <span className="text-xs font-bold text-accent uppercase tracking-widest">
                  Company Overview Section
               </span>

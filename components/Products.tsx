@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowRight, Layers, Zap, Shield, BarChart, Sparkles } from 'lucide-react';
+import { ArrowRight, Layers, Zap, Shield, BarChart } from 'lucide-react';
 import Link from 'next/link';
 import { toInternalHref } from '@/lib/internal-href';
 import PmsShowcaseSlider from '@/components/home/PmsShowcaseSlider';
@@ -17,6 +17,7 @@ const iconMap: any = {
 };
 
 import { ProductsData } from '@/types/wordpress';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Homepage-only shorter wording for the two PMS feature descriptions that wrapped to three lines in the 231px desktop
 // text column (by feature index). Same meaning as the WordPress text; features 3 and 4 already fit two lines and keep
@@ -87,7 +88,7 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
             className="mx-auto flex w-full flex-col items-center text-center mb-8 lg:mb-10"
           >
             <p className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4">
-              <Sparkles aria-hidden="true" className="w-4 h-4 text-primary animate-pulse" />
+              <EyebrowMark />
               <span className="text-xs font-bold text-accent uppercase tracking-widest">
                 {pms.pms_badge}
               </span>
@@ -215,7 +216,7 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
                 CTAs centred underneath. No description paragraph on this page. */}
             <div className="text-center">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4">
-                <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+                <EyebrowMark />
                 <span className="text-xs font-bold text-accent uppercase tracking-widest">
                   {pms.pms_badge}
                 </span>

@@ -5,6 +5,7 @@ import type { GoogleBusinessProfileContent } from '@/types/google-business-profi
 import { BRAND_HEADING_GRADIENT, EYEBROW_CLASS } from './headingStyles';
 import RevealOnView from './RevealOnView';
 import styles from './GbpCta.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   enquiry: GoogleBusinessProfileContent['enquiry'];
@@ -65,7 +66,10 @@ export default function GbpEnquirySection({ enquiry }: Props) {
         <div className="relative px-4 pt-8 pb-7 text-center sm:px-7 md:px-10 md:pt-10 md:pb-9 lg:px-12">
           {/* Eyebrow: the shared GBP section-eyebrow style (as in Local Visibility, Services, Process). */}
           <p className={`${styles.fadeUp} mb-3 ${EYEBROW_CLASS}`} style={{ '--i': 0 } as CSSProperties}>
-            {enquiry.eyebrow}
+            <span className="inline-flex items-center gap-2.5">
+              <EyebrowMark />
+              {enquiry.eyebrow}
+            </span>
           </p>
           <h2
             id="gbp-enquiry-title"

@@ -19,6 +19,7 @@ import {
   Building2
 } from 'lucide-react';
 import Footer from '@/components/Footer';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const sitemapData = [
   {
@@ -167,8 +168,8 @@ export default function SitemapPage() {
         <div className="container-custom">
           
           <div className="max-w-3xl mx-auto text-center mb-20">
-            <span className="text-primary font-black uppercase tracking-[0.2em] text-xs px-3.5 py-1.5 bg-primary/10 border border-primary/5 rounded-full inline-flex items-center gap-2 font-mono">
-              <Map className="w-3.5 h-3.5" />
+            <span className="text-[#1AB728] font-black uppercase tracking-[0.2em] text-xs px-3.5 py-1.5 bg-primary/10 border border-primary/5 rounded-full inline-flex items-center gap-2 font-mono">
+              <EyebrowMark />
               Dynamic Map Router
             </span>
             <h2 className="text-3xl md:text-5xl font-black text-dark mt-6 mb-6 leading-tight">

@@ -5,13 +5,13 @@ import { toInternalHref } from '@/lib/internal-href';
 import { motion } from 'motion/react';
 
 import {
-  Sparkles,
   Award,
   CheckCircle2,
   Layers,
   ArrowRight,
 } from 'lucide-react';
 import { SERVICE_NARROW_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -43,9 +43,9 @@ export default function ContactSection({ acf }: Props) {
 
             {contact?.contact_badge_text && (
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-[10px] font-black uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-[#1AB728] text-[10px] font-black uppercase tracking-widest">
 
-                <Sparkles className="w-3.5 h-3.5 text-accent animate-pulse" />
+                <EyebrowMark />
 
                 {contact.contact_badge_text}
 

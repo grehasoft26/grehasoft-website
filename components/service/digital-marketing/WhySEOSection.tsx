@@ -48,6 +48,7 @@ import {
   
 } from 'lucide-react';
 import { SERVICE_NARROW_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -130,7 +131,10 @@ if (!whySeo?.why_seo_title_1) return null;
       <div className="container-custom relative z-10">
  {whySeo?.why_seo_tag && (
               <span className="text-accent font-bold uppercase tracking-[0.2em] text-sm mb-6 block">
+                <span className="inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                 {whySeo.why_seo_tag}
+                </span>
               </span>
             )}
 

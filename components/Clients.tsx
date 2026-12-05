@@ -5,7 +5,8 @@ import axios from '@/lib/axios';
 import { getClients } from '@/lib/backend-api';
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const LOGO_BOX_W = 220;
 const LOGO_BOX_H = 100;
@@ -301,7 +302,7 @@ export default function Clients({
           {/* Left: badge + heading */}
           <div className="shrink-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4 sm:mb-5">
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+              <EyebrowMark />
               <span className="text-xs font-bold text-accent uppercase tracking-widest">
                 Trusted By Industry Leaders
               </span>

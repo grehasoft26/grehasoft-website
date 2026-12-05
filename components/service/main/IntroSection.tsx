@@ -10,6 +10,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { toInternalHref } from '@/lib/internal-href';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -48,7 +49,10 @@ export default function IntroSection({
           >
             {intro?.tag && (
               <span className="text-accent font-bold uppercase tracking-widest text-sm mb-4 block">
+                <span className="inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                 {intro.tag}
+                </span>
               </span>
             )}
 

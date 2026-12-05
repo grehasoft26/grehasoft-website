@@ -14,6 +14,7 @@ import { getProjectGallery } from '@/lib/backend-api';
 // Swiper Styles
 import 'swiper/css';
 import 'swiper/css/navigation';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface ProjectGalleryProps {
   projects?: ProjectGalleryItem[];
@@ -137,7 +138,7 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
         {/* HEADER */}
         <div className="max-w-3xl mx-auto text-center mb-8 md:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-5">
-            <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+            <EyebrowMark />
             <span className="text-xs font-bold text-accent uppercase tracking-widest">
               Project Gallery
             </span>

@@ -2,6 +2,7 @@ import type { GoogleBusinessProfileContent } from '@/types/google-business-profi
 import { BRAND_HEADING_GRADIENT, CENTRED_HEADING_CLASS, EYEBROW_CLASS } from './headingStyles';
 import { MapPin, Store, Target } from 'lucide-react';
 import GbpProfileLaptop from './GbpProfileLaptop';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   visibility: GoogleBusinessProfileContent['visibility'];
@@ -36,6 +37,7 @@ export default function LocalVisibilitySection({ visibility }: Props) {
         <div className="mx-auto max-w-4xl text-center">
           <p className={`mb-3 flex items-center justify-center gap-3 ${EYEBROW_CLASS}`}>
             <span aria-hidden="true" className="hidden h-px w-12 bg-current opacity-60 sm:block" />
+            <EyebrowMark />
             {visibility.eyebrow}
             <span aria-hidden="true" className="hidden h-px w-12 bg-current opacity-60 sm:block" />
           </p>

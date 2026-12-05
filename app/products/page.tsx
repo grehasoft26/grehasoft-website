@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 import { getPage, getHome } from '@/lib/backend-api';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 export const revalidate = 60;
 
@@ -90,7 +91,10 @@ export default async function ProductsPage() {
       {/* <div className="lg:w-1/2">
 
         <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+          <span className="inline-flex items-center gap-2.5">
+            <EyebrowMark />
           {core?.small_title}
+          </span>
         </span>
 
         <h2 className="text-4xl md:text-5xl font-black text-dark mb-6 leading-tight">
@@ -178,7 +182,10 @@ export default async function ProductsPage() {
     <div className="text-center mx-auto mb-10 md:mb-12">
 
       <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+        <span className="inline-flex items-center gap-2.5">
+          <EyebrowMark />
         {software?.small_title}
+        </span>
       </span>
 
       {/* Brand gradient (navy -> blue -> green) across the whole heading. w-fit + mx-auto sizes the gradient to the

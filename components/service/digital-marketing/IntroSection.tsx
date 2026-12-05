@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { TrendingUp } from 'lucide-react';
 import Image from "next/image";
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 interface Props {
   acf: any;
   heroImageUrl?: string;
@@ -25,7 +26,10 @@ export default function IntroSection({
       <div className="container-custom">
    {acf.hero_tag && (
               <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+                <span className="inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                 {acf.hero_tag}
+                </span>
               </span>
             )}
 

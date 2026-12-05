@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Layers, ArrowRight, Compass, Palette, Code2, TrendingUp } from 'lucide-react';
+import { ArrowRight, Compass, Palette, Code2, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import styles from './KochiIntroSection.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const processSteps = [
   {
@@ -58,7 +59,7 @@ export default function EndToEndServicesIntro() {
               {/* Badge */}
               <div>
                 <p className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full">
-                  <Layers className="w-3.5 h-3.5 text-primary animate-pulse" aria-hidden="true" />
+                  <EyebrowMark />
 
                   <span className="text-[11px] font-black text-accent uppercase tracking-[0.18em]">
                     Unified Strategy &amp; Solutions

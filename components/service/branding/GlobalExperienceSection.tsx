@@ -2,6 +2,7 @@
 
 import { motion } from 'motion/react';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -53,7 +54,8 @@ export default function GlobalExperienceSection({ acf }: Props) {
 
             {data?.section_tag && (
 
-              <span className="text-primary font-black uppercase tracking-widest text-[10px] bg-primary/10 px-3 py-1 rounded-full">
+              <span className="inline-flex items-center gap-2.5 text-[#1AB728] font-black uppercase tracking-widest text-[10px] bg-primary/10 px-3 py-1 rounded-full">
+                <EyebrowMark />
                 {data.section_tag}
               </span>
 

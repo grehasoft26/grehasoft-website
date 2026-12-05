@@ -18,7 +18,7 @@ export const BRAND_HEADING_GRADIENT: CSSProperties = {
 
 /** Same eyebrow treatment as the shared SectionHeading (accent green darkened for 4.5:1 on white). */
 export const EYEBROW_CLASS =
-  'text-xs font-bold uppercase tracking-[0.2em] text-[color-mix(in_oklab,var(--color-accent),black_32%)]';
+  'text-xs font-bold uppercase tracking-[0.2em] text-[#1AB728]';
 
 /** Centred section heading (H2) typography: the SectionHeading sizes plus balanced line breaks. */
 export const CENTRED_HEADING_CLASS =

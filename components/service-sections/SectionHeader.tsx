@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 /** Brand gradient text (navy -> blue -> green), as on /products, About and the other updated pages. Section H2s use
  * LOGO_GRADIENT_TEXT instead; this one remains for non-heading accents (e.g. the Proof figure). */
@@ -29,17 +29,16 @@ export const SECTION_H2_CLASS = 'text-[1.75rem] md:text-4xl lg:text-[2.5rem] fon
 
 /**
  * Section label (every flexible section's eyebrow): the Grehasoft G brand mark followed by the label in Grehasoft
- * green (#1AB728), 14px, weight 600 (the original eyebrow size), 10px after the mark. The mark is the site's
- * original standalone logo symbol (/images/icon.png, also the favicon), shown at 18 / 20px high with its own
- * proportions and no background box; it is decorative (empty alt). Icon and label never separate: the row does not
- * wrap and the mark does not shrink. `tone` is kept for API compatibility; the label is green on light and navy
- * backgrounds alike.
+ * green (#1AB728), 14px, weight 600 (the original eyebrow size), 10px after the mark. The mark is the shared
+ * site-wide EyebrowMark (the original standalone logo symbol, /images/icon.png, 18 / 20px high, decorative). Icon
+ * and label never separate: the row does not wrap and the mark does not shrink. `tone` is kept for API
+ * compatibility; the label is green on light and navy backgrounds alike.
  */
 export function Eyebrow({ children, className = '' }: { children?: string; tone?: 'light' | 'dark'; className?: string }) {
   if (!children) return null;
   return (
     <p className={`mb-3 flex flex-nowrap items-center gap-2.5 text-sm font-semibold text-[#1AB728] ${className}`}>
-      <Image src="/images/icon.png" alt="" aria-hidden="true" width={22} height={20} className="h-[18px] w-auto shrink-0 md:h-5" />
+      <EyebrowMark />
       <span>{children}</span>
     </p>
   );

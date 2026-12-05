@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { toInternalHref } from '@/lib/internal-href';
 import { MessageSquare, Rocket } from 'lucide-react';
 import { SERVICE_NARROW_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -42,7 +43,7 @@ export default function CtaSection({ acf }: Props) {
 
               {cta?.badge_text && (
                 <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-md self-start">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  <EyebrowMark />
                   <span className="text-accent text-[10px] font-black uppercase tracking-[0.2em]">
                     {cta.badge_text}
                   </span>

@@ -13,6 +13,7 @@ import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf?: any;
@@ -206,7 +207,10 @@ export default function SeoCaseStudiesSection({ acf, caseStudiesData, embedded =
         <div className="text-center max-w-3xl mx-auto mb-20">
           {data?.section_tag && (
             <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {data.section_tag}
+              </span>
             </span>
           )}
 

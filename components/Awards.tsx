@@ -11,12 +11,12 @@ import {
   Trophy,
   Star,
   Target,
-  Sparkles,
   ArrowRight,
 } from 'lucide-react';
 
 import { AwardsData } from '@/types/wordpress';
 import styles from './KochiIntroSection.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Awards page H2s: brand gradient (navy -> blue -> green), as on the other updated pages.
 const BRAND_GRADIENT_TEXT = {
@@ -100,7 +100,7 @@ export default function Awards({
                 className="mb-4 flex justify-center"
               >
                 <p className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
-                  <Sparkles className="w-4 h-4 text-primary animate-pulse" aria-hidden="true" />
+                  <EyebrowMark />
 
                   <span className="text-xs font-bold text-accent uppercase tracking-widest">
                     Recognition
@@ -230,7 +230,7 @@ export default function Awards({
             className="max-w-4xl lg:max-w-none mx-auto text-center mb-8 md:mb-10"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 border border-primary/10 rounded-full mb-3">
-              <Sparkles className="w-4 h-4 text-primary" />
+              <EyebrowMark />
 
               <span className="text-xs font-bold text-accent uppercase tracking-[0.2em]">
                 {data.section_tag}
@@ -349,7 +349,10 @@ export default function Awards({
 
               <div>
                 <p className="text-accent text-sm font-bold uppercase tracking-[0.2em] mb-2">
+                  <span className="inline-flex items-center gap-2.5">
+                    <EyebrowMark />
                   More Recognition
+                  </span>
                 </p>
 
                 <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">

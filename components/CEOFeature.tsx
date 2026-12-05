@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Quote, BookOpen, ExternalLink } from "lucide-react";
+import { Quote, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import PDFModal from "./PDFModal";
 import { getPage } from "@/lib/backend-api";
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 export default function CEOFeature() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -95,8 +96,8 @@ export default function CEOFeature() {
             transition={{ duration: 0.8 }}
             className="lg:w-[55%] w-full"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-primary font-bold text-[10px] uppercase tracking-[0.2em] mb-6">
-              <BookOpen className="w-3 h-3" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-[#1AB728] font-bold text-[10px] uppercase tracking-[0.2em] mb-6">
+              <EyebrowMark />
               FEATURED IN BUSINESS INSIGHT MAGAZINE
             </div>
 

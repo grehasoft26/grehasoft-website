@@ -2,6 +2,7 @@ import { Crosshair, Layers, Link2, type LucideIcon } from 'lucide-react';
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
 import RichText from '@/components/service/lead-generation/RichText';
 import SeoStrategyIllustration from './SeoStrategyIllustration';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   seoStrategy: GoogleBusinessProfileContent['seoStrategy'];
@@ -38,6 +39,7 @@ export default function SeoStrategySection({ seoStrategy }: Props) {
         <div className="mx-auto mb-8 max-w-4xl text-center md:mb-10 lg:mb-12">
           <p className="mb-3 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-accent">
             <span aria-hidden="true" className="hidden h-0.5 w-10 rounded-full bg-accent sm:block" />
+            <EyebrowMark />
             {seoStrategy.eyebrow}
             <span aria-hidden="true" className="hidden h-0.5 w-10 rounded-full bg-accent sm:block" />
           </p>

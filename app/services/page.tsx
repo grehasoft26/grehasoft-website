@@ -32,6 +32,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import Footer from '@/components/Footer';
 import styles from '@/components/KochiIntroSection.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Sub-services and Categories Metadata definitions
 const serviceCategories = [
@@ -251,7 +252,7 @@ export default function ServicesPage() {
 
         <div className="container-custom relative z-10">
           <div className="text-center mx-auto mb-8 lg:mb-10">
-            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-mono">Interactive Recommendation Tool</span>
+            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-mono"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Interactive Recommendation Tool</span></span>
             <h2
               className="mx-auto w-fit max-w-full bg-clip-text pb-1 text-[1.75rem] font-black leading-[1.12] tracking-[-0.02em] text-transparent md:text-4xl lg:whitespace-nowrap lg:text-[2.5rem]"
               style={{
@@ -378,7 +379,7 @@ export default function ServicesPage() {
         <div className="container-custom">
           
           <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
-            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-mono">Focused Sectors</span>
+            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-mono"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Focused Sectors</span></span>
             <h2 className="text-[1.75rem] font-black mb-3 max-sm:leading-[1.15] md:text-4xl lg:text-[2.5rem]">
               <span className={styles.gradientText}>Industries We Drive Innovation In</span>
             </h2>
@@ -409,7 +410,7 @@ export default function ServicesPage() {
           <div className="grid lg:grid-cols-3 gap-16">
             
             <div className="lg:col-span-1 text-center md:text-left">
-              <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block font-mono">Faq Desk</span>
+              <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block font-mono"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Faq Desk</span></span>
               <h2 className="text-[1.75rem] font-black text-dark mb-6 leading-tight md:text-4xl lg:text-[2.5rem]"><span className={styles.gradientText}>Frequently Asked Questions</span></h2>
               <p className="text-gray-500 mb-8 text-sm">
                 Get answers regarding platform staging, support packages, SEO timelines, and visual asset delivery workflows.

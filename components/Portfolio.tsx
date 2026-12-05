@@ -7,8 +7,7 @@ import {
   ArrowRight,
   ArrowLeft,
   Plus,
-  Sparkles,
-} from "lucide-react";
+  } from "lucide-react";
 
 import Link from "next/link";
 
@@ -20,6 +19,7 @@ import "swiper/css/navigation";
 import "swiper/css/grid";
 
 import { getPortfolio, getPortfolioCategories } from "@/lib/backend-api";
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 export default function Portfolio({
   isFullPage = false,
@@ -150,7 +150,7 @@ export default function Portfolio({
             <>
             <div className="min-w-0">
               <p className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4 sm:mb-5">
-                <Sparkles aria-hidden="true" className="w-4 h-4 text-primary animate-pulse" />
+                <EyebrowMark />
                 <span className="text-xs font-bold text-accent uppercase tracking-widest">
                   Our Portfolio
                 </span>
@@ -179,7 +179,7 @@ export default function Portfolio({
             <div className="max-w-2xl xl:max-w-none">
               {/* Full portfolio page: from xl the heading may use the width beside the arrows (one line at 48px). */}
                <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-5">
-                <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+                <EyebrowMark />
                 <span className="text-xs font-bold text-accent uppercase tracking-widest">
                  our portfolio
                 </span>

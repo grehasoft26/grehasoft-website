@@ -7,11 +7,11 @@ import {
   ArrowUpRight,
   CheckCircle,
   Shield,
-  Sparkles,
   Pause,
   Play,
 } from 'lucide-react';
 import styles from './Testimonials.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const testimonials = [
   {
@@ -153,7 +153,7 @@ export default function Testimonials() {
         {/* Section Header */}
         <div className="max-w-4xl mx-auto text-center mb-8 lg:mb-10">
           <p className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4">
-            <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
+            <EyebrowMark />
             <span className="text-xs font-bold text-accent uppercase tracking-widest">
               Client Success Stories
             </span>

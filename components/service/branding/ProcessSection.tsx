@@ -58,6 +58,7 @@ import {
   PenTool,
   
 } from 'lucide-react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -181,7 +182,10 @@ export default function ProcessSection({ acf }: Props) {
 
           {processData?.process_tag && (
             <span className="text-accent font-bold uppercase tracking-[0.2em] text-sm mb-6 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {processData.process_tag}
+              </span>
             </span>
           )}
 

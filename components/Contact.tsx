@@ -10,8 +10,8 @@ import {
   Send,
   MessageSquare,
   Clock,
-  Sparkles,
-} from "lucide-react";
+  } from "lucide-react";
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const DEFAULT_CONTACT = {
   subtitle: "GET IN TOUCH",
@@ -215,7 +215,7 @@ export default function Contact({
           >
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+                <EyebrowMark />
                 <span className="text-xs font-bold text-accent uppercase tracking-widest">
                   {data.subtitle}
                 </span>

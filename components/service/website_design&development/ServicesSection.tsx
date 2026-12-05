@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -30,7 +31,10 @@ export default function ServicesSection({
 
           {acf.services_section_tag && (
             <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {acf.services_section_tag}
+              </span>
             </span>
           )}
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 export const metadata: Metadata = {
   title: 'Page Not Found | Grehasoft',
@@ -15,7 +16,10 @@ export default function NotFound() {
 
       <div className="container-custom relative z-10 text-center">
         <p className="text-sm font-semibold uppercase tracking-widest text-accent mb-4">
+          <span className="inline-flex items-center gap-2.5">
+            <EyebrowMark />
           Error 404
+          </span>
         </p>
         <h1 className="text-5xl md:text-6xl lg:text-[3.5rem] font-bold text-white mb-6 leading-tight text-balance">
           Page Not Found

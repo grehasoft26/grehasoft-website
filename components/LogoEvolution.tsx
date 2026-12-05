@@ -7,6 +7,7 @@ import {
   Zap,
   Shield,
 } from 'lucide-react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 export default function LogoEvolution() {
   return (
@@ -27,7 +28,10 @@ export default function LogoEvolution() {
             viewport={{ once: true }}
             className="text-accent font-bold uppercase tracking-[0.25em] text-xs sm:text-sm mb-4 block"
           >
+            <span className="inline-flex items-center gap-2.5">
+              <EyebrowMark />
             BRAND EVOLUTION
+            </span>
           </motion.span>
 
           <motion.h2

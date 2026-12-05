@@ -38,6 +38,7 @@ import {
 import CTABottomSection from '@/components/CTABottomSection';
 import JourneyTimeline, { type JourneyMilestone } from '@/components/about/JourneyTimeline';
 import Footer from '@/components/Footer';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Section H2s: the /products and /services typography (28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em)
 // with the brand gradient. BRAND_GRADIENT_TEXT is the /products gradient (navy -> blue -> green) for light sections;
@@ -189,7 +190,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.6 }}
                 className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5"
               >
-                <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+                <EyebrowMark />
                 <span className="text-accent font-black uppercase tracking-wider text-[10px]">
                   Welcome to Grehasoft
                 </span>
@@ -334,7 +335,8 @@ export default function AboutPage() {
         
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl lg:max-w-none mx-auto mb-10 md:mb-12">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-block">
+            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
+              <EyebrowMark />
               Multi-Service IT Solutions Provider
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
@@ -401,7 +403,8 @@ export default function AboutPage() {
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl lg:max-w-none mx-auto text-center mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-block">
+            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-flex items-center gap-2.5">
+              <EyebrowMark />
               Milestones of Growth
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
@@ -430,7 +433,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/25 rounded-full px-4 py-1.5">
-                  <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
+                  <EyebrowMark />
                   <span className="text-accent font-black uppercase tracking-wider text-[10px]">
                     Dedicated Partnership Commitment
                   </span>
@@ -539,7 +542,8 @@ export default function AboutPage() {
         <div className="container-custom">
           
           <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-block">
+            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-flex items-center gap-2.5">
+              <EyebrowMark />
               Why We Stand Out
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-3">

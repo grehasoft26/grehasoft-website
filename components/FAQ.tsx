@@ -6,7 +6,6 @@ import {
   Search, 
   HelpCircle, 
   ChevronDown, 
-  Sparkles, 
   ArrowRight, 
   Cpu, 
   Briefcase, 
@@ -16,6 +15,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const categories = [
   { id: 'all', name: 'All Questions', icon: HelpCircle },
@@ -146,7 +146,7 @@ export default function FAQ() {
         <div className="max-w-5xl mx-auto text-center mb-7 lg:mb-8">
 
           <p className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-3">
-            <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
+            <EyebrowMark />
             <span className="text-xs font-bold text-accent uppercase tracking-widest">
               Knowledge Base Hub
             </span>

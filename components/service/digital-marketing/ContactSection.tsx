@@ -14,6 +14,7 @@ import {
   Camera,
 } from 'lucide-react';
 import { SERVICE_NARROW_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -65,7 +66,10 @@ if (!contact.contact_title) return null;
 
               {contact?.contact_tag && (
                 <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-6 block">
+                  <span className="inline-flex items-center gap-2.5">
+                    <EyebrowMark />
                   {contact.contact_tag}
+                  </span>
                 </span>
               )}
 

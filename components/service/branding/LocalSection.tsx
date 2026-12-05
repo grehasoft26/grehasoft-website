@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -63,7 +64,10 @@ export default function LocalSection({ acf }: Props) {
 
             {localData?.local_tag && (
               <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+                <span className="inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                 {localData.local_tag}
+                </span>
               </span>
             )}
 
@@ -123,8 +127,11 @@ export default function LocalSection({ acf }: Props) {
           >
 
             {localData?.strategy_tag && (
-              <span className="text-primary text-[10px] uppercase tracking-[0.2em] font-black block mb-2">
+              <span className="text-[#1AB728] text-[10px] uppercase tracking-[0.2em] font-black block mb-2">
+                <span className="inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                 {localData.strategy_tag}
+                </span>
               </span>
             )}
 

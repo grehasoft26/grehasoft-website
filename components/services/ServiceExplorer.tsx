@@ -5,6 +5,7 @@ import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Search, X } from 'lucide-react';
 import ServiceDeck from './ServiceDeck';
 import { TONE_CLASSES, themeFor, toDeckServices, type DeckService, type ServiceCategory } from './serviceTheme';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 /**
  * Services directory: search, six category tabs and a 3D flick-card deck of the active
@@ -119,8 +120,8 @@ export default function ServiceExplorer({ id, categories }: ServiceExplorerProps
         <div className="container-custom">
           <div className="mx-auto w-full lg:w-fit lg:max-w-full">
             <header className="text-center">
-              <span className="mb-2.5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#13861f]">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              <span className="mb-2.5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#1AB728]">
+                <EyebrowMark />
                 Service Hub Directory
               </span>
               <h2

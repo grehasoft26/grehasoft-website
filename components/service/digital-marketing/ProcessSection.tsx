@@ -68,6 +68,7 @@ import {
 
 import { motion } from 'motion/react';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -191,7 +192,10 @@ if (!processData?.process_title) return null;
 
           {processData?.process_tag && (
             <span className="text-accent font-bold uppercase tracking-[0.2em] text-sm mb-6 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {processData.process_tag}
+              </span>
             </span>
           )}
 

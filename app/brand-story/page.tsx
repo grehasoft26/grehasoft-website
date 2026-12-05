@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import Footer from '@/components/Footer';
 import CTABottomSection from '@/components/CTABottomSection';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Section H2s: the brand gradient (navy -> blue -> green, as on About / Products / Careers) with the site H2 typography
 // (28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em). The H1 stays white (PageHeader).
@@ -81,7 +82,10 @@ export default function BrandStoryPage() {
           
           <div className="text-center md:text-left max-w-2xl mb-8 md:mb-10">
             <span className="text-accent font-black uppercase tracking-[0.2em] text-[10px] mb-2 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               Chronicles
+              </span>
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
               <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Our Journey Through Time</span>
@@ -204,7 +208,8 @@ export default function BrandStoryPage() {
             
             {/* Left side text */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-block">
+              <span className="text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-flex items-center gap-2.5">
+                <EyebrowMark />
                 No Sales Gimmicks
               </span>
               <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
@@ -264,7 +269,8 @@ export default function BrandStoryPage() {
           {/* No width limit from 1024px so the heading (from 1280px) and the paragraph can each sit on one line; both wrap
               naturally below that. */}
           <div className="max-w-3xl lg:max-w-none mx-auto text-center mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-block">
+            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
+              <EyebrowMark />
               Modern Evolution
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
@@ -407,7 +413,8 @@ export default function BrandStoryPage() {
         <div className="container-custom">
           
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-block">
+            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
+              <EyebrowMark />
               Absolute Constants
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
@@ -447,7 +454,8 @@ export default function BrandStoryPage() {
               
               {/* Left Column: Big typography message of appreciation */}
               <div className="lg:col-span-5 space-y-4">
-                <span className="text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-block">
+                <span className="text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                   A Message of Gratitude
                 </span>
                 <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">

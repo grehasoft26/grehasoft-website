@@ -47,6 +47,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -164,7 +165,10 @@ export default function ServicesSection({ acf }: Props) {
 
           {data?.section_tag && (
             <span className="text-accent font-bold uppercase tracking-widest text-sm mb-4 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {data.section_tag}
+              </span>
             </span>
           )}
 

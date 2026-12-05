@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Accent green darkened so small eyebrow text keeps at least 4.5:1 contrast on white.
 const EYEBROW_TONE = {
-  light: 'text-[color-mix(in_oklab,var(--color-accent),black_32%)]',
+  light: 'text-[#1AB728]',
   dark: 'text-accent',
 } as const;
 
@@ -37,7 +38,10 @@ export default function SectionHeading({
     <div className={className}>
       {eyebrow ? (
         <p className={`mb-4 text-xs font-bold uppercase tracking-[0.2em] ${EYEBROW_TONE[tone]}`}>
+          <span className="inline-flex items-center gap-2.5">
+            <EyebrowMark />
           {eyebrow}
+          </span>
         </p>
       ) : null}
 

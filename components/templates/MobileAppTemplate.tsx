@@ -1,3 +1,5 @@
+import EyebrowMark from '@/components/ui/EyebrowMark';
+
 interface Props {
   service: any;
 }
@@ -15,8 +17,11 @@ export default function MobileAppTemplate({
 
         <div className="container-custom">
 
-          <span className="text-primary uppercase tracking-[0.2em] font-bold text-sm mb-6 block">
+          <span className="text-[#1AB728] uppercase tracking-[0.2em] font-bold text-sm mb-6 block">
+            <span className="inline-flex items-center gap-2.5">
+              <EyebrowMark />
             {acf.hero_tag}
+            </span>
           </span>
 
           <h1 className="text-6xl font-black mb-6">

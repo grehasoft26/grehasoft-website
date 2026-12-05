@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getClients } from '@/lib/backend-api';
 import styles from './KochiIntroSection.module.css';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Client {
   id?: number;
@@ -128,7 +129,7 @@ export default function ClientsCarouselSection({ initialClients = [] }: Props) {
       <div className="container-custom">
         <div className="mb-8 md:mb-9 flex flex-col items-center text-center">
           <p className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1">
-            <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
+            <EyebrowMark />
             <span className="text-xs font-bold uppercase tracking-widest text-accent">Our Clients</span>
           </p>
           {/* Section heading on the homepage H2 scale (28 / 36 / 40px) with the brand gradient. */}

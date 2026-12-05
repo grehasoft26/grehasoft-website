@@ -3,6 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import Footer from '@/components/Footer';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getPage } from '@/lib/backend-api';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 // Grehasoft brand gradient text (navy -> blue -> green), as on the /products section H2s. Section H2s use the /services
 // typography: 28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em.
@@ -71,7 +72,10 @@ export default async function CareersPage() {
         <div className="container-custom">
           <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <span className="text-accent font-semibold uppercase tracking-wider text-sm mb-3 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {data.why_tag}
+              </span>
             </span>
 
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
@@ -118,7 +122,10 @@ export default async function CareersPage() {
         <div className="container-custom">
           <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <span className="text-accent font-semibold uppercase tracking-wider text-sm mb-3 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {data.jobs_tag}
+              </span>
             </span>
 
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">

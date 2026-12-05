@@ -20,6 +20,7 @@ import {
   Blocks,
 } from 'lucide-react';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -99,7 +100,10 @@ export default function AdvantagesSection({ acf }: Props) {
 
           {data?.section_tag && (
             <span className="text-accent font-bold uppercase tracking-[0.2em] text-sm mb-6 block">
+              <span className="inline-flex items-center gap-2.5">
+                <EyebrowMark />
               {data.section_tag}
+              </span>
             </span>
           )}
 

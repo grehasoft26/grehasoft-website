@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Sparkles, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import Image from 'next/image';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -26,8 +27,8 @@ export default function IntroSection({
 
       <div className="container-custom">
  {intro?.hero_tag && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-full border border-primary/5">
-                <Sparkles className="w-3.5 h-3.5 text-accent" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 text-[10px] font-black uppercase tracking-widest text-[#1AB728] bg-primary/10 rounded-full border border-primary/5">
+                <EyebrowMark />
                 {intro.hero_tag}
               </div>
             )}

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useCtaData } from '@/components/CtaDataProvider';
 import { toInternalHref } from '@/lib/internal-href';
 import { CTAData } from '@/types/wordpress';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface CTABottomSectionProps {
   data?: CTAData | null;
@@ -125,8 +126,8 @@ export default function CTABottomSection({ data }: CTABottomSectionProps) {
             transition={{ duration: 0.7, ease: EASE }}
             className="pt-12 pb-10 md:pt-14 lg:col-span-6 lg:py-16 xl:py-[4.5rem]"
           >
-            <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+            <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#1AB728]">
+              <EyebrowMark />
               {CTA_COPY.badge}
             </p>
 

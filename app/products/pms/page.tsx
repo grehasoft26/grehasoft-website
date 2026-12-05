@@ -19,12 +19,12 @@ import {
   Globe,
   Briefcase,
   Rocket,
-  ShieldCheck,
   Monitor
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Footer from '@/components/Footer';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 const features = [
   {
@@ -114,8 +114,8 @@ export default function PMSPage() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-7"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 rounded-full">
-                <ShieldCheck className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-xs font-bold text-[#1AB728] uppercase tracking-widest bg-primary/10 rounded-full">
+                <EyebrowMark />
                 Intelligent Business hub
               </div>
               <h2 className="text-3xl md:text-4.5xl font-extrabold text-dark mb-6 leading-tight">
@@ -359,8 +359,8 @@ export default function PMSPage() {
 
               {/* Right Column: Key Content Messaging & Button */}
               <div className="lg:col-span-12 xl:col-span-7 order-1 lg:order-2 text-center xl:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-6 text-xs font-black text-primary uppercase tracking-widest bg-primary/10 rounded-full">
-                  <Zap className="w-3.5 h-3.5 text-accent fill-current" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-6 text-xs font-black text-[#1AB728] uppercase tracking-widest bg-primary/10 rounded-full">
+                  <EyebrowMark />
                   Grow Productive Today
                 </div>
                 

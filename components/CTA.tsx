@@ -1,12 +1,13 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowRight, Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { toInternalHref } from '@/lib/internal-href';
 import { useEffect, useState } from 'react';
 import { getHome } from '@/lib/backend-api';
 import { CTAData } from '@/types/wordpress';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface CTAProps {
   data?: CTAData | null;
@@ -68,7 +69,7 @@ export default function CTA({ data }: CTAProps) {
               
               {/* BADGE */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-sm font-bold text-accent uppercase tracking-widest bg-white/10 rounded-full">
-                <Zap className="w-4 h-4 fill-current" />
+                <EyebrowMark />
                 {cta.cta_badge}
               </div>
 

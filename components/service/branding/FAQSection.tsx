@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
+import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
   acf: any;
@@ -77,7 +78,10 @@ export default function FAQSection({ acf }: Props) {
             {faq?.faq_tag && (
 
               <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+                <span className="inline-flex items-center gap-2.5">
+                  <EyebrowMark />
                 {faq.faq_tag}
+                </span>
               </span>
 
             )}
