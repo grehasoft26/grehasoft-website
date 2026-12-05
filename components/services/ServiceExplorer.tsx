@@ -187,7 +187,7 @@ export default function ServiceExplorer({ id, categories }: ServiceExplorerProps
                 role="tablist"
                 aria-label="Service categories"
                 onKeyDown={onTabKeyDown}
-                className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+                className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pt-1 pb-2 [scrollbar-width:none] lg:pt-0 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
               >
                 {categories.map((category) => {
                   const { icon: Icon, tone } = themeFor(category.id);
@@ -208,10 +208,14 @@ export default function ServiceExplorer({ id, categories }: ServiceExplorerProps
                       aria-controls={panelId}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => selectCategory(category.id)}
-                      className={`group relative flex min-h-12 shrink-0 snap-start items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
+                      // Every category reads as a button: a soft light-grey gradient chip with a subtle 1px
+                      // light-green border (#B7E4C7) and a slight lift. Hover (pointer devices only) deepens the
+                      // fill, firms the green border a touch, lifts and adds a soft blue-tinted shadow; the selected
+                      // category keeps the same green border on its static soft-blue card, so it never looks hovered.
+                      className={`group relative flex min-h-12 shrink-0 cursor-pointer snap-start items-center gap-3 rounded-2xl border border-[#B7E4C7] bg-linear-to-b px-3 py-2.5 text-left transition-all duration-250 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
                         highlighted
-                          ? 'border-primary/20 bg-[#EAF0FF] shadow-[0_8px_24px_-16px_rgba(7,83,246,0.45)]'
-                          : 'border-[#05044a]/[0.07] bg-white/70 hover:border-[#05044a]/15 hover:bg-white lg:border-transparent lg:bg-transparent'
+                          ? 'from-[#F2F6FF] to-[#E3EBFF] shadow-[0_1px_2px_rgba(7,83,246,0.08),0_10px_26px_-14px_rgba(7,83,246,0.55)]'
+                          : 'from-white to-[#F1F3F8] shadow-[0_1px_2px_rgba(5,4,74,0.05),0_4px_12px_-8px_rgba(5,4,74,0.18)] hover:-translate-y-0.5 hover:border-[#9FD9B4] hover:to-[#E8ECF5] hover:shadow-[0_2px_4px_rgba(5,4,74,0.05),0_10px_22px_-12px_rgba(7,83,246,0.30)] motion-reduce:hover:translate-y-0'
                       } ${dimmed ? 'opacity-40' : ''}`}
                     >
                       {highlighted && (
