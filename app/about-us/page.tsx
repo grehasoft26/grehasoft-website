@@ -283,9 +283,10 @@ export default function AboutPage() {
       {/* Who We Are, Mission & Vision (Interactive Pillars) */}
       <section className="py-12 md:py-14 bg-gray-50/50 border-t border-b border-gray-100 relative">
         <div className="container-custom">
-          {/* Two columns from 768px (about 45 / 55): Who We Are spans both rows on the left, content from the top; Mission and
-              Vision stack on the right as compact, content-height cards with the icon beside the heading (16px vertical padding from 768px). Who
-              We Are uses the same 16px top padding, so its icon lines up with the Mission row. One column on phones. */}
+          {/* Two columns from 768px (about 45 / 55): Who We Are (no icon) spans both grid rows on the left, so its top and
+              bottom always align with the Mission + Vision column on the right; the grid stretches both right cards when
+              the left card is taller. Mission and Vision are compact cards with the icon beside the heading. One column on
+              phones. No fixed heights. */}
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-5 items-stretch">
             {brandPillars.map((pillar, idx) => (
               <motion.div
@@ -294,15 +295,17 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className={`${idx === 0 ? 'md:row-span-2 md:pt-4 md:pb-5 ' : 'justify-between md:py-4 '}p-6 md:px-7 bg-white rounded-box-lg border border-gray-100 flex flex-col shadow-sm hover:shadow-xl hover:border-primary/10 transition-all duration-300`}
+                className={`${idx === 0 ? 'md:row-span-2 p-6 md:px-7 md:pt-5 md:pb-5 ' : 'justify-between px-5 py-4 md:px-6 md:py-3.5 '}bg-white rounded-box-lg border border-gray-100 flex flex-col shadow-sm hover:shadow-xl hover:border-primary/10 transition-all duration-300`}
               >
                 <div>
                   {/* Mission and Vision (idx > 0): icon and heading side by side, centred, with the description below.
-                      Who We Are keeps the icon above the heading. */}
-                  <div className={idx > 0 ? 'flex items-center gap-3 mb-2' : undefined}>
-                    <div className={`w-12 h-12 rounded-box-sm bg-primary/5 flex items-center justify-center text-primary border border-primary/10 ${idx > 0 ? 'shrink-0' : 'mb-3'}`}>
-                      {pillar.icon}
-                    </div>
+                      Who We Are shows its heading and text without an icon. */}
+                  <div className={idx > 0 ? 'flex items-center gap-3 mb-1.5' : undefined}>
+                    {idx > 0 && (
+                      <div className="w-12 h-12 shrink-0 rounded-box-sm bg-primary/5 flex items-center justify-center text-primary border border-primary/10">
+                        {pillar.icon}
+                      </div>
+                    )}
                     <h3 className={`text-2xl font-black text-dark tracking-tight ${idx > 0 ? 'min-w-0' : 'mb-2'}`}>
                       {pillar.title}
                     </h3>
@@ -313,7 +316,7 @@ export default function AboutPage() {
                 </div>
 
                 {pillar.link && (
-                  <div className="border-t border-gray-100 pt-3 mt-4">
+                  <div className="border-t border-gray-100 pt-2.5 mt-3">
                     <Link 
                       href={pillar.link.href} 
                       className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary hover:text-accent transition-colors"
