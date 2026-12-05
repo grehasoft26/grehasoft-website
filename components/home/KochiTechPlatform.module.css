@@ -39,8 +39,9 @@
   will-change: opacity;
 }
 
-/* The core's hit area, under the card layer so open cards receive hover. Vertical values are in the
-   cropped frame (artboard y 150–920, see ART_TOP / ART_BOTTOM): artboard 280–800 → 16.9%–84.4%. */
+/* The core's hit area (tap / keyboard toggle), under the card layer so a tap on a visible card never
+   toggles the core. Vertical values are in the cropped frame (artboard y 150–920, see ART_TOP /
+   ART_BOTTOM): artboard 280–800 → 16.9%–84.4%. */
 .coreButton {
   position: absolute;
   z-index: 1;
@@ -77,7 +78,6 @@
 .card {
   --c: var(--blue);
   --glow: rgba(7, 83, 246, 0.5);
-  --glow-strong: rgba(61, 125, 255, 0.9);
   display: flex;
   align-items: center;
   gap: 1.3cqw;
@@ -90,10 +90,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 0 2cqw -0.4cqw var(--glow),
     0 1.4cqw 2.4cqw -1.4cqw rgba(5, 4, 74, 0.55);
-  transition: box-shadow 0.3s var(--ease-out);
   will-change: transform, opacity;
 }
 
+/* Visible cards take the pointer so a tap on one is not passed to the core button underneath. A mouse
+   over a card is still over the visual, so it folds like anywhere else (no card hover effect). */
 .root[data-open] .card {
   pointer-events: auto;
 }
@@ -110,13 +111,11 @@
 .blue {
   --c: var(--blue);
   --glow: rgba(7, 83, 246, 0.5);
-  --glow-strong: rgba(61, 125, 255, 0.95);
 }
 
 .green {
   --c: var(--green);
   --glow: rgba(26, 183, 40, 0.45);
-  --glow-strong: rgba(43, 209, 61, 0.9);
 }
 
 .cardIcon {
@@ -144,19 +143,10 @@
   letter-spacing: -0.01em;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 0 3cqw 0 var(--glow-strong),
-      0 1.8cqw 2.8cqw -1.4cqw rgba(5, 4, 74, 0.6);
-  }
-}
-
 /* ------------------------------ phones: services as a grid below the visual ------------------------------ */
 /* Breakpoint must match PHONE_QUERY in KochiTechPlatform.tsx. Below it the visual is too narrow for
-   readable cards beside the plates (Syntra hides them there too), so the core alone unfolds on tap and
-   the six services are listed underneath. The visual bleeds a little past the column (Syntra does the
+   readable cards beside the plates (Syntra hides them there too), so a tap only folds or unfolds the
+   plates and the six services are always listed underneath. The visual bleeds a little past the column (Syntra does the
    same) so the plates stay prominent; the section clips horizontally. */
 
 .mobileList {
@@ -228,11 +218,12 @@
 
 /* ------------------------------ hint and caption ------------------------------ */
 
+/* The folded hint: its opacity follows `pose`, so it shows only while the visual is folded. */
 .hint {
   position: absolute;
   z-index: 3;
   left: 50%;
-  /* Artboard y 805 (just below the resting base plate, ~772) in the cropped frame (150–920). */
+  /* Artboard y 805 (just below the folded base plate, ~772) in the cropped frame (150–920). */
   top: 85%;
   margin: 0;
   display: flex;
@@ -252,31 +243,18 @@
   color: #0753f6;
 }
 
+/* One wording per input, chosen by how the visual was folded (data-input, set from the input event in
+   KochiTechPlatform.tsx, never from the viewport): mouse, touch / pen tap, or keyboard. */
+.hintMouse,
 .hintTouch,
-.hintPhone {
+.hintKeyboard {
   display: none;
 }
 
-@media (hover: none) {
-  .hintHover {
-    display: none;
-  }
-
-  .hintTouch {
-    display: inline;
-  }
-}
-
-/* Phones show the services below the visual, so a tap only unfolds the platform. */
-@media (max-width: 639px) {
-  .hintHover,
-  .hintTouch {
-    display: none;
-  }
-
-  .hintPhone {
-    display: inline;
-  }
+.root[data-input='mouse'] .hintMouse,
+.root[data-input='touch'] .hintTouch,
+.root[data-input='keyboard'] .hintKeyboard {
+  display: inline;
 }
 
 .caption {

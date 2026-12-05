@@ -6,17 +6,21 @@ import { ChartNoAxesCombined, Code2, Laptop, Megaphone, MousePointer2, Rocket, S
 import styles from './KochiTechPlatform.module.css';
 
 /*
- * Kochi intro visual: the Grehasoft platform as an isometric three-plate core that opens on hover.
+ * Kochi intro visual: the Grehasoft platform as an isometric three-plate core, shown open with its six
+ * services by default, that folds together while the mouse is over it.
  *
  * Adapted from the Syntra hero's exploded core:
  *  - One shared isometric projection draws every slab, side face, bevel, groove and seam (SVG).
- *  - At rest the three plates form one compact stack with the Grehasoft hub on top. Hovering the core
- *    (tapping on touch, Enter/Space on keyboard) opens it: one `progress` value (0 = stacked, 1 = apart),
- *    driven by a near-critically-damped spring, raises and separates the plates; each plate carries its
- *    two service cards out with it and draws its connectors to them; the orbits step back and the
- *    shadow lightens.
+ *  - One `progress` value (0 = stacked, 1 = apart), driven by a near-critically-damped spring, places
+ *    everything: the plates rise and separate, each plate carries its two service cards out with it and
+ *    draws its connectors to them, the orbits step back and the shadow lightens.
+ *  - The visual starts apart (progress 1, every service visible). A mouse resting on any part of the
+ *    visual folds it into one compact stack after a short delay (so scrolling past never folds it);
+ *    leaving opens it again after a short grace period. Touch and keyboard toggle it from the core
+ *    (tap, Enter/Space); Escape folds it; moving focus away, or the visual leaving the viewport,
+ *    restores the open default.
  *  - Everything is a pure function of `progress` (see `pose`), written straight to the DOM each frame:
- *    no React re-render while it moves, and the server renders exactly pose(0).
+ *    no React re-render while it moves, and the server renders exactly pose(1).
  *
  * Motion design:
  *  - The deck leads; the middle and base plates follow a beat later, each easing in from rest (a smooth
@@ -267,9 +271,9 @@ function pose(p: number) {
     // plate is still wider than the gap).
     const reach = (nx - x1) * dir(sv.side) > 0 ? l : 0;
     return {
-      // Rest opacity is 0.004, not 0: at least 1/255 alpha, so the browser rasterises the cards on load
-      // and the first reveal has nothing new to paint (0, or anything rounding to 0 alpha, made the
-      // first opening hitch for ~250 ms). 0.4% of a navy card over white is not perceptible.
+      // Folded opacity is 0.004, not 0: at least 1/255 alpha, so the browser keeps the card layers
+      // rasterised while folded and reopening has nothing new to paint (0, or anything rounding to 0
+      // alpha, made a reveal hitch for ~250 ms). 0.4% of a navy card over white is not perceptible.
       cardOpacity: Math.round((0.004 + 0.996 * c) * 1000) / 1000,
       cardTransform: `translate(${fmt4(dx / 10)}cqw, ${fmt4(dy / 10)}cqw) scale(${fmt4(scale)})`,
       x1: fmt(x1),
@@ -293,7 +297,8 @@ function pose(p: number) {
   };
 }
 
-const REST = pose(0);
+/** The default, server-rendered pose: open, with all six services visible. */
+const INITIAL = pose(1);
 
 const TONE = {
   blue: { line: '#0753F6', bead: '#3D7DFF' },
@@ -459,10 +464,15 @@ const POINTER_SPRING = { stiffness: 55, damping: 18, mass: 0.9 };
 // little softer so it reads as the core folding back together, not a rewind.
 const OPEN_SPRING = { type: 'spring' as const, stiffness: 80, damping: 18, mass: 1, restDelta: 0.0005, restSpeed: 0.0005 };
 const CLOSE_SPRING = { type: 'spring' as const, stiffness: 62, damping: 16.5, mass: 1, restDelta: 0.0005, restSpeed: 0.0005 };
-/** Grace period before a mouse leaving the visual closes it (a brief overshoot past the edge is forgiven). */
-const CLOSE_DELAY_MS = 160;
+/** How long a mouse must rest on the visual before it folds (a pointer passing over it, or the page
+ *  scrolling under a still mouse, does not fold it). */
+const COLLAPSE_DELAY_MS = 180;
+/** Grace period before a mouse leaving the visual opens it again (a brief overshoot past the edge is forgiven). */
+const EXPAND_DELAY_MS = 160;
 /** Must match the phone breakpoint in KochiTechPlatform.module.css (in-visual cards hidden, grid shown). */
 const PHONE_QUERY = '(max-width: 639px)';
+/** How the visual was last folded; selects the folded hint (see `.root[data-input]` in the CSS module). */
+type InputMethod = 'mouse' | 'touch' | 'keyboard';
 
 type Ref<T> = { current: (T | null)[] };
 const setAt = <T,>(ref: Ref<T>, i: number) => (el: T | null) => {
@@ -494,9 +504,13 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const parallaxOn = useRef(false);
   const reduceRef = useRef(false);
   const pointerType = useRef('mouse');
-  const openRef = useRef(false);
+  // Open (apart, services visible) by default; matches the server-rendered INITIAL pose.
+  const openRef = useRef(true);
+  // Whether a mouse is currently over the visual (so a focus change never reopens it under the pointer).
+  const hoverRef = useRef(false);
   const controlsRef = useRef<AnimationPlaybackControls | null>(null);
-  const closeTimer = useRef<number | null>(null);
+  // The one pending hover change (fold after COLLAPSE_DELAY_MS, or reopen after EXPAND_DELAY_MS).
+  const pendingTimer = useRef<number | null>(null);
   const syncPause = useRef<() => void>(() => {});
 
   // Pointer parallax (desktop mice only).
@@ -509,8 +523,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const platX = useTransform(x, (v) => v * 8);
   const platY = useTransform(y, (v) => v * 8);
 
-  // The shared reveal progress: 0 = stacked, 1 = apart.
-  const progress = useMotionValue(0);
+  // The shared reveal progress: 0 = stacked, 1 = apart. Starts apart.
+  const progress = useMotionValue(1);
   const tiltY = useTransform(x, (v) => v * 4);
   // While open the stack also leans back a little (Syntra), which adds depth.
   const tiltX = useTransform([y, progress], ([v, p]: number[]) => v * -4 + p * 4);
@@ -560,12 +574,25 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     return progress.on('change', apply);
   }, [progress]);
 
-  /** Open or close the core: imperative, so it never re-renders the artwork. */
-  const setOpen = (next: boolean) => {
-    if (closeTimer.current !== null) {
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
+  const cancelPending = () => {
+    if (pendingTimer.current !== null) {
+      window.clearTimeout(pendingTimer.current);
+      pendingTimer.current = null;
     }
+  };
+
+  /**
+   * Records how the visitor is folding the visual (taken from the input event itself, never from the
+   * viewport size), so the folded hint gives the matching way back: move the mouse away, tap, or press
+   * Enter / Space. Written to the DOM like `data-open`, so it never re-renders the artwork.
+   */
+  const setInputMethod = (method: InputMethod) => {
+    if (rootRef.current) rootRef.current.dataset.input = method;
+  };
+
+  /** Open or fold the core: imperative, so it never re-renders the artwork. Cancels any pending hover change. */
+  const setOpen = (next: boolean) => {
+    cancelPending();
     if (openRef.current === next) return;
     openRef.current = next;
     const root = rootRef.current;
@@ -584,12 +611,17 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     }
     syncPause.current();
   };
-  const scheduleClose = () => {
-    if (!openRef.current || closeTimer.current !== null) return;
-    closeTimer.current = window.setTimeout(() => {
-      closeTimer.current = null;
-      setOpen(false);
-    }, CLOSE_DELAY_MS);
+  /**
+   * Mouse hover: fold after COLLAPSE_DELAY_MS, reopen after EXPAND_DELAY_MS. A newer request replaces a
+   * pending one, so quick in-and-out movements cancel each other instead of flickering.
+   */
+  const scheduleHover = (next: boolean) => {
+    cancelPending();
+    if (openRef.current === next) return;
+    pendingTimer.current = window.setTimeout(() => {
+      pendingTimer.current = null;
+      setOpen(next);
+    }, next ? EXPAND_DELAY_MS : COLLAPSE_DELAY_MS);
   };
 
   useEffect(() => {
@@ -630,22 +662,30 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     if ('IntersectionObserver' in window) {
       viewObserver = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
+        // Off screen, restore the open default: if the page scrolled away while the mouse rested on the
+        // visual (some browsers send no pointerleave until the mouse moves), it never stays folded.
+        // setOpen only touches refs, so the first render's instance is safe to call here.
+        if (!inView) {
+          hoverRef.current = false;
+          setOpen(true);
+        }
         applyPause();
       });
       viewObserver.observe(root);
     }
     // Phones list the services in a grid below the visual (the in-visual cards are hidden there), so
-    // the core only unfolds the plates: it must not claim to control the hidden card list.
+    // the core only folds and unfolds the plates: it must not claim to control the hidden card list.
+    // The label names what the button controls; aria-expanded carries the open / folded state.
     const phone = window.matchMedia(PHONE_QUERY);
     const updateButton = () => {
       const btn = buttonRef.current;
       if (!btn) return;
       if (phone.matches) {
         btn.removeAttribute('aria-controls');
-        btn.setAttribute('aria-label', 'Unfold the Grehasoft platform');
+        btn.setAttribute('aria-label', 'Grehasoft platform');
       } else {
         btn.setAttribute('aria-controls', listId);
-        btn.setAttribute('aria-label', 'Show Grehasoft services');
+        btn.setAttribute('aria-label', 'Grehasoft services');
       }
     };
 
@@ -657,36 +697,6 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     applyPause();
     updateParallax();
     updateButton();
-
-    // Warm-up: the first repaint of the card layers after load is a one-off ~250 ms of rasterising.
-    // Pay it while idle, once the visual is first on screen, with an invisible nudge (card opacity
-    // 0.004 → 0.005 for a couple of frames), so the first real opening starts on already-painted layers.
-    let warmObserver: IntersectionObserver | undefined;
-    let warmHandle = 0;
-    const hasIdle = typeof window.requestIdleCallback === 'function';
-    const idle = (cb: () => void): number => (hasIdle ? window.requestIdleCallback(cb, { timeout: 1200 }) : globalThis.setTimeout(cb, 300) as unknown as number);
-    const cancelIdle = (h: number) => (hasIdle ? window.cancelIdleCallback(h) : globalThis.clearTimeout(h));
-    // Only while closed and fully at rest, so it never interferes with a real opening.
-    const atRest = () => !openRef.current && progress.get() === 0;
-    const warm = () => {
-      if (!atRest()) return;
-      const cards = cardRefs.current.filter((c): c is HTMLDivElement => c !== null);
-      cards.forEach((c) => (c.style.opacity = '0.005'));
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          if (atRest()) cards.forEach((c, i) => (c.style.opacity = `${REST.services[i].cardOpacity}`));
-        }),
-      );
-    };
-    if ('IntersectionObserver' in window) {
-      warmObserver = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        warmObserver?.disconnect();
-        warmObserver = undefined;
-        warmHandle = idle(warm);
-      });
-      warmObserver.observe(root);
-    }
 
     // Entrance: only when the visual starts mostly off screen, so the server-rendered scene is never
     // hidden from a visitor who can already see it (or has no JavaScript / reduced motion).
@@ -716,10 +726,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     return () => {
       viewObserver?.disconnect();
       enterObserver?.disconnect();
-      warmObserver?.disconnect();
-      if (warmHandle) cancelIdle(warmHandle);
       controlsRef.current?.stop();
-      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+      if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
       document.removeEventListener('visibilitychange', applyPause);
       reduce.removeEventListener('change', applyPause);
       reduce.removeEventListener('change', updateParallax);
@@ -729,7 +737,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     };
   }, [px, py, progress, listId]);
 
-  /* -------- input: a mouse opens it by hovering the core; touch and keyboard toggle it -------- */
+  /* -------- input: a mouse resting on the visual folds it; touch and keyboard toggle it from the core -------- */
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!parallaxOn.current || event.pointerType !== 'mouse') return;
@@ -738,29 +746,47 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     py.set(((event.clientY - box.top) / box.height - 0.5) * 2);
   };
   const onPointerEnter = (event: PointerEvent<HTMLDivElement>) => {
-    // Coming back within the grace period cancels the pending close.
-    if (event.pointerType === 'mouse' && closeTimer.current !== null) {
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
+    // Only a mouse folds it on hover (touch and pen toggle it from the core instead). Entering anywhere,
+    // the core, a service card or the space around them, schedules the fold; re-entering within the
+    // reopen grace period simply cancels that reopen.
+    if (event.pointerType !== 'mouse') return;
+    hoverRef.current = true;
+    setInputMethod('mouse');
+    scheduleHover(false);
   };
   const onPointerLeave = (event: PointerEvent<HTMLDivElement>) => {
     px.set(0);
     py.set(0);
-    // A touch "leaves" as the finger lifts; only a mouse leaving closes the core.
-    if (event.pointerType === 'mouse') scheduleClose();
+    // A touch "leaves" as the finger lifts; only a mouse leaving reopens the core (and cancels a fold
+    // that has not started yet).
+    if (event.pointerType !== 'mouse') return;
+    hoverRef.current = false;
+    scheduleHover(true);
   };
   const onCorePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     pointerType.current = event.pointerType;
   };
-  const onCorePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === 'mouse') setOpen(true);
-  };
   const onCoreClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (event.detail === 0 || pointerType.current !== 'mouse') setOpen(!openRef.current);
+    // Keyboard (Enter / Space, detail 0) and touch / pen taps toggle. A mouse click is left to hover,
+    // which already folds the visual, so a click never fights the hover state.
+    if (event.detail === 0) {
+      setInputMethod('keyboard');
+      setOpen(!openRef.current);
+    } else if (pointerType.current !== 'mouse') {
+      setInputMethod('touch');
+      setOpen(!openRef.current);
+    }
   };
   const onCoreKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key === 'Escape') {
+      setInputMethod('keyboard');
+      setOpen(false);
+    }
+  };
+  const onCoreBlur = () => {
+    // Focus leaving the core restores the open default, unless a mouse is still resting on the visual
+    // (it reopens as that mouse leaves).
+    if (!hoverRef.current) setOpen(true);
   };
 
   /* -------- static geometry (rest pose; `progress` moves it) -------- */
@@ -784,6 +810,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       ref={rootRef}
       role="group"
       aria-label={label}
+      data-open=""
+      data-input="mouse"
       onPointerMove={onPointerMove}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -849,10 +877,10 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                 </defs>
 
                 {/* Contact shadow on the floor (Syntra core-shadow); lightens as the core opens */}
-                <ellipse ref={shadowRef} cx={CX} cy={shadowY} rx={BASE.half * ISO_X * 2.1} ry={BASE.half * ISO_Y * 1.35} fill={url('contact')} opacity={REST.shadow} />
+                <ellipse ref={shadowRef} cx={CX} cy={shadowY} rx={BASE.half * ISO_X * 2.1} ry={BASE.half * ISO_Y * 1.35} fill={url('contact')} opacity={INITIAL.shadow} />
 
                 {/* Plate 0 — base, with its glowing underside edge */}
-                <g ref={setAt(plateRefs, 0)} transform={REST.plates[0].matrix}>
+                <g ref={setAt(plateRefs, 0)} transform={INITIAL.plates[0].matrix}>
                   <Glow d={base.frontBottom} stroke={url('brand')} />
                   <SlabShape s={base} url={url} />
                   <path d={base.frontBottom} stroke={url('brand')} strokeWidth="2.4" fill="none" strokeLinecap="round" />
@@ -861,11 +889,11 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                     const [cx, cy] = project(p.x, p.y, BASE.z0 + 12);
                     return <circle key={t} cx={cx} cy={cy} r="2.6" fill="#8E97B3" opacity="0.7" />;
                   })}
-                  <PlateLogo index={0} refCb={setAt(logoRefs, 0)} opacity={REST.plates[0].logo} />
+                  <PlateLogo index={0} refCb={setAt(logoRefs, 0)} opacity={INITIAL.plates[0].logo} />
                 </g>
 
                 {/* Plate 1 — middle, carrying the light-emitting seam */}
-                <g ref={setAt(plateRefs, 1)} transform={REST.plates[1].matrix}>
+                <g ref={setAt(plateRefs, 1)} transform={INITIAL.plates[1].matrix}>
                   <PlateShadow plate={PLATES[1]} url={url} refCb={setAt(castRefs, 1)} />
                   <Glow d={mid.frontBottom} stroke={url('brand')} />
                   <SlabShape s={mid} url={url} />
@@ -876,11 +904,11 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                     const [x2, y2] = project(p.x, p.y, MID.z0 + 7);
                     return <line key={t} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#05044A" strokeOpacity="0.1" strokeWidth="1.5" strokeLinecap="round" />;
                   })}
-                  <PlateLogo index={1} refCb={setAt(logoRefs, 1)} opacity={REST.plates[1].logo} />
+                  <PlateLogo index={1} refCb={setAt(logoRefs, 1)} opacity={INITIAL.plates[1].logo} />
                 </g>
 
                 {/* Plate 2 — top deck with the raised Grehasoft hub (leads the reveal) */}
-                <g ref={setAt(plateRefs, 2)} transform={REST.plates[2].matrix}>
+                <g ref={setAt(plateRefs, 2)} transform={INITIAL.plates[2].matrix}>
                   <PlateShadow plate={PLATES[2]} url={url} refCb={setAt(castRefs, 2)} />
                   <SlabShape s={deck} url={url} groove={false} />
                   <g clipPath={url('deckClip')} stroke="#0753F6" strokeOpacity="0.08" strokeWidth="1">
@@ -906,7 +934,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
               {/* Connectors: from each plate's moving corner to its card's moving node */}
               <svg viewBox={VIEW_BOX} className={`${styles.layer} ${styles.connectors}`} aria-hidden="true" data-smil="beads">
                 {SERVICES.map((s, i) => {
-                  const r = REST.services[i];
+                  const r = INITIAL.services[i];
                   const finalY = openCornerY(s.plate);
                   return (
                     <g key={s.id}>
@@ -925,8 +953,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                 })}
               </svg>
 
-              {/* Service cards beside their plates: hidden at rest, carried out by their plate as it opens */}
-              <ul ref={listRef} id={listId} aria-label="Grehasoft services" aria-hidden="true" className={styles.cards}>
+              {/* Service cards beside their plates: shown by default, carried in by their plate as it folds */}
+              <ul ref={listRef} id={listId} aria-label="Grehasoft services" aria-hidden="false" className={styles.cards}>
                 {SERVICES.map((s, i) => (
                   <li
                     key={s.id}
@@ -936,7 +964,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                     <div
                       ref={setAt(cardRefs, i)}
                       className={`${styles.card} ${styles[s.tone]} ${s.side === 'left' ? styles.fromRight : styles.fromLeft}`}
-                      style={{ opacity: REST.services[i].cardOpacity, transform: REST.services[i].cardTransform }}
+                      style={{ opacity: INITIAL.services[i].cardOpacity, transform: INITIAL.services[i].cardTransform }}
                     >
                       <span className={styles.cardIcon}>
                         <TileIcon icon={s.icon} />
@@ -954,26 +982,26 @@ export default function KochiTechPlatform({ label }: { label: string }) {
           </div>
         </motion.div>
 
-        {/* A quiet invitation under the core; touch screens are told to tap */}
-        <p ref={hintRef} aria-hidden="true" className={styles.hint} style={{ opacity: REST.hint }}>
+        {/* A quiet note under the core, faded in by `pose` only while the visual is folded. It names the way
+            back for the input that folded it (`data-input` on the root shows one of the three). */}
+        <p ref={hintRef} aria-hidden="true" className={styles.hint} style={{ opacity: INITIAL.hint }}>
           <MousePointer2 className={styles.hintIcon} strokeWidth={1.8} />
-          <span className={styles.hintHover}>Hover to explore our services</span>
-          <span className={styles.hintTouch}>Tap to explore our services</span>
-          <span className={styles.hintPhone}>Tap to unfold the platform</span>
+          <span className={styles.hintMouse}>Move away to show services</span>
+          <span className={styles.hintTouch}>Tap to show services</span>
+          <span className={styles.hintKeyboard}>Press Enter or Space to show services</span>
         </p>
 
-        {/* The core itself: hover (mouse) opens it; tap, Enter or Space toggles it */}
+        {/* The core itself: tap, Enter or Space toggles it; Escape folds it (a mouse folds it by hovering) */}
         <button
           ref={buttonRef}
           type="button"
-          aria-label="Show Grehasoft services"
-          aria-expanded="false"
+          aria-label="Grehasoft services"
+          aria-expanded="true"
           aria-controls={listId}
           onPointerDown={onCorePointerDown}
-          onPointerEnter={onCorePointerEnter}
           onClick={onCoreClick}
           onKeyDown={onCoreKeyDown}
-          onBlur={() => setOpen(false)}
+          onBlur={onCoreBlur}
           className={styles.coreButton}
         />
 
