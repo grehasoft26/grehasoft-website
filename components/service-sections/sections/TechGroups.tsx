@@ -15,7 +15,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const dark = tone === 'dark';
   const isLeftAlignedHeader =
-    settings.id === 'wordpress-technologies' || settings.id === 'woocommerce-technologies';
+    settings.id === 'wordpress-technologies' || settings.id === 'woocommerce-technologies' || settings.id === 'swdev-technologies';
 
   if (settings.id === 'dm-pricing') {
     return (

@@ -19,6 +19,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'instagram-industries' ||
     settings.id === 'graphic-design-industries' ||
     settings.id === 'logo-design-industries' ||
+    settings.id === 'swdev-industries' ||
     settings.id === 'ui-ux-industries' ||
     settings.id === 'technology-industries' ||
     settings.id === 'backend-industries' ||

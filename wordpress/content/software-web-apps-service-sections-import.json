@@ -1,0 +1,428 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "swdev-hero",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Services",
+        "url": "/services"
+      },
+      {
+        "title": "Software Development",
+        "url": "/software-web-apps"
+      }
+    ],
+    "h1": "Software Development Company in Kochi, Kerala",
+    "subtitle": "Build custom software and web applications around your business workflows, users and long-term growth goals."
+  },
+  {
+    "acf_fc_layout": "media_features",
+    "section_settings": {
+      "section_id": "swdev-intro",
+      "eyebrow": "CUSTOM SOFTWARE & WEB APPLICATION DEVELOPMENT",
+      "heading": "Custom Software Development for Businesses in Kochi & Kerala",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": [
+      "Based in Kochi, Kerala, Grehasoft provides custom software development services for businesses across Kerala, India and international markets. We build software around specific business workflows, users, integrations and operational requirements instead of forcing businesses to adapt to a fixed solution.",
+      "Our software development services can cover custom business applications, web applications, ERP systems, CRM platforms, SaaS products, customer portals, workflow automation and API-based integrations. Each project can be planned around its functional requirements, technical environment, users and long-term objectives.",
+      "With 10+ years of industry experience, Grehasoft combines business understanding, software architecture, modern development technologies and user-focused design to create software that can evolve as requirements change.",
+      "From requirement analysis and architecture to development, testing, deployment and ongoing support, the development process can be structured according to the project's scope, technical requirements and business goals."
+    ],
+    "visual": {
+      "id": 5770,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/software-web-apps-2-1.webp",
+      "alt": "Software development services by Grehasoft",
+      "width": 1024,
+      "height": 1536
+    },
+    "items": [
+      {
+        "title": "10+ Years",
+        "text": "Software Development Experience",
+        "icon": "Clock"
+      },
+      {
+        "title": "100+ Projects",
+        "text": "Projects Delivered",
+        "icon": "BadgeCheck"
+      },
+      {
+        "title": "Custom Solutions",
+        "text": "Built Around Business Requirements",
+        "icon": "Wrench"
+      },
+      {
+        "title": "End-to-End Development",
+        "text": "From Discovery to Support",
+        "icon": "Route"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "swdev-why-custom",
+      "eyebrow": "WHY CUSTOM SOFTWARE",
+      "heading": "Why Businesses Choose Custom Software Development",
+      "intro": "Custom software can be valuable when standard platforms cannot adequately support a business's workflows, integrations, users or growth requirements. A purpose-built application can bring specific processes, data and user experiences together within a solution designed around the organization.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Automate Business Workflows",
+        "text": "Reduce repetitive manual work by connecting approvals, notifications, reporting and operational processes within a centralized application.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Build Around Your Requirements",
+        "text": "Develop features, user roles and workflows around actual business processes instead of changing operations to fit the limitations of an off-the-shelf platform.",
+        "icon": "Wrench"
+      },
+      {
+        "title": "Connect Business Systems",
+        "text": "Integrate applications with APIs, payment gateways, databases, CRM platforms, ERP systems and other third-party services where required.",
+        "icon": "Link2"
+      },
+      {
+        "title": "Scale as Requirements Change",
+        "text": "A properly planned software architecture can support additional users, modules, integrations and features as business requirements evolve.",
+        "icon": "TrendingUp"
+      },
+      {
+        "title": "Maintain Clear Project Documentation",
+        "text": "Project documentation can cover application functionality, architecture, integrations, access requirements and other technical information needed for future maintenance and development.",
+        "icon": "ClipboardList"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "swdev-services",
+      "eyebrow": "SOFTWARE DEVELOPMENT SERVICES",
+      "heading": "Custom Software & Web Application Development Services",
+      "intro": "Grehasoft develops software solutions based on the functional requirements, users, workflows and technical objectives of each project.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "title": "Custom Web Application Development",
+        "text": "Web applications built around specific business processes, customer journeys, user roles and operational requirements.",
+        "icon": "Globe",
+        "cta": {
+          "title": "Custom Web Application Development",
+          "url": "/custom-web-app-development"
+        }
+      },
+      {
+        "title": "ERP Software Development",
+        "text": "Business management applications that can bring areas such as inventory, procurement, operations, finance, reporting and other workflows into a centralized system.",
+        "icon": "LayoutDashboard",
+        "cta": {
+          "title": "ERP Software Development",
+          "url": "/erp-software-development"
+        }
+      },
+      {
+        "title": "CRM Software Development",
+        "text": "Custom CRM applications for managing leads, customers, sales pipelines, communication, follow-ups and business relationships.",
+        "icon": "Users",
+        "cta": {
+          "title": "CRM Software Development",
+          "url": "/crm-software-development"
+        }
+      },
+      {
+        "title": "SaaS Application Development",
+        "text": "Scalable software products designed for cloud-based delivery, multi-user environments, subscription models and recurring digital services.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Software Product Development",
+        "text": "Purpose-built software products can be planned around a defined market, user group, business model and product roadmap, from initial development through future feature expansion.",
+        "icon": "Rocket"
+      },
+      {
+        "title": "LMS Development",
+        "text": "Learning management platforms for educational institutions, training organizations and businesses that need to manage courses, learners, content and related activities.",
+        "icon": "GraduationCap",
+        "cta": {
+          "title": "LMS Development",
+          "url": "/lms-development"
+        }
+      },
+      {
+        "title": "Business Automation Software",
+        "text": "Software designed to automate repetitive processes, approvals, notifications, data handling, reporting and other operational workflows.",
+        "icon": "Zap",
+        "cta": {
+          "title": "Business Automation Software",
+          "url": "/custom-business-software-development"
+        }
+      },
+      {
+        "title": "API & Third-Party Integrations",
+        "text": "Integration of software applications with APIs, payment gateways, databases, business platforms and other third-party services based on project requirements.",
+        "icon": "Network",
+        "cta": {
+          "title": "API & Third-Party Integrations",
+          "url": "/api-development-integration"
+        }
+      },
+      {
+        "title": "Software Consulting & Architecture",
+        "text": "Software consulting can help businesses define requirements, evaluate technical approaches, plan application architecture, select suitable technologies and establish a practical development roadmap before implementation.",
+        "icon": "FolderTree"
+      },
+      {
+        "title": "Software Migration & Modernization",
+        "text": "Existing applications can be migrated, upgraded or modernized to improve maintainability, compatibility, performance and integration with newer systems, based on project requirements.",
+        "icon": "RefreshCw"
+      },
+      {
+        "title": "Software Maintenance & Support",
+        "text": "Ongoing software support can include bug fixes, updates, performance improvements, feature enhancements, security maintenance and other technical requirements according to the agreed scope.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Mobile Application Development",
+        "text": "Mobile applications can form part of a broader software ecosystem when a project requires mobile access alongside web or business applications. Depending on project requirements, mobile solutions can use technologies such as Flutter, React Native, Android and iOS.",
+        "icon": "Smartphone",
+        "cta": {
+          "title": "Mobile Application Development",
+          "url": "/mobile-app-development"
+        }
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "swdev-process",
+      "eyebrow": "OUR DEVELOPMENT PROCESS",
+      "heading": "A Structured Software Development Process",
+      "intro": "A structured development process helps translate business requirements into a practical software solution while keeping functionality, usability, technical architecture and future requirements in view.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Discovery & Requirement Analysis",
+        "text": "We identify business objectives, user requirements, workflows, functional requirements, integrations and project scope before development begins.",
+        "icon": "Search"
+      },
+      {
+        "title": "Planning & Software Architecture",
+        "text": "The technical approach, application structure, technology requirements, database considerations and development roadmap are planned around the project.",
+        "icon": "FolderTree"
+      },
+      {
+        "title": "UI/UX Design",
+        "text": "User journeys, interface structures and application screens are planned to create a clear and practical experience for the intended users.",
+        "icon": "PenTool"
+      },
+      {
+        "title": "Software Development",
+        "text": "The application is developed according to the approved requirements and technical architecture using technologies appropriate to the project.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Testing & Quality Assurance",
+        "text": "Features, workflows, integrations, usability and application behaviour are tested to identify and resolve issues before deployment.",
+        "icon": "SearchCheck"
+      },
+      {
+        "title": "Deployment & Ongoing Support",
+        "text": "After deployment, software can be maintained through bug fixes, updates, enhancements, performance improvements and technical support according to the agreed scope.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "tech_groups",
+    "section_settings": {
+      "section_id": "swdev-technologies",
+      "eyebrow": "TECHNOLOGY & ARCHITECTURE",
+      "heading": "Modern Technologies for Scalable Software Solutions",
+      "intro": "Technology selection depends on the application's requirements, performance expectations, integrations, scalability, security considerations and long-term maintainability. Grehasoft works with modern frontend, backend, mobile, database and cloud technologies based on the technical needs of each project.",
+      "background": "white"
+    },
+    "groups": [
+      {
+        "title": "Frontend Technologies",
+        "text": "React.js, Next.js, Angular and Vue.js can be used to build responsive and interactive application interfaces according to project requirements.",
+        "icon": "LayoutTemplate",
+        "chips": []
+      },
+      {
+        "title": "Backend Technologies",
+        "text": "Node.js, Express.js, Python, Django, PHP and Laravel can support server-side application development, APIs, business logic and backend systems.",
+        "icon": "Code2",
+        "chips": []
+      },
+      {
+        "title": "Mobile Development Technologies",
+        "text": "Flutter, React Native, Android and iOS technologies can be used for mobile applications where mobile access is part of the project scope.",
+        "icon": "Smartphone",
+        "chips": []
+      },
+      {
+        "title": "Database Technologies",
+        "text": "MySQL, PostgreSQL, MongoDB and other database technologies can be selected based on data structure, application requirements and scalability considerations.",
+        "icon": "Layers",
+        "chips": []
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "swdev-industries",
+      "eyebrow": "INDUSTRY-SPECIFIC SOFTWARE",
+      "heading": "Software Solutions for Different Business Industries",
+      "intro": "Software requirements vary between industries because workflows, users, data structures and operational processes are different. Grehasoft develops applications around the specific requirements of businesses across different sectors.",
+      "background": "white",
+      "variant": "4-col"
+    },
+    "items": [
+      {
+        "title": "Healthcare",
+        "text": "Software solutions for healthcare workflows, appointments, records, communication and operational processes.",
+        "icon": "Stethoscope"
+      },
+      {
+        "title": "Education",
+        "text": "Digital platforms for institutions, training providers, learning management and education-related workflows.",
+        "icon": "GraduationCap"
+      },
+      {
+        "title": "Retail & eCommerce",
+        "text": "Applications supporting product management, orders, customers, inventory, payments and related retail operations.",
+        "icon": "ShoppingCart"
+      },
+      {
+        "title": "Manufacturing",
+        "text": "Software for production-related workflows, inventory, operational processes, reporting and business management.",
+        "icon": "Factory"
+      },
+      {
+        "title": "Logistics & Transportation",
+        "text": "Applications supporting transportation workflows, dispatch, tracking, scheduling and operational coordination.",
+        "icon": "Route"
+      },
+      {
+        "title": "Finance & Banking",
+        "text": "Business applications for financial workflows, reporting, data management and related operational requirements.",
+        "icon": "Landmark"
+      },
+      {
+        "title": "Real Estate",
+        "text": "Software solutions for property-related workflows, enquiries, customer management, listings and internal operations.",
+        "icon": "Home"
+      },
+      {
+        "title": "Hospitality & Travel",
+        "text": "Applications supporting bookings, customer management, operations and other hospitality or travel workflows.",
+        "icon": "Plane"
+      },
+      {
+        "title": "Corporate & Professional Services",
+        "text": "Custom business applications designed around internal processes, customer management, reporting and workflow automation.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Startups & SaaS Companies",
+        "text": "Software development support for startups and SaaS businesses building digital products, platforms and scalable applications.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "rich_text",
+    "section_settings": {
+      "section_id": "swdev-experience",
+      "eyebrow": "EXPERIENCE & ENGINEERING APPROACH",
+      "heading": "Software Development Backed by Practical Experience",
+      "background": "tint"
+    },
+    "body": "<p>Based in Kochi, Kerala, <a href=\"/about-us\">Grehasoft</a> brings 10+ years of industry experience to <a href=\"/portfolio\">software development projects</a> for businesses across Kerala, India and international markets.</p><p>Software development involves more than writing code. A practical solution requires an understanding of business requirements, users, workflows, integrations, technical architecture and future maintenance.</p><p>Grehasoft's approach connects business requirements with technology decisions, considering functionality, usability, integrations, scalability and ongoing maintenance throughout the development lifecycle.</p><p>Project scope, technology selection, development stages and deliverables can be defined according to the <a href=\"/contact-us\">requirements of each organization</a>.</p>"
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "swdev-faq",
+      "heading": "Frequently Asked Questions About Software Development",
+      "background": "white",
+      "variant": "split"
+    },
+    "include_in_schema": true,
+    "items": [
+      {
+        "question": "What does a software development company in Kochi do?",
+        "answer": "A software development company designs, develops, tests and maintains software applications based on business or user requirements. Services can include custom software, web applications, ERP, CRM, SaaS platforms, integrations, automation and ongoing technical support."
+      },
+      {
+        "question": "What is custom software development?",
+        "answer": "Custom software development involves creating an application around specific business workflows, users, features and integration requirements instead of relying entirely on a pre-built software product."
+      },
+      {
+        "question": "How much does custom software development cost in Kochi?",
+        "answer": "The cost depends on factors such as project scope, features, number of users, integrations, technology requirements, UI/UX complexity, security requirements and development time. A meaningful estimate normally requires an assessment of the project's requirements and technical scope."
+      },
+      {
+        "question": "How long does it take to develop custom software?",
+        "answer": "Development timelines vary according to application complexity, number of modules, integrations, design requirements, testing requirements and project dependencies. A project timeline can be established after the requirements and technical scope are defined."
+      },
+      {
+        "question": "Can you develop ERP or CRM software for a business?",
+        "answer": "Yes. Custom ERP and CRM applications can be developed around specific business workflows, user roles, reporting requirements, integrations and operational processes."
+      },
+      {
+        "question": "Which technologies are used for software development?",
+        "answer": "Technology selection depends on the project. Common technologies can include React.js, Next.js, Node.js, Express.js, Python, Django, PHP, Laravel, Flutter, React Native, PostgreSQL, MySQL and MongoDB."
+      },
+      {
+        "question": "Does Grehasoft provide software maintenance and support?",
+        "answer": "Yes. Software projects can include ongoing maintenance, bug fixes, security updates, performance improvements, feature enhancements and technical support according to the agreed project scope."
+      },
+      {
+        "question": "Can custom software integrate with existing business systems?",
+        "answer": "Yes. Custom applications can be connected with APIs, payment gateways, databases, CRM systems, ERP platforms and other third-party services where technically supported."
+      },
+      {
+        "question": "Can Grehasoft develop software for businesses outside Kochi?",
+        "answer": "Yes. Grehasoft is based in Kochi, Kerala, and software projects can also be delivered remotely for businesses across India and international markets depending on the project requirements and collaboration model."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "swdev-final-cta",
+      "eyebrow": "START YOUR SOFTWARE PROJECT",
+      "heading": "Have a Software Idea or Business Process to Automate?",
+      "background": "navy",
+      "cta": {
+        "title": "Get a Software Consultation",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Discuss Your Project",
+        "url": "https://wa.me/918921540183"
+      }
+    },
+    "body": "Whether you need a custom business application, web platform, ERP, CRM, SaaS product or workflow automation solution, the project can be planned around your requirements and technical goals."
+  }
+]

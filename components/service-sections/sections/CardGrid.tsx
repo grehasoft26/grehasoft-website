@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { CheckCircle2, Sparkles } from 'lucide-react';
+import { toInternalHref } from '@/lib/internal-href';
 import type { CardGridSection, TitledItem } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
 import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading, SplitHeader } from '../SectionHeader';
@@ -224,6 +226,45 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     </div>
   );
 
+  // Software Development "Why Custom Software": stacked left-aligned header (full-width intro), then the cards as a
+  // centred grid (3 + 2 on desktop, 2 columns with a centred last card on tablet, 1 column on mobile). Every card uses
+  // the same navy-dominant gradient (#05044A, with a subtle #1AB728 accent in the far corner).
+  if (settings.id === 'swdev-why-custom') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+        <header className="mb-8 text-left md:mb-10">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className={`mt-4 w-full max-w-none text-base leading-relaxed md:text-lg ${tone === 'dark' ? 'text-white/70' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-5">
+          {items.map((item, i) => (
+            <li
+              key={item.title}
+              className={`flex flex-col rounded-[18px] border border-white/10 bg-[linear-gradient(150deg,#05044A_0%,#05044A_72%,#08115A_88%,#0F4A4A_96%,#1AB728_118%)] p-6 shadow-[0_16px_34px_-22px_rgba(5,4,74,0.55)] md:col-span-2 ${
+                // Centre incomplete rows: the odd last card on tablet; the 4th card opens the 2-card desktop row.
+                items.length % 2 === 1 && i === items.length - 1 ? 'md:col-start-2 lg:col-start-auto' : ''
+              } ${items.length === 5 && i === 3 ? 'lg:col-start-2' : ''}`}
+            >
+              <div className="flex items-center gap-3">
+                <ItemIcon name={item.icon} tone="dark" size="sm" />
+                <h3 className="min-w-0 flex-1 text-lg font-bold leading-snug text-white">{item.title}</h3>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/80">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   if (variant === 'showcase' && settings.id === 'custom-website-design') {
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
@@ -370,7 +411,8 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  if (settings.id === 'dm-services') {
+  if (settings.id === 'dm-services' || settings.id === 'swdev-services') {
+    const titleLinks = settings.id === 'swdev-services';
     return (
       <SectionShell
         id={settings.id}
@@ -409,7 +451,16 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                   <div className="flex items-center gap-3">
                     <ItemIcon name={item.icon} tone="light" size="sm" />
                     <h3 className="min-w-0 flex-1 text-lg font-bold leading-snug text-[#1AB728]">
-                      {item.title}
+                      {titleLinks && item.cta ? (
+                        <Link
+                          href={toInternalHref(item.cta.href)}
+                          className="rounded-sm underline decoration-[#1AB728]/30 underline-offset-4 transition-colors hover:text-[#0753F6] hover:decoration-[#0753F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+                          {item.title}
+                        </Link>
+                      ) : (
+                        item.title
+                      )}
                     </h3>
                   </div>
                   {item.text && (
@@ -418,7 +469,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                     </p>
                   )}
                 </div>
-                {item.cta && (
+                {item.cta && !titleLinks && (
                   <div className="mt-5">
                     <CtaLink link={item.cta} variant="secondary" tone="light" />
                   </div>

@@ -122,6 +122,7 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
   const { settings, body, visual, items, variant } = section;
   const dark = tone === 'dark';
+  const isSwdevIntro = settings.id === 'swdev-intro';
 
   if (!visual) {
     return (
@@ -174,13 +175,27 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
               {settings.intro}
             </p>
           )}
-          <RichTextBlock text={body} tone={tone} />
+          <RichTextBlock text={body} tone={tone} className={isSwdevIntro ? '!space-y-3' : ''} />
           {settings.intro && settings.id === 'shopify-solutions' && (
             <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-[#1AB728]/30 bg-[#F2FCF5] px-4 py-2.5 text-[15px] font-bold text-[#05044A]">
               <ItemIcon name="BadgeCheck" tone="light" size="sm" />
               <span>{settings.intro}</span>
             </div>
           )}
+          {isSwdevIntro ? (
+            // Software Development intro: the four experience stats as a compact 2 x 2 grid of cards.
+            <ul className="mt-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+              {items.map((item) => (
+                <li key={item.title} className="flex gap-3 rounded-[14px] border border-dark/[0.08] bg-[#F6F8FD] px-4 py-3.5">
+                  <ItemIcon name={item.icon} tone={tone} plain />
+                  <div className="min-w-0">
+                    <h3 className="text-[17px] font-bold leading-snug text-dark">{item.title}</h3>
+                    <p className="mt-1 text-[15px] leading-snug text-text-gray">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
           <ul className={`mt-6 border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
             {items.map((item) => (
               <li key={item.title} className={`flex gap-4 border-b py-5 ${dark ? 'border-white/10' : 'border-dark/10'}`}>
@@ -192,6 +207,7 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
               </li>
             ))}
           </ul>
+          )}
           {(settings.cta || settings.ctaSecondary) && (
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <CtaLink link={settings.cta} tone={tone} />
@@ -200,9 +216,33 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           )}
         </div>
         <div className={`min-w-0 lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
+          {isSwdevIntro ? (
+            // Software Development intro: media 5770's content spans ~10-81% of its height; a 1024:1200 frame
+            // positioned at 27% keeps the laptop and cards fully visible and drops the empty band below them.
+            // Frame classes match the Graphic Design intro's layered visual card (IntroSplit, light tone): tinted gradient
+            // outer card with border, ring, shadow and soft glows, and an 18px inner frame holding the image.
+            <div className="relative overflow-hidden rounded-[24px] border border-[#0753F6]/12 bg-[linear-gradient(150deg,#F6FAFF_0%,#FFFFFF_55%,#F2FCF5_100%)] p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] ring-1 ring-[#1AB728]/12 sm:p-4">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.16)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
+              />
+              <div className="relative aspect-[1024/1200] overflow-hidden rounded-[18px]">
+                <Visual
+                  visual={visual}
+                  sizes="(max-width: 1023px) 92vw, 520px"
+                  className="block !h-full !w-full !rounded-[18px] object-cover object-[50%_27%]"
+                />
+              </div>
+            </div>
+          ) : (
           <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8">
             <Visual visual={visual} />
           </div>
+          )}
         </div>
       </div>
     </div>
