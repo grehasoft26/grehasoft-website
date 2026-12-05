@@ -77,7 +77,8 @@ export interface MediaFeaturesSection extends Base<'media_features', 'visual-lef
   visual?: SectionVisual;
   items: TitledItem[];
 }
-export interface TextBandSection extends Base<'text_band', 'split' | 'centred'> {
+/** `cta-card`: opt-in CTA card (white card, soft blue/green corner washes, gradient headline, paragraphs, buttons). */
+export interface TextBandSection extends Base<'text_band', 'split' | 'centred' | 'cta-card'> {
   body: RichText;
   visual?: SectionVisual;
 }

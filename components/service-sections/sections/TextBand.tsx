@@ -301,6 +301,42 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     </div>
   );
 
+  // `cta-card` (opt-in): image-free CTA card. White rounded card with soft, oversized blue/green corner washes, the
+  // eyebrow, a blue gradient headline (one line on desktop when it fits; longer headings wrap evenly), the body
+  // paragraphs and the section's CTA buttons. All content and links come from the section's own data.
+  if (variant === 'cta-card') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false} className="!py-10 md:!py-14">
+        <div className="relative isolate overflow-hidden rounded-[28px] border border-[#0753F6]/10 bg-white px-6 py-10 shadow-[0_24px_60px_-34px_rgba(5,4,74,0.28)] sm:px-10 md:px-10 md:py-14 lg:px-14 xl:px-16">
+          {/* Subtle oversized gradient washes (decorative) */}
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgba(7,83,246,0.22),rgba(234,243,255,0.6)_55%,transparent)] blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-16 -z-10 h-80 w-[26rem] rounded-full bg-[radial-gradient(closest-side,rgba(26,183,40,0.2),rgba(234,248,238,0.7)_55%,transparent)] blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 -z-10 h-64 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(7,83,246,0.14),rgba(234,243,255,0.6)_60%,transparent)] blur-2xl" />
+
+          <Eyebrow tone="light">{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:balance] md:!text-[1.8rem] lg:!text-[2.2rem] xl:!text-[2.5rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          {settings.intro && <p className="mt-4 max-w-4xl text-base leading-relaxed text-[#444444] md:text-lg">{settings.intro}</p>}
+          <RichTextBlock text={body} tone="light" className="mt-5 max-w-4xl !text-base !leading-relaxed !text-[#444444] md:!text-lg" />
+          {(settings.cta || settings.ctaSecondary) && (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <CtaLink link={settings.cta} tone="light" />
+              <CtaLink link={settings.ctaSecondary} variant="secondary" tone="light" />
+            </div>
+          )}
+        </div>
+      </SectionShell>
+    );
+  }
+
   if (variant === 'centred') {
     if (
       (settings.id === 'why-businesses-use-wordpress' || settings.id === 'seo-approach-different') &&

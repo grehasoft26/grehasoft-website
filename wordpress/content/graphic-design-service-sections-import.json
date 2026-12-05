@@ -382,7 +382,7 @@
       "eyebrow": "START YOUR DESIGN PROJECT",
       "heading": "Ready to Build a Stronger Visual Identity?",
       "background": "white",
-      "variant": "centred",
+      "variant": "cta-card",
       "cta": {
         "title": "Start Your Design Project",
         "url": "https://wa.me/918921540183"

@@ -136,7 +136,7 @@ export function adaptSection(raw: unknown): ServiceSection | string {
     case 'text_band': {
       const body = toRichText(raw.body);
       if (isEmptyRichText(body)) return 'text_band: missing body';
-      return { layout, settings, variant: v(['split', 'centred'], 'split'), body, visual: toVisual(raw.visual) };
+      return { layout, settings, variant: v(['split', 'centred', 'cta-card'], 'split'), body, visual: toVisual(raw.visual) };
     }
     case 'icon_grid': {
       const items = toItems(raw.items);
