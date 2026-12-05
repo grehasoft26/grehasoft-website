@@ -13,8 +13,8 @@ import {
 } from 'motion/react';
 import { ArrowDown, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
-import ShinyButton from '@/components/ui/shiny-button';
-import EyebrowMark from '@/components/ui/EyebrowMark';
+import { FILL_ON_DARK } from '@/components/service-sections/CtaLink';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 import styles from './ServicesHero.module.css';
 
 /**
@@ -240,23 +240,18 @@ export default function ServicesHero({ serviceCount, directoryId }: ServicesHero
                 </ol>
               </nav>
 
-              {/* One H1 for the page: the pill (keyword label) and the large headline, read as
-                  "Comprehensive IT & Creative Solutions: We build digital experiences that matter".
-                  The headline uses the site heading scale (36 / 48 / 52px); the pill keeps its own size. */}
+              {/* One H1 for the page, read as "Comprehensive IT & Creative Solutions: We build digital experiences that
+                  matter". The keyword label is screen-reader text only (no visible badge); the visible headline uses the
+                  site heading scale (36 / 48 / 52px). */}
               <h1
                 id="services-hero-title"
                 className="relative z-10 flex flex-col text-4xl font-bold uppercase leading-[1.06] tracking-[-0.035em] text-white md:text-5xl lg:col-span-12 lg:text-[3.25rem] lg:leading-[1.05]"
               >
-                <span
-                  className={`${styles.slide} mt-5 inline-flex self-start items-center gap-2.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] py-2 pr-3 pl-2.5 text-[11px] font-semibold leading-normal uppercase tracking-[0.07em] text-[#1AB728] max-[349px]:gap-2 max-[349px]:pr-2.5 max-[349px]:pl-2 max-[349px]:text-[10.5px] max-[349px]:tracking-[0.05em] sm:mt-6 sm:gap-3 sm:whitespace-normal sm:pr-4 sm:pl-3 sm:text-[13px] sm:tracking-[0.16em] lg:mt-7 xl:mt-8`}
-                  style={{ '--d': '0.05s' } as CSSProperties}
-                >
-                  <EyebrowMark />
-                  {HEADING}
-                </span>
+                {/* The badge is no longer shown; its text stays in the H1 for screen readers and search engines. */}
+                <span className="sr-only">{HEADING}</span>
                 <span className="sr-only">: </span>
 
-                <span className="mt-5 block sm:mt-6 lg:mt-8">
+                <span className="mt-5 block sm:mt-6 lg:mt-7 xl:mt-8">
                   <span className={styles.line}>
                     <span className={styles.lineInner} style={{ '--i': 0 } as CSSProperties}>
                       We build digital experiences
@@ -282,29 +277,21 @@ export default function ServicesHero({ serviceCount, directoryId }: ServicesHero
                   className={`${styles.slide} mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:mt-9 xl:mt-10`}
                   style={{ '--d': '0.45s' } as CSSProperties}
                 >
-                  {/* Glossy brand-blue pill; same size as before (the gleam border's 1px is taken from the padding). */}
-                  <ShinyButton
+                  {/* Site blue-to-green button (the service pages' primary CTA fill on navy), same size as before. */}
+                  <a
                     href={`#${directoryId}`}
-                    fillBackground="linear-gradient(180deg, #2A6CFB 0%, #185EF8 46%, #0753F6 54%, #0546D6 100%)"
-                    insetColor="rgba(255,255,255,0.16)"
-                    // Effects tuned so the white label keeps ≥4.5:1 against the fill while the sheen moves.
-                    accentColor="#5B8CFF"
-                    accentSoftColor="#DCE8FF"
-                    sheenOpacity={0.35}
-                    speckleOpacity={0.15}
-                    className="group inline-flex h-14 items-center justify-center rounded-full py-0 pr-[7px] pl-[27px] text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-10px_18px_rgba(5,4,74,0.28),inset_0_0_0_1px_rgba(255,255,255,0.14),0_18px_40px_-16px_rgba(7,83,246,0.9),0_0_26px_-8px_rgba(7,83,246,0.6)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-10px_18px_rgba(5,4,74,0.22),inset_0_0_0_1px_rgba(255,255,255,0.2),0_22px_46px_-14px_rgba(7,83,246,1),0_0_38px_-6px_rgba(61,126,255,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                    contentClassName="inline-flex items-center gap-3 [text-shadow:0_1px_1px_rgba(5,4,74,0.35)]"
+                    className={`group inline-flex h-14 items-center justify-center gap-3 rounded-full border border-white/15 py-0 pr-[7px] pl-[27px] text-base font-semibold text-white ${FILL_ON_DARK} shadow-[0_10px_24px_-10px_rgb(7_83_246/0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-125 hover:shadow-[0_16px_30px_-12px_rgb(7_83_246/0.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                   >
                     Explore Services
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#8FB2FF]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ring-1 ring-white/25 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/25 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
                       <ArrowDown className="h-4 w-4" />
                     </span>
-                  </ShinyButton>
+                  </a>
                   <a
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${styles.glass} group inline-flex h-14 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold text-white transition-colors duration-300 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
+                    className={`group inline-flex h-14 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold ${HOME_BUTTON_GRADIENT} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                   >
                     Let&apos;s Talk
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

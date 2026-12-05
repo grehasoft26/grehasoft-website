@@ -21,7 +21,7 @@ const FILL_ON_LIGHT = 'bg-gradient-to-r from-[#05044a] to-[#0753f6]';
  * Dark (navy) backgrounds: blue to green, left to right, no navy. Blue holds to 52%, blends to green by 88% and stays
  * solid green to the end: the blend's midpoint sits at 70%, so it reads about 70% blue, 30% green.
  */
-const FILL_ON_DARK = 'bg-[linear-gradient(90deg,#0753f6_0%,#0753f6_52%,#1ab728_88%,#1ab728_100%)]';
+export const FILL_ON_DARK = 'bg-[linear-gradient(90deg,#0753f6_0%,#0753f6_52%,#1ab728_88%,#1ab728_100%)]';
 
 const STYLES: Record<Variant, { light: string; dark: string }> = {
   // `primary` and `accent` are both primary calls to action.

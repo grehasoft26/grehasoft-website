@@ -1,11 +1,10 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import ServicesHero from '@/components/services/ServicesHero';
 import ServiceExplorer from '@/components/services/ServiceExplorer';
 import DeliveryMethodology from '@/components/services/DeliveryMethodology';
 import CTABottomSection from '@/components/CTABottomSection';
-import Link from 'next/link';
 import {
   Globe,
   Megaphone,
@@ -13,12 +12,8 @@ import {
   Smartphone,
   Code,
   Cpu,
-  ArrowRight,
-  ArrowUpRight,
   Workflow,
-  Database,
   Server,
-  Zap,
   Cloud,
   Award,
   ChevronDown,
@@ -151,68 +146,8 @@ const serviceCategories = [
 ];
 
 // Interactive Goal Recommender data
-const quizOptions = [
-  {
-    id: "brand",
-    label: "Kickstart Brand Identity",
-    summary: "Establish complete brand assets (logo, font rules, visual guidelines) designed to command industry authority.",
-    recommended: [
-      { name: "Logo Design", category: "Branding", href: "/logo-design" },
-      { name: "Branding Packages", category: "Branding", href: "/branding-packages" },
-      { name: "Business Cards & Letterheads", category: "Branding", href: "/business-card-design" },
-      { name: "UI/UX Design Services", category: "Branding", href: "/ui-ux-design" }
-    ],
-    timeline: "2-4 Weeks",
-    metrics: "100% Vector native Figma assets ready for immediate trade-marking."
-  },
-  {
-    id: "ecommerce",
-    label: "Launch High-Conv Store",
-    summary: "Build an elegant, optimized digital catalog matching modern cart interactions and fast payment checkout API integrations.",
-    recommended: [
-      { name: "eCommerce Development", category: "Web Design", href: "/ecommerce-development" },
-      { name: "Shopify Storefronts", category: "Web Design", href: "/ecommerce-development/shopify" },
-      { name: "WooCommerce Solutions", category: "Web Design", href: "/ecommerce-development/woocommerce" },
-      { name: "SEO Services", category: "Marketing", href: "/seo" }
-    ],
-    timeline: "4-6 Weeks",
-    metrics: "Reduced bounce rate, integrated payment routing, and optimized cart loading speed."
-  },
-  {
-    id: "saas",
-    label: "Build Custom Web or App",
-    summary: "Construct state-of-the-art SaaS software or mobile platforms customized precisely to internal workflow parameters.",
-    recommended: [
-      { name: "Custom Web Applications", category: "Software", href: "/software/custom-web" },
-      { name: "Android & iOS Native Apps", category: "Mobile Apps", href: "/mobile-apps" },
-      { name: "Backend Infrastructure", category: "Tech Services", href: "/tech/backend" },
-      { name: "Database Design (MySQL, Mongo)", category: "Tech Services", href: "/tech/databases" }
-    ],
-    timeline: "8-12 Weeks",
-    metrics: "Full operational controls, secure JWT credentials, and automated redundant DB backup pipelines."
-  },
-  {
-    id: "optimize",
-    label: "Optimize Traffic & Leads",
-    summary: "Execute data-validated search and social campaigns to scale active lead capture, newsletter signups, and customer acquisition.",
-    recommended: [
-      { name: "SEO Services", category: "Marketing", href: "/seo" },
-      { name: "SEM & Google Ads", category: "Marketing", href: "/search-engine-marketing" },
-      { name: "Social Media Campaigns", category: "Marketing", href: "/social-media-marketing" },
-      { name: "Landing Page Redesigns", category: "Web Design", href: "/landing-page-design" }
-    ],
-    timeline: "Continuous Monthly Drive",
-    metrics: "+150% Page visibility, optimized Cost-Per-Click budgets, and verified structural metrics."
-  }
-];
-
 export default function ServicesPage() {
-  const [selectedQuizGoal, setSelectedQuizGoal] = useState('brand');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-
-  const activeGoalDetails = useMemo(() => {
-    return quizOptions.find(opt => opt.id === selectedQuizGoal) || quizOptions[0];
-  }, [selectedQuizGoal]);
 
   const targetIndustries = [
     { name: "IT & Software Platforms", icon: <Cpu className="w-6 h-6 text-primary" /> },
@@ -241,138 +176,6 @@ export default function ServicesPage() {
 
       {/* Delivery methodology: radial orbital timeline */}
       <DeliveryMethodology />
-
-      {/* Goal Recommendation Interactive Engine Widget */}
-      <section className="py-14 sm:py-16 lg:py-16 bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F7FC_100%)] text-dark relative overflow-hidden">
-        {/* Soft hand-off from the dark section above */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(5,4,74,0.07),transparent)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,4,74,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(5,4,74,0.035)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000_20%,transparent_75%)] pointer-events-none" />
-        <div className="absolute -top-40 -left-40 w-120 h-120 bg-primary/[0.06] rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute -bottom-40 -right-40 w-120 h-120 bg-accent/[0.06] rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
-          <div className="text-center mx-auto mb-8 lg:mb-10">
-            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-mono"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Interactive Recommendation Tool</span></span>
-            <h2
-              className="mx-auto w-fit max-w-full bg-clip-text pb-1 text-[1.75rem] font-black leading-[1.12] tracking-[-0.02em] text-transparent md:text-4xl lg:whitespace-nowrap lg:text-[2.5rem]"
-              style={{
-                backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                color: 'transparent',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              Match Grehasoft To Your Business Goal
-            </h2>
-            <p className="mx-auto mt-2.5 max-w-2xl text-[#626783] text-base leading-relaxed">
-              Choose your direct growth objective below. Our smart layout selector instantly bundles the exact tech and design programs necessary to accelerate your targets.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            
-            {/* Choose Goal column (Left) */}
-            <div className="lg:col-span-5 flex flex-col gap-3">
-              <span className="text-accent text-[10px] font-black uppercase tracking-widest mb-1 block font-mono">Step 1: Choose Your Direct Purpose</span>
-              {quizOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  onClick={() => setSelectedQuizGoal(opt.id)}
-                  className={`w-full text-left p-4 sm:p-5 rounded-box-lg border transition-all duration-300 relative group cursor-pointer ${
-                    selectedQuizGoal === opt.id
-                      ? 'bg-[#EEF3FF] border-primary text-dark shadow-[0_16px_34px_-20px_rgba(7,83,246,0.55)] translate-x-2'
-                      : 'bg-white border-[#E3E8F2] text-dark shadow-[0_8px_22px_-18px_rgba(5,4,74,0.35)] hover:border-primary/40 hover:shadow-[0_12px_28px_-18px_rgba(5,4,74,0.4)]'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <h3 className={`font-extrabold text-sm md:text-base leading-tight ${selectedQuizGoal === opt.id ? 'text-[#127A1C]' : 'text-dark'}`}>{opt.label}</h3>
-                    <p className={`text-[14px] mt-1 line-clamp-1 leading-snug ${
-                      selectedQuizGoal === opt.id ? 'text-[#4b5076]' : 'text-[#626783]'
-                    }`}>
-                      {opt.summary}
-                    </p>
-                  </div>
-                </button>
-              ))}
-
-              {/* Consultant CTA, pinned to the column bottom so it lines up with the panel */}
-              <div className="mt-1 lg:mt-auto rounded-box-lg border border-primary/15 bg-[linear-gradient(135deg,#F3F7FF_0%,#FFFFFF_100%)] p-4 md:p-5 shadow-[0_12px_30px_-22px_rgba(7,83,246,0.45)] flex flex-col gap-3">
-                <p className="text-left text-[#4b5076] text-[13px] leading-relaxed">
-                  Connect with a Grehasoft solution consultant to tailor this customized bundle package.
-                </p>
-                <Link
-                  href="/contact-us"
-                  className="bg-primary hover:bg-emerald-500 text-white font-extrabold text-xs px-8 py-4 rounded-box-sm shadow-lg transition-all uppercase tracking-wider whitespace-nowrap flex w-full items-center justify-center gap-1.5"
-                >
-                  <span>Inquire This Package</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Recommendation column (Right) */}
-            <div className="lg:col-span-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedQuizGoal}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4 }}
-                  className="bg-[linear-gradient(160deg,#FFFFFF_0%,#F6F9FF_100%)] border border-[#E3E8F2] shadow-[0_24px_60px_-34px_rgba(5,4,74,0.35)] rounded-box-lg p-6 md:p-8 h-full flex flex-col justify-between"
-                >
-                  <div className="space-y-5">
-                    <div className="flex items-center gap-3 border-b border-[#E3E8F2] pb-4">
-                      <Zap className="text-primary w-5 h-5 animate-pulse" />
-                      <div>
-                        <span className="text-accent text-[9px] font-black tracking-widest uppercase block font-mono">Expert Recommended Strategy Bundle</span>
-                        <h3 className="text-xl font-bold text-dark font-sans">
-                          Grehasoft Solution Package
-                        </h3>
-                      </div>
-                    </div>
-
-                    <p className="text-[#626783] text-sm leading-relaxed">{activeGoalDetails.summary}</p>
-
-                    <div className="space-y-2.5 pt-1">
-                      <span className="text-[#626783] text-[10px] font-bold uppercase tracking-widest block font-mono">Recommended Services included:</span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {activeGoalDetails.recommended.map((service, sIdx) => (
-                          <Link
-                            href={service.href}
-                            key={sIdx}
-                            className="bg-white hover:bg-[#F3F7FF] border border-[#E3E8F2] hover:border-primary/40 shadow-[0_6px_16px_-12px_rgba(5,4,74,0.3)] p-4 rounded-box-sm flex items-center justify-between group transition-all"
-                          >
-                            <div>
-                              <p className="font-bold text-dark text-xs leading-tight">{service.name}</p>
-                              <span className="text-[14px] text-[#626783] font-bold block mt-1 uppercase tracking-widest font-mono">{service.category}</span>
-                            </div>
-                            <ArrowUpRight className="w-4 h-4 text-[#8a90ad] group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Operational metrics details */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 mt-5 border-t border-[#E3E8F2]">
-                      <div className="p-4 bg-[#F5F8FF] border border-[#E3E8F2] rounded-box-sm">
-                        <p className="text-xs text-[#626783] font-bold uppercase tracking-widest font-mono mb-1">Target Timeline</p>
-                        <p className="font-bold text-[#127A1C] text-sm font-sans">{activeGoalDetails.timeline}</p>
-                      </div>
-                      <div className="p-4 bg-[#F5F8FF] border border-[#E3E8F2] rounded-box-sm">
-                        <p className="text-xs text-[#626783] font-bold uppercase tracking-widest font-mono mb-1">Expected Deliverables</p>
-                        <p className="font-bold text-[#127A1C] text-xs leading-normal font-sans">{activeGoalDetails.metrics}</p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-          </div>
-        </div>
-      </section>
 
       {/* Target Sectors we specialize in */}
       <section className="py-14 sm:py-16 bg-gray-50 border-t border-b border-gray-100">
