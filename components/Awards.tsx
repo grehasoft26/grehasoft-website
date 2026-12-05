@@ -17,6 +17,7 @@ import {
 import { AwardsData } from '@/types/wordpress';
 import styles from './KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 // Awards page H2s: brand gradient (navy -> blue -> green), as on the other updated pages.
 const BRAND_GRADIENT_TEXT = {
@@ -188,7 +189,7 @@ export default function Awards({
 
             {/* CTA to the dedicated Awards & Recognition page */}
             <div className="mt-10 flex justify-center md:mt-12">
-              <Link href="/awards-and-recognitions" className="btn-primary gap-2">
+              <Link href="/awards-and-recognitions" className={`btn-primary gap-2 ${HOME_BUTTON_GRADIENT}`}>
                 View Recognition
                 <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
               </Link>

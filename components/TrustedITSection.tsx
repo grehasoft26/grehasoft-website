@@ -5,6 +5,7 @@ import { ArrowRight, Megaphone, Code, Laptop, Workflow } from 'lucide-react';
 import Link from 'next/link';
 import styles from './KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 const capabilities = [
   { title: 'Website & Technology Solutions', Icon: Laptop },
@@ -87,7 +88,7 @@ export default function TrustedITSection() {
               <div className="border-t border-gray-100 pt-6">
                 <Link
                   href="/contact-us"
-                  className="btn-primary group inline-flex items-center whitespace-nowrap text-sm sm:text-base"
+                  className={`btn-primary group inline-flex items-center whitespace-nowrap text-sm sm:text-base ${HOME_BUTTON_GRADIENT}`}
                 >
                   Get a Free Consultation
                   <ArrowRight aria-hidden="true" className="ml-2 w-5 h-5 group-hover:translate-x-1.5 transition-transform" />

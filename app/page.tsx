@@ -175,7 +175,7 @@ export default async function Home() {
      <div className="relative">
   <Testimonials />
 </div>
-      <CTABottomSection data={trimCta(homeData.cta)} />
+      <CTABottomSection data={trimCta(homeData.cta)} variant="home" />
       <Contact initialData={homeData.contact} headingSize="home" />
       {/* <Footer is provided by RootLayout */}
     </main>

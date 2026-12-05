@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { getClients } from '@/lib/backend-api';
 import styles from './KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 interface Client {
   id?: number;
@@ -171,7 +172,7 @@ export default function ClientsCarouselSection({ initialClients = [] }: Props) {
         </div>
 
         <div className="mt-8 flex justify-center md:mt-9">
-          <Link href="/portfolio#clients" className="btn-primary group inline-flex items-center gap-2">
+          <Link href="/portfolio#clients" className={`btn-primary group inline-flex items-center gap-2 ${HOME_BUTTON_GRADIENT}`}>
             View All Clients
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>

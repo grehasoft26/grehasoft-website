@@ -18,6 +18,7 @@ const iconMap: any = {
 
 import { ProductsData } from '@/types/wordpress';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 // Homepage-only shorter wording for the two PMS feature descriptions that wrapped to three lines in the 231px desktop
 // text column (by feature index). Same meaning as the WordPress text; features 3 and 4 already fit two lines and keep
@@ -161,14 +162,14 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
                   CTA is an outlined pill (same height and radius as the primary, thin white border on a faint white tint)
                   so the solid green primary stays dominant. */}
               <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center xl:justify-start items-stretch sm:items-center gap-3 sm:gap-4">
-                <Link href={toInternalHref(pms.pms_btn1_link || '#')} className="btn-accent w-full sm:w-auto whitespace-nowrap">
+                <Link href={toInternalHref(pms.pms_btn1_link || '#')} className="btn-accent w-full sm:w-auto whitespace-nowrap bg-[linear-gradient(90deg,#0753f6_0%,#0753f6_52%,#1ab728_88%,#1ab728_100%)] text-white shadow-[0_10px_24px_-10px_rgb(7_83_246/0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-125 hover:shadow-[0_16px_30px_-12px_rgb(7_83_246/0.85)]">
                   {pms.pms_btn1_text?.trim()}
                   <ArrowRight aria-hidden="true" className="ml-2 w-5 h-5" />
                 </Link>
 
                 <Link
                   href={toInternalHref(pms.pms_btn2_link || '/contact-us')}
-                  className="group inline-flex w-full sm:w-auto whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-[11px] font-medium text-white transition-all duration-300 hover:border-white/55 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className={`group inline-flex w-full sm:w-auto whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white bg-clip-padding px-8 py-[11px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${HOME_BUTTON_GRADIENT}`}
                 >
                   {pms.pms_btn2_text?.trim()}
                   <ArrowRight aria-hidden="true" className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -253,14 +254,14 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
             {/* BUTTONS: centred side by side; they wrap onto two lines only when the row is too narrow. The secondary
                 CTA uses the same outlined pill as the homepage PMS section so both buttons share one height. */}
             <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4">
-              <Link href={toInternalHref(pms.pms_btn1_link || '#')} className="btn-accent whitespace-nowrap">
+              <Link href={toInternalHref(pms.pms_btn1_link || '#')} className="btn-accent whitespace-nowrap bg-[linear-gradient(90deg,#0753f6_0%,#0753f6_52%,#1ab728_88%,#1ab728_100%)] text-white shadow-[0_10px_24px_-10px_rgb(7_83_246/0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-125 hover:shadow-[0_16px_30px_-12px_rgb(7_83_246/0.85)]">
                 {pms.pms_btn1_text?.trim()}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
 
               <Link
                 href={toInternalHref(pms.pms_btn2_link || '/contact-us')}
-                className="group inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-[11px] font-medium text-white transition-all duration-300 hover:border-white/55 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className={`group inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white bg-clip-padding px-8 py-[11px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${HOME_BUTTON_GRADIENT}`}
               >
                 {pms.pms_btn2_text?.trim()}
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />

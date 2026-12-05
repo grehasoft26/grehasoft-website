@@ -12,6 +12,7 @@ import {
   Clock,
   } from "lucide-react";
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 const DEFAULT_CONTACT = {
   subtitle: "GET IN TOUCH",
@@ -465,7 +466,7 @@ export default function Contact({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-full bg-primary text-white text-sm sm:text-base font-semibold flex justify-center items-center gap-2 hover:bg-primary/90 shadow-md shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className={`w-full py-3.5 rounded-full text-sm sm:text-base font-semibold flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${HOME_BUTTON_GRADIENT}`}
                 >
                   {isSubmitting
                     ? "Sending..."

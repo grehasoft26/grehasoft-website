@@ -20,6 +20,7 @@ import "swiper/css/grid";
 
 import { getPortfolio, getPortfolioCategories } from "@/lib/backend-api";
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 export default function Portfolio({
   isFullPage = false,
@@ -210,7 +211,7 @@ export default function Portfolio({
             {!isFullPage && (
               <Link
                 href="/portfolio"
-                className="btn-primary flex items-center"
+                className={`btn-primary flex items-center ${HOME_BUTTON_GRADIENT}`}
               >
                 View All Projects
                 <ArrowRight className="ml-2 w-5 h-5" />

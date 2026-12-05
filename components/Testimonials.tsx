@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import styles from './Testimonials.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 const testimonials = [
   {
@@ -247,7 +248,7 @@ export default function Testimonials() {
             href="https://maps.app.goo.gl/CcVcPNMvPcXKQNjH7"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-primary/5 border border-primary/20 hover:border-primary rounded-box-sm px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary hover:bg-primary hover:text-white transition-all duration-300 flex-shrink-0 whitespace-nowrap"
+            className={`w-full md:w-auto inline-flex items-center justify-center gap-2 border border-white/15 rounded-box-sm px-4 py-2.5 text-xs sm:text-sm font-semibold flex-shrink-0 whitespace-nowrap ${HOME_BUTTON_GRADIENT}`}
           >
             <Star className="w-4 h-4 fill-accent text-accent" />
             <span>Read More Reviews on Google</span>

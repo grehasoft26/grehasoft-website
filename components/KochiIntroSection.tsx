@@ -67,7 +67,9 @@ export default function KochiIntroSection() {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-9">
-              <Link href="/contact-us" className="btn-primary h-13 w-full gap-2 whitespace-nowrap sm:w-auto lg:px-5 lg:text-[15px] xl:px-8 xl:text-base">
+              {/* Background: the Website Design hero CTA ("Discuss Your Website Project") fill, FILL_ON_DARK in
+                  components/service-sections/CtaLink.tsx: blue to green, left to right. Shadow and hover as the other homepage buttons. */}
+              <Link href="/contact-us" className="btn-primary h-13 w-full gap-2 whitespace-nowrap sm:w-auto lg:px-5 lg:text-[15px] xl:px-8 xl:text-base bg-[linear-gradient(90deg,#0753f6_0%,#0753f6_52%,#1ab728_88%,#1ab728_100%)] text-white shadow-[0_10px_24px_-10px_rgb(7_83_246/0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-125 hover:shadow-[0_16px_30px_-12px_rgb(7_83_246/0.85)]">
                 Launch Your Next Phase <ArrowRight className="size-[18px]" aria-hidden="true" />
               </Link>
               <Link

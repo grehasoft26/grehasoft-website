@@ -5,6 +5,7 @@ import { ArrowRight, Compass, Palette, Code2, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import styles from './KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 const processSteps = [
   {
@@ -96,7 +97,7 @@ export default function EndToEndServicesIntro() {
             <div className="pt-7 lg:pt-8">
               <Link 
                 href="/services" 
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-box-sm bg-primary text-white font-semibold text-sm shadow-sm shadow-primary/20 hover:bg-primary/95 hover:shadow-md hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200 group"
+                className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-box-sm font-semibold text-sm group ${HOME_BUTTON_GRADIENT}`}
               >
                 <span>Explore Our Services</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

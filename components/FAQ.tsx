@@ -16,6 +16,7 @@ import {
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 const categories = [
   { id: 'all', name: 'All Questions', icon: HelpCircle },
@@ -242,7 +243,7 @@ export default function FAQ() {
               </div>
               <Link
                 href="/contact-us"
-                className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-box-sm bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className={`group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-box-sm px-4 py-2.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${HOME_BUTTON_GRADIENT}`}
               >
                 Contact Our Team
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

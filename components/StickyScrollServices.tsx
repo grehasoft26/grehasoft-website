@@ -8,6 +8,7 @@ import { motion, MotionConfig } from "motion/react";
 import SectionDivider from "./SectionDivider";
 import ServiceThumbnailRail from "./home/ServiceThumbnailRail";
 import styles from "./KochiIntroSection.module.css";
+import { HOME_BUTTON_GRADIENT } from "@/components/home/buttonStyles";
 
 /*
  * Home "Our Services" showcase.
@@ -76,28 +77,20 @@ function ServiceText({ acf }: { acf: any }) {
       <div className="pt-5 sm:pt-6 lg:mt-auto">
       <a
         href={toInternalHref(acf?.button_link || "#")}
-        className="
+        className={`
           inline-flex items-center gap-2
 
           px-6 sm:px-8
           py-3 sm:py-4
 
           rounded-full
-          text-white
           text-sm sm:text-base
           font-medium
 
-          bg-gradient-to-r from-[#3B82F6] to-[#0753F6]
-          shadow-[0_10px_24px_-12px_rgba(7,83,246,0.6)]
-
-          transition-all duration-300
-
-          hover:from-[#2563EB] hover:to-[#0644D0]
-          hover:scale-105
-          hover:shadow-[0_14px_28px_-12px_rgba(7,83,246,0.7)]
-        "
+          ${HOME_BUTTON_GRADIENT}
+        `}
       >
-        {/* Horizontal blue gradient (light #3B82F6 to deep #0753F6), deepening slightly on hover. */}
+        {/* The homepage button gradient (HOME_BUTTON_GRADIENT, as on "Explore Services Hub"). */}
         {acf?.button_text || "Get Started"}
       </a>
       </div>

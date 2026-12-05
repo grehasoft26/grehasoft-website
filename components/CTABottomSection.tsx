@@ -7,9 +7,14 @@ import { useCtaData } from '@/components/CtaDataProvider';
 import { toInternalHref } from '@/lib/internal-href';
 import { CTAData } from '@/types/wordpress';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
+
+/** 'home': both buttons use the homepage button gradient (HOME_BUTTON_GRADIENT). Other pages keep 'default'. */
+type CTAVariant = 'default' | 'home';
 
 interface CTABottomSectionProps {
   data?: CTAData | null;
+  variant?: CTAVariant;
 }
 
 // Site-wide CTA copy, set here so every page shows the same text. The WordPress cta_badge, cta_title_* and
@@ -53,14 +58,30 @@ interface ActionsProps {
   primary: { text: string; href: string };
   secondary: { text: string; href: string };
   className?: string;
+  variant?: CTAVariant;
 }
 
-function CTAActions({ primary, secondary, className = '' }: ActionsProps) {
+// Button colours per variant; size, padding, radius, typography and focus styles are shared below.
+const PRIMARY_COLOUR = {
+  default:
+    'bg-accent text-white shadow-[0_10px_30px_-10px_rgba(5,4,74,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color-mix(in_oklab,var(--color-accent),black_12%)] hover:shadow-[0_16px_36px_-12px_rgba(5,4,74,0.7)]',
+  home: HOME_BUTTON_GRADIENT,
+} as const;
+const SECONDARY_COLOUR = {
+  default: 'border-2 border-white/45 px-8 py-[14px] text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-primary',
+  // Homepage "View Our Work": the Website Design hero CTA fill (FILL_ON_DARK in service-sections/CtaLink.tsx, blue to
+  // green, left to right) with the same shadow and hover as the other homepage buttons. A 1px solid white border; the
+  // fill is clipped to the padding box so no gradient paints under the border (no coloured slivers at the edges), and
+  // the padding is 1px larger on each side so the button keeps the size it had with the 2px border.
+  home: 'border border-white bg-clip-padding px-[33px] py-[15px] bg-[linear-gradient(90deg,#0753f6_0%,#0753f6_52%,#1ab728_88%,#1ab728_100%)] text-white shadow-[0_10px_24px_-10px_rgb(7_83_246/0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-125 hover:shadow-[0_16px_30px_-12px_rgb(7_83_246/0.85)]',
+} as const;
+
+function CTAActions({ primary, secondary, className = '', variant = 'default' }: ActionsProps) {
   return (
     <div className={`flex flex-col gap-4 ${className}`}>
       <Link
         href={primary.href}
-        className="group/primary inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-lg font-semibold text-white shadow-[0_10px_30px_-10px_rgba(5,4,74,0.6)] ring-1 ring-white/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color-mix(in_oklab,var(--color-accent),black_12%)] hover:shadow-[0_16px_36px_-12px_rgba(5,4,74,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        className={`group/primary inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-lg font-semibold ring-1 ring-white/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${PRIMARY_COLOUR[variant]}`}
       >
         {primary.text}
         <ArrowRight
@@ -71,7 +92,7 @@ function CTAActions({ primary, secondary, className = '' }: ActionsProps) {
 
       <Link
         href={secondary.href}
-        className="inline-flex items-center justify-center rounded-full border-2 border-white/45 px-8 py-[14px] text-lg font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        className={`inline-flex items-center justify-center rounded-full text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${SECONDARY_COLOUR[variant]}`}
       >
         {secondary.text}
       </Link>
@@ -79,7 +100,7 @@ function CTAActions({ primary, secondary, className = '' }: ActionsProps) {
   );
 }
 
-export default function CTABottomSection({ data }: CTABottomSectionProps) {
+export default function CTABottomSection({ data, variant = 'default' }: CTABottomSectionProps) {
   // Buttons: page-supplied data wins; otherwise the CTA the root layout loaded server-side.
   const sharedCta = useCtaData();
   const source = data || sharedCta || {};
@@ -169,7 +190,7 @@ export default function CTABottomSection({ data }: CTABottomSectionProps) {
             transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
             className="hidden lg:col-span-4 lg:col-start-9 lg:flex lg:justify-center"
           >
-            <CTAActions {...actions} className="w-full max-w-[17rem]" />
+            <CTAActions {...actions} variant={variant} className="w-full max-w-[17rem]" />
           </motion.div>
         </div>
 
@@ -177,7 +198,7 @@ export default function CTABottomSection({ data }: CTABottomSectionProps) {
         <div className="relative bg-[linear-gradient(135deg,#0753F6_0%,#0644D0_100%)] [clip-path:polygon(0_2.5rem,100%_0,100%_100%,0_100%)] lg:hidden">
           <div aria-hidden="true" className="absolute inset-0" style={gridLines('rgba(255,255,255,0.08)')} />
           <div className="container-custom relative pt-16 pb-12">
-            <CTAActions {...actions} className="sm:flex-row sm:justify-center" />
+            <CTAActions {...actions} variant={variant} className="sm:flex-row sm:justify-center" />
           </div>
         </div>
       </motion.section>

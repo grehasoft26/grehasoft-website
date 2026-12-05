@@ -33,6 +33,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import WhatsAppButton from './WhatsAppButton';
 import axiosInstance from '@/lib/axios';
 import { getMenu } from '@/lib/backend-api';
+import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
 /* -------------------- NAVBAR -------------------- */
 const DEFAULT_MENU = [
@@ -59,6 +60,14 @@ export default function Navbar({
   const [openMenu, setOpenMenu] = useState<any>({});
   const [openSubMenu, setOpenSubMenu] = useState<any>({});
   const pathname = usePathname();
+  // Homepage only: the "Get Started" buttons (desktop header and mobile menu) take the homepage CTA gradient
+  // (HOME_BUTTON_GRADIENT, navy to blue, as "Explore Services Hub" / "Request a Demo"), its focus outline and a 1px
+  // solid white border. The fill is clipped to the padding box so nothing paints under the border, and the padding
+  // is 1px smaller on each side so the buttons keep their size. Other pages keep the plain solid button.
+  const isHome = pathname === '/';
+  const homeGetStarted = `${HOME_BUTTON_GRADIENT} border border-white bg-clip-padding focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`;
+  const headerGetStartedClass = isHome ? `btn-primary py-[7px] px-[23px] text-sm ${homeGetStarted}` : 'btn-primary py-2 px-6 text-sm';
+  const mobileGetStartedClass = isHome ? `btn-primary w-full mt-6 text-center py-[11px] px-[31px] ${homeGetStarted}` : 'btn-primary w-full mt-6 text-center';
  
   const toggleMenu = (id: any) => {
     setOpenMenu((prev: any) => ({
@@ -309,7 +318,7 @@ border-primary"
             );
           })}
 
-          <Link href="/contact-us" className="btn-primary py-2 px-6 text-sm">
+          <Link href="/contact-us" className={headerGetStartedClass}>
             Get Started
           </Link>
           
@@ -439,7 +448,7 @@ border-primary"
         {/* Button */}
         <Link
           href="/contact-us"
-          className="btn-primary w-full mt-6 text-center"
+          className={mobileGetStartedClass}
           onClick={() => setIsMobileMenuOpen(false)}
         >
           Get Started
