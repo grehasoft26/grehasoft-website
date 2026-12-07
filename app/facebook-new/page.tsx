@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const FACEBOOK_ADS_SERVICE_ID = 5016;
 
@@ -64,6 +64,7 @@ export default async function FacebookAdsPreviewPage() {
 
   return (
     <>
+      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/facebook'))} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/facebook'))} />
       <main
         className="min-h-screen bg-white"

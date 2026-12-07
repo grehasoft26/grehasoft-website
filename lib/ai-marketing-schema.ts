@@ -1,13 +1,14 @@
 import type { AiMarketingContent } from '@/types/ai-marketing';
 import { leadGenerationContent } from '@/lib/content/lead-generation';
 import { absoluteUrl, buildBreadcrumbJsonLd } from '@/lib/seo';
+import { webPageId, webPageNode } from '@/lib/schema/webpage';
 
 // The organisation identity already used by the Lead Generation Service schema,
 // so both service pages point to the same provider.
 const PROVIDER = leadGenerationContent.seo.service;
 
 /**
- * Builds the Service + FAQPage + BreadcrumbList JSON-LD graph for the AI Marketing
+ * Builds the WebPage + Service + FAQPage + BreadcrumbList JSON-LD graph for the AI Marketing
  * page from the same content the page renders, so structured data matches the
  * visible copy (FAQ answers word for word).
  */
@@ -25,6 +26,13 @@ export function buildAiMarketingJsonLd(content: AiMarketingContent) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      webPageNode({
+        url: pageUrl,
+        name: seo.title,
+        description: seo.description,
+        breadcrumbId: `${pageUrl}#breadcrumb`,
+        mainEntityId: serviceId,
+      }),
       { ...breadcrumb, '@id': `${pageUrl}#breadcrumb` },
       {
         '@type': 'Service',
@@ -43,12 +51,12 @@ export function buildAiMarketingJsonLd(content: AiMarketingContent) {
           '@type': area.type,
           name: area.name,
         })),
-        mainEntityOfPage: { '@id': pageUrl },
+        mainEntityOfPage: { '@id': webPageId(pageUrl) },
       },
       {
         '@type': 'FAQPage',
         '@id': `${pageUrl}#faq`,
-        isPartOf: { '@id': pageUrl },
+        isPartOf: { '@id': webPageId(pageUrl) },
         about: { '@id': serviceId },
         mainEntity: faq.items.map((item) => ({
           '@type': 'Question',

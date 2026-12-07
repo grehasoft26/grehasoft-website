@@ -1,5 +1,6 @@
 import type { GbpAreaServed, GoogleBusinessProfileContent } from '@/types/google-business-profile';
 import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { webPageId, webPageNode } from '@/lib/schema/webpage';
 
 export { serializeJsonLd } from '@/lib/seo';
 
@@ -9,7 +10,7 @@ function areaServed(area: GbpAreaServed) {
 }
 
 /**
- * Builds the Service + BreadcrumbList + FAQPage JSON-LD graph from the same content the page renders,
+ * Builds the WebPage + Service + BreadcrumbList + FAQPage JSON-LD graph from the same content the page renders,
  * so structured data always matches the visible copy word for word.
  *
  * The Service node is the one in the content document. Its URLs use the canonical without a trailing
@@ -30,6 +31,13 @@ export function buildGoogleBusinessProfileJsonLd(content: GoogleBusinessProfileC
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      webPageNode({
+        url: pageUrl,
+        name: seo.title,
+        description: seo.description,
+        breadcrumbId: `${pageUrl}#breadcrumb`,
+        mainEntityId: serviceId,
+      }),
       {
         '@type': 'Service',
         '@id': serviceId,
@@ -49,7 +57,7 @@ export function buildGoogleBusinessProfileJsonLd(content: GoogleBusinessProfileC
       {
         '@type': 'FAQPage',
         '@id': `${pageUrl}#faq`,
-        isPartOf: { '@id': pageUrl },
+        isPartOf: { '@id': webPageId(pageUrl) },
         about: { '@id': serviceId },
         mainEntity: faq.items.map((item) => ({
           '@type': 'Question',

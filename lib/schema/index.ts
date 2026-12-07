@@ -6,6 +6,11 @@
  * - website.ts:       the WebSite entity (`#website`).
  * - entities.ts:      the sitewide graph rendered by the root layout, and reconciliation of page schemas with it.
  * - faq.ts:           FAQPage built from the FAQ data each page renders.
+ * - webpage.ts:       the WebPage node a page's other nodes reference (`#webpage`).
+ * - breadcrumb.ts:    BreadcrumbList of flexible service pages, from the breadcrumb their hero shows.
+ * - blog.ts:          BlogPosting of a blog post (image from WordPress only; publisher #organization).
+ * - collection.ts:    CollectionPage + ItemList + BreadcrumbList of a blog category page.
+ * - creative-work.ts: WebPage + CreativeWork of a portfolio case study.
  *
  * Render a document with `components/seo/JsonLd.tsx`.
  */
@@ -18,6 +23,11 @@ export * from './organization';
 export * from './website';
 export * from './entities';
 export * from './faq';
+export * from './webpage';
+export * from './breadcrumb';
+export * from './blog';
+export * from './collection';
+export * from './creative-work';
 
 /**
  * An ACF `schema_json` value ready to render: parsed and checked (null when empty or malformed) and reconciled with

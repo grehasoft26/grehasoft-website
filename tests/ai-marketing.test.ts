@@ -86,12 +86,24 @@ test('metadata uses the approved title and description with the production canon
   assert.equal('robots' in m, false, 'robots stay owned by the root layout');
 });
 
-test('JSON-LD: Service, FAQPage and BreadcrumbList with the Lead Generation provider', () => {
+test('JSON-LD: WebPage, Service, FAQPage and BreadcrumbList with the Lead Generation provider', () => {
   const ld = buildAiMarketingJsonLd(content);
-  const nodes = ld['@graph'] as any[];
-  assert.deepEqual(nodes.map((n) => n['@type']), ['BreadcrumbList', 'Service', 'FAQPage']);
+  const nodes = (ld['@graph'] as any[]).slice(1);
+  const page = 'https://grehasoft.com/ai-marketing-service-agency';
+  assert.deepEqual((ld['@graph'] as any[]).map((n) => n['@type']), ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']);
+
+  // The WebPage node defines the id that mainEntityOfPage and isPartOf reference.
+  const webPage = (ld['@graph'] as any[])[0];
+  assert.equal(webPage['@id'], `${page}#webpage`);
+  assert.equal(webPage.url, page);
+  assert.equal(webPage.name, content.seo.title);
+  assert.deepEqual(webPage.isPartOf, { '@id': 'https://grehasoft.com/#website' });
+  assert.deepEqual(webPage.breadcrumb, { '@id': `${page}#breadcrumb` });
+  assert.deepEqual(webPage.mainEntity, { '@id': `${page}#service` });
 
   const service = nodes[1];
+  assert.deepEqual(service.mainEntityOfPage, { '@id': `${page}#webpage` });
+  assert.deepEqual(nodes[2].isPartOf, { '@id': `${page}#webpage` });
   assert.equal(service['@id'], 'https://grehasoft.com/ai-marketing-service-agency#service');
   assert.equal(service.url, 'https://grehasoft.com/ai-marketing-service-agency');
   assert.equal(service.serviceType.length, 6);

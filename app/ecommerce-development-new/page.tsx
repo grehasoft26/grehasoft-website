@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const ECOMMERCE_DEVELOPMENT_SERVICE_ID = 5343;
 
@@ -62,6 +62,7 @@ export default async function EcommerceDevelopmentPreviewPage() {
 
   return (
     <>
+      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/ecommerce-development'))} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/ecommerce-development'))} />
       <main
         className="min-h-screen bg-white"

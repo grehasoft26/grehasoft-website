@@ -3,8 +3,8 @@ import { absoluteUrl } from '@/lib/seo';
 import { adaptSections } from '@/lib/service-sections/adapters';
 import ServiceSections from '@/components/service-sections/ServiceSections';
 import softwareRows from '@/wordpress/content/software-web-apps-service-sections-import.json';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const SOFTWARE_SERVICE_ID = 5476;
 // The page's current, active URL. The proposed final URL is deliberately not used before the URL migration phase.
@@ -34,6 +34,7 @@ export default function SoftwareWebAppsPreviewPage() {
 
   return (
     <>
+      <JsonLdList documents={withServiceBreadcrumb([], sections, CANONICAL_URL)} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"

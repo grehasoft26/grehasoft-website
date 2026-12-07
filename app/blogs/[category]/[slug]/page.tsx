@@ -6,9 +6,10 @@ import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getAllPostsStrict, getPostStrict } from '@/lib/backend-api';
 import { postCategories, postPath } from '@/lib/internal-href';
-import { SITE_URL, absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
-import { prepareAcfJsonLd, type JsonLdDocument } from '@/lib/schema';
+import { buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
+import { blogPostingJsonLd, prepareAcfJsonLd, type JsonLdDocument } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
+import { blogPostBreadcrumb } from '@/lib/breadcrumbs';
 
 interface PageProps {
   params: Promise<{
@@ -71,24 +72,7 @@ function postSchema(post: any): JsonLdDocument {
   const acfSchema = prepareAcfJsonLd(post.acf?.schema_json, `blog/${post.slug}`);
   if (acfSchema) return acfSchema;
 
-  const url = absoluteUrl(postPath(post));
-  const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${url}#article`,
-    mainEntityOfPage: url,
-    url,
-    headline: decodeEntities(post.title?.rendered || ''),
-    ...(post.excerpt?.rendered ? { description: plainTextExcerpt(post.excerpt.rendered, 300) } : {}),
-    ...(image ? { image } : {}),
-    ...(post.date_gmt ? { datePublished: `${post.date_gmt}Z` } : {}),
-    ...(post.modified_gmt ? { dateModified: `${post.modified_gmt}Z` } : {}),
-    // Posts are published from the company's own WordPress account.
-    author: { '@type': 'Organization', name: 'Grehasoft', url: `${SITE_URL}/` },
-    publisher: { '@type': 'Organization', name: 'Grehasoft', url: `${SITE_URL}/` },
-  };
+  return blogPostingJsonLd(post, postPath(post));
 }
 
 const featuredImage = (post: any) => post?._embedded?.['wp:featuredmedia']?.[0]?.source_url;
@@ -137,10 +121,7 @@ export default async function BlogDetails({ params }: PageProps) {
         title="Blog Details"
         description="Explore insights and updates"
         titleTag="p"
-        breadcrumb={[
-          { name: 'Blogs', href: '/blogs' },
-          { name: 'Details', href: '#' },
-        ]}
+        breadcrumb={blogPostBreadcrumb(post, category)}
       />
 
       {/* TITLE SECTION */}

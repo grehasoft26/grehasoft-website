@@ -4,7 +4,7 @@ import { getPortfolio, getPortfolioProjectStrict } from '@/lib/backend-api';
 import { buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
 import { trimPortfolioDetail, trimPortfolioRelated } from '@/lib/wp-props';
 import CaseStudyDetail from '@/components/portfolio/CaseStudyDetail';
-import { prepareAcfJsonLd } from '@/lib/schema';
+import { portfolioProjectJsonLd, prepareAcfJsonLd } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 
 interface PageProps {
@@ -45,11 +45,12 @@ export default async function Page({ params }: PageProps) {
 
   // "Related works" is secondary: getPortfolio() returns [] if it fails.
   const related = await getPortfolio();
-  const schemaJson = project.acf?.schema_json;
+  // The project's own ACF schema when valid; otherwise WebPage + CreativeWork built from the case study.
+  const schema = prepareAcfJsonLd(project.acf?.schema_json, `portfolio/${slug}`) ?? portfolioProjectJsonLd(project);
 
   return (
     <>
-      <JsonLd data={prepareAcfJsonLd(schemaJson, `portfolio/${slug}`)} />
+      <JsonLd data={schema} />
 
       <CaseStudyDetail data={trimPortfolioDetail(project)} related={trimPortfolioRelated(related)} />
     </>

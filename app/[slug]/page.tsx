@@ -3,7 +3,14 @@ import { notFound } from 'next/navigation';
 import { getLogoGallery } from '@/lib/api';
 import { getService } from '@/lib/backend-api';
 import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
-import { faqItemsFromLegacyAcf, faqItemsFromSections, prepareAcfJsonLd, withVisibleFaqs, type FaqItem } from '@/lib/schema';
+import {
+  faqItemsFromLegacyAcf,
+  faqItemsFromSections,
+  prepareAcfJsonLd,
+  withServiceBreadcrumb,
+  withVisibleFaqs,
+  type FaqItem,
+} from '@/lib/schema';
 import { JsonLdList } from '@/components/seo/JsonLd';
 import { resolveFlexibleLayoutForService } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
@@ -92,6 +99,14 @@ export default async function Page({
 
   const flexible = resolveFlexibleLayoutForService(service);
   if (flexible.useFlexible) {
+    // ACF schema with its FAQPage from the visible FAQs and its BreadcrumbList from the hero's visible breadcrumb
+    // (an existing ACF BreadcrumbList is replaced, so there is exactly one). The -new previews use the same helpers.
+    const flexibleSchema = withServiceBreadcrumb(
+      withVisibleFaqs(acfSchema, faqItemsFromSections(flexible.sections), pageUrl, `service/${slug}`),
+      flexible.sections,
+      pageUrl,
+      service?.title?.rendered,
+    );
     if (flexible.issues.length > 0) {
       console.warn(`[service/${slug}] skipped flexible section rows:`, flexible.issues);
     }
@@ -103,7 +118,7 @@ export default async function Page({
         : undefined;
     return (
       <>
-        {renderSchema(faqItemsFromSections(flexible.sections))}
+        <JsonLdList documents={flexibleSchema} />
         <main className="min-h-screen bg-white">
           {logoGallery || seoCaseStudies || flexible.featuredMedia ? (
             <ServiceSections

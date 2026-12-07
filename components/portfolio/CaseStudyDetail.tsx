@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import introStyles from '@/components/KochiIntroSection.module.css';
 import { SectionHeading } from '@/components/service-sections/SectionHeader';
+import { portfolioBreadcrumb } from '@/lib/breadcrumbs';
 
 // Data is loaded on the server (app/portfolio/[slug]/page.tsx), so the case
 // study is in the initial HTML and unknown projects return a real 404.
@@ -41,10 +42,7 @@ export default function CaseStudyDetail({
         title="Portfolio Details"
         titleTag="p"
         description="Discover detailed insights into our projects, showcasing our approach, solutions, and the impact we deliver for our clients."
-        breadcrumb={[
-          { name: "Portfolio", href: "/portfolio" },
-          { name: "Details", href: "#" },
-        ]}
+        breadcrumb={portfolioBreadcrumb(data)}
       />
 
       {/* HERO */}

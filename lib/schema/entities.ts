@@ -58,6 +58,7 @@ function sameValue(a: unknown, b: unknown): boolean {
  * Makes a page schema agree with the sitewide entities, so the rendered HTML defines each of them exactly once:
  *
  * - legacy organization ids (`#/schema/organization/1`) become `#organization`;
+ * - a node about a sitewide entity takes that entity's `@type` (e.g. `Organization` → `LocalBusiness`);
  * - a page node that redefines a sitewide entity keeps only what the sitewide node does not already say: properties
  *   with the same value are dropped, anything else (e.g. the homepage's `hasOfferCatalog`) is kept on a node with the
  *   same `@id`, which consumers merge into the sitewide entity. A differing value is kept and logged, never dropped;
@@ -98,6 +99,9 @@ export function reconcileSitewideEntities(doc: JsonLdDocument | null, source = '
     }
 
     if (!entity) return out;
+    // A node about a sitewide entity uses that entity's type (ACF sometimes types #localbusiness as its supertype
+    // Organization), so the merged entity never has two types.
+    if ('@type' in out && !jsonEqual(out['@type'], entity['@type'])) out['@type'] = entity['@type'];
     if (conflicts.length) {
       warnOnce(
         `[schema] ${source}: ${String(id)} has values that differ from the sitewide entity (${conflicts.join(', ')}); ` +

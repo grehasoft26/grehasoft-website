@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import React from 'react';
-import { getCategoriesStrict } from '@/lib/backend-api';
+import { getAllPostsStrict, getCategoriesStrict } from '@/lib/backend-api';
 import { buildPageMetadata, decodeEntities } from '@/lib/seo';
+import { blogCategoryJsonLd, postsInCategory } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 // The category page itself is a client component (search and tag filters);
 // this server layout gives it metadata and returns a real 404 for categories
 // that do not exist. A backend failure throws instead of becoming a 404.
+// It also renders the page's JSON-LD (CollectionPage, the category's posts and
+// its breadcrumb), which the client page cannot: its title loads after render.
 
 async function getCategory(slug: string) {
   const categories = await getCategoriesStrict();
@@ -38,10 +42,18 @@ export default async function Layout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const category = await getCategory(slug);
 
-  if (!(await getCategory(slug))) {
+  if (!category) {
     notFound();
   }
 
-  return <>{children}</>;
+  const posts = postsInCategory(await getAllPostsStrict(), category.slug);
+
+  return (
+    <>
+      <JsonLd data={blogCategoryJsonLd(category, posts)} />
+      {children}
+    </>
+  );
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { absoluteUrl, serializeJsonLd, SITE_URL } from '@/lib/seo';
+import { absoluteUrl, SITE_URL } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const WORKFLOW_AUTOMATION_SERVICE_ID = 5326;
 const CANONICAL_URL = absoluteUrl('/workflow-automation');
@@ -203,10 +203,7 @@ export default async function WorkflowAutomationPreviewPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(WORKFLOW_AUTOMATION_SCHEMA_GRAPH) }}
-      />
+      <JsonLdList documents={withServiceBreadcrumb([WORKFLOW_AUTOMATION_SCHEMA_GRAPH], result.sections, CANONICAL_URL)} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"

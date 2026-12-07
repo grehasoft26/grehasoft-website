@@ -373,8 +373,8 @@ test('canonical, og:url and twitter tags use the no-trailing-slash URL', () => {
 const graph = buildGoogleBusinessProfileJsonLd(c)['@graph'] as Array<Record<string, any>>;
 const node = (type: string) => graph.find((n) => n['@type'] === type)!;
 
-test('the graph is Service + BreadcrumbList + FAQPage, with no OfferCatalog', () => {
-  assert.deepEqual(graph.map((n) => n['@type']).sort(), ['BreadcrumbList', 'FAQPage', 'Service']);
+test('the graph is WebPage + Service + BreadcrumbList + FAQPage, with no OfferCatalog', () => {
+  assert.deepEqual(graph.map((n) => n['@type']).sort(), ['BreadcrumbList', 'FAQPage', 'Service', 'WebPage']);
   assert.doesNotMatch(JSON.stringify(graph), /OfferCatalog|hasOfferCatalog|itemOffered/);
 });
 
@@ -407,6 +407,16 @@ test('areaServed accepts place objects and plain text, as in the document', () =
     { '@type': 'Country', name: 'India' },
     'International markets',
   ]);
+});
+
+test('the WebPage node defines the page id the FAQPage references', () => {
+  const page = node('WebPage');
+  assert.equal(page['@id'], `${PAGE}#webpage`);
+  assert.equal(page.url, PAGE);
+  assert.deepEqual(page.isPartOf, { '@id': `${SITE}/#website` });
+  assert.deepEqual(page.breadcrumb, { '@id': `${PAGE}#breadcrumb` });
+  assert.deepEqual(page.mainEntity, { '@id': `${PAGE}#service` });
+  assert.deepEqual(node('FAQPage').isPartOf, { '@id': `${PAGE}#webpage` });
 });
 
 test('the FAQPage mirrors the visible FAQ exactly', () => {
@@ -442,7 +452,7 @@ test('every page URL in the schema is the canonical (no trailing slash); only th
 test('the serialized graph is safe to embed in a script tag', () => {
   const json = serializeJsonLd(buildGoogleBusinessProfileJsonLd(c));
   assert.ok(!json.includes('<'));
-  assert.deepEqual(JSON.parse(json)['@graph'].length, 3);
+  assert.deepEqual(JSON.parse(json)['@graph'].length, 4);
 });
 
 /* ---------------------------------- structure and registration ---------------------------------- */

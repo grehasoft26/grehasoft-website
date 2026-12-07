@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const WEBSITE_DESIGN_SERVICE_ID = 4737;
 
@@ -63,6 +63,7 @@ export default async function WebsiteDesignPreviewPage() {
 
   return (
     <>
+      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/website-design'))} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/website-design'))} />
       <main
         className="min-h-screen bg-white"

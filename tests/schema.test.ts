@@ -21,6 +21,12 @@ import {
 import { serializeJsonLd as seoSerializeJsonLd } from '../lib/seo';
 import { HOME_FAQS } from '../lib/content/home-faqs';
 import type { ServiceSection } from '../lib/service-sections/types';
+import { buildAiMarketingJsonLd } from '../lib/ai-marketing-schema';
+import { buildLeadGenerationJsonLd } from '../lib/lead-generation-schema';
+import { buildGoogleBusinessProfileJsonLd } from '../lib/google-business-profile-schema';
+import { aiMarketingContent } from '../lib/content/ai-marketing';
+import { leadGenerationContent } from '../lib/content/lead-generation';
+import { googleBusinessProfileContent } from '../lib/content/google-business-profile';
 
 const PAGE = 'https://grehasoft.com/seo';
 const silence = <T>(fn: () => T): T => {
@@ -89,6 +95,11 @@ test('a page redefinition of the LocalBusiness keeps only what the sitewide node
   assert.equal(reconcileSitewideEntities({ '@context': 'https://schema.org', ...stored }), null);
   const changed = silence(() => reconcileSitewideEntities({ ...stored, telephone: '+91-0000000000' })) as Record<string, unknown>;
   assert.equal(changed.telephone, '+91-0000000000');
+});
+
+test('a node extending a sitewide entity takes its type, so the merged entity has one type', () => {
+  const doc = { '@context': 'https://schema.org', '@type': 'Organization', '@id': LOCAL_BUSINESS_ID, award: ['Best IT Company'] };
+  assert.deepEqual(reconcileSitewideEntities(doc), { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': LOCAL_BUSINESS_ID, award: ['Best IT Company'] });
 });
 
 test('references are kept, nested copies become references, and legacy organization ids are rewritten', () => {
@@ -185,4 +196,35 @@ test('withVisibleFaqs adds a FAQPage when the schema has none, removes it withou
 test('homepage FAQ data has the 14 visible questions', () => {
   assert.equal(HOME_FAQS.length, 14);
   assert.equal(faqPageJsonLd(HOME_FAQS, 'https://grehasoft.com/')?.mainEntity instanceof Array, true);
+});
+
+/* ---------------------------------- special-page graphs ---------------------------------- */
+
+/** Every `{ "@id" }` reference in the documents resolves to a node with properties (as rendered with the sitewide graph). */
+function unresolvedIds(...docs: unknown[]): string[] {
+  const objects: Record<string, unknown>[] = [];
+  const walk = (v: unknown) => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') {
+      objects.push(v as Record<string, unknown>);
+      Object.values(v).forEach(walk);
+    }
+  };
+  docs.forEach(walk);
+  const defined = new Set(objects.filter((o) => typeof o['@id'] === 'string' && Object.keys(o).some((k) => !['@id', '@type', '@context'].includes(k))).map((o) => o['@id']));
+  return [...new Set(objects.map((o) => o['@id']).filter((id): id is string => typeof id === 'string' && !defined.has(id)))];
+}
+
+test('special-page graphs define a WebPage and every reference resolves (rendered as the pages render them)', () => {
+  const graphs = {
+    'ai-marketing': buildAiMarketingJsonLd(aiMarketingContent),
+    'lead-generation': buildLeadGenerationJsonLd(leadGenerationContent),
+    'google-business-profile': buildGoogleBusinessProfileJsonLd(googleBusinessProfileContent),
+  };
+  for (const [name, graph] of Object.entries(graphs)) {
+    const rendered = reconcileSitewideEntities(graph as never, name);
+    assert.deepEqual(unresolvedIds(sitewideJsonLd(), rendered), [], name);
+    const page = graphNodes(rendered).find((n) => n['@type'] === 'WebPage');
+    assert.ok(page && String(page['@id']).endsWith('#webpage'), `${name} has a WebPage node`);
+  }
 });

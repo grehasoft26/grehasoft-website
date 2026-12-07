@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { absoluteUrl, serializeJsonLd, SITE_URL } from '@/lib/seo';
+import { absoluteUrl, SITE_URL } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const CUSTOM_BUSINESS_SOFTWARE_SERVICE_ID = 5381;
 const CANONICAL_URL = absoluteUrl('/custom-business-software-development');
@@ -125,12 +125,7 @@ export default async function CustomBusinessSoftwareDevelopmentPreviewPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(CUSTOM_BUSINESS_SOFTWARE_SCHEMA_GRAPH),
-        }}
-      />
+      <JsonLdList documents={withServiceBreadcrumb([CUSTOM_BUSINESS_SOFTWARE_SCHEMA_GRAPH], result.sections, CANONICAL_URL)} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"

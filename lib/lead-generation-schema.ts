@@ -1,10 +1,11 @@
 import type { LeadGenerationContent } from '@/types/lead-generation';
 import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { webPageId, webPageNode } from '@/lib/schema/webpage';
 
 export { serializeJsonLd } from '@/lib/seo';
 
 /**
- * Builds the Service + FAQPage + BreadcrumbList JSON-LD graph from the same content
+ * Builds the WebPage + Service + FAQPage + BreadcrumbList JSON-LD graph from the same content
  * the page renders, so structured data always matches the visible copy word for word.
  */
 export function buildLeadGenerationJsonLd(content: LeadGenerationContent) {
@@ -21,6 +22,13 @@ export function buildLeadGenerationJsonLd(content: LeadGenerationContent) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      webPageNode({
+        url: pageUrl,
+        name: seo.title,
+        description: seo.description,
+        breadcrumbId: `${pageUrl}#breadcrumb`,
+        mainEntityId: serviceId,
+      }),
       { ...breadcrumb, '@id': `${pageUrl}#breadcrumb` },
       {
         '@type': 'Service',
@@ -52,12 +60,12 @@ export function buildLeadGenerationJsonLd(content: LeadGenerationContent) {
             },
           })),
         },
-        mainEntityOfPage: { '@id': pageUrl },
+        mainEntityOfPage: { '@id': webPageId(pageUrl) },
       },
       {
         '@type': 'FAQPage',
         '@id': `${pageUrl}#faq`,
-        isPartOf: { '@id': pageUrl },
+        isPartOf: { '@id': webPageId(pageUrl) },
         about: { '@id': serviceId },
         mainEntity: faq.items.map((item) => ({
           '@type': 'Question',

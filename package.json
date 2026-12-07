@@ -7,7 +7,8 @@
     "dev": "next dev -p 3000",
     "build": "next build --webpack",
     "start": "next start -p 3000",
-    "lint": "next lint"
+    "lint": "next lint",
+    "audit:schema": "node scripts/audit-schema.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
+import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const STATIC_HTML_WEBSITES_SERVICE_ID = 5332;
 
@@ -62,6 +62,7 @@ export default async function StaticHtmlWebsitesPreviewPage() {
 
   return (
     <>
+      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/static-html-websites'))} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/static-html-websites'))} />
       <main
         className="min-h-screen bg-white"
