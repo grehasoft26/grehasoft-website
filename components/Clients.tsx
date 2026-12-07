@@ -288,9 +288,9 @@ export default function Clients({
         <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-green-500/10 blur-[180px] rounded-full" />
       </div>
 
-      {/* Grid layout (/portfolio): a wider container (up to 1536px, same 16/24/32px side padding as container-custom)
-          so the logo panel uses more of the viewport; the carousel layout keeps container-custom. */}
-      <div className={`${variant === 'grid' ? 'mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8' : 'container-custom'} relative z-10`}>
+      {/* Both layouts use the shared container-custom (max 1280px, 16/24/32px side padding), so the grid layout on
+          /portfolio aligns with the Navbar's logo and Get Started button and with the page's other sections. */}
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
