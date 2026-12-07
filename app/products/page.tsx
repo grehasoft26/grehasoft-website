@@ -172,10 +172,10 @@ export default async function ProductsPage() {
 
 
 {/* Business Software Grid */}
-{/* Section-specific spacing (48 / 56px instead of section-padding) and a wider container (up to 1536px, same
-    side padding as container-custom) so the cards get more horizontal space. */}
+{/* Section-specific spacing (48 / 56px instead of section-padding). Uses the shared container-custom (max 1280px,
+    16/24/32px side padding) so the cards align with the Navbar and the other Products page sections. */}
 <section className="py-12 md:py-14 bg-gray-50">
-  <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8">
+  <div className="container-custom">
 
     {/* TOP CONTENT: no max-width on the wrapper so the heading can sit on one line on desktop; only the
         description keeps a comfortable reading width. */}
