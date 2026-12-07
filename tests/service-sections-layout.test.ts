@@ -297,7 +297,8 @@ test('Website Design hero renders without right-side visual or empty visual colu
       assert.ok(html.includes('Website Design Company in Kochi, Kerala'));
       assert.ok(html.includes('Discuss Your Website Project'));
       assert.ok(html.includes('w-full text-left'));
-      assert.ok(html.includes('max-w-[1380px]'));
+      assert.ok(html.includes('relative grid items-center container-custom'));
+      assert.ok(!html.includes('max-w-[1380px]'));
       assert.ok(!html.includes('lg:grid-cols-'));
       assert.ok(!html.includes('xl:grid-cols-'));
       assert.ok(!html.includes('role="img"'));

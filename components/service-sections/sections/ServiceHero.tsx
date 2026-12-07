@@ -33,7 +33,7 @@ export default function ServiceHero({ section }: { section: ServiceHeroSection }
             ? 'container-custom gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] xl:gap-12'
             : hasVisual
               ? 'container-custom gap-12'
-              : 'mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8'
+              : 'container-custom'
         }`}
       >
         <div className={split ? 'max-w-xl lg:max-w-none' : centered ? 'mx-auto max-w-3xl text-center' : 'w-full text-left'}>
