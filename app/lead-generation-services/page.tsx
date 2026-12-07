@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { reconcileSitewideEntities } from '@/lib/schema';
+import { reconcileSitewideEntities, resolveServiceSchema } from '@/lib/schema';
 import { cache } from 'react';
 import LeadGenerationTemplate from '@/components/templates/LeadGenerationTemplate';
 import { mapLeadGenerationAcf } from '@/lib/adapters/lead-generation-acf';
 import { getPage } from '@/lib/backend-api';
 import { leadGenerationContent } from '@/lib/content/lead-generation';
 import { buildLeadGenerationJsonLd, serializeJsonLd } from '@/lib/lead-generation-schema';
+import { readWordPressCanonical, resolveServiceCanonicalUrl } from '@/lib/seo';
 import type { LeadGenerationContent } from '@/types/lead-generation';
 
 // Content comes from the WordPress page's ACF fields (via NestJS GET /pages/:slug).
@@ -14,10 +15,6 @@ import type { LeadGenerationContent } from '@/types/lead-generation';
 export const revalidate = 60;
 
 const PAGE_SLUG = 'lead-generation-services';
-
-// The canonical stays owned by this route: Yoast's og_url points at the CMS domain
-// with a trailing slash, which the frontend redirects.
-const CANONICAL = leadGenerationContent.seo.canonical;
 
 interface YoastMeta {
   title?: string;
@@ -49,28 +46,45 @@ function readYoast(page: unknown): YoastMeta {
 }
 
 /** One NestJS request per render, shared by generateMetadata and the page. */
-const getLeadGenerationPage = cache(async (): Promise<{ content: LeadGenerationContent; yoast: YoastMeta }> => {
-  let page: unknown = null;
-  try {
-    page = await getPage(PAGE_SLUG);
-  } catch (error) {
-    console.error('[Lead generation] Failed to load WordPress page:', error);
-  }
+const getLeadGenerationPage = cache(
+  async (): Promise<{
+    content: LeadGenerationContent;
+    yoast: YoastMeta;
+    canonical: string;
+    wpSchemaJson?: unknown;
+  }> => {
+    let page: unknown = null;
+    try {
+      page = await getPage(PAGE_SLUG);
+    } catch (error) {
+      console.error('[Lead generation] Failed to load WordPress page:', error);
+    }
 
-  const acf = typeof page === 'object' && page !== null && 'acf' in page ? page.acf : undefined;
-  if (!page) console.warn('[Lead generation] WordPress page unavailable; using local content.');
+    const acf =
+      typeof page === 'object' && page !== null && 'acf' in page
+        ? (page as { acf?: Record<string, unknown> }).acf
+        : undefined;
+    if (!page) console.warn('[Lead generation] WordPress page unavailable; using local content.');
 
-  const mapped = page ? mapLeadGenerationAcf(acf) : null;
-  const content = mapped ?? leadGenerationContent;
+    const canonical = resolveServiceCanonicalUrl(
+      readWordPressCanonical(page),
+      `/${PAGE_SLUG}`,
+      PAGE_SLUG,
+    );
+    const mapped = page ? mapLeadGenerationAcf(acf) : null;
+    const content = mapped ?? leadGenerationContent;
 
-  return {
-    content: { ...content, seo: { ...content.seo, canonical: CANONICAL } },
-    yoast: readYoast(page),
-  };
-});
+    return {
+      content: { ...content, seo: { ...content.seo, canonical } },
+      yoast: readYoast(page),
+      canonical,
+      wpSchemaJson: acf?.schema_json,
+    };
+  },
+);
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { yoast } = await getLeadGenerationPage();
+  const { yoast, canonical } = await getLeadGenerationPage();
 
   // Yoast owns the title and description; the route's existing values are the fallback.
   const title = yoast.title ?? leadGenerationContent.seo.title;
@@ -80,14 +94,14 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: CANONICAL,
+      canonical,
     },
     openGraph: {
       type: 'website',
       siteName: 'Grehasoft',
       title: yoast.og_title ?? title,
       description: yoast.og_description ?? description,
-      url: CANONICAL,
+      url: canonical,
     },
     twitter: {
       card: 'summary_large_image',
@@ -98,14 +112,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LeadGenerationServicesPage() {
-  const { content } = await getLeadGenerationPage();
-  const jsonLd = buildLeadGenerationJsonLd(content);
+  const { content, canonical, wpSchemaJson } = await getLeadGenerationPage();
+  const fallbackDoc = reconcileSitewideEntities(buildLeadGenerationJsonLd(content), PAGE_SLUG);
+  const { document: jsonLd } = resolveServiceSchema({
+    wpRawSchema: wpSchemaJson,
+    fallbackSchema: fallbackDoc,
+    expectedCanonicalUrl: canonical,
+    source: PAGE_SLUG,
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reconcileSitewideEntities(jsonLd, 'lead-generation-services')) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <LeadGenerationTemplate content={content} />
     </>

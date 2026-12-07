@@ -1,7 +1,8 @@
-import { breadcrumbId } from './breadcrumb';
-import { hasType, mapGraphNodes } from './graph';
+import { breadcrumbId, referenceNestedBreadcrumbs } from './breadcrumb';
+import { reconcileSitewideEntities } from './entities';
+import { graphNodes, hasType, mapGraphNodes } from './graph';
 import { LOCAL_BUSINESS_ID } from './organization';
-import type { JsonLdDocument, JsonLdNode } from './serialize';
+import { parseJsonLd, type JsonLdDocument, type JsonLdNode } from './serialize';
 import { webPageId, webPageNode } from './webpage';
 
 /** `@id` of a service page's Service node: `<canonical URL>#service`. */
@@ -121,4 +122,149 @@ export function normalizeServiceSchemaNames(doc: JsonLdDocument | null): JsonLdD
     if (normalized === node.name) return node;
     return { ...node, name: normalized };
   });
+}
+
+function stripTrailingSlashes(url: string): string {
+  return url.replace(/\/+$/, '');
+}
+
+/**
+ * Validates that a parsed top-level `Service` node from WordPress ACF `schema_json` is valid
+ * and describes `expectedCanonicalUrl` (matching `url` and `@id`, never pointing at a CMS host
+ * or a different service page).
+ */
+export function isValidServiceNodeForPage(
+  node: JsonLdNode,
+  expectedCanonicalUrl: string,
+): { valid: boolean; reason?: string } {
+  if (!hasType(node, 'Service')) {
+    return { valid: false, reason: 'node is not @type Service' };
+  }
+  if (typeof node.name !== 'string' || !node.name.trim()) {
+    return { valid: false, reason: 'Service node is missing a non-empty name' };
+  }
+
+  const expectedBase = stripTrailingSlashes(expectedCanonicalUrl);
+
+  if (typeof node.url === 'string' && node.url.trim()) {
+    const rawUrl = node.url.trim();
+    if (/cms\.grehasoft\.com/i.test(rawUrl)) {
+      return { valid: false, reason: `Service.url points to CMS host (${rawUrl})` };
+    }
+    if (stripTrailingSlashes(rawUrl) !== expectedBase) {
+      return { valid: false, reason: `Service.url (${rawUrl}) does not match canonical (${expectedCanonicalUrl})` };
+    }
+  } else {
+    return { valid: false, reason: 'Service node is missing url' };
+  }
+
+  if (typeof node['@id'] === 'string' && node['@id'].trim()) {
+    const rawId = node['@id'].trim();
+    const validIds = new Set([`${expectedBase}#service`, `${expectedBase}/#service`]);
+    if (!validIds.has(rawId)) {
+      return { valid: false, reason: `Service.@id (${rawId}) does not match canonical (${expectedBase}/#service or ${expectedBase}#service)` };
+    }
+  } else {
+    return { valid: false, reason: 'Service node is missing @id' };
+  }
+
+  return { valid: true };
+}
+
+export interface ResolveServiceSchemaOptions {
+  /** Raw WordPress ACF `schema_json` value (string, object, or empty/null). */
+  wpRawSchema: unknown;
+  /** Existing Next.js fallback JSON-LD document (or null when the page has no code fallback, e.g. Post 5380). */
+  fallbackSchema: JsonLdDocument | null;
+  /** Expected production canonical URL for this service page (e.g. `https://grehasoft.com/seo`). */
+  expectedCanonicalUrl: string;
+  /** Diagnostic label for server-side logs. */
+  source: string;
+}
+
+export interface ResolvedServiceSchemaResult {
+  document: JsonLdDocument | null;
+  source: 'wordpress' | 'fallback' | 'none';
+  reason?: string;
+}
+
+/**
+ * WordPress-first Service schema resolver with Next.js fallback:
+ *
+ * 1. Parses, reconciles with sitewide entities, normalizes `Service.name`, and strips nested breadcrumbs
+ *    on `wpRawSchema`.
+ * 2. Accepts the WordPress schema ONLY when it contains exactly one top-level `Service` node whose
+ *    `name`, `url`, and `@id` are valid for `expectedCanonicalUrl`.
+ * 3. When `fallbackSchema` is also present (e.g. code-backed pages with WebPage/BreadcrumbList/FAQPage),
+ *    replaces ONLY the fallback's `Service` node with the validated WordPress `Service` node so there is
+ *    never more than one `Service` node and all other page nodes remain intact.
+ * 4. When WordPress schema is missing, empty, malformed, or invalid, falls back to `fallbackSchema`
+ *    (or `null` when no fallback exists, e.g. Post 5380) without inventing a new Service schema.
+ */
+export function resolveServiceSchema({
+  wpRawSchema,
+  fallbackSchema,
+  expectedCanonicalUrl,
+  source,
+}: ResolveServiceSchemaOptions): ResolvedServiceSchemaResult {
+  const hasRaw =
+    (typeof wpRawSchema === 'string' && wpRawSchema.trim().length > 0) ||
+    (wpRawSchema !== null && typeof wpRawSchema === 'object');
+
+  if (!hasRaw) {
+    return fallbackSchema
+      ? { document: fallbackSchema, source: 'fallback', reason: 'WordPress schema_json is empty or missing' }
+      : { document: null, source: 'none', reason: 'WordPress schema_json is empty or missing' };
+  }
+
+  const parsed = parseJsonLd(wpRawSchema, source);
+  const reconciled = reconcileSitewideEntities(parsed, source);
+  const normalized = normalizeServiceSchemaNames(reconciled);
+  const wpDoc = referenceNestedBreadcrumbs(normalized, expectedCanonicalUrl, source);
+
+  if (!wpDoc) {
+    console.warn(`[schema] ${source}: WordPress schema_json was malformed or empty after reconciliation; using Next.js fallback.`);
+    return fallbackSchema
+      ? { document: fallbackSchema, source: 'fallback', reason: 'WordPress schema_json malformed' }
+      : { document: null, source: 'none', reason: 'WordPress schema_json malformed' };
+  }
+
+  const wpServices = graphNodes(wpDoc).filter((n) => hasType(n, 'Service'));
+  if (wpServices.length !== 1) {
+    const reason =
+      wpServices.length === 0
+        ? 'WordPress schema_json contains no top-level Service node'
+        : `WordPress schema_json contains ${wpServices.length} top-level Service nodes (expected 1)`;
+    console.warn(`[schema] ${source}: ${reason}; using Next.js fallback.`);
+    return fallbackSchema
+      ? { document: fallbackSchema, source: 'fallback', reason }
+      : { document: null, source: 'none', reason };
+  }
+
+  const wpService = wpServices[0];
+  const check = isValidServiceNodeForPage(wpService, expectedCanonicalUrl);
+  if (!check.valid) {
+    console.warn(`[schema] ${source}: rejecting WordPress Service schema (${check.reason}); using Next.js fallback.`);
+    return fallbackSchema
+      ? { document: fallbackSchema, source: 'fallback', reason: check.reason }
+      : { document: null, source: 'none', reason: check.reason };
+  }
+
+  // If a Next.js fallback graph exists (e.g. WebPage + Service + BreadcrumbList + FAQPage),
+  // substitute ONLY the Service node with the validated WordPress Service node so no duplicate Service is rendered.
+  if (fallbackSchema) {
+    const { '@context': _ctx, ...wpServiceNode } = wpService;
+    let replaced = false;
+    const merged = mapGraphNodes(fallbackSchema, (node) => {
+      if (!hasType(node, 'Service')) return node;
+      if (replaced) return null;
+      replaced = true;
+      return wpServiceNode;
+    });
+    if (replaced && merged) {
+      return { document: merged, source: 'wordpress' };
+    }
+  }
+
+  return { document: wpDoc, source: 'wordpress' };
 }

@@ -1,12 +1,18 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import { getLogoGallery } from '@/lib/api';
 import { getService } from '@/lib/backend-api';
-import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  readWordPressCanonical,
+  resolveServiceCanonicalUrl,
+} from '@/lib/seo';
 import {
   faqItemsFromLegacyAcf,
   faqItemsFromSections,
   prepareAcfJsonLd,
+  resolveServiceSchema,
   withServiceBreadcrumb,
   withVisibleFaqs,
   type FaqItem,
@@ -38,19 +44,24 @@ export async function generateStaticParams() {
   return [];
 }
 
+/** One backend/WordPress request per render, shared by generateMetadata and Page. */
+const getCachedService = cache((slug: string) => getService(slug));
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
   try {
-    const service = await getService(slug);
+    const service = await getCachedService(slug);
 
     if (!service) return {};
 
     return buildPageMetadata({
       path: `/${slug}`,
       yoast: service?.yoast_head_json,
+      wpCanonical: readWordPressCanonical(service),
+      canonicalSource: `service/${slug}`,
       fallbackTitle: service?.title?.rendered,
     });
   } catch (error) {
@@ -67,7 +78,7 @@ export default async function Page({
   let service: any = null;
 
   try {
-    service = await getService(slug);
+    service = await getCachedService(slug);
   } catch (error) {
     // Backend/network failure: surface as a server error, not a 404.
     console.error(
@@ -91,8 +102,18 @@ export default async function Page({
   // entities. Its FAQPage is rebuilt from the FAQs the page actually shows (`faqItems`); when the ACF schema has no
   // FAQPage, or is missing or invalid, a generated FAQPage is rendered on its own. `faqItems` undefined (templates
   // whose FAQs are not modelled in lib/schema) leaves the ACF schema as stored.
-  const pageUrl = absoluteUrl(`/${slug}`);
-  const acfSchema = prepareAcfJsonLd(acf.schema_json, `service/${slug}`, pageUrl);
+  const pageUrl = resolveServiceCanonicalUrl(
+    readWordPressCanonical(service),
+    `/${slug}`,
+    `service/${slug}`,
+  );
+  const preparedAcf = prepareAcfJsonLd(acf.schema_json, `service/${slug}`, pageUrl);
+  const { document: acfSchema } = resolveServiceSchema({
+    wpRawSchema: preparedAcf,
+    fallbackSchema: null,
+    expectedCanonicalUrl: pageUrl,
+    source: `service/${slug}`,
+  });
   const renderSchema = (faqItems: FaqItem[] | undefined) => (
     <JsonLdList documents={withVisibleFaqs(acfSchema, faqItems, pageUrl, `service/${slug}`)} />
   );

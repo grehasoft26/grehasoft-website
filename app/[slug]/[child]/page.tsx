@@ -5,9 +5,10 @@ import MobileAppTemplate from '@/components/templates/MobileAppTemplate';
 
 import TechnologyTemplate from '@/components/templates/TechnologyTemplate';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { getServiceChild } from '@/lib/backend-api';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, readWordPressCanonical } from '@/lib/seo';
 import MainTemplate from '@/components/templates/MainTemplate';
 
 // Normalized the same way the backend matches slugs (case, slashes).
@@ -29,18 +30,24 @@ export async function generateStaticParams() {
   return [];
 }
 
+const getCachedServiceChild = cache((parentSlug: string, childSlug: string) =>
+  getServiceChild(parentSlug, childSlug),
+);
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug, child } = await params;
 
   try {
-    const service = await getServiceChild(slug, child);
+    const service = await getCachedServiceChild(slug, child);
     if (!service || normalizeSlug(service.acf?.parent_slug) !== normalizeSlug(slug)) return {};
 
     return buildPageMetadata({
       path: `/${slug}/${child}`,
       yoast: service.yoast_head_json,
+      wpCanonical: readWordPressCanonical(service),
+      canonicalSource: `service/${slug}/${child}`,
       fallbackTitle: service.title?.rendered,
     });
   } catch (error) {
@@ -56,7 +63,7 @@ export default async function Page({
   const { slug, child } = await params;
   let service: any = null;
   try {
-    service = await getServiceChild(slug, child);
+    service = await getCachedServiceChild(slug, child);
   } catch (error) {
     // Backend/network failure: surface as a server error, not a 404.
     console.error("Error loading services for child slug:", child, error);

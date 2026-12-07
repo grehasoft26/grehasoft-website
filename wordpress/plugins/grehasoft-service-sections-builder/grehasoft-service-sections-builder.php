@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Grehasoft Service Sections Builder
  * Description: Visual section builder for the Services custom post type backed by the ACF Free `service_sections_json` textarea field.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Grehasoft
  * Requires at least: 6.2
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GS_SSB_VERSION', '1.0.2' );
+define( 'GS_SSB_VERSION', '1.0.3' );
 define( 'GS_SSB_META_KEY', 'service_sections_json' );
 define( 'GS_SSB_POST_TYPE', 'services' );
 define( 'GS_SSB_NONCE_ACTION', 'gs_ssb_save_sections' );
@@ -60,6 +60,36 @@ function gs_ssb_register_meta() {
 	);
 }
 add_action( 'init', 'gs_ssb_register_meta' );
+
+/**
+ * Expose Yoast SEO's stored `_yoast_wpseo_canonical` post meta as a read-only
+ * REST field (`yoast_canonical`) on the `services` CPT so the headless Next.js
+ * frontend can read the canonical URL while WordPress remains `noindex`.
+ */
+function gs_ssb_register_yoast_canonical_rest_field() {
+	register_rest_field(
+		GS_SSB_POST_TYPE,
+		'yoast_canonical',
+		array(
+			'get_callback'    => function ( $object ) {
+				$post_id = isset( $object['id'] ) ? (int) $object['id'] : 0;
+				if ( $post_id <= 0 ) {
+					return '';
+				}
+				$canonical = get_post_meta( $post_id, '_yoast_wpseo_canonical', true );
+				return is_string( $canonical ) ? trim( $canonical ) : '';
+			},
+			'update_callback' => null,
+			'schema'          => array(
+				'description' => 'Read-only Yoast SEO canonical URL stored in _yoast_wpseo_canonical.',
+				'type'        => 'string',
+				'context'     => array( 'view', 'edit' ),
+				'readonly'    => true,
+			),
+		)
+	);
+}
+add_action( 'rest_api_init', 'gs_ssb_register_yoast_canonical_rest_field' );
 
 /**
  * Preserve raw JSON string without wp_kses mangling quotes or slashes.

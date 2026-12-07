@@ -42,6 +42,91 @@ export function absoluteUrl(path: string = '/'): string {
   return normalized === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalized}`;
 }
 
+/**
+ * Returns true if `candidate` is a valid absolute HTTPS canonical URL on `SITE_URL`
+ * (no CMS/staging host, no `/services/` CPT path leak, no query/hash, exact canonical formatting).
+ */
+function validateServiceCanonicalCandidate(candidate: string): { valid: boolean; reason?: string } {
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'https:') {
+      return { valid: false, reason: `non-HTTPS URL "${candidate}"` };
+    }
+    if (BLOCKED_SITE_HOSTS.some((host) => host.test(parsed.hostname)) || parsed.origin !== SITE_URL) {
+      return { valid: false, reason: `off-origin URL "${candidate}"` };
+    }
+    if (parsed.search || parsed.hash) {
+      return { valid: false, reason: `URL with query/hash "${candidate}"` };
+    }
+    if (/^\/services\/.+/i.test(parsed.pathname)) {
+      return { valid: false, reason: `CMS /services/ path "${candidate}"` };
+    }
+    const expectedNormalized = absoluteUrl(parsed.pathname);
+    if (candidate !== expectedNormalized) {
+      return { valid: false, reason: `non-canonical formatting "${candidate}" (expected "${expectedNormalized}")` };
+    }
+    return { valid: true };
+  } catch {
+    return { valid: false, reason: `malformed URL "${candidate}"` };
+  }
+}
+
+/**
+ * Safely reads a WordPress Yoast canonical URL from a WP/NestJS page or service object
+ * in priority order:
+ *   1. `yoast_canonical` (read-only REST field on `services` CPT)
+ *   2. `meta._yoast_wpseo_canonical`
+ *   3. `yoast_head_json.canonical`
+ *
+ * Returns the first valid production canonical URL when one exists, or the first non-empty
+ * candidate so `resolveServiceCanonicalUrl` logs a diagnostic and falls back to Next.js.
+ * Never throws on null/malformed input.
+ */
+export function readWordPressCanonical(wpRecord: unknown): string | undefined {
+  if (!wpRecord || typeof wpRecord !== 'object') return undefined;
+  const rec = wpRecord as Record<string, unknown>;
+  const meta = rec.meta && typeof rec.meta === 'object' ? (rec.meta as Record<string, unknown>) : null;
+  const yoast =
+    rec.yoast_head_json && typeof rec.yoast_head_json === 'object'
+      ? (rec.yoast_head_json as Record<string, unknown>)
+      : null;
+
+  const candidates = [rec.yoast_canonical, meta?._yoast_wpseo_canonical, yoast?.canonical]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map((v) => v.trim());
+
+  if (candidates.length === 0) return undefined;
+  const firstValid = candidates.find((c) => validateServiceCanonicalCandidate(c).valid);
+  return firstValid ?? candidates[0];
+}
+
+/**
+ * WordPress-first canonical URL resolver for Service pages.
+ *
+ * Uses the WordPress Yoast canonical URL ONLY when it is a valid absolute HTTPS URL on the
+ * approved public production origin (`SITE_URL`), without query/hash, trailing-slash mismatch,
+ * or CMS host/CPT path leaks (`cms.grehasoft.com`, `/services/<slug>`). Otherwise logs a
+ * server-side diagnostic and falls back to the Next.js route canonical `absoluteUrl(fallbackPath)`.
+ */
+export function resolveServiceCanonicalUrl(
+  wpCanonical: unknown,
+  fallbackPath: string,
+  source = 'service',
+): string {
+  const fallback = absoluteUrl(fallbackPath);
+  if (typeof wpCanonical !== 'string' || !wpCanonical.trim()) {
+    return fallback;
+  }
+
+  const candidate = wpCanonical.trim();
+  const check = validateServiceCanonicalCandidate(candidate);
+  if (!check.valid) {
+    console.warn(`[SEO] ${source}: ignoring WordPress canonical (${check.reason}); using ${fallback}.`);
+    return fallback;
+  }
+  return candidate;
+}
+
 const ENTITIES: Record<string, string> = {
   amp: '&',
   lt: '<',
@@ -85,10 +170,18 @@ interface YoastImage {
 }
 
 interface PageSeoOptions {
-  /** Route path of the page; becomes the canonical and og:url. */
+  /** Route path of the page; becomes the fallback canonical and og:url. */
   path: string;
   /** yoast_head_json of the WordPress object, when there is one. */
   yoast?: any;
+  /**
+   * Optional WordPress canonical URL (e.g. from `_yoast_wpseo_canonical` or `yoast_head_json.canonical`)
+   * for Service pages. When provided and valid, it takes priority over `absoluteUrl(path)`.
+   * Non-Service pages omit this option and preserve their existing canonical behavior.
+   */
+  wpCanonical?: unknown;
+  /** Diagnostic label for server-side logs when `wpCanonical` is rejected. */
+  canonicalSource?: string;
   fallbackTitle?: string;
   fallbackDescription?: string;
   /** Open Graph title when it differs from the page title and Yoast has none. */
@@ -110,6 +203,8 @@ const text = (value: unknown) => (typeof value === 'string' && value.trim() ? va
 export function buildPageMetadata({
   path,
   yoast,
+  wpCanonical,
+  canonicalSource,
   fallbackTitle,
   fallbackDescription,
   fallbackOgTitle,
@@ -117,7 +212,10 @@ export function buildPageMetadata({
   publishedTime,
   modifiedTime,
 }: PageSeoOptions): Metadata {
-  const url = absoluteUrl(path);
+  const url =
+    wpCanonical !== undefined
+      ? resolveServiceCanonicalUrl(wpCanonical, path, canonicalSource ?? path)
+      : absoluteUrl(path);
   const title = text(yoast?.title) ?? text(fallbackTitle);
   const description = text(yoast?.description) ?? text(fallbackDescription);
   const images = (Array.isArray(yoast?.og_image) ? (yoast.og_image as YoastImage[]) : [])

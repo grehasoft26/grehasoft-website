@@ -20,6 +20,7 @@ import {
   prepareAcfJsonLd,
   reconcileSitewideEntities,
   referenceNestedBreadcrumbs,
+  resolveServiceSchema,
   serializeJsonLd,
   serviceId,
   serviceNode,
@@ -28,7 +29,12 @@ import {
   webPageId,
   withVisibleFaqs,
 } from '../lib/schema';
-import { serializeJsonLd as seoSerializeJsonLd } from '../lib/seo';
+import {
+  buildPageMetadata,
+  readWordPressCanonical,
+  resolveServiceCanonicalUrl,
+  serializeJsonLd as seoSerializeJsonLd,
+} from '../lib/seo';
 import { HOME_FAQS } from '../lib/content/home-faqs';
 import type { ServiceSection } from '../lib/service-sections/types';
 import { buildAiMarketingJsonLd } from '../lib/ai-marketing-schema';
@@ -400,4 +406,144 @@ test('all 7 migrated service previews emit a consistent Service node via service
     assert.ok(src.includes('servicePageJsonLd('), `${rel} should use servicePageJsonLd`);
     assert.ok(!src.includes('withServiceBreadcrumb([],'), `${rel} should pass its Service schema graph into withServiceBreadcrumb`);
   }
+});
+
+test('WordPress-first canonical resolution prefers valid WP canonical and rejects CMS, HTTP, malformed, or missing values', () => {
+  // 1. Valid WordPress canonical wins in priority order:
+  //    yoast_canonical -> meta._yoast_wpseo_canonical -> yoast_head_json.canonical -> Next.js fallback
+  assert.equal(
+    resolveServiceCanonicalUrl('https://grehasoft.com/seo', '/seo', 'test'),
+    'https://grehasoft.com/seo',
+  );
+  assert.equal(
+    readWordPressCanonical({
+      yoast_canonical: 'https://grehasoft.com/seo',
+      meta: { _yoast_wpseo_canonical: 'https://grehasoft.com/other' },
+      yoast_head_json: { canonical: 'https://grehasoft.com/third' },
+    }),
+    'https://grehasoft.com/seo',
+  );
+  assert.equal(
+    readWordPressCanonical({
+      yoast_canonical: 'https://cms.grehasoft.com/services/seo/',
+      meta: { _yoast_wpseo_canonical: 'https://grehasoft.com/seo' },
+    }),
+    'https://grehasoft.com/seo',
+  );
+  assert.equal(
+    readWordPressCanonical({ meta: { _yoast_wpseo_canonical: 'https://grehasoft.com/seo' } }),
+    'https://grehasoft.com/seo',
+  );
+  assert.equal(
+    readWordPressCanonical({ yoast_head_json: { canonical: 'https://grehasoft.com/seo' } }),
+    'https://grehasoft.com/seo',
+  );
+
+  // 4 & 5. Missing, null, or API unavailable -> falls back to Next.js canonical
+  assert.equal(resolveServiceCanonicalUrl(undefined, '/seo', 'test'), 'https://grehasoft.com/seo');
+  assert.equal(resolveServiceCanonicalUrl('', '/seo', 'test'), 'https://grehasoft.com/seo');
+  assert.equal(readWordPressCanonical(null), undefined);
+
+  // Rejects CMS host, /services/ path, non-HTTPS, trailing slash, query/hash, malformed
+  const rejected = [
+    'https://cms.grehasoft.com/services/seo/',
+    'https://grehasoft.com/services/seo',
+    'http://grehasoft.com/seo',
+    'https://grehasoft.com/seo/',
+    'https://grehasoft.com/seo?utm=1',
+    'https://evil.example/seo',
+    'not-a-url',
+  ];
+  for (const bad of rejected) {
+    const resolved = silence(() => resolveServiceCanonicalUrl(bad, '/seo', 'test-reject'));
+    assert.equal(resolved, 'https://grehasoft.com/seo', `Should reject "${bad}"`);
+  }
+
+  // 8 & 9. Single canonical tag; non-Service pages unchanged when wpCanonical is omitted
+  const nonServiceMeta = buildPageMetadata({ path: '/about-us', yoast: { canonical: 'https://cms.grehasoft.com/about-us/' } });
+  assert.equal(nonServiceMeta.alternates?.canonical, 'https://grehasoft.com/about-us');
+
+  const serviceMeta = buildPageMetadata({
+    path: '/seo',
+    wpCanonical: 'https://grehasoft.com/seo',
+    canonicalSource: 'service/seo',
+  });
+  assert.equal(serviceMeta.alternates?.canonical, 'https://grehasoft.com/seo');
+});
+
+test('WordPress-first Service schema resolution handles valid WP, missing/malformed WP fallback, Post 5380, and zero duplicates', () => {
+  const url = 'https://grehasoft.com/google-business-profile';
+  const fallback = reconcileSitewideEntities(buildGoogleBusinessProfileJsonLd(googleBusinessProfileContent), 'gbp-test');
+
+  // 1 & 7. Valid WordPress Service schema replaces ONLY the fallback Service node (no duplicate Service nodes)
+  const validWp = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}/#service`,
+    name: 'Google Business Profile Optimization Services',
+    url,
+    description: 'WordPress-authored GBP description.',
+    provider: { '@id': LOCAL_BUSINESS_ID },
+  });
+  const resValid = resolveServiceSchema({
+    wpRawSchema: validWp,
+    fallbackSchema: fallback,
+    expectedCanonicalUrl: url,
+    source: 'gbp-valid',
+  });
+  assert.equal(resValid.source, 'wordpress');
+  const validServices = graphNodes(resValid.document).filter((n) => n['@type'] === 'Service');
+  assert.equal(validServices.length, 1);
+  assert.equal(validServices[0].description, 'WordPress-authored GBP description.');
+  assert.ok(graphNodes(resValid.document).some((n) => n['@type'] === 'WebPage'));
+  assert.ok(graphNodes(resValid.document).some((n) => n['@type'] === 'FAQPage'));
+
+  // 2. WordPress schema missing -> Next.js fallback used
+  const resMissing = resolveServiceSchema({
+    wpRawSchema: '',
+    fallbackSchema: fallback,
+    expectedCanonicalUrl: url,
+    source: 'gbp-missing',
+  });
+  assert.equal(resMissing.source, 'fallback');
+  assert.deepEqual(resMissing.document, fallback);
+
+  // 3. WordPress schema malformed or mismatched URL/@id -> Next.js fallback used
+  const resMalformed = silence(() =>
+    resolveServiceSchema({
+      wpRawSchema: '{not valid json',
+      fallbackSchema: fallback,
+      expectedCanonicalUrl: url,
+      source: 'gbp-malformed',
+    }),
+  );
+  assert.equal(resMalformed.source, 'fallback');
+
+  const wrongHostWp = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://cms.grehasoft.com/services/google-business-profile/#service',
+    name: 'GBP',
+    url: 'https://cms.grehasoft.com/services/google-business-profile/',
+    provider: { '@id': LOCAL_BUSINESS_ID },
+  });
+  const resWrongHost = silence(() =>
+    resolveServiceSchema({
+      wpRawSchema: wrongHostWp,
+      fallbackSchema: fallback,
+      expectedCanonicalUrl: url,
+      source: 'gbp-wrong-host',
+    }),
+  );
+  assert.equal(resWrongHost.source, 'fallback');
+
+  // 6. Post 5380 (inventory-management-software) with no WP Service schema and no code fallback -> null (never invented)
+  const res5380 = resolveServiceSchema({
+    wpRawSchema: '',
+    fallbackSchema: null,
+    expectedCanonicalUrl: 'https://grehasoft.com/inventory-management-software',
+    source: 'service/inventory-management-software',
+  });
+  assert.equal(res5380.source, 'none');
+  assert.equal(res5380.document, null);
 });

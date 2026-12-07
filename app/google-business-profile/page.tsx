@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { reconcileSitewideEntities } from '@/lib/schema';
+import { reconcileSitewideEntities, resolveServiceSchema } from '@/lib/schema';
 import { cache } from 'react';
 import GoogleBusinessProfileTemplate from '@/components/templates/GoogleBusinessProfileTemplate';
 import { mapGoogleBusinessProfileAcf } from '@/lib/adapters/google-business-profile-acf';
@@ -9,7 +9,11 @@ import {
   buildGoogleBusinessProfileJsonLd,
   serializeJsonLd,
 } from '@/lib/google-business-profile-schema';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  readWordPressCanonical,
+  resolveServiceCanonicalUrl,
+} from '@/lib/seo';
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
 
 // Content comes from the WordPress page's ACF fields (via NestJS GET /pages/:slug),
@@ -25,30 +29,37 @@ export const revalidate = 60;
 const PAGE_SLUG = 'google-business-profile';
 
 /** One NestJS request per render, shared by generateMetadata and the page. */
-const getGoogleBusinessProfileContent = cache(async (): Promise<GoogleBusinessProfileContent> => {
-  let page: unknown = null;
-  try {
-    page = await getPage(PAGE_SLUG);
-  } catch (error) {
-    console.error('[Google Business Profile] Failed to load WordPress page:', error);
-  }
+const getGoogleBusinessProfilePage = cache(async (): Promise<{ content: GoogleBusinessProfileContent; wpCanonical?: string; wpSchemaJson?: unknown }> => {
+    let page: unknown = null;
+    try {
+      page = await getPage(PAGE_SLUG);
+    } catch (error) {
+      console.error('[Google Business Profile] Failed to load WordPress page:', error);
+    }
 
-  if (!page) {
-    console.warn('[Google Business Profile] WordPress page unavailable; using local content.');
-    return googleBusinessProfileContent;
-  }
+    if (!page) {
+      console.warn('[Google Business Profile] WordPress page unavailable; using local content.');
+      return { content: googleBusinessProfileContent };
+    }
 
-  const acf = typeof page === 'object' && page !== null && 'acf' in page ? page.acf : undefined;
-  return mapGoogleBusinessProfileAcf(acf) ?? googleBusinessProfileContent;
-});
+    const acf = typeof page === 'object' && page !== null && 'acf' in page ? (page as { acf?: Record<string, unknown> }).acf : undefined;
+    return {
+      content: mapGoogleBusinessProfileAcf(acf) ?? googleBusinessProfileContent,
+      wpCanonical: readWordPressCanonical(page),
+      wpSchemaJson: acf?.schema_json,
+    };
+  },
+);
 
 export async function generateMetadata(): Promise<Metadata> {
   // Title and description come from the ACF SEO tab (local content as fallback), not Yoast.
-  // The canonical and og:url are generated from the route (no trailing slash).
-  const { seo } = await getGoogleBusinessProfileContent();
+  const { content, wpCanonical } = await getGoogleBusinessProfilePage();
+  const { seo } = content;
 
   const metadata = buildPageMetadata({
     path: '/google-business-profile',
+    wpCanonical,
+    canonicalSource: PAGE_SLUG,
     fallbackTitle: seo.title,
     fallbackDescription: seo.description,
   });
@@ -57,13 +68,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GoogleBusinessProfilePage() {
-  const content = await getGoogleBusinessProfileContent();
+  const { content, wpCanonical, wpSchemaJson } = await getGoogleBusinessProfilePage();
+  const pageUrl = resolveServiceCanonicalUrl(wpCanonical, '/google-business-profile', PAGE_SLUG);
+  const fallbackDoc = reconcileSitewideEntities(buildGoogleBusinessProfileJsonLd(content), PAGE_SLUG);
+  const { document: jsonLd } = resolveServiceSchema({
+    wpRawSchema: wpSchemaJson,
+    fallbackSchema: fallbackDoc,
+    expectedCanonicalUrl: pageUrl,
+    source: PAGE_SLUG,
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reconcileSitewideEntities(buildGoogleBusinessProfileJsonLd(content), 'google-business-profile')) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <GoogleBusinessProfileTemplate content={content} />
     </>
