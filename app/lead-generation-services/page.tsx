@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { reconcileSitewideEntities } from '@/lib/schema';
 import { cache } from 'react';
 import LeadGenerationTemplate from '@/components/templates/LeadGenerationTemplate';
 import { mapLeadGenerationAcf } from '@/lib/adapters/lead-generation-acf';
@@ -104,7 +105,7 @@ export default async function LeadGenerationServicesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reconcileSitewideEntities(jsonLd, 'lead-generation-services')) }}
       />
       <LeadGenerationTemplate content={content} />
     </>

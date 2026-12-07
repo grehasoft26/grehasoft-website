@@ -28,7 +28,10 @@ import {
 import KochiIntroSection from '@/components/KochiIntroSection';
 import EndToEndServicesIntro from '@/components/EndToEndServicesIntro';
 import type { Metadata } from "next";
-import { buildPageMetadata } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
+import { prepareAcfJsonLd, withVisibleFaqs } from '@/lib/schema';
+import { JsonLdList } from '@/components/seo/JsonLd';
+import { HOME_FAQS } from '@/lib/content/home-faqs';
 
 export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
@@ -55,14 +58,8 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen">
-      {homeData.schemaJson && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: homeData.schemaJson,
-          }}
-        />
-      )}
+      {/* ACF schema (checked, reconciled with the sitewide LocalBusiness) and a FAQPage built from the visible FAQs. */}
+      <JsonLdList documents={withVisibleFaqs(prepareAcfJsonLd(homeData.schemaJson, 'home'), HOME_FAQS, absoluteUrl('/'), 'home')} />
       {/* <Navbar /> */}
       <Hero slides={homeData.hero} />
       <div className="relative"><KochiIntroSection />

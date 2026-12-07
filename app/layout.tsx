@@ -52,6 +52,8 @@ import { getMenu } from '@/lib/backend-api';
 import { getCtaData } from '@/lib/cta-data';
 import { CtaDataProvider } from '@/components/CtaDataProvider';
 import { SITE_URL } from '@/lib/seo';
+import { sitewideJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 import CustomCursor from '@/components/CustomCursor';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -96,6 +98,9 @@ export default async function RootLayout({
         className="antialiased font-sans overflow-x-hidden"
         suppressHydrationWarning
       >
+        {/* Sitewide Organization, LocalBusiness and WebSite: defined once here, referenced by page schemas. */}
+        <JsonLd data={sitewideJsonLd()} />
+
         {/* <CustomCursor /> */}
 
         <Navbar initialMenu={menu} />

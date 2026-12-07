@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getPage } from "@/lib/backend-api";
 import { buildPageMetadata } from "@/lib/seo";
 import React from "react";
+import { prepareAcfJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 async function getPageData() {
   const data = await getPage("careers");
@@ -32,14 +34,7 @@ export default async function Layout({
 
   return (
     <>
-      {page?.acf?.schema_json && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: page.acf.schema_json,
-          }}
-        />
-      )}
+      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'careers')} />
 
       {children}
     </>

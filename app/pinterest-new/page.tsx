@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl, serializeJsonLd, SITE_URL } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
+import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 const PINTEREST_SERVICE_ID = 5026;
 const CANONICAL_URL = absoluteUrl('/pinterest');
@@ -184,6 +186,7 @@ export default async function PinterestMarketingPreviewPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(PINTEREST_SCHEMA_GRAPH) }}
       />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

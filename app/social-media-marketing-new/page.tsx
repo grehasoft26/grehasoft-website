@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl, serializeJsonLd, SITE_URL } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
+import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 const SMM_SERVICE_ID = 5010;
 const CANONICAL_URL = absoluteUrl('/social-media-marketing');
@@ -187,6 +189,7 @@ export default async function SocialMediaMarketingPreviewPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(SMM_SCHEMA_GRAPH) }}
       />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

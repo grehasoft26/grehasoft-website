@@ -4,6 +4,8 @@ import { getPortfolio, getPortfolioProjectStrict } from '@/lib/backend-api';
 import { buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
 import { trimPortfolioDetail, trimPortfolioRelated } from '@/lib/wp-props';
 import CaseStudyDetail from '@/components/portfolio/CaseStudyDetail';
+import { prepareAcfJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -47,14 +49,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      {schemaJson && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: schemaJson,
-          }}
-        />
-      )}
+      <JsonLd data={prepareAcfJsonLd(schemaJson, `portfolio/${slug}`)} />
 
       <CaseStudyDetail data={trimPortfolioDetail(project)} related={trimPortfolioRelated(related)} />
     </>

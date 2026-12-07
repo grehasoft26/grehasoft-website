@@ -3,6 +3,7 @@
 import { ChevronDown } from 'lucide-react';
 import { SERVICE_H2_CLASS } from '@/components/service/headingStyles';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { legacyFaqSectionItems } from '@/lib/schema/faq';
 
 interface Props {
   acf: any;
@@ -12,56 +13,8 @@ export default function FAQSection({ acf }: Props) {
 
   const faq = acf?.digital_marketing?.faq_section;
 
-  const faqs = [
-    {
-      q: faq?.faq1_question,
-      a: faq?.faq1_answer,
-    },
-    {
-      q: faq?.faq2_question,
-      a: faq?.faq2_answer,
-    },
-    {
-      q: faq?.faq3_question,
-      a: faq?.faq3_answer,
-    },
-    {
-      q: faq?.faq4_question,
-      a: faq?.faq4_answer,
-    },
-    {
-      q: faq?.faq5_question,
-      a: faq?.faq5_answer,
-    },
-    {
-      q: faq?.faq6_question,
-      a: faq?.faq6_answer,
-    },
-    {
-      q: faq?.faq7_question,
-      a: faq?.faq7_answer,
-    },
-    {
-      q: faq?.faq8_question,
-      a: faq?.faq8_answer,
-    },
-    {
-      q: faq?.faq9_question,
-      a: faq?.faq9_answer,
-    },
-    {
-      q: faq?.faq10_question,
-      a: faq?.faq10_answer,
-    },
-     {
-      q: faq?.faq11_question,
-      a: faq?.faq11_answer,
-    },
-     {
-      q: faq?.faq12_question,
-      a: faq?.faq12_answer,
-    },
-  ].filter((item) => item.q && item.a);
+  // Same items the FAQPage schema is built from (lib/schema/faq.ts).
+  const faqs = legacyFaqSectionItems(acf);
 if (!faq?.faq_title) return null;
   return (
 

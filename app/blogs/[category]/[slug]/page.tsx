@@ -6,7 +6,9 @@ import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getAllPostsStrict, getPostStrict } from '@/lib/backend-api';
 import { postCategories, postPath } from '@/lib/internal-href';
-import { SITE_URL, absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt, serializeJsonLd } from '@/lib/seo';
+import { SITE_URL, absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
+import { prepareAcfJsonLd, type JsonLdDocument } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 interface PageProps {
   params: Promise<{
@@ -63,21 +65,16 @@ function prepareContent(html: string) {
 }
 
 /** The post's own ACF schema when it is valid JSON, otherwise BlogPosting built from the post. */
-function postSchema(post: any): string {
-  const acfSchema = post.acf?.schema_json;
-  if (typeof acfSchema === 'string' && acfSchema.trim()) {
-    try {
-      JSON.parse(acfSchema);
-      return acfSchema;
-    } catch {
-      console.warn(`[Blog] Invalid ACF schema_json on post ${post.slug}; using generated BlogPosting.`);
-    }
-  }
+function postSchema(post: any): JsonLdDocument {
+  // A valid ACF schema_json is used as stored; a missing or invalid one (logged by prepareAcfJsonLd) falls back to
+  // the generated BlogPosting.
+  const acfSchema = prepareAcfJsonLd(post.acf?.schema_json, `blog/${post.slug}`);
+  if (acfSchema) return acfSchema;
 
   const url = absoluteUrl(postPath(post));
   const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
 
-  return serializeJsonLd({
+  return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
@@ -91,7 +88,7 @@ function postSchema(post: any): string {
     // Posts are published from the company's own WordPress account.
     author: { '@type': 'Organization', name: 'Grehasoft', url: `${SITE_URL}/` },
     publisher: { '@type': 'Organization', name: 'Grehasoft', url: `${SITE_URL}/` },
-  });
+  };
 }
 
 const featuredImage = (post: any) => post?._embedded?.['wp:featuredmedia']?.[0]?.source_url;
@@ -133,10 +130,7 @@ export default async function BlogDetails({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: postSchema(post) }}
-      />
+      <JsonLd data={postSchema(post)} />
 
       {/* HEADER */}
       <PageHeader

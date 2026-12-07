@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { reconcileSitewideEntities } from '@/lib/schema';
 import { cache } from 'react';
 import GoogleBusinessProfileTemplate from '@/components/templates/GoogleBusinessProfileTemplate';
 import { mapGoogleBusinessProfileAcf } from '@/lib/adapters/google-business-profile-acf';
@@ -62,7 +63,7 @@ export default async function GoogleBusinessProfilePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildGoogleBusinessProfileJsonLd(content)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reconcileSitewideEntities(buildGoogleBusinessProfileJsonLd(content), 'google-business-profile')) }}
       />
       <GoogleBusinessProfileTemplate content={content} />
     </>

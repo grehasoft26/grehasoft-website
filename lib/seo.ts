@@ -184,7 +184,5 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
   };
 }
 
-/** Serializes JSON-LD for a script tag, escaping `<` as recommended by the Next.js JSON-LD guide. */
-export function serializeJsonLd(data: unknown) {
-  return JSON.stringify(data).replace(/</g, '\\u003c');
-}
+/** Serializes JSON-LD for a script tag (script-safe escaping). Kept here for existing imports; see lib/schema. */
+export { serializeJsonLd } from './schema/serialize';

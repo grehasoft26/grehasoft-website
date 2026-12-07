@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLogoGallery } from '@/lib/api';
 import { getService } from '@/lib/backend-api';
-import { buildPageMetadata } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
+import { faqItemsFromLegacyAcf, faqItemsFromSections, prepareAcfJsonLd, withVisibleFaqs, type FaqItem } from '@/lib/schema';
+import { JsonLdList } from '@/components/seo/JsonLd';
 import { resolveFlexibleLayoutForService } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
 
@@ -75,20 +77,18 @@ export default async function Page({
 
   const acf = service.acf || {};
 
-  // Custom Schema from ACF
-  const schemaJson = acf?.schema_json || '';
-
   // Hero Image (Pre-resolved by NestJS backend!)
   const heroImageUrl = service.heroImageUrl || '';
 
-  const schemaScript = schemaJson ? (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: schemaJson,
-      }}
-    />
-  ) : null;
+  // Schema from ACF `schema_json`, parsed and checked (not rendered when malformed) and reconciled with the sitewide
+  // entities. Its FAQPage is rebuilt from the FAQs the page actually shows (`faqItems`); when the ACF schema has no
+  // FAQPage, or is missing or invalid, a generated FAQPage is rendered on its own. `faqItems` undefined (templates
+  // whose FAQs are not modelled in lib/schema) leaves the ACF schema as stored.
+  const acfSchema = prepareAcfJsonLd(acf.schema_json, `service/${slug}`);
+  const pageUrl = absoluteUrl(`/${slug}`);
+  const renderSchema = (faqItems: FaqItem[] | undefined) => (
+    <JsonLdList documents={withVisibleFaqs(acfSchema, faqItems, pageUrl, `service/${slug}`)} />
+  );
 
   const flexible = resolveFlexibleLayoutForService(service);
   if (flexible.useFlexible) {
@@ -103,7 +103,7 @@ export default async function Page({
         : undefined;
     return (
       <>
-        {schemaScript}
+        {renderSchema(faqItemsFromSections(flexible.sections))}
         <main className="min-h-screen bg-white">
           {logoGallery || seoCaseStudies || flexible.featuredMedia ? (
             <ServiceSections
@@ -126,11 +126,15 @@ export default async function Page({
     );
   }
 
+  // Branding, Main, Technology and Digital Marketing templates show the FAQs of `acf.digital_marketing.faq_section`.
+  const legacyFaqSchema = renderSchema(faqItemsFromLegacyAcf(acf));
+  const storedSchema = renderSchema(undefined);
+
   switch (acf.layout_type) {
     case 'web-design':
       return (
         <>
-          {schemaScript}
+          {storedSchema}
           <WebDesignTemplate
             service={service}
             heroImageUrl={heroImageUrl}
@@ -141,7 +145,7 @@ export default async function Page({
     case 'digital-marketing':
       return (
         <>
-          {schemaScript}
+          {legacyFaqSchema}
           <DigitalMarketingTemplate
             service={service}
             heroImageUrl={heroImageUrl}
@@ -152,7 +156,7 @@ export default async function Page({
     case 'branding':
       return (
         <>
-          {schemaScript}
+          {legacyFaqSchema}
           <BrandingTemplate
             service={service}
           />
@@ -162,7 +166,7 @@ export default async function Page({
     case 'mobile-app':
       return (
         <>
-          {schemaScript}
+          {storedSchema}
           <MobileAppTemplate
             service={service}
           />
@@ -172,7 +176,7 @@ export default async function Page({
     case 'main':
       return (
         <>
-          {schemaScript}
+          {legacyFaqSchema}
           <MainTemplate
             service={service}
           />
@@ -182,7 +186,7 @@ export default async function Page({
     case 'technology':
       return (
         <>
-          {schemaScript}
+          {legacyFaqSchema}
           <TechnologyTemplate
             service={service}
           />
@@ -192,7 +196,7 @@ export default async function Page({
     default:
       return (
         <>
-          {schemaScript}
+          {storedSchema}
           <WebDesignTemplate
             service={service}
             heroImageUrl={heroImageUrl}

@@ -15,6 +15,8 @@ import {
   trimPortfolioProjects,
   trimProjectGallery,
 } from '@/lib/wp-props';
+import { prepareAcfJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const revalidate = 60;
 
@@ -50,14 +52,7 @@ export default async function PortfolioPage() {
 
   return (
     <main className="min-h-screen">
-      {page?.acf?.schema_json && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: page.acf.schema_json,
-          }}
-        />
-      )}
+      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'portfolio')} />
       {/* <Navbar /> */}
       <PageHeader
         title="Our Portfolio"

@@ -872,7 +872,9 @@ test('Production routing: app/[slug]/page.tsx uses layout_type flexible branch w
   assert.ok(routeSrc.includes('export const revalidate = 300;'));
   assert.ok(routeSrc.includes('export async function generateMetadata'));
   assert.ok(routeSrc.includes('buildPageMetadata'));
-  assert.ok(routeSrc.includes('{schemaScript}'));
+  // ACF schema is still rendered, now parsed/validated and with its FAQPage rebuilt from the visible FAQs.
+  assert.ok(routeSrc.includes('prepareAcfJsonLd(acf.schema_json'));
+  assert.ok(routeSrc.includes('renderSchema(faqItemsFromSections(flexible.sections))'));
 
   const faqSrc = fs.readFileSync(path.resolve(process.cwd(), 'components/service-sections/sections/Faq.tsx'), 'utf8');
   assert.ok(!faqSrc.includes('application/ld+json'), 'Faq must not emit duplicate JSON-LD script');

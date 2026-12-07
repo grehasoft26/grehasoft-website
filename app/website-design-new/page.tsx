@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
+import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 const WEBSITE_DESIGN_SERVICE_ID = 4737;
 
@@ -60,16 +62,19 @@ export default async function WebsiteDesignPreviewPage() {
   }
 
   return (
-    <main
-      className="min-h-screen bg-white"
-      data-sections-source="wordpress"
-      data-service-id={String(result.serviceId ?? WEBSITE_DESIGN_SERVICE_ID)}
-      data-sections-count={String(result.sections.length)}
-    >
-      <ServiceSections
-        sections={result.sections}
-        {...(result.featuredMedia ? { featuredMedia: result.featuredMedia } : {})}
-      />
-    </main>
+    <>
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/website-design'))} />
+      <main
+        className="min-h-screen bg-white"
+        data-sections-source="wordpress"
+        data-service-id={String(result.serviceId ?? WEBSITE_DESIGN_SERVICE_ID)}
+        data-sections-count={String(result.sections.length)}
+      >
+        <ServiceSections
+          sections={result.sections}
+          {...(result.featuredMedia ? { featuredMedia: result.featuredMedia } : {})}
+        />
+      </main>
+    </>
   );
 }

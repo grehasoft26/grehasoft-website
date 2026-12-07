@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { absoluteUrl, serializeJsonLd, SITE_URL } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
+import { faqItemsFromSections, faqPageJsonLd } from '@/lib/schema';
+import JsonLd from '@/components/seo/JsonLd';
 
 const LMS_DEVELOPMENT_SERVICE_ID = 5378;
 const CANONICAL_URL = absoluteUrl('/lms-development');
@@ -125,6 +127,7 @@ export default async function LmsDevelopmentPreviewPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(LMS_DEVELOPMENT_SCHEMA_GRAPH) }}
       />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

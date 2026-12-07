@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { reconcileSitewideEntities } from '@/lib/schema';
 import { cache } from 'react';
 import AiMarketingTemplate from '@/components/templates/AiMarketingTemplate';
 import { mapAiMarketingAcf } from '@/lib/adapters/ai-marketing-acf';
@@ -51,7 +52,7 @@ export default async function AiMarketingServiceAgencyPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildAiMarketingJsonLd(content)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reconcileSitewideEntities(buildAiMarketingJsonLd(content), 'ai-marketing-service-agency')) }}
       />
       <AiMarketingTemplate content={content} />
     </>
