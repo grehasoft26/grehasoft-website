@@ -6,7 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getAllPostsStrict, getPostStrict } from '@/lib/backend-api';
 import { postCategories, postPath } from '@/lib/internal-href';
-import { buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
 import { blogPostingJsonLd, prepareAcfJsonLd, type JsonLdDocument } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 import { blogPostBreadcrumb } from '@/lib/breadcrumbs';
@@ -69,7 +69,7 @@ function prepareContent(html: string) {
 function postSchema(post: any): JsonLdDocument {
   // A valid ACF schema_json is used as stored; a missing or invalid one (logged by prepareAcfJsonLd) falls back to
   // the generated BlogPosting.
-  const acfSchema = prepareAcfJsonLd(post.acf?.schema_json, `blog/${post.slug}`);
+  const acfSchema = prepareAcfJsonLd(post.acf?.schema_json, `blog/${post.slug}`, absoluteUrl(postPath(post)));
   if (acfSchema) return acfSchema;
 
   return blogPostingJsonLd(post, postPath(post));

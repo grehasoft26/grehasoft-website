@@ -3,12 +3,21 @@ import { absoluteUrl } from '@/lib/seo';
 import { adaptSections } from '@/lib/service-sections/adapters';
 import ServiceSections from '@/components/service-sections/ServiceSections';
 import softwareRows from '@/wordpress/content/software-web-apps-service-sections-import.json';
-import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import { faqItemsFromSections, faqPageJsonLd, servicePageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
 import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const SOFTWARE_SERVICE_ID = 5476;
 // The page's current, active URL. The proposed final URL is deliberately not used before the URL migration phase.
 const CANONICAL_URL = absoluteUrl('/software-web-apps');
+
+const SOFTWARE_SCHEMA_GRAPH = servicePageJsonLd({
+  url: CANONICAL_URL,
+  name: 'Software Development Services',
+  serviceType: 'Software Development',
+  description:
+    'Custom software, web applications, enterprise systems, SaaS platforms, CRM, ERP, cloud solutions and API integrations for businesses across Kochi, Kerala, India and international markets.',
+  webPageName: 'Software Development Company in Kochi, Kerala | Grehasoft',
+});
 
 /**
  * Temporary local preview of the flexible Software Development page (WordPress post 5476).
@@ -34,7 +43,7 @@ export default function SoftwareWebAppsPreviewPage() {
 
   return (
     <>
-      <JsonLdList documents={withServiceBreadcrumb([], sections, CANONICAL_URL)} />
+      <JsonLdList documents={withServiceBreadcrumb([SOFTWARE_SCHEMA_GRAPH], sections, CANONICAL_URL)} />
       <JsonLd data={faqPageJsonLd(faqItemsFromSections(sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"

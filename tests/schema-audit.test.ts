@@ -95,3 +95,28 @@ test('the BreadcrumbList must match the visible <nav aria-label="Breadcrumb"> tr
   assert.ok(audit(page([list(['Home', 'SEO'])], nav)).errors.some((e) => /differs from the visible breadcrumb/.test(e.message)));
   assert.ok(audit(page([], nav)).errors.some((e) => /has no BreadcrumbList/.test(e.message)));
 });
+
+test('nested BreadcrumbList objects and duplicate WebPage nodes for one URL are flagged as errors', () => {
+  const nestedWebPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${URL}#webpage`,
+    url: URL,
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://grehasoft.com/' },
+        { '@type': 'ListItem', position: 2, name: 'SEO', item: URL },
+      ],
+    },
+  };
+  assert.ok(audit(page([nestedWebPage])).errors.some((e) => e.check === 'breadcrumb' && /nested BreadcrumbList/.test(e.message)));
+
+  const dupA = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${URL}#webpage-a`, url: URL };
+  const dupB = { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${URL}#webpage-b`, url: URL };
+  assert.ok(checks(page([dupA, dupB])).includes('webpage'));
+
+  const svcA = { '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL}#service-a`, url: URL, name: 'SEO Services' };
+  const svcB = { '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL}#service-b`, url: URL, name: 'SEO Services' };
+  assert.ok(checks(page([svcA, svcB])).includes('service'));
+});

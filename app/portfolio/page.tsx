@@ -7,7 +7,7 @@ import CTABottomSection from '@/components/CTABottomSection';
 import Clients from '@/components/Clients';
 import type { Metadata } from 'next';
 import { getPortfolio, getPortfolioCategories, getProjectGallery, getHome, getPage } from '@/lib/backend-api';
-import { buildPageMetadata } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
 import {
   trimClients,
   trimCta,
@@ -52,7 +52,7 @@ export default async function PortfolioPage() {
 
   return (
     <main className="min-h-screen">
-      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'portfolio')} />
+      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'portfolio', absoluteUrl('/portfolio'))} />
       {/* <Navbar /> */}
       <PageHeader
         title="Our Portfolio"

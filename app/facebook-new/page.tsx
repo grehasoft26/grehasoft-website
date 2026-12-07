@@ -2,10 +2,22 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import { faqItemsFromSections, faqPageJsonLd, servicePageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
 import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const FACEBOOK_ADS_SERVICE_ID = 5016;
+const CANONICAL_URL = absoluteUrl('/facebook');
+
+const FACEBOOK_ADS_SCHEMA_GRAPH = servicePageJsonLd({
+  url: CANONICAL_URL,
+  name: 'Facebook & Meta Ads Services',
+  serviceType: 'Facebook and Meta Advertising',
+  description:
+    'Facebook Ads, Instagram Ads, retargeting, Meta Pixel setup and conversion-focused Meta advertising services for businesses across Kochi, Kerala, India and international markets.',
+  webPageName: 'Facebook Ads Agency in Kochi | Meta Ads Services – Grehasoft',
+  webPageDescription:
+    'Looking for a Facebook Ads Agency in Kochi, Kerala? Grehasoft helps businesses generate leads and sales with targeted Meta Ads and retargeting.',
+});
 
 /**
  * Temporary preview of the flexible Facebook Ads service page, rendered from live WordPress
@@ -64,8 +76,8 @@ export default async function FacebookAdsPreviewPage() {
 
   return (
     <>
-      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/facebook'))} />
-      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/facebook'))} />
+      <JsonLdList documents={withServiceBreadcrumb([FACEBOOK_ADS_SCHEMA_GRAPH], result.sections, CANONICAL_URL)} />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

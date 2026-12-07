@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
 import { toInternalHref } from '@/lib/internal-href';
-import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 
 interface PageHeaderProps {
   title: string;
@@ -57,7 +57,7 @@ export default function PageHeader({
       {breadcrumbSchema && schemaItems.length > 1 && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbJsonLd(schemaItems)) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildPageBreadcrumbJsonLd(schemaItems)) }}
         />
       )}
       {/* Decorative Elements */}
@@ -71,19 +71,21 @@ export default function PageHeader({
           transition={{ duration: 0.8 }}
         >
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 mb-6 max-w-3xl text-sm font-medium text-white/60">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-6 max-w-3xl text-sm font-medium text-white/60">
             <Link href="/" className="hover:text-accent transition-colors">Home</Link>
-            {breadcrumb.map((item, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <ChevronRight className="w-4 h-4" />
-                <Link
-                  href={item.href}
-                  className={index === breadcrumb.length - 1 ? 'text-accent' : 'hover:text-accent transition-colors'}
-                >
-                  {item.name}
-                </Link>
-              </div>
-            ))}
+            {breadcrumb
+              .filter((item, index) => !(index === 0 && (item.href === '/' || item.name.trim().toLowerCase() === 'home')))
+              .map((item, index, list) => (
+                <div key={index} className="flex items-center gap-2">
+                  <ChevronRight className="w-4 h-4" />
+                  <Link
+                    href={item.href}
+                    className={index === list.length - 1 ? 'text-accent' : 'hover:text-accent transition-colors'}
+                  >
+                    {item.name}
+                  </Link>
+                </div>
+              ))}
           </nav>
 
           <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white ${compact ? 'mb-4' : 'mb-6'} text-balance`}>

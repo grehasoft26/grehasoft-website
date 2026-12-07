@@ -1,21 +1,31 @@
 // Shared JSON-LD utility tests. Run: npx tsx --test tests/schema.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   LOCAL_BUSINESS_ID,
   ORGANIZATION_ID,
   WEBSITE_ID,
+  breadcrumbId,
   faqItemsFromLegacyAcf,
   faqItemsFromSections,
   faqPageJsonLd,
   graphNodes,
   legacyFaqSectionItems,
   localBusinessNode,
+  normalizeServiceName,
+  normalizeServiceSchemaNames,
   parseJsonLd,
   prepareAcfJsonLd,
   reconcileSitewideEntities,
+  referenceNestedBreadcrumbs,
   serializeJsonLd,
+  serviceId,
+  serviceNode,
+  servicePageJsonLd,
   sitewideJsonLd,
+  webPageId,
   withVisibleFaqs,
 } from '../lib/schema';
 import { serializeJsonLd as seoSerializeJsonLd } from '../lib/seo';
@@ -91,10 +101,39 @@ test('a page redefinition of the LocalBusiness keeps only what the sitewide node
     '@id': LOCAL_BUSINESS_ID,
     hasOfferCatalog: catalog,
   });
-  // An exact copy is removed; a different value is kept (and logged), never dropped.
+  // An exact copy is removed. A different value (e.g. stale ACF opening hours) is overridden by the sitewide value,
+  // with a logged warning, so the merged entity never states two values; page-only properties are still kept.
   assert.equal(reconcileSitewideEntities({ '@context': 'https://schema.org', ...stored }), null);
-  const changed = silence(() => reconcileSitewideEntities({ ...stored, telephone: '+91-0000000000' })) as Record<string, unknown>;
-  assert.equal(changed.telephone, '+91-0000000000');
+  const warnings: string[] = [];
+  const warn = console.warn;
+  console.warn = (m: string) => warnings.push(m);
+  let changed: unknown;
+  try {
+    changed = reconcileSitewideEntities({
+      '@context': 'https://schema.org',
+      ...stored,
+      telephone: '+91-0000000000',
+      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', opens: '09:30', closes: '18:30' }],
+      hasOfferCatalog: catalog,
+    });
+  } finally {
+    console.warn = warn;
+  }
+  assert.deepEqual(changed, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': LOCAL_BUSINESS_ID, hasOfferCatalog: catalog });
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /openingHoursSpecification/);
+  assert.match(warnings[0], /telephone/);
+});
+
+test('the sitewide business details carry the confirmed hours, email and X profile', () => {
+  const business = localBusinessNode();
+  assert.deepEqual(business.openingHoursSpecification, [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
+  ]);
+  assert.equal(business.email, 'info@grehasoft.com');
+  const org = graphNodes(sitewideJsonLd())[0];
+  assert.equal(org.email, 'info@grehasoft.com');
+  assert.ok((org.sameAs as string[]).includes('https://x.com/grehasoft'));
 });
 
 test('a node extending a sitewide entity takes its type, so the merged entity has one type', () => {
@@ -226,5 +265,139 @@ test('special-page graphs define a WebPage and every reference resolves (rendere
     assert.deepEqual(unresolvedIds(sitewideJsonLd(), rendered), [], name);
     const page = graphNodes(rendered).find((n) => n['@type'] === 'WebPage');
     assert.ok(page && String(page['@id']).endsWith('#webpage'), `${name} has a WebPage node`);
+  }
+});
+
+test('referenceNestedBreadcrumbs replaces same-page nested BreadcrumbList with an @id reference and removes other-page nested trails', () => {
+  const aboutPageUrl = 'https://grehasoft.com/about-us';
+  const aboutAcf = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': 'https://grehasoft.com/about-us/#aboutpage',
+    url: aboutPageUrl,
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://grehasoft.com/' },
+        { '@type': 'ListItem', position: 2, name: 'About Us', item: aboutPageUrl },
+      ],
+    },
+  };
+  const aboutOut = silence(() => referenceNestedBreadcrumbs(aboutAcf, aboutPageUrl, 'test-about')) as Record<string, unknown>;
+  assert.deepEqual(aboutOut.breadcrumb, { '@id': breadcrumbId(aboutPageUrl) });
+
+  const pmsPageUrl = 'https://grehasoft.com/products/pms';
+  const otherPageNode = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: 'https://grehasoft.com/products',
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://grehasoft.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://grehasoft.com/products' },
+      ],
+    },
+  };
+  const otherOut = silence(() => referenceNestedBreadcrumbs(otherPageNode, pmsPageUrl, 'test-pms-other')) as Record<string, unknown>;
+  assert.equal('breadcrumb' in otherOut, false);
+});
+
+test('services layout emits CollectionPage JSON-LD referencing the /services breadcrumb and WebSite', () => {
+  const src = fs.readFileSync(path.resolve(process.cwd(), 'app/services/layout.tsx'), 'utf8');
+  assert.ok(src.includes("type: 'CollectionPage'"));
+  assert.ok(src.includes("absoluteUrl('/services')"));
+  assert.ok(src.includes('breadcrumbId('));
+  assert.ok(src.includes('<JsonLd'));
+});
+
+test('homepage FAQ component keeps all 14 answers in the server-rendered DOM while preserving collapsed state', () => {
+  const src = fs.readFileSync(path.resolve(process.cwd(), 'components/FAQ.tsx'), 'utf8');
+  assert.ok(!src.includes('{isExpanded && ('));
+  assert.ok(src.includes('grid-rows-[0fr] opacity-0'));
+  assert.ok(src.includes('grid-rows-[1fr] opacity-100'));
+  assert.ok(src.includes('{faq.answer}'));
+});
+
+test('normalizeServiceName strips company/agency keywords and location suffixes while preserving service-specific terms', () => {
+  assert.equal(normalizeServiceName('SEO Company in Kochi'), 'SEO Services');
+  assert.equal(normalizeServiceName('Website Design Company in Kochi'), 'Website Design Services');
+  assert.equal(normalizeServiceName('Android App Development Company in Kochi'), 'Android App Development Services');
+  assert.equal(normalizeServiceName('Facebook & Meta Ads Agency in Kochi'), 'Facebook & Meta Ads Services');
+  assert.equal(normalizeServiceName('LinkedIn Advertising & B2B Lead Generation Services in Kochi, Kerala'), 'LinkedIn Advertising & B2B Lead Generation Services');
+  assert.equal(normalizeServiceName('API Integration Services Company in Kochi'), 'API Integration Services');
+  assert.equal(normalizeServiceName('Server & Cloud Solutions Company in Kochi'), 'Server & Cloud Solutions');
+  assert.equal(normalizeServiceName('Branding Packages Company in Kochi'), 'Branding Packages');
+  assert.equal(normalizeServiceName('Pinterest Marketing Services in Kochi'), 'Pinterest Marketing Services');
+  assert.equal(normalizeServiceName('SEO Services'), 'SEO Services');
+});
+
+test('prepareAcfJsonLd normalizes top-level Service.name while preserving all other Service properties', () => {
+  const raw = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${PAGE}#service`,
+        name: 'SEO Company in Kochi',
+        serviceType: 'Search Engine Optimization',
+        description: 'Result-driven SEO services.',
+        provider: { '@id': LOCAL_BUSINESS_ID },
+        areaServed: [{ '@type': 'City', name: 'Kochi' }],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'SEO Services',
+          itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Technical SEO' } }],
+        },
+      },
+    ],
+  });
+  const doc = prepareAcfJsonLd(raw, 'test-service-name', PAGE);
+  const service = graphNodes(doc).find((n) => n['@type'] === 'Service')!;
+  assert.equal(service.name, 'SEO Services');
+  assert.equal(service.serviceType, 'Search Engine Optimization');
+  assert.equal(service.description, 'Result-driven SEO services.');
+  assert.deepEqual(service.provider, { '@id': LOCAL_BUSINESS_ID });
+  assert.deepEqual(service.areaServed, [{ '@type': 'City', name: 'Kochi' }]);
+  assert.ok(service.hasOfferCatalog);
+  assert.equal(normalizeServiceSchemaNames(null), null);
+});
+
+test('servicePageJsonLd builds consistent WebPage and Service nodes linked to #localbusiness and #breadcrumb', () => {
+  const url = 'https://grehasoft.com/website-design';
+  const doc = servicePageJsonLd({
+    url,
+    name: 'Website Design Services',
+    serviceType: 'Website Design',
+    description: 'Responsive website design services.',
+  });
+  const nodes = graphNodes(doc);
+  const wp = nodes.find((n) => n['@type'] === 'WebPage')!;
+  const svc = nodes.find((n) => n['@type'] === 'Service')!;
+  assert.equal(wp['@id'], webPageId(url));
+  assert.deepEqual(wp.mainEntity, { '@id': serviceId(url) });
+  assert.deepEqual(wp.breadcrumb, { '@id': breadcrumbId(url) });
+  assert.equal(svc['@id'], serviceId(url));
+  assert.equal(svc.name, 'Website Design Services');
+  assert.deepEqual(svc.provider, { '@id': LOCAL_BUSINESS_ID });
+  assert.deepEqual(svc.mainEntityOfPage, { '@id': webPageId(url) });
+  assert.ok(Array.isArray(svc.areaServed) && svc.areaServed.length >= 3);
+  assert.deepEqual(serviceNode({ url, name: 'Website Design Company in Kochi' }).name, 'Website Design Services');
+});
+
+test('all 7 migrated service previews emit a consistent Service node via servicePageJsonLd', () => {
+  const previews = [
+    'app/website-design-new/page.tsx',
+    'app/website-development-new/page.tsx',
+    'app/facebook-new/page.tsx',
+    'app/static-html-websites-new/page.tsx',
+    'app/wordpress-development-new/page.tsx',
+    'app/ecommerce-development-new/page.tsx',
+    'app/software-web-apps-new/page.tsx',
+  ];
+  for (const rel of previews) {
+    const src = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+    assert.ok(src.includes('servicePageJsonLd('), `${rel} should use servicePageJsonLd`);
+    assert.ok(!src.includes('withServiceBreadcrumb([],'), `${rel} should pass its Service schema graph into withServiceBreadcrumb`);
   }
 });

@@ -33,7 +33,7 @@ const LINKEDIN_SCHEMA_GRAPH = {
     {
       '@type': 'Service',
       '@id': `${CANONICAL_URL}#service`,
-      name: 'LinkedIn Advertising & B2B Lead Generation Services in Kochi, Kerala',
+      name: 'LinkedIn Advertising & B2B Lead Generation Services',
       serviceType: 'LinkedIn Advertising',
       url: CANONICAL_URL,
       mainEntityOfPage: { '@id': `${CANONICAL_URL}#webpage` },

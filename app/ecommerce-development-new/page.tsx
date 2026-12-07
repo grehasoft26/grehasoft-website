@@ -2,10 +2,19 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import { faqItemsFromSections, faqPageJsonLd, servicePageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
 import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const ECOMMERCE_DEVELOPMENT_SERVICE_ID = 5343;
+const CANONICAL_URL = absoluteUrl('/ecommerce-development');
+
+const ECOMMERCE_DEVELOPMENT_SCHEMA_GRAPH = servicePageJsonLd({
+  url: CANONICAL_URL,
+  name: 'eCommerce Development Services',
+  serviceType: 'eCommerce Development',
+  description:
+    'Custom, responsive and SEO-friendly eCommerce development services using WooCommerce, Shopify and custom platforms for businesses across Kochi, Kerala, India and international markets.',
+});
 
 /**
  * Temporary Phase 3 preview of the flexible eCommerce Development page, rendered from live WordPress
@@ -62,8 +71,8 @@ export default async function EcommerceDevelopmentPreviewPage() {
 
   return (
     <>
-      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/ecommerce-development'))} />
-      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/ecommerce-development'))} />
+      <JsonLdList documents={withServiceBreadcrumb([ECOMMERCE_DEVELOPMENT_SCHEMA_GRAPH], result.sections, CANONICAL_URL)} />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

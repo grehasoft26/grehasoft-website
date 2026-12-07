@@ -8,6 +8,8 @@ export const SITEWIDE_IDS = ['organization', 'localbusiness', 'website'].map((n)
 /** Hosts allowed in schema URLs: the production site and the WordPress media host. */
 export const ALLOWED_HOSTS = new Set(['grehasoft.com', 'cms.grehasoft.com']);
 const GENERIC_BREADCRUMB_NAMES = new Set(['', 'details', 'detail', 'page', 'undefined', 'null', 'post', 'item']);
+/** WebPage and its subtypes: at most one primary page node per URL. */
+const WEBPAGE_TYPES = new Set(['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'ItemPage', 'ProfilePage', 'SearchResultsPage']);
 /** Article types: headline and date required, image and publisher logo recommended (Google Article guidelines). */
 const ARTICLE_TYPES = new Set(['Article', 'BlogPosting', 'NewsArticle']);
 
@@ -138,6 +140,49 @@ export function auditPage({ path, status, html }) {
     if (full.length !== 1) err('sitewide', `${id} has ${full.length} full definitions (expected 1)`);
   }
 
+  // Organization / LocalBusiness completeness (contact email, social profiles, opening hours).
+  const orgDef = (defs.get(`${SITE_ORIGIN}/#organization`) || []).find((o) => typeof o.name === 'string');
+  if (orgDef) {
+    if (!orgDef.email) warn('org-detail', 'Organization has no email');
+    if (!Array.isArray(orgDef.sameAs) || !orgDef.sameAs.length) warn('org-detail', 'Organization has no sameAs profiles');
+  }
+  const bizDef = (defs.get(`${SITE_ORIGIN}/#localbusiness`) || []).find((o) => typeof o.name === 'string');
+  if (bizDef) {
+    if (!bizDef.email) warn('org-detail', 'LocalBusiness has no email');
+    const hours = [].concat(bizDef.openingHoursSpecification || []).filter(isObject);
+    if (!hours.length) warn('org-detail', 'LocalBusiness has no openingHoursSpecification');
+    for (const h of hours) {
+      if (!h.opens || !h.closes || !Array.isArray(h.dayOfWeek) || !h.dayOfWeek.length) {
+        err('hours', 'OpeningHoursSpecification is missing dayOfWeek, opens or closes');
+      }
+    }
+  }
+
+  // WebPage / subtype nodes: at most one top-level WebPage node per canonical page URL.
+  const webPages = nodes.filter((n) => typesOf(n).some((t) => WEBPAGE_TYPES.has(t)));
+  const webPageUrls = new Map();
+  for (const wp of webPages) {
+    if (typeof wp.url !== 'string') continue;
+    const key = wp.url.replace(/\/+$/, '') || SITE_ORIGIN;
+    webPageUrls.set(key, (webPageUrls.get(key) || 0) + 1);
+  }
+  for (const [u, count] of webPageUrls) {
+    if (count > 1) err('webpage', `${count} WebPage nodes describe ${u} (expected at most 1)`);
+  }
+
+  // Top-level Service nodes: at most one primary Service node per page URL (sub-services belong inside hasOfferCatalog).
+  const topServices = nodes.filter((n) => typesOf(n).includes('Service'));
+  const serviceUrls = new Map();
+  for (const svc of topServices) {
+    const rawUrl = typeof svc.url === 'string' ? svc.url : typeof svc['@id'] === 'string' ? svc['@id'].split('#')[0] : '';
+    if (!rawUrl) continue;
+    const key = rawUrl.replace(/\/+$/, '') || SITE_ORIGIN;
+    serviceUrls.set(key, (serviceUrls.get(key) || 0) + 1);
+  }
+  for (const [u, count] of serviceUrls) {
+    if (count > 1) err('service', `${count} top-level Service nodes describe ${u} (expected at most 1)`);
+  }
+
   // Conflicting values for the same @id (same key, different value).
   for (const [id, list] of defs) {
     const seen = new Map();
@@ -184,8 +229,13 @@ export function auditPage({ path, status, html }) {
   const hiddenAnswers = schemaQs.filter((s) => s.a && !visibleText.includes(s.a)).length;
   if (hiddenAnswers) warn('faq-answer', `${hiddenAnswers}/${schemaQs.length} FAQ answers are not in the server HTML`);
 
-  // Breadcrumbs: one list, sequential positions, descriptive names, production URLs.
+  // Breadcrumbs: one top-level list, no nested BreadcrumbList duplicates, sequential positions, descriptive names, production URLs.
   const canonical = canonicalOf(html);
+  const topSet = new Set(nodes);
+  const nestedCrumbs = objects.filter((o) => !topSet.has(o) && typesOf(o).includes('BreadcrumbList'));
+  if (nestedCrumbs.length) {
+    err('breadcrumb', `${nestedCrumbs.length} nested BreadcrumbList object(s) found inside other nodes (reference the top-level @id instead)`);
+  }
   const crumbs = nodes.filter((n) => typesOf(n).includes('BreadcrumbList'));
   if (crumbs.length > 1) err('breadcrumb', `${crumbs.length} BreadcrumbList nodes (expected at most 1)`);
   const visibleTrail = visibleBreadcrumb(main);

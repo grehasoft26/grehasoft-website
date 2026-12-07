@@ -1,8 +1,8 @@
 import { toInternalHref } from '../internal-href';
-import { buildBreadcrumbJsonLd, canonicalPath, decodeEntities, type BreadcrumbItem } from '../seo';
+import { absoluteUrl, buildBreadcrumbJsonLd, canonicalPath, decodeEntities, type BreadcrumbItem } from '../seo';
 import type { ServiceHeroSection, ServiceSection } from '../service-sections/types';
 import { hasType, mapGraphNodes } from './graph';
-import type { JsonLdDocument, JsonLdNode } from './serialize';
+import { isPlainObject, type JsonLdDocument, type JsonLdNode } from './serialize';
 
 /**
  * BreadcrumbList of a flexible service page, mirroring the breadcrumb its hero shows (the `breadcrumb` of the
@@ -79,4 +79,67 @@ export function withServiceBreadcrumb(
     .filter((d): d is JsonLdDocument => d !== null);
 
   return replaced ? updated : [...updated, trail];
+}
+
+/** `@id` of a page's BreadcrumbList: `<canonical URL>#breadcrumb` (PageHeader, ServicesHero and the service helpers). */
+export const breadcrumbId = (pageUrl: string) => `${pageUrl}#breadcrumb`;
+
+/** The canonical page URL a node describes: its `url`, else its `@id` without the fragment. Null when neither is a URL. */
+function describedPage(node: JsonLdNode): string | null {
+  const raw = typeof node.url === 'string' ? node.url : typeof node['@id'] === 'string' ? node['@id'].split('#')[0] : '';
+  try {
+    return absoluteUrl(new URL(raw).pathname);
+  } catch {
+    return null;
+  }
+}
+
+const warnedNested = new Set<string>();
+
+/**
+ * Replaces BreadcrumbList objects nested inside other nodes (e.g. an ACF WebPage's inline `breadcrumb` trail) with a
+ * reference to the page's one top-level BreadcrumbList, `breadcrumbId(pageUrl)`, which mirrors the visible breadcrumb.
+ * A nested trail on a node that describes another page (e.g. the /products CollectionPage shown on /products/pms) is
+ * removed instead, since that page's trail is not on this page. Top-level BreadcrumbList nodes are left alone.
+ * Both cases are logged once per source.
+ */
+export function referenceNestedBreadcrumbs(
+  doc: JsonLdDocument | null,
+  pageUrl: string,
+  source = 'JSON-LD',
+): JsonLdDocument | null {
+  if (!doc) return null;
+  const page = absoluteUrl(new URL(pageUrl).pathname);
+  const changed: string[] = [];
+
+  const walk = (node: JsonLdNode): JsonLdNode => {
+    const out: JsonLdNode = {};
+    for (const [key, value] of Object.entries(node)) {
+      const items = Array.isArray(value) ? value : [value];
+      const nested = items.filter((v) => isPlainObject(v) && hasType(v, 'BreadcrumbList'));
+      if (nested.length) {
+        if (describedPage(node) === page) {
+          out[key] = { '@id': breadcrumbId(page) };
+          changed.push(`${key} → reference`);
+        } else {
+          changed.push(`${key} of ${describedPage(node) ?? 'another node'} → removed`);
+        }
+        continue;
+      }
+      out[key] = Array.isArray(value)
+        ? value.map((v) => (isPlainObject(v) ? walk(v) : v))
+        : isPlainObject(value)
+          ? walk(value)
+          : value;
+    }
+    return out;
+  };
+
+  const result = mapGraphNodes(doc, (node) => (hasType(node, 'BreadcrumbList') ? node : walk(node)));
+  const message = changed.length ? `[schema] ${source}: nested BreadcrumbList replaced by the page trail (${changed.join('; ')}).` : '';
+  if (message && !warnedNested.has(message)) {
+    warnedNested.add(message);
+    console.info(message);
+  }
+  return result;
 }

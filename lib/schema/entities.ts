@@ -61,7 +61,9 @@ function sameValue(a: unknown, b: unknown): boolean {
  * - a node about a sitewide entity takes that entity's `@type` (e.g. `Organization` → `LocalBusiness`);
  * - a page node that redefines a sitewide entity keeps only what the sitewide node does not already say: properties
  *   with the same value are dropped, anything else (e.g. the homepage's `hasOfferCatalog`) is kept on a node with the
- *   same `@id`, which consumers merge into the sitewide entity. A differing value is kept and logged, never dropped;
+ *   same `@id`, which consumers merge into the sitewide entity. A value that differs from the sitewide one is
+ *   replaced by it (the code entity is authoritative, e.g. the confirmed opening hours) and the difference is logged,
+ *   so the merged entity never states two values for one property;
  * - a redefinition with nothing left is removed (top level) or becomes a plain `{ "@id" }` reference (nested).
  *
  * Everything else in the document is returned unchanged.
@@ -91,8 +93,11 @@ export function reconcileSitewideEntities(doc: JsonLdDocument | null, source = '
         continue;
       }
       if (entity && !META_KEYS.has(key)) {
-        if (key in entity && sameValue(value, entity[key])) continue;
-        if (key in entity) conflicts.push(key);
+        if (key in entity) {
+          // Same value: already stated by the sitewide node. Different value: the sitewide value wins (logged below).
+          if (!sameValue(value, entity[key])) conflicts.push(key);
+          continue;
+        }
         extra++;
       }
       out[key] = META_KEYS.has(key) ? value : walkValue(value);
@@ -105,7 +110,7 @@ export function reconcileSitewideEntities(doc: JsonLdDocument | null, source = '
     if (conflicts.length) {
       warnOnce(
         `[schema] ${source}: ${String(id)} has values that differ from the sitewide entity (${conflicts.join(', ')}); ` +
-          'kept as stored. Align lib/schema/organization.ts or the CMS schema.',
+          'the sitewide values from lib/schema/organization.ts are used. Align the CMS schema.',
       );
     }
     return extra > 0 ? out : null;

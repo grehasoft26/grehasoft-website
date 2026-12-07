@@ -33,7 +33,7 @@ const PINTEREST_SCHEMA_GRAPH = {
     {
       '@type': 'Service',
       '@id': `${CANONICAL_URL}#service`,
-      name: 'Pinterest Marketing Services in Kochi',
+      name: 'Pinterest Marketing Services',
       serviceType: 'Pinterest Marketing Services',
       url: CANONICAL_URL,
       mainEntityOfPage: { '@id': `${CANONICAL_URL}#webpage` },

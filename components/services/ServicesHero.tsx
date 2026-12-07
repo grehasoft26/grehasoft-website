@@ -12,7 +12,7 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { ArrowDown, ArrowUpRight, ChevronRight } from 'lucide-react';
-import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import { FILL_ON_DARK } from '@/components/service-sections/CtaLink';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 import styles from './ServicesHero.module.css';
@@ -210,7 +210,7 @@ export default function ServicesHero({ serviceCount, directoryId }: ServicesHero
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbJsonLd(BREADCRUMB)) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildPageBreadcrumbJsonLd(BREADCRUMB)) }}
         />
 
         <div className={styles.backdrop} aria-hidden="true">

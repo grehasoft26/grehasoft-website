@@ -12,17 +12,21 @@ export const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
 export const ORGANIZATION_ID_ALIASES = [`${SITE_URL}/#/schema/organization/1`];
 
 /*
- * Business details, copied unchanged from the LocalBusiness node of the homepage ACF `schema_json`
- * (WordPress page "home"). Nothing here is new: keep it in step with that node when the business details change.
- * The homepage-only `hasOfferCatalog` stays in the homepage ACF schema and is merged onto this node there.
+ * Business details: the LocalBusiness node of the homepage ACF `schema_json` (WordPress page "home"), with the opening
+ * hours confirmed by the business (Mon–Sat 09:00–18:00, as the site shows them) and the X profile and email that the
+ * WordPress footer publishes. These code values are authoritative: a page schema that states a different value for one
+ * of these properties is overridden (see reconcileSitewideEntities). The homepage-only `hasOfferCatalog` stays in the
+ * homepage ACF schema and is merged onto this node there.
  */
 const NAME = 'Grehasoft';
 const URL = `${SITE_URL}/`;
 const LOGO = `${SITE_URL}/images/logo.png`;
+const EMAIL = 'info@grehasoft.com';
 const SAME_AS = [
   'https://facebook.com/grehasoft',
   'https://www.linkedin.com/company/grehasoft/',
   'https://www.instagram.com/grehasoft',
+  'https://x.com/grehasoft',
 ];
 
 /** The company: name, site, logo and social profiles. Publisher of the WebSite. */
@@ -33,6 +37,7 @@ export function organizationNode(): JsonLdNode {
     name: NAME,
     url: URL,
     logo: LOGO,
+    email: EMAIL,
     sameAs: SAME_AS,
   };
 }
@@ -53,6 +58,7 @@ export function localBusinessNode(): JsonLdNode {
     description:
       'Grehasoft is a trusted IT company in Kochi, Kerala providing website design and development, custom software development, web application development, mobile app development, ERP solutions, CRM systems, SEO, digital marketing, branding, UI/UX design, cloud solutions and end-to-end technology services for startups and enterprises.',
     telephone: '+91-8921540183',
+    email: EMAIL,
     priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
@@ -71,8 +77,8 @@ export function localBusinessNode(): JsonLdNode {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:30',
-        closes: '18:30',
+        opens: '09:00',
+        closes: '18:00',
       },
     ],
     areaServed: ['Kochi', 'Ernakulam', 'Kakkanad', 'Infopark', 'Kerala'],

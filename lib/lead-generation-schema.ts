@@ -1,5 +1,6 @@
 import type { LeadGenerationContent } from '@/types/lead-generation';
 import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { normalizeServiceName } from '@/lib/schema/service';
 import { webPageId, webPageNode } from '@/lib/schema/webpage';
 
 export { serializeJsonLd } from '@/lib/seo';
@@ -33,7 +34,7 @@ export function buildLeadGenerationJsonLd(content: LeadGenerationContent) {
       {
         '@type': 'Service',
         '@id': serviceId,
-        name: seo.service.name,
+        name: normalizeServiceName(seo.service.name),
         alternateName: seo.service.alternateName,
         serviceType: seo.service.serviceType,
         url: pageUrl,

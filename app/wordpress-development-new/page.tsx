@@ -2,10 +2,19 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import { faqItemsFromSections, faqPageJsonLd, servicePageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
 import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const WORDPRESS_DEVELOPMENT_SERVICE_ID = 5333;
+const CANONICAL_URL = absoluteUrl('/wordpress-development');
+
+const WORDPRESS_DEVELOPMENT_SCHEMA_GRAPH = servicePageJsonLd({
+  url: CANONICAL_URL,
+  name: 'WordPress Website Development Services',
+  serviceType: 'WordPress Development',
+  description:
+    'Custom WordPress and WooCommerce website development services for businesses across Kochi, Kerala, India and international markets.',
+});
 
 /**
  * Temporary Phase 2 preview of the flexible WordPress Development page, rendered from live WordPress
@@ -62,8 +71,8 @@ export default async function WordPressDevelopmentPreviewPage() {
 
   return (
     <>
-      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/wordpress-development'))} />
-      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/wordpress-development'))} />
+      <JsonLdList documents={withServiceBreadcrumb([WORDPRESS_DEVELOPMENT_SCHEMA_GRAPH], result.sections, CANONICAL_URL)} />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

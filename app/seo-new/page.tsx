@@ -33,7 +33,7 @@ const SEO_SCHEMA_GRAPH = {
     {
       '@type': 'Service',
       '@id': `${CANONICAL_URL}#service`,
-      name: 'SEO Services in Kochi',
+      name: 'SEO Services',
       serviceType: 'Search Engine Optimization',
       url: CANONICAL_URL,
       mainEntityOfPage: { '@id': `${CANONICAL_URL}#webpage` },

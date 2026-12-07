@@ -1,6 +1,7 @@
 import type { AiMarketingContent } from '@/types/ai-marketing';
 import { leadGenerationContent } from '@/lib/content/lead-generation';
 import { absoluteUrl, buildBreadcrumbJsonLd } from '@/lib/seo';
+import { normalizeServiceName } from '@/lib/schema/service';
 import { webPageId, webPageNode } from '@/lib/schema/webpage';
 
 // The organisation identity already used by the Lead Generation Service schema,
@@ -37,7 +38,7 @@ export function buildAiMarketingJsonLd(content: AiMarketingContent) {
       {
         '@type': 'Service',
         '@id': serviceId,
-        name: seo.service.name,
+        name: normalizeServiceName(seo.service.name.split('|')[0]),
         url: pageUrl,
         description: seo.service.description,
         serviceType: seo.service.serviceType,

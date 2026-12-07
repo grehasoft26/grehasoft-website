@@ -59,7 +59,7 @@ export default async function Home() {
   return (
     <main className="min-h-screen">
       {/* ACF schema (checked, reconciled with the sitewide LocalBusiness) and a FAQPage built from the visible FAQs. */}
-      <JsonLdList documents={withVisibleFaqs(prepareAcfJsonLd(homeData.schemaJson, 'home'), HOME_FAQS, absoluteUrl('/'), 'home')} />
+      <JsonLdList documents={withVisibleFaqs(prepareAcfJsonLd(homeData.schemaJson, 'home', absoluteUrl('/')), HOME_FAQS, absoluteUrl('/'), 'home')} />
       {/* <Navbar /> */}
       <Hero slides={homeData.hero} />
       <div className="relative"><KochiIntroSection />

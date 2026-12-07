@@ -381,7 +381,7 @@ test('the graph is WebPage + Service + BreadcrumbList + FAQPage, with no OfferCa
 test("the Service node is the document's, with canonical URLs and no trailing slash", () => {
   const service = node('Service');
   assert.equal(service['@id'], `${PAGE}#service`);
-  assert.equal(service.name, 'Google Business Profile Optimization in Kochi');
+  assert.equal(service.name, 'Google Business Profile Optimization');
   assert.equal(service.serviceType, 'Google Business Profile Optimization and Management');
   assert.equal(service.url, PAGE);
   assert.equal(

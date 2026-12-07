@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getCategoriesStrict, getLatestPostsStrict, getPage } from '@/lib/backend-api';
-import { buildPageMetadata } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
 import { trimPostCards } from '@/lib/wp-props';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { prepareAcfJsonLd } from '@/lib/schema';
@@ -47,7 +47,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <JsonLd data={prepareAcfJsonLd(schemaJson, 'blogs')} />
+      <JsonLd data={prepareAcfJsonLd(schemaJson, 'blogs', absoluteUrl('/blogs'))} />
 
       <BlogIndex
         posts={trimPostCards(posts)}

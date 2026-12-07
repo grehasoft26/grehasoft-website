@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPage } from "@/lib/backend-api";
 import { buildPageMetadata } from "@/lib/seo";
 import React from "react";
+import { absoluteUrl } from '@/lib/seo';
 import { prepareAcfJsonLd } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -35,7 +36,7 @@ export default async function Layout({
 
   return (
     <>
-      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'contact-us')} />
+      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'contact-us', absoluteUrl('/contact-us'))} />
 
       {children}
     </>

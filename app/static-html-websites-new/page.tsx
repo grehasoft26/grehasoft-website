@@ -2,10 +2,19 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/seo';
 import { fetchWordPressServiceSectionsById } from '@/lib/service-sections/wordpress';
 import ServiceSections from '@/components/service-sections/ServiceSections';
-import { faqItemsFromSections, faqPageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
+import { faqItemsFromSections, faqPageJsonLd, servicePageJsonLd, withServiceBreadcrumb } from '@/lib/schema';
 import JsonLd, { JsonLdList } from '@/components/seo/JsonLd';
 
 const STATIC_HTML_WEBSITES_SERVICE_ID = 5332;
+const CANONICAL_URL = absoluteUrl('/static-html-websites');
+
+const STATIC_HTML_WEBSITES_SCHEMA_GRAPH = servicePageJsonLd({
+  url: CANONICAL_URL,
+  name: 'Static Website Development Services',
+  serviceType: 'Static Website Development',
+  description:
+    'Fast, secure and SEO-friendly static HTML website development services for startups and businesses across Kochi, Kerala, India and international markets.',
+});
 
 /**
  * Temporary preview of the flexible Static HTML Website Development page, rendered from live WordPress
@@ -62,8 +71,8 @@ export default async function StaticHtmlWebsitesPreviewPage() {
 
   return (
     <>
-      <JsonLdList documents={withServiceBreadcrumb([], result.sections, absoluteUrl('/static-html-websites'))} />
-      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), absoluteUrl('/static-html-websites'))} />
+      <JsonLdList documents={withServiceBreadcrumb([STATIC_HTML_WEBSITES_SCHEMA_GRAPH], result.sections, CANONICAL_URL)} />
+      <JsonLd data={faqPageJsonLd(faqItemsFromSections(result.sections), CANONICAL_URL)} />
       <main
         className="min-h-screen bg-white"
         data-sections-source="wordpress"

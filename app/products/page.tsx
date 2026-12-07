@@ -15,6 +15,9 @@ import {
 
 import { getPage, getHome } from '@/lib/backend-api';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import JsonLd from '@/components/seo/JsonLd';
+import { prepareAcfJsonLd } from '@/lib/schema';
+import { absoluteUrl } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -43,6 +46,7 @@ export default async function ProductsPage() {
     console.log("[ProductsPage] Fallback execution path hit because data is null.");
     return (
       <main>
+        <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'products', absoluteUrl('/products'))} />
         <PageHeader
           title="Our Products"
           description="From enterprise-grade ERPs to custom AI solutions, we build powerful tools that drive digital transformation."
@@ -73,6 +77,7 @@ export default async function ProductsPage() {
 
   return (
     <main>
+      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'products', absoluteUrl('/products'))} />
 
       {/* HERO */}
       <PageHeader

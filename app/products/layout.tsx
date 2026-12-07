@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { getPage } from "@/lib/backend-api";
 import { buildPageMetadata } from "@/lib/seo";
 import React from "react";
-import { prepareAcfJsonLd } from '@/lib/schema';
-import JsonLd from '@/components/seo/JsonLd';
 
 async function getPageData() {
   const data = await getPage("products");
@@ -25,18 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function Layout({
+export default function Layout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const page = await getPageData();
-
-  return (
-    <>
-      <JsonLd data={prepareAcfJsonLd(page?.acf?.schema_json, 'products')} />
-
-      {children}
-    </>
-  );
+  // `/products` JSON-LD is rendered in app/products/page.tsx so child routes (e.g. /products/pms)
+  // do not inherit the /products CollectionPage or its /products#breadcrumb reference.
+  return <>{children}</>;
 }

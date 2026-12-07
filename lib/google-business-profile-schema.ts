@@ -1,5 +1,6 @@
 import type { GbpAreaServed, GoogleBusinessProfileContent } from '@/types/google-business-profile';
 import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { normalizeServiceName } from '@/lib/schema/service';
 import { webPageId, webPageNode } from '@/lib/schema/webpage';
 
 export { serializeJsonLd } from '@/lib/seo';
@@ -41,7 +42,7 @@ export function buildGoogleBusinessProfileJsonLd(content: GoogleBusinessProfileC
       {
         '@type': 'Service',
         '@id': serviceId,
-        name: seo.service.name,
+        name: normalizeServiceName(seo.service.name),
         serviceType: seo.service.serviceType,
         url: pageUrl,
         description: seo.service.description,

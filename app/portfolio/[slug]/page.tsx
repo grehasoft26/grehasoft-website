@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPortfolio, getPortfolioProjectStrict } from '@/lib/backend-api';
-import { buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt } from '@/lib/seo';
 import { trimPortfolioDetail, trimPortfolioRelated } from '@/lib/wp-props';
 import CaseStudyDetail from '@/components/portfolio/CaseStudyDetail';
 import { portfolioProjectJsonLd, prepareAcfJsonLd } from '@/lib/schema';
@@ -46,7 +46,7 @@ export default async function Page({ params }: PageProps) {
   // "Related works" is secondary: getPortfolio() returns [] if it fails.
   const related = await getPortfolio();
   // The project's own ACF schema when valid; otherwise WebPage + CreativeWork built from the case study.
-  const schema = prepareAcfJsonLd(project.acf?.schema_json, `portfolio/${slug}`) ?? portfolioProjectJsonLd(project);
+  const schema = prepareAcfJsonLd(project.acf?.schema_json, `portfolio/${slug}`, absoluteUrl(`/portfolio/${project.slug}`)) ?? portfolioProjectJsonLd(project);
 
   return (
     <>

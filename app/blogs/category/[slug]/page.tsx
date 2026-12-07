@@ -91,8 +91,15 @@ export default function CategoryPage({ params }: { params: Promise<{ slug: strin
     );
   };
 
+  const fallbackCategoryTitle = slug
+    ? slug
+        .split('-')
+        .filter(Boolean)
+        .map((w) => (w.toLowerCase() === 'seo' ? 'SEO' : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(' ')
+    : 'Category';
   const pageTitle =
-    categories.find((c: any) => c.slug === slug)?.name || "Category";
+    categories.find((c: any) => c.slug === slug)?.name || fallbackCategoryTitle;
 
   return (
     <main className="min-h-screen bg-white">

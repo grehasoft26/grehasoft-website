@@ -231,24 +231,24 @@ export default function FAQ() {
                       </button>
                       </h3>
 
-                      <AnimatePresence initial={false}>
-                        {isExpanded && (
-                          <motion.div
-                            id={`faq-answer-${faq.id}`}
-                            role="region"
-                            aria-labelledby={`faq-question-${faq.id}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: "easeInOut" }}
-                            className="overflow-hidden"
-                          >
-                            <div className="px-5 pb-4 md:px-6 md:pb-5 pl-[56px] md:pl-[60px] text-text-gray text-sm md:text-[15px] leading-relaxed border-t border-gray-100/80 pt-3">
-                              {faq.answer}
-                            </div>
-                          </motion.div>
+                      {/* Keep all 14 FAQ answers in server-rendered HTML while preserving the collapsed accordion UI. */}
+                      <div
+                        id={`faq-answer-${faq.id}`}
+                        role="region"
+                        aria-labelledby={`faq-question-${faq.id}`}
+                        aria-hidden={!isExpanded}
+                        inert={!isExpanded || undefined}
+                        className={cn(
+                          'grid transition-[grid-template-rows,opacity] duration-250 ease-in-out motion-reduce:transition-none',
+                          isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
                         )}
-                      </AnimatePresence>
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-5 pb-4 md:px-6 md:pb-5 pl-[56px] md:pl-[60px] text-text-gray text-sm md:text-[15px] leading-relaxed border-t border-gray-100/80 pt-3">
+                            {faq.answer}
+                          </div>
+                        </div>
+                      </div>
                     </motion.div>
                   );
                 })

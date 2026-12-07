@@ -91,8 +91,8 @@ export default async function Page({
   // entities. Its FAQPage is rebuilt from the FAQs the page actually shows (`faqItems`); when the ACF schema has no
   // FAQPage, or is missing or invalid, a generated FAQPage is rendered on its own. `faqItems` undefined (templates
   // whose FAQs are not modelled in lib/schema) leaves the ACF schema as stored.
-  const acfSchema = prepareAcfJsonLd(acf.schema_json, `service/${slug}`);
   const pageUrl = absoluteUrl(`/${slug}`);
+  const acfSchema = prepareAcfJsonLd(acf.schema_json, `service/${slug}`, pageUrl);
   const renderSchema = (faqItems: FaqItem[] | undefined) => (
     <JsonLdList documents={withVisibleFaqs(acfSchema, faqItems, pageUrl, `service/${slug}`)} />
   );

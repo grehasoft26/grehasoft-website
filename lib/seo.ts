@@ -184,5 +184,15 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
   };
 }
 
+/**
+ * The page's BreadcrumbList with a stable `@id` (`<current page URL>#breadcrumb`, the page being the last item), so
+ * other nodes (e.g. an ACF WebPage's `breadcrumb`) can reference the one visible trail instead of repeating one.
+ */
+export function buildPageBreadcrumbJsonLd(items: BreadcrumbItem[]) {
+  const list = buildBreadcrumbJsonLd(items);
+  const last = list.itemListElement[list.itemListElement.length - 1];
+  return last ? { ...list, '@id': `${last.item}#breadcrumb` } : list;
+}
+
 /** Serializes JSON-LD for a script tag (script-safe escaping). Kept here for existing imports; see lib/schema. */
 export { serializeJsonLd } from './schema/serialize';
