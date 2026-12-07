@@ -209,8 +209,8 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* Full-Width Single Large-Card Continuous Marquee */}
-      <div className="relative z-10 max-w-[1520px] mx-auto">
+      {/* Full-Width Single Large-Card Continuous Marquee: spans the full viewport at every width, fading at the screen edges. */}
+      <div className="relative z-10">
         <div
           role="region"
           aria-label="Client testimonials marquee"
