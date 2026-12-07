@@ -872,3 +872,57 @@ test('LocationBand (website-design-kochi-kerala) places full-width original-size
   assert.ok(otherLocHtml.includes('max-w-[440px] lg:max-w-[520px]'));
   assert.ok(!otherLocHtml.includes('<header class="w-full max-w-none text-left">'));
 });
+
+test('Industry Experience (website-development-industries) renders full-width header and intro above 3-col white card grid with #1AB728 headings and no divider lines, leaving other index IconGrids unchanged', () => {
+  const wdRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'wordpress/content/website-development-service-sections-import.json'),
+    'utf8',
+  );
+  const { sections } = parseServiceSectionsJson(wdRaw);
+  const indSection = sections.find(
+    (s) => s.layout === 'icon_grid' && s.settings.id === 'website-development-industries',
+  );
+  assert.ok(indSection && indSection.layout === 'icon_grid');
+  if (indSection && indSection.layout === 'icon_grid') {
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        section: { ...indSection, settings: { ...indSection.settings, eyebrow: undefined } },
+        headingId: 'website-development-industries-heading',
+      }),
+    );
+
+    // Full-width left-aligned header & intro paragraph
+    assert.ok(html.includes('<header class="mb-8 w-full max-w-none text-left">'));
+    assert.ok(html.includes('Website Development for Different Industries'));
+    assert.ok(html.includes('Website architecture should reflect how customers search, evaluate information and interact with each type of business.'));
+    // Responsive 3-col desktop, 2-col tablet, 1-col mobile white card grid without divider lines
+    assert.ok(html.includes('grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6'));
+    assert.ok(html.includes('flex h-full flex-col rounded-[18px] border border-dark/10 bg-white p-6'));
+    assert.ok(!html.includes('border-t sm:grid-cols-2'));
+    assert.ok(!html.includes('lg:col-span-4'));
+    // Green card headings (#1AB728) and preserved industry copy
+    assert.ok(html.includes('text-base font-bold leading-snug text-[#1AB728]'));
+    assert.ok(html.includes('IT &amp; Software Companies'));
+    assert.ok(html.includes('Healthcare Organizations'));
+    assert.ok(html.includes('Educational Institutions'));
+    assert.ok(html.includes('Ecommerce Businesses'));
+    assert.ok(html.includes('Financial Services'));
+    assert.ok(html.includes('Real Estate Companies'));
+  }
+
+  // Other index IconGrid sections keep the original 2-column sticky divider layout
+  const otherHtml = renderToStaticMarkup(
+    React.createElement(IconGrid, {
+      headingId: 'other-index-heading',
+      section: {
+        layout: 'icon_grid',
+        variant: 'index',
+        settings: { id: 'other-industries', heading: 'Other Industries', background: 'white' },
+        items: [{ title: 'Item One', text: 'Description one.' }],
+      },
+    }),
+  );
+  assert.ok(otherHtml.includes('lg:col-span-4 lg:sticky'));
+  assert.ok(otherHtml.includes('border-t sm:grid-cols-2'));
+  assert.ok(!otherHtml.includes('lg:grid-cols-3'));
+});

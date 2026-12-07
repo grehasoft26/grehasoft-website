@@ -152,6 +152,54 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
   }
 
   if (variant === 'index') {
+    if (settings.id === 'website-development-industries') {
+      return (
+        <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+          <header className="mb-8 w-full max-w-none text-left">
+            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+            {settings.intro && (
+              <p className={`mt-4 w-full max-w-none text-base leading-relaxed md:text-[17px] ${dark ? 'text-white/70' : 'text-text-gray'}`}>
+                {settings.intro}
+              </p>
+            )}
+            {settings.cta && (
+              <div className="mt-6">
+                <CtaLink link={settings.cta} tone={tone} />
+              </div>
+            )}
+          </header>
+          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {items.map((item) => (
+              <li
+                key={item.title}
+                className="flex h-full flex-col rounded-[18px] border border-dark/10 bg-white p-6"
+              >
+                <div className="flex items-start gap-3.5">
+                  <ItemIcon name={item.icon} tone={tone} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+                    {item.text && (
+                      <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </SectionShell>
+      );
+    }
+
     if (settings.id === 'industry-website-design') {
       return (
         <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
