@@ -86,10 +86,10 @@ export default function Awards({
     return (
       <>
         {/* Own padding instead of the shared .section-padding: a shorter top (48px desktop, 40px phones), same bottom.
-            From 1440px the content column widens to 1376px (64px from the edges at 1440) so the cards use more of
-            the screen; narrower screens keep the standard container. */}
+            Uses the standard shared container (max 1280px) at every width, so the cards line up with the Navbar's
+            logo and Get Started button and with the other homepage sections. */}
         <section className="bg-gray-50 pt-10 pb-12 md:pt-12 md:pb-16">
-          <div className="container-custom min-[1440px]:max-w-[1376px]">
+          <div className="container-custom">
 
             {/* HEADER: homepage copy. The Home ACF section_tag / section_title / highlight_text fields keep
                 driving the /awards-and-recognitions page; the award cards below stay data-driven. */}
