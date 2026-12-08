@@ -370,7 +370,7 @@ export default function LocationBand({ section, headingId }: { section: Location
             )}
           </div>
         </>
-      ) : settings.id === 'website-development-kochi-kerala' ? (
+      ) : settings.id === 'website-development-kochi-kerala' || settings.id === 'shopify-location' ? (
         <>
           <header className="w-full max-w-none text-left">
             {settings.eyebrow && (
