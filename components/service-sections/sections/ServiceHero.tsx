@@ -64,7 +64,7 @@ export default function ServiceHero({ section }: { section: ServiceHeroSection }
             {h1}
           </h1>
           {subtitle && (
-            <p className={`mt-5 text-lg md:text-xl leading-relaxed text-white/75 ${split ? 'max-w-xl' : centered ? 'mx-auto max-w-2xl' : 'max-w-2xl'}`}>
+            <p className="mt-5 w-full max-w-none text-left text-lg md:text-xl leading-relaxed text-white/75">
               {subtitle}
             </p>
           )}
