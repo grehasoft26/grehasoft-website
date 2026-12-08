@@ -201,7 +201,8 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
       );
     }
 
-    if (settings.id === 'industry-website-design') {
+    if (settings.id === 'industry-website-design' || settings.id === 'ecommerce-industries') {
+      const isEcommerceIndustries = settings.id === 'ecommerce-industries';
       return (
         <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
           <header className="mb-8 w-full max-w-none text-left">
@@ -228,18 +229,21 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             )}
           </header>
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
-            {items.map((item) => (
-              <li
-                key={item.title}
-                className="flex h-full items-start gap-4 rounded-[18px] border border-dark/[0.08] bg-white p-5 shadow-[0_10px_24px_-20px_rgba(5,4,74,0.22)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_14px_28px_-20px_rgba(5,4,74,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <ItemIcon name={item.icon} tone={tone} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
-                  <p className={`mt-1.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
-                </div>
-              </li>
-            ))}
+            {items.map((item, i) => {
+              const spanOddLast = isEcommerceIndustries && items.length % 2 === 1 && i === items.length - 1 ? 'md:col-span-2' : '';
+              return (
+                <li
+                  key={item.title}
+                  className={`flex h-full items-start gap-4 rounded-[18px] border border-dark/[0.08] bg-white p-5 shadow-[0_10px_24px_-20px_rgba(5,4,74,0.22)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_14px_28px_-20px_rgba(5,4,74,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${spanOddLast}`}
+                >
+                  <ItemIcon name={item.icon} tone={tone} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+                    <p className={`mt-1.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </SectionShell>
       );

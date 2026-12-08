@@ -273,7 +273,11 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           )}
         </header>
       ) : (
-        <header className="mx-auto mb-7 max-w-4xl text-center md:mb-9">
+        <header
+          className={`mx-auto mb-7 text-center md:mb-9 ${
+            settings.id === 'ecommerce-technology-stack' ? 'w-full max-w-none' : 'max-w-4xl'
+          }`}
+        >
           <Eyebrow tone={tone} className="justify-center">
             {settings.eyebrow}
           </Eyebrow>
@@ -281,7 +285,11 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
             {settings.heading}
           </SectionHeading>
           {settings.intro && (
-            <p className={`mx-auto mt-3 w-full max-w-none text-[15px] leading-relaxed md:text-base ${dark ? 'text-white/75' : 'text-[#444444]'}`}>
+            <p
+              className={`mx-auto mt-3 w-full max-w-none text-[15px] leading-relaxed md:text-base ${
+                settings.id === 'ecommerce-technology-stack' ? '[text-wrap:pretty] ' : ''
+              }${dark ? 'text-white/75' : 'text-[#444444]'}`}
+            >
               {settings.intro}
             </p>
           )}

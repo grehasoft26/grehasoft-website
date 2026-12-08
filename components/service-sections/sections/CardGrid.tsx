@@ -98,10 +98,12 @@ function DarkGlassCards({
   items,
   compact = false,
   inlineHeader = false,
+  compactInlineIcon = false,
 }: {
   items: TitledItem[];
   compact?: boolean;
   inlineHeader?: boolean;
+  compactInlineIcon?: boolean;
 }) {
   const odd = items.length % 2 === 1;
   const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
@@ -169,16 +171,26 @@ function DarkGlassCards({
               </>
             ) : inlineHeader ? (
               <>
-                <div className="flex items-center gap-3">
+                <div className={`flex items-center ${compactInlineIcon ? 'gap-2.5' : 'gap-3'}`}>
                   <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-white ${isGreen
+                    className={`inline-flex ${compactInlineIcon ? 'h-8 w-8 rounded-lg' : 'h-9 w-9 rounded-xl'} shrink-0 items-center justify-center border text-white ${isGreen
                       ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_16px_rgba(26,183,40,0.45)]'
                       : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_16px_rgba(7,83,246,0.45)]'
                       }`}
                   >
-                    <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+                    <Icon
+                      aria-hidden="true"
+                      className={compactInlineIcon ? 'h-4 w-4' : 'h-[18px] w-[18px]'}
+                      strokeWidth={2}
+                    />
                   </span>
-                  <h3 className="min-w-0 flex-1 text-[16px] font-bold leading-snug text-white xl:text-[17px]">
+                  <h3
+                    className={`min-w-0 flex-1 font-bold leading-snug text-white ${
+                      compactInlineIcon
+                        ? 'text-[15px] [text-wrap:balance] xl:text-[15.5px]'
+                        : 'text-[16px] xl:text-[17px]'
+                    }`}
+                  >
                     {item.title}
                   </h3>
                 </div>
@@ -214,9 +226,19 @@ function DarkGlassCards({
 }
 
 /** Generic cards (variants icon / numbered / list); dense 8+ icon service grids use compact inline-icon animated cards. */
-function Cards({ items, variant, tone }: { items: TitledItem[]; variant: 'icon' | 'numbered' | 'list'; tone: 'light' | 'dark' }) {
+function Cards({
+  items,
+  variant,
+  tone,
+  inlineGreenHeading = false,
+}: {
+  items: TitledItem[];
+  variant: 'icon' | 'numbered' | 'list';
+  tone: 'light' | 'dark';
+  inlineGreenHeading?: boolean;
+}) {
   const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
-  if (variant === 'icon' && items.length >= 8 && hasDenseCopy) {
+  if (variant === 'icon' && items.length >= 8 && hasDenseCopy && !inlineGreenHeading) {
     return <AnimatedFeatureGrid items={items} tone={tone} columns={2} className="mt-0" />;
   }
   const useTwoCol = items.length === 4 || (items.length >= 8 && hasDenseCopy);
@@ -224,13 +246,25 @@ function Cards({ items, variant, tone }: { items: TitledItem[]; variant: 'icon' 
     <ul className={useTwoCol ? 'grid gap-4 md:grid-cols-2 lg:gap-5' : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5'}>
       {items.map((item, i) => (
         <li key={item.title} className={`rounded-[18px] p-6 ${tone === 'dark' ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
-          {variant === 'numbered' ? (
-            <span aria-hidden="true" className="text-sm font-bold text-primary">{String(i + 1).padStart(2, '0')}</span>
-          ) : variant === 'icon' ? (
-            <ItemIcon name={item.icon} tone={tone} size="sm" />
-          ) : null}
-          <h3 className={`mt-4 text-lg font-bold leading-snug ${tone === 'dark' ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
-          <p className={`mt-2 text-[15px] leading-relaxed ${tone === 'dark' ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+          {inlineGreenHeading && variant === 'icon' ? (
+            <>
+              <div className="flex items-center gap-3">
+                <ItemIcon name={item.icon} tone={tone} size="sm" />
+                <h3 className="min-w-0 flex-1 text-lg font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+              </div>
+              <p className={`mt-3 text-[15px] leading-relaxed ${tone === 'dark' ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+            </>
+          ) : (
+            <>
+              {variant === 'numbered' ? (
+                <span aria-hidden="true" className="text-sm font-bold text-primary">{String(i + 1).padStart(2, '0')}</span>
+              ) : variant === 'icon' ? (
+                <ItemIcon name={item.icon} tone={tone} size="sm" />
+              ) : null}
+              <h3 className={`mt-4 text-lg font-bold leading-snug ${tone === 'dark' ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+              <p className={`mt-2 text-[15px] leading-relaxed ${tone === 'dark' ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -661,7 +695,8 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'twitter-strategy';
     const isWhyGrehasoftWebsiteDesign =
       settings.id === 'why-grehasoft-website-design' ||
-      settings.id === 'why-grehasoft-website-development';
+      settings.id === 'why-grehasoft-website-development' ||
+      settings.id === 'ecommerce-performance-scale';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -699,16 +734,24 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none ${
+                  settings.id === 'ecommerce-performance-scale' ? '[text-wrap:pretty]' : '[text-wrap:wrap]'
+                } text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
-                  {settings.heading}
+                  {settings.id === 'ecommerce-performance-scale'
+                    ? settings.heading.replace(/\s+([^\s]+)\s+([^\s]+)$/, ' $1\u00A0$2')
+                    : settings.heading}
                 </span>
               </h2>
             )}
 
             {settings.intro && (
-              <p className="mt-5 w-full max-w-none text-[15px] leading-[1.7] text-white/80 md:text-base">
+              <p
+                className={`mt-5 w-full max-w-none text-[15px] leading-[1.7] text-white/80 md:text-base${
+                  settings.id === 'ecommerce-performance-scale' ? ' [text-wrap:pretty]' : ''
+                }`}
+              >
                 {settings.intro}
               </p>
             )}
@@ -809,7 +852,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           <DarkGlassCards
             items={items}
             compact={isStaticHtmlSeo}
-            inlineHeader={settings.id === 'why-grehasoft-website-development'}
+            inlineHeader={
+              settings.id === 'why-grehasoft-website-development' ||
+              settings.id === 'ecommerce-performance-scale'
+            }
+            compactInlineIcon={settings.id === 'ecommerce-performance-scale'}
           />
         </div>
         {(settings.id === 'dm-local-seo' ||
@@ -1302,17 +1349,18 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  const isFullWidthHeader = settings.id === 'wordpress-development-services';
+  const isEcommerceSolutions = settings.id === 'ecommerce-solutions';
+  const isFullWidthHeader = settings.id === 'wordpress-development-services' || isEcommerceSolutions;
 
   return (
     <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId}>
       {isFullWidthHeader ? (
-        <header className="mb-8 w-full max-w-none md:mb-10">
+        <header className="mb-8 w-full max-w-none text-left md:mb-10">
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:wrap]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
@@ -1320,7 +1368,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             </h2>
           )}
           {settings.intro && (
-            <p className={`mt-3 text-base leading-relaxed md:text-lg ${tone === 'dark' ? 'text-white/70' : 'text-text-gray'}`}>
+            <p className={`mt-3 w-full max-w-none text-left text-base leading-relaxed md:text-lg ${tone === 'dark' ? 'text-white/70' : 'text-text-gray'}`}>
               {settings.intro}
             </p>
           )}
@@ -1328,7 +1376,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       ) : (
         <SplitHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} className="mb-8 md:mb-10" />
       )}
-      {variant === 'bento' ? <Bento items={items} /> : <Cards items={items} variant={variant} tone={tone} />}
+      {variant === 'bento' ? (
+        <Bento items={items} />
+      ) : (
+        <Cards items={items} variant={variant} tone={tone} inlineGreenHeading={isEcommerceSolutions} />
+      )}
       {ctas}
     </SectionShell>
   );
