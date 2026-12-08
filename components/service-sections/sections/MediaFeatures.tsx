@@ -331,7 +331,13 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
     <>
       <div>
         <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
-        <SectionHeading id={headingId} tone={tone} className="xl:whitespace-nowrap">{settings.heading}</SectionHeading>
+        <SectionHeading
+          id={headingId}
+          tone={tone}
+          className={settings.id === 'ecommerce-seo-architecture' ? undefined : 'xl:whitespace-nowrap'}
+        >
+          {settings.heading}
+        </SectionHeading>
         {settings.intro && <p className={`mt-4 text-lg leading-relaxed ${dark ? 'text-white/80' : 'text-dark'}`}>{settings.intro}</p>}
         {paragraphs ? (
           !showCenterVisual ? (
