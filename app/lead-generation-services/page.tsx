@@ -1,133 +1,144 @@
 import type { Metadata } from 'next';
-import { reconcileSitewideEntities, resolveServiceSchema } from '@/lib/schema';
 import { cache } from 'react';
-import LeadGenerationTemplate from '@/components/templates/LeadGenerationTemplate';
-import { mapLeadGenerationAcf } from '@/lib/adapters/lead-generation-acf';
-import { getPage } from '@/lib/backend-api';
+import { getService } from '@/lib/backend-api';
 import { leadGenerationContent } from '@/lib/content/lead-generation';
-import { buildLeadGenerationJsonLd, serializeJsonLd } from '@/lib/lead-generation-schema';
-import { readWordPressCanonical, resolveServiceCanonicalUrl } from '@/lib/seo';
-import type { LeadGenerationContent } from '@/types/lead-generation';
+import { buildLeadGenerationJsonLd } from '@/lib/lead-generation-schema';
+import {
+  faqItemsFromSections,
+  prepareAcfJsonLd,
+  reconcileSitewideEntities,
+  resolveServiceSchema,
+  withServiceBreadcrumb,
+  withVisibleFaqs,
+} from '@/lib/schema';
+import {
+  buildPageMetadata,
+  readWordPressCanonical,
+  resolveServiceCanonicalUrl,
+} from '@/lib/seo';
+import { adaptSections } from '@/lib/service-sections/adapters';
+import {
+  resolveFlexibleLayoutForService,
+  type WordPressServiceSectionsRecord,
+} from '@/lib/service-sections/wordpress';
+import { JsonLdList } from '@/components/seo/JsonLd';
+import ServiceSections from '@/components/service-sections/ServiceSections';
+import leadGenerationRows from '@/wordpress/content/lead-generation-service-sections-import.json';
 
-// Content comes from the WordPress page's ACF fields (via NestJS GET /pages/:slug).
-// The local content file is the fallback when the API, page or ACF data is unavailable.
+const SERVICE_SLUG = 'lead-generation-services';
+const WP_SERVICE_ID = 7633;
+const SCHEMA_SOURCE = `service/${SERVICE_SLUG}`;
 
+// Preserves the existing production ISR cadence. Content comes from WordPress
+// Services CPT entry 7633 via NestJS `GET /services/lead-generation-services`,
+// with the local import fixture retained strictly as an outage/offline fallback.
 export const revalidate = 60;
 
-const PAGE_SLUG = 'lead-generation-services';
-
-interface YoastMeta {
-  title?: string;
-  description?: string;
-  og_title?: string;
-  og_description?: string;
-  twitter_title?: string;
-  twitter_description?: string;
+interface LeadGenerationServiceRecord extends WordPressServiceSectionsRecord {
+  title?: { rendered?: string };
+  yoast_canonical?: string;
+  yoast_head_json?: Record<string, unknown>;
+  acf?: WordPressServiceSectionsRecord['acf'] & {
+    schema_json?: unknown;
+  };
 }
 
-function readYoast(page: unknown): YoastMeta {
-  if (typeof page !== 'object' || page === null || !('yoast_head_json' in page)) return {};
-  const yoast = page.yoast_head_json;
-  if (typeof yoast !== 'object' || yoast === null) return {};
+/** One NestJS/WordPress request per render, shared by generateMetadata and the page. */
+const getLeadGenerationServiceData = cache(async () => {
+  let service: LeadGenerationServiceRecord | null = null;
+  try {
+    service = (await getService(SERVICE_SLUG)) as LeadGenerationServiceRecord | null;
+  } catch (error) {
+    console.error('[Lead generation] Failed to load WordPress service 7633:', error);
+  }
 
-  const field = (key: keyof YoastMeta) => {
-    const value = (yoast as Record<string, unknown>)[key];
-    return typeof value === 'string' && value.trim() ? value.trim() : undefined;
-  };
+  const flexible = resolveFlexibleLayoutForService(service);
+  if (flexible.issues.length > 0) {
+    console.warn('[Lead generation] skipped WordPress flexible section rows:', flexible.issues);
+  }
+
+  const useWordPressFlexible = flexible.useFlexible && flexible.sections.length > 0;
+  const adaptedFallback = useWordPressFlexible ? null : adaptSections(leadGenerationRows);
+
+  if (!useWordPressFlexible) {
+    console.warn('[Lead generation] WordPress service 7633 unavailable; using local fallback fixture.');
+  }
+  if (adaptedFallback && adaptedFallback.issues.length > 0) {
+    console.warn('[Lead generation] skipped fallback section rows:', adaptedFallback.issues);
+  }
+
+  const sections = useWordPressFlexible ? flexible.sections : adaptedFallback!.sections;
+  const canonical = resolveServiceCanonicalUrl(
+    readWordPressCanonical(service),
+    `/${SERVICE_SLUG}`,
+    SCHEMA_SOURCE,
+  );
 
   return {
-    title: field('title'),
-    description: field('description'),
-    og_title: field('og_title'),
-    og_description: field('og_description'),
-    twitter_title: field('twitter_title'),
-    twitter_description: field('twitter_description'),
+    service,
+    serviceId: service?.id ?? WP_SERVICE_ID,
+    source: useWordPressFlexible ? ('wordpress-services' as const) : ('local-json-fallback' as const),
+    sections,
+    featuredMedia: flexible.featuredMedia,
+    canonical,
   };
-}
-
-/** One NestJS request per render, shared by generateMetadata and the page. */
-const getLeadGenerationPage = cache(
-  async (): Promise<{
-    content: LeadGenerationContent;
-    yoast: YoastMeta;
-    canonical: string;
-    wpSchemaJson?: unknown;
-  }> => {
-    let page: unknown = null;
-    try {
-      page = await getPage(PAGE_SLUG);
-    } catch (error) {
-      console.error('[Lead generation] Failed to load WordPress page:', error);
-    }
-
-    const acf =
-      typeof page === 'object' && page !== null && 'acf' in page
-        ? (page as { acf?: Record<string, unknown> }).acf
-        : undefined;
-    if (!page) console.warn('[Lead generation] WordPress page unavailable; using local content.');
-
-    const canonical = resolveServiceCanonicalUrl(
-      readWordPressCanonical(page),
-      `/${PAGE_SLUG}`,
-      PAGE_SLUG,
-    );
-    const mapped = page ? mapLeadGenerationAcf(acf) : null;
-    const content = mapped ?? leadGenerationContent;
-
-    return {
-      content: { ...content, seo: { ...content.seo, canonical } },
-      yoast: readYoast(page),
-      canonical,
-      wpSchemaJson: acf?.schema_json,
-    };
-  },
-);
+});
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { yoast, canonical } = await getLeadGenerationPage();
+  const { service } = await getLeadGenerationServiceData();
 
-  // Yoast owns the title and description; the route's existing values are the fallback.
-  const title = yoast.title ?? leadGenerationContent.seo.title;
-  const description = yoast.description ?? leadGenerationContent.seo.description;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      type: 'website',
-      siteName: 'Grehasoft',
-      title: yoast.og_title ?? title,
-      description: yoast.og_description ?? description,
-      url: canonical,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: yoast.twitter_title ?? title,
-      description: yoast.twitter_description ?? description,
-    },
-  };
+  // Production route remains indexable (no robots noindex/nofollow override).
+  return buildPageMetadata({
+    path: `/${SERVICE_SLUG}`,
+    yoast: service?.yoast_head_json,
+    wpCanonical: readWordPressCanonical(service),
+    canonicalSource: SCHEMA_SOURCE,
+    fallbackTitle: service?.title?.rendered ?? leadGenerationContent.seo.title,
+    fallbackDescription: leadGenerationContent.seo.description,
+  });
 }
 
 export default async function LeadGenerationServicesPage() {
-  const { content, canonical, wpSchemaJson } = await getLeadGenerationPage();
-  const fallbackDoc = reconcileSitewideEntities(buildLeadGenerationJsonLd(content), PAGE_SLUG);
-  const { document: jsonLd } = resolveServiceSchema({
-    wpRawSchema: wpSchemaJson,
-    fallbackSchema: fallbackDoc,
+  const { service, serviceId, source, sections, featuredMedia, canonical } =
+    await getLeadGenerationServiceData();
+
+  const preparedAcf = prepareAcfJsonLd(service?.acf?.schema_json, SCHEMA_SOURCE, canonical);
+  const fallbackSchema = reconcileSitewideEntities(
+    buildLeadGenerationJsonLd({
+      ...leadGenerationContent,
+      seo: { ...leadGenerationContent.seo, canonical },
+    }),
+    SCHEMA_SOURCE,
+  );
+  const { document: resolvedSchema } = resolveServiceSchema({
+    wpRawSchema: preparedAcf,
+    fallbackSchema,
     expectedCanonicalUrl: canonical,
-    source: PAGE_SLUG,
+    source: SCHEMA_SOURCE,
   });
+  const flexibleSchema = withServiceBreadcrumb(
+    withVisibleFaqs(resolvedSchema, faqItemsFromSections(sections), canonical, SCHEMA_SOURCE),
+    sections,
+    canonical,
+    service?.title?.rendered ?? 'Lead Generation Services',
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
-      <LeadGenerationTemplate content={content} />
+      <JsonLdList documents={flexibleSchema} />
+      <main
+        className="min-h-screen bg-white"
+        data-sections-source={source}
+        data-wp-cpt="services"
+        data-wp-service-id={String(serviceId)}
+        data-sections-count={String(sections.length)}
+      >
+        {featuredMedia ? (
+          <ServiceSections sections={sections} featuredMedia={featuredMedia} />
+        ) : (
+          <ServiceSections sections={sections} />
+        )}
+      </main>
     </>
   );
 }

@@ -884,7 +884,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies' && settings.id !== 'linkedin-markets') {
+  if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies' && settings.id !== 'linkedin-markets' && settings.id !== 'leadgen-why-grehasoft') {
     return (
       <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId} className="!py-10 md:!py-14">
         <header className="mb-6 text-left md:mb-7">
@@ -1023,6 +1023,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     settings.id === 'smm-local-reach' ||
     settings.id === 'smm-strategy' ||
     settings.id === 'dm-why-grehasoft' ||
+    settings.id === 'leadgen-why-grehasoft' ||
     settings.id === 'dm-results-timelines' ||
     settings.id === 'redesign-why-grehasoft' ||
     settings.id === 'redesign-services' ||
@@ -1157,6 +1158,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'smm-local-reach' ||
       settings.id === 'smm-strategy' ||
       settings.id === 'dm-why-grehasoft' ||
+      settings.id === 'leadgen-why-grehasoft' ||
       settings.id === 'dm-results-timelines' ||
       settings.id === 'redesign-why-grehasoft' ||
       settings.id === 'redesign-services' ||
@@ -1298,6 +1300,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
               settings.id === 'smm-services' ||
               settings.id === 'smm-strategy' ||
               settings.id === 'dm-why-grehasoft' ||
+              settings.id === 'leadgen-why-grehasoft' ||
               settings.id === 'redesign-services' ||
               settings.id === 'redesign-signs' ||
               settings.id === 'landing-conversion-ux' ||

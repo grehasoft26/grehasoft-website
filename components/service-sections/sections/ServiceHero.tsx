@@ -63,11 +63,26 @@ export default function ServiceHero({ section }: { section: ServiceHeroSection }
           >
             {h1}
           </h1>
-          {subtitle && (
-            <p className="mt-5 w-full max-w-none text-left text-lg md:text-xl leading-relaxed text-white/75">
-              {subtitle}
-            </p>
-          )}
+          {subtitle &&
+            (settings.id === 'leadgen-hero' && subtitle.includes('\n\n') ? (() => {
+              const [lead, ...rest] = subtitle.split('\n\n').map((s) => s.trim()).filter(Boolean);
+              return (
+                <>
+                  <p className="mt-5 w-full max-w-none text-left text-xl font-medium leading-snug text-white md:text-2xl">
+                    {lead}
+                  </p>
+                  {rest.map((p, idx) => (
+                    <p key={idx} className="mt-4 w-full max-w-none text-left text-lg leading-relaxed text-white/75 md:text-xl">
+                      {p}
+                    </p>
+                  ))}
+                </>
+              );
+            })() : (
+              <p className="mt-5 w-full max-w-none text-left text-lg md:text-xl leading-relaxed text-white/75">
+                {subtitle}
+              </p>
+            ))}
           {(settings.cta || settings.ctaSecondary) && (
             <div className={`mt-8 flex flex-col gap-3 sm:flex-row ${centered ? 'justify-center' : ''}`}>
               <CtaLink link={settings.cta} tone="dark" />

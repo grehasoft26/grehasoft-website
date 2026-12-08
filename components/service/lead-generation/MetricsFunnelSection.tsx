@@ -35,7 +35,7 @@ export default function MetricsFunnelSection({ metrics }: Props) {
           eyebrow={metrics.eyebrow}
           title={metrics.title}
           intro={metrics.intro}
-          className="mb-14 max-w-3xl"
+          className="mb-14 w-full max-w-none"
         />
 
         <ol className="space-y-5 lg:space-y-4">

@@ -1,0 +1,290 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "leadgen-hero",
+      "background": "navy",
+      "variant": "split-visual",
+      "cta": {
+        "title": "Book a Lead Strategy Call",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "Explore Lead Generation Methods",
+        "url": "#leadgen-solutions"
+      }
+    },
+    "h1": "Lead Generation Agency in Kochi, Kerala – for Qualified Business Leads",
+    "subtitle": "Reach relevant prospects and turn interest into business enquiries.\n\nGrehasoft helps B2B and B2C businesses attract potential customers through targeted campaigns, landing pages and clear enquiry journeys. Based in Kochi, we build lead generation strategies around your audience, target market and sales goals.",
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Lead Generation Services",
+        "url": "/lead-generation-services"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "proof",
+    "section_settings": {
+      "section_id": "leadgen-partner",
+      "eyebrow": "Your lead generation partner",
+      "heading": "Lead Generation Services Built Around Your Sales Goals",
+      "background": "white"
+    },
+    "body": [
+      "As a lead generation agency in Kochi, Kerala, Grehasoft helps businesses attract potential customers, capture relevant enquiries and identify prospects who match their products or services. Our approach considers your business objectives and creates a lead generation strategy with audience-focused planning, identification of relevant digital channels and marketing technology based on your target audience, offer and budget.",
+      "Your campaign may focus on local customers in Kochi, buyers across Kerala or a defined international market. We connect audience targeting, campaign messaging and enquiry capture so your sales team receives the information it needs to assess each opportunity."
+    ],
+    "points": [
+      {
+        "icon": "BadgeCheck",
+        "title": "10+ Years of Proven Industry Expertise",
+        "text": "A decade of experience across digital marketing, website development, and software technology services."
+      },
+      {
+        "icon": "Layers",
+        "title": "Multi-Channel Digital Marketing Capabilities",
+        "text": "SEO, AEO, GEO, GBP, Google Ads, Meta Ads, LinkedIn Ads, Social Media Marketing and Content marketing to aggressively accelerate your customer acquisition."
+      },
+      {
+        "icon": "Globe",
+        "title": "100+ Happy Clients around the world",
+        "text": "Trusted by businesses worldwide across India, Middle East, Europe, North America, Australia, New Zealand, and the Asia-Pacific."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "leadgen-solutions",
+      "eyebrow": "Our lead generation solutions",
+      "heading": "Lead Generation Solutions for B2B and B2C Businesses",
+      "intro": "Choose the support your business needs, from a focused paid campaign to a broader acquisition strategy. We recommend digital marketing channels and deliverables based on your goals, resources and sales process.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Search",
+        "title": "Inbound Lead Generation (Organic Search & Content Marketing)",
+        "text": "Attract customers who are searching on Google and AI tools for the products or services you offer. Inbound lead generation brings ready-to-buy visitors to your website through helpful content, strong search rankings, and clear service pages—without relying on paid ads. We connect customer search intent directly to simple inquiry forms, phone calls, and WhatsApp leads, so visitors have a clear path to contact your business. Our organic marketing approach focuses on four proven pillars:"
+      },
+      {
+        "icon": "Target",
+        "title": "Paid Lead Generation Campaigns",
+        "text": "Get more customer inquiries, phone calls, and WhatsApp messages with targeted online paid campaigns built for measurable sales—not just website clicks. At Grehasoft, we set up, manage, and optimize paid lead generation advertisements on Google Search, Facebook, Instagram and LinkedIn focused on lowering your cost per lead (CPL) and increasing sales. Every campaign is built around six core steps:"
+      },
+      {
+        "icon": "Briefcase",
+        "title": "B2B Lead Generation",
+        "text": "Reach business owners and corporate decision-makers who are looking for a trusted partner. We build targeted B2B lead generation campaigns across Google Search, LinkedIn and other social medias, tailored to your ideal industry, company size, and sales cycle."
+      },
+      {
+        "icon": "MapPin",
+        "title": "B2C and Local Lead Generation",
+        "text": "Reach everyday consumers and local customers who are searching for your products or services. We run targeted B2C and local lead generation campaigns across Google Search, Google Maps, Facebook, and Instagram—designed to drive phone calls, WhatsApp chats, and store visits. We focus on the exact cities and neighborhoods your business serve, and connecting local buyer intent with fast, mobile-friendly ways to contact your team."
+      },
+      {
+        "icon": "LayoutTemplate",
+        "title": "Landing Pages and Conversion Optimisation",
+        "text": "Convert clicks into real customer inquiries with dedicated, fast-loading website landing pages. Rather than sending ad visitors to a general homepage, we build focused pages with clear offers, simple benefits, mobile-friendly layouts, and short inquiry forms—removing friction between customer interest and action."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Lead Nurturing and Enquiry Management",
+        "text": "Never lose a potential customer to slow follow-ups or disorganized spreadsheets. We help you capture, track, and nurture incoming leads through CRM integration, instant sales team alerts, lead qualification forms, and automated email or WhatsApp follow-ups. Together with your team, we map out a simple workflow so every enquiry reaches the right person fast."
+      }
+    ],
+    "note": "Not every business needs every marketing channel. Depending on your budget, target customers, and sales goals, these lead generation methods can be used individually or combined into a complete growth strategy. Grehasoft helps businesses in Kochi, Kerala, and beyond select the most effective channels—focusing on practical campaigns that deliver real inquiries and measurable ROI."
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "leadgen-process",
+      "eyebrow": "Our process",
+      "heading": "How Our Lead Generation Process Works",
+      "intro": "We follow a clear 7-step process to plan, launch, and optimize lead generation campaigns that bring consistent customer enquiries.",
+      "background": "white",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "title": "Business Discovery",
+        "text": "We review your services, target buyers, sales process, and growth goals to build a tailored campaign plan."
+      },
+      {
+        "title": "Audience & Competitor Research",
+        "text": "We analyze customer search habits, buying triggers, and competitor strategies in your market."
+      },
+      {
+        "title": "Channel & Offer Planning",
+        "text": "We select the best channels (Google Ads, SEO, Meta, or LinkedIn) and map out a clear path from first click to inquiry."
+      },
+      {
+        "title": "Campaign & Landing Page Setup",
+        "text": "We build your ads, fast landing pages, enquiry forms, and call/WhatsApp conversion tracking."
+      },
+      {
+        "title": "Lead Capture & Routing",
+        "text": "We configure lead qualification forms and instant alerts so enquiries reach your sales team quickly."
+      },
+      {
+        "title": "Performance & CPL Review",
+        "text": "We measure lead volume, lead quality, conversion rates, and cost per lead (CPL) against your business targets."
+      },
+      {
+        "title": "Ongoing Optimisation",
+        "text": "We use campaign results and sales team feedback to improve targeting, messaging, and landing page conversions over time."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "leadgen-metrics",
+      "eyebrow": "Lead generation agency",
+      "heading": "How We Measure Lead Quality & Campaign ROI",
+      "intro": "We measure success by real business inquiries and sales opportunities. Our reports clearly separate your ad spend from service cost and track six core metrics.",
+      "background": "navy",
+      "variant": "dark"
+    },
+    "items": [
+      {
+        "title": "Lead Volume",
+        "text": "Total valid calls, forms, and WhatsApp inquiries."
+      },
+      {
+        "title": "Qualified Lead Rate",
+        "text": "Percentage of leads that match your target customer profile."
+      },
+      {
+        "title": "Cost Per Lead (CPL)",
+        "text": "Total ad spend divided by total valid leads captured."
+      },
+      {
+        "title": "Cost Per Qualified Lead (CPQL)",
+        "text": "Ad spend divided by sales-qualified leads only."
+      },
+      {
+        "title": "Enquiry Conversion Rate",
+        "text": "The percentage of website or landing page visitors who send an enquiry."
+      },
+      {
+        "title": "Lead-to-Opportunity Rate",
+        "text": "Percentage of leads that convert into active sales opportunities."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "leadgen-why-grehasoft",
+      "heading": "Why Choose Grehasoft as Your Lead Generation Agency in Kerala?",
+      "intro": "Grehasoft brings digital marketing, web design, and lead management solutions together to turn online searches into paying customers.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "MapPin",
+        "title": "Kochi-Based Local Team",
+        "text": "Deep understanding of businesses and buyers across Kochi, Kerala, and international markets."
+      },
+      {
+        "icon": "Route",
+        "title": "Complete End-to-End Execution",
+        "text": "Ad campaigns backed by high-converting landing pages, tracking, and lead management."
+      },
+      {
+        "icon": "Handshake",
+        "title": "Tailored Channel Selection",
+        "text": "Strategies built around your actual budget, audience, and sales workflow."
+      },
+      {
+        "icon": "Eye",
+        "title": "Transparent Deliverables",
+        "text": "Clear separation of ad spend and service fees with full ownership of your data and leads."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_band",
+    "section_settings": {
+      "section_id": "leadgen-overseas",
+      "heading": "Work With a Kochi Based Lead Generation Team From Overseas",
+      "intro": "If you run a business in the UAE, GCC, UK, Australia, Canada, or the USA and want a trusted lead generation agency in Kerala, Grehasoft makes cross-border collaboration simple. From our office in Infopark, Kochi, we manage end-to-end Google Ads, SEO, and social media lead generation for international and NRI-owned businesses. Your business location and target audience don't have to match—we run campaigns to your overseas business, or generate local leads in your international market. Before launching, we set clear agreements on time-zone communication, full ad account access, transparent reporting, and instant lead handover.",
+      "background": "tint",
+      "variant": "split"
+    },
+    "body": "<h3>Agreed before launch</h3><ul><li>Time-zone communication</li><li>Full ad account access</li><li>Transparent reporting</li><li>Instant lead handover</li></ul>"
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "leadgen-faq",
+      "eyebrow": "COMMON QUESTIONS",
+      "heading": "Frequently Asked Questions About Lead Generation Services",
+      "background": "white",
+      "variant": "split",
+      "cta": {
+        "title": "Book a Lead Strategy Call",
+        "url": "/contact-us"
+      }
+    },
+    "include_in_schema": true,
+    "items": [
+      {
+        "question": "What does Grehasoft do as a lead generation agency?",
+        "answer": "Grehasoft, as a lead generation agency, helps your business attract potential customers and capture real sales enquiries. We provide lead generation and management using Google Ads, LinkedIn Ads, Meta (Facebook and Instagram) ads, SEO, and high-converting landing pages."
+      },
+      {
+        "question": "Does Grehasoft provide lead generation services in Kochi and Kerala?",
+        "answer": "Yes. Grehasoft is based in Infopark, Kochi, and provides custom lead generation services for businesses across Kochi, Ernakulam, Trivandrum, Kozhikode, Thrissur, and all of Kerala. We tailor your campaign channels and local targeting to reach buyers in the exact cities and regions you serve."
+      },
+      {
+        "question": "What is a qualified lead?",
+        "answer": "A qualified lead is a genuine customer enquiry that meets your specific sales criteria—such as the right location, budget, project need, and buying timeline. Not every website form submission is a qualified lead, so we use screening questions and call tracking to filter out spam and low-intent enquiries before your sales team follows up."
+      },
+      {
+        "question": "Do you support both B2B and B2C lead generation?",
+        "answer": "Yes. For B2B lead generation, we target business owners, founders, and corporate decision-makers. For B2C and local lead generation, we target everyday consumers and families using Google Maps, local SEO, Facebook, and Instagram to drive immediate phone calls, WhatsApp chats, and store visits."
+      },
+      {
+        "question": "Which channels should my business use to get more leads?",
+        "answer": "The best channels depend on where your customers search and how fast you want results. Most businesses see the strongest ROI from a combination of Google Search Ads (for high-intent buyers ready to inquire now), Meta Ads (for visual offers and local awareness), and SEO and content (for long-term organic leads), all connected to a fast landing page."
+      },
+      {
+        "question": "Is lead generation different from SEO and Google Ads?",
+        "answer": "Yes. Lead generation is the complete system of attracting visitors, capturing their contact details, qualifying their interest, and handing them over to your sales team. SEO and Google Ads are individual traffic channels used inside that system—alongside landing page design, WhatsApp chat integration, and CRM follow-up."
+      },
+      {
+        "question": "How much do lead generation services cost in Kerala?",
+        "answer": "The cost of lead generation depends on your target market, industry competition, chosen channels (Google Ads, Meta, or SEO), and whether you need landing page design or CRM setup. At Grehasoft, every proposal clearly separates your monthly ad spend (paid directly to Google or Meta) from our agency management fees, with zero hidden charges."
+      },
+      {
+        "question": "How soon can we expect customer enquiries?",
+        "answer": "Paid advertising campaigns on Google Ads, Facebook, and Instagram usually start generating phone calls, form submissions, and WhatsApp leads within 2 to 7 days of launch. SEO and organic content take longer—typically 3 to 6 months—to build top search rankings, though they deliver lower-cost, long-term leads over time."
+      },
+      {
+        "question": "Can you guarantee a fixed number of leads or sales?",
+        "answer": "No ethical digital marketing agency can guarantee an exact number of sales, because final conversions depend on market competition, your pricing, offer strength, and how fast your sales team responds to enquiries. Instead, we agree on clear targets for cost per lead (CPL) and lead quality, and continuously optimize your ads and landing pages to improve ROI."
+      },
+      {
+        "question": "Who qualifies leads and follows up with prospects?",
+        "answer": "We define lead handover responsibilities with your team before launching any campaign. Grehasoft sets up automated qualification questions, instant email and WhatsApp notifications, and CRM routing so enquiries reach your staff immediately. Unless dedicated inside-sales support is included in your scope, your internal sales team calls and closes the prospects."
+      },
+      {
+        "question": "Can overseas businesses work with Grehasoft?",
+        "answer": "Yes. Businesses based in the UAE, GCC, UK, Australia, Canada, and the USA can work with Grehasoft's Kochi team to attract customers in Kerala and India or manage lead generation campaigns targeting buyers in their overseas markets, with time-zone aligned communication and client ownership of advertising accounts."
+      },
+      {
+        "question": "How do you measure campaign performance and ROI?",
+        "answer": "We track real business outcomes rather than vanity clicks. Your reports clearly measure Total Lead Volume, Qualified Lead Rate, Cost Per Lead (CPL), Cost Per Qualified Lead (CPQL), Landing Page Conversion Rate, and Lead-to-Opportunity Rate—always separating your advertising budget from service fees."
+      }
+    ]
+  }
+]

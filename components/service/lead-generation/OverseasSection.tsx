@@ -1,6 +1,6 @@
 import { CircleCheck } from 'lucide-react';
 import type { LeadGenerationContent } from '@/types/lead-generation';
-import SectionHeading from './SectionHeading';
+import { SectionHeading } from '@/components/service-sections/SectionHeader';
 
 interface Props {
   overseas: LeadGenerationContent['overseas'];
@@ -8,23 +8,30 @@ interface Props {
 
 export default function OverseasSection({ overseas }: Props) {
   return (
-    <section aria-labelledby="lead-overseas-title" className="section-padding bg-gray-50">
-      <div className="container-custom grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-7">
-          <SectionHeading id="lead-overseas-title" title={overseas.title} />
-          <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-gray-600">{overseas.body}</p>
-        </div>
+    <section aria-labelledby="lead-overseas-title" className="py-10 md:py-14 bg-[#F6F8FD]">
+      <div className="container-custom">
+        <header className="w-full max-w-none text-left">
+          <SectionHeading id="lead-overseas-title" tone="light" className="w-full max-w-none text-left">
+            {overseas.title}
+          </SectionHeading>
+          <p className="mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] text-text-gray md:text-base">
+            {overseas.body}
+          </p>
+        </header>
 
-        <div className="rounded-box-lg border border-gray-100 bg-white p-8 md:p-10 lg:col-span-5">
-          <h3 className="mb-6 text-lg font-bold text-dark">{overseas.commitmentsTitle}</h3>
-          <ul className="space-y-4">
+        <div className="mt-6 w-full rounded-[20px] border border-dark/[0.08] bg-white px-6 py-5 shadow-[0_10px_28px_-22px_rgba(5,4,74,0.18)] md:px-7 md:py-6">
+          <h3 className="mb-4 text-base font-bold text-dark md:text-lg">{overseas.commitmentsTitle}</h3>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {overseas.commitments.map((commitment) => (
-              <li key={commitment} className="flex items-center gap-3 font-medium text-dark">
+              <li
+                key={commitment}
+                className="flex items-center gap-2.5 rounded-xl border border-dark/[0.06] bg-[#F6F8FD] px-4 py-3 text-[15px] font-medium text-dark"
+              >
                 <CircleCheck
                   aria-hidden="true"
-                  className="h-6 w-6 shrink-0 text-[color-mix(in_oklab,var(--color-accent),black_32%)]"
+                  className="h-5 w-5 shrink-0 text-[#1AB728]"
                 />
-                {commitment}
+                <span>{commitment}</span>
               </li>
             ))}
           </ul>

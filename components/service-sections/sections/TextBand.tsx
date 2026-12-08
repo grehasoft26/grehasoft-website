@@ -658,6 +658,42 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     );
   }
 
+  if (settings.id === 'leadgen-overseas') {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        guides={false}
+        className="!py-10 md:!py-14"
+      >
+        <header className="w-full max-w-none text-left">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className={`mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base ${dark ? 'text-white/80' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <div
+          className={`mt-6 w-full rounded-[20px] px-6 py-5 shadow-[0_10px_28px_-22px_rgba(5,4,74,0.18)] md:px-7 md:py-6 ${
+            dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'
+          }`}
+        >
+          <RichTextBlock
+            text={body}
+            tone={tone}
+            className="w-full max-w-none [&_h3]:mb-4 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-dark md:[&_h3]:text-lg [&_ul]:grid [&_ul]:grid-cols-1 [&_ul]:gap-3 sm:[&_ul]:grid-cols-2 lg:[&_ul]:grid-cols-4 [&_ul]:list-none [&_ul]:pl-0 [&_li]:relative [&_li]:flex [&_li]:items-center [&_li]:gap-2.5 [&_li]:rounded-xl [&_li]:border [&_li]:border-dark/[0.06] [&_li]:bg-[#F6F8FD] [&_li]:px-4 [&_li]:py-3 [&_li]:text-[15px] [&_li]:font-medium [&_li]:text-dark [&_li]:before:h-2.5 [&_li]:before:w-2.5 [&_li]:before:shrink-0 [&_li]:before:rounded-full [&_li]:before:bg-[#1AB728] [&_li]:before:content-['']"
+          />
+        </div>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">

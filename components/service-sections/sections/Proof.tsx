@@ -411,7 +411,9 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS} text-[1.75rem] sm:text-[2rem] md:text-[2.125rem] xl:text-[2.25rem] xl:whitespace-nowrap`}
+              className={`${SECTION_H2_CLASS} text-[1.75rem] sm:text-[2rem] md:text-[2.125rem] xl:text-[2.25rem]${
+                settings.id === 'leadgen-partner' ? '' : ' xl:whitespace-nowrap'
+              }`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}

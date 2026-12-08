@@ -77,7 +77,7 @@ export default function SolutionsAccordion({ items }: Props) {
   };
 
   return (
-    <div className="space-y-3 [overflow-anchor:none]">
+    <div className="space-y-2.5 [overflow-anchor:none]">
       {items.map((item, index) => {
         const Icon = leadIcons[item.icon];
         const open = openId === item.id;
@@ -106,10 +106,10 @@ export default function SolutionsAccordion({ items }: Props) {
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
                 onKeyDown={(event) => onKeyDown(event, index)}
-                className="flex w-full items-center gap-4 rounded-box-lg p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-5 sm:p-5"
+                className="flex w-full items-center gap-3.5 rounded-box-lg px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4 sm:px-5 sm:py-4"
               >
                 <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-box-sm transition-colors duration-300 motion-reduce:transition-none ${
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-box-sm transition-colors duration-300 motion-reduce:transition-none ${
                     open ? 'bg-primary text-white' : 'bg-primary/10 text-primary'
                   }`}
                 >
@@ -119,13 +119,13 @@ export default function SolutionsAccordion({ items }: Props) {
                   {item.title}
                 </span>
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
                     open ? 'border-primary/20 bg-primary/10' : 'border-gray-200 bg-white'
                   }`}
                 >
                   <ChevronDown
                     aria-hidden="true"
-                    className={`h-5 w-5 text-primary transition-transform duration-300 motion-reduce:transition-none ${
+                    className={`h-4 w-4 text-primary transition-transform duration-300 motion-reduce:transition-none ${
                       open ? 'rotate-180' : ''
                     }`}
                   />
@@ -144,13 +144,13 @@ export default function SolutionsAccordion({ items }: Props) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 pb-6 sm:pr-8 sm:pb-8 sm:pl-[5.5rem]">
-                  <p className="max-w-3xl leading-relaxed text-gray-600">{item.body}</p>
+                <div className="px-4 pb-4 sm:px-5 sm:pb-5 sm:pl-[4.75rem]">
+                  <p className="w-full max-w-none text-[15px] leading-relaxed text-gray-600 md:text-base">{item.body}</p>
 
                   {item.points?.length ? (
-                    <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                    <dl className="mt-4 grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
                       {item.points.map((point) => (
-                        <div key={point.title} className="border-l-2 border-primary/25 pl-5">
+                        <div key={point.title} className="border-l-2 border-primary/25 pl-4">
                           <dt className="font-semibold text-dark">{point.title}</dt>
                           <dd className="mt-1 text-sm leading-relaxed text-gray-600">
                             {point.description}
@@ -161,7 +161,7 @@ export default function SolutionsAccordion({ items }: Props) {
                   ) : null}
 
                   {item.followUp ? (
-                    <p className="mt-6 max-w-3xl text-sm font-medium leading-relaxed text-dark">
+                    <p className="mt-4 w-full max-w-none text-sm font-medium leading-relaxed text-dark">
                       <RichText value={item.followUp} />
                     </p>
                   ) : null}

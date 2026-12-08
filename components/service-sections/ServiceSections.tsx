@@ -4,9 +4,14 @@ import type { Logo } from '@/types/logo';
 import type { IntroSplitSection, ServiceSection, TextBandSection } from '@/lib/service-sections/types';
 import type { WordPressFeaturedMedia } from '@/lib/service-sections/wordpress';
 import LogoSliderClient from '@/components/service/digital-marketing/LogoSliderClient';
+import SolutionsSection from '@/components/service/lead-generation/SolutionsSection';
+import { leadGenerationContent } from '@/lib/content/lead-generation';
 
 const SeoCaseStudiesSection = dynamic(
   () => import('@/components/service/digital-marketing/SeoCaseStudiesSection'),
+);
+const MetricsFunnelSection = dynamic(
+  () => import('@/components/service/lead-generation/MetricsFunnelSection'),
 );
 import SectionShell from './SectionShell';
 import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from './SectionHeader';
@@ -268,6 +273,31 @@ export default function ServiceSections({
             </div>
           )}
         </SectionShell>,
+      );
+      continue;
+    }
+
+    // Lead Generation: preserve the existing interactive SolutionsAccordion + sticky callout
+    // (with #enquiry-form updated to /contact-us) and MetricsFunnelSection verbatim.
+    if (section.settings.id === 'leadgen-solutions') {
+      const leadgenSolutions = {
+        ...leadGenerationContent.solutions,
+        id: 'leadgen-solutions',
+        closing: leadGenerationContent.solutions.closing.map((part) =>
+          typeof part === 'string'
+            ? part
+            : { ...part, href: part.href === '#enquiry-form' ? '/contact-us' : part.href },
+        ),
+      };
+      rendered.push(<SolutionsSection key={key} solutions={leadgenSolutions} />);
+      continue;
+    }
+
+    if (section.settings.id === 'leadgen-metrics') {
+      rendered.push(
+        <div key={key} id="leadgen-metrics">
+          <MetricsFunnelSection metrics={leadGenerationContent.metrics} />
+        </div>,
       );
       continue;
     }
