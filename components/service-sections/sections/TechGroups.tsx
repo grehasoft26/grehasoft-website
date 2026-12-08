@@ -25,14 +25,13 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
             <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-[#444444] md:text-base">
               {settings.intro}
@@ -104,14 +103,13 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
             <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-[#444444] md:text-base">
               {settings.intro}
@@ -181,14 +179,13 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
             <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-[#444444] md:text-base">
               {settings.intro}
@@ -259,7 +256,7 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}

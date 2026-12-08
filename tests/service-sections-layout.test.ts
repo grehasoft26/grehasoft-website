@@ -747,7 +747,7 @@ test('Industry-Focused Design (industry-website-design) places full-width origin
     // Full-width top header with original H2 scale and full-width intro paragraph, no narrow lg:col-span-4 split
     assert.ok(html.includes('<header class="mb-8 w-full max-w-none text-left">'));
     assert.ok(html.includes('Website Design for Different Business Needs'));
-    assert.ok(html.includes('text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(html.includes('text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance w-full max-w-none'));
     assert.ok(html.includes('Different industries have different audiences, information priorities and customer journeys.'));
     assert.ok(!html.includes('lg:col-span-4'));
     assert.ok(!html.includes('lg:col-span-8'));
@@ -926,4 +926,96 @@ test('Industry Experience (website-development-industries) renders full-width he
   assert.ok(otherHtml.includes('lg:col-span-4 lg:sticky'));
   assert.ok(otherHtml.includes('border-t sm:grid-cols-2'));
   assert.ok(!otherHtml.includes('lg:grid-cols-3'));
+});
+
+test('Global heading balance and decorative green underline removal across service sections and globals.css', () => {
+  const globalsCss = fs.readFileSync(path.join(process.cwd(), 'styles/globals.css'), 'utf8');
+  assert.match(globalsCss, /h1,\s*h2\s*\{[^}]*text-wrap:\s*balance;/);
+
+  const heroHtml = renderToStaticMarkup(
+    React.createElement(ServiceHero, {
+      section: {
+        layout: 'service_hero',
+        variant: 'split-visual',
+        h1: 'Shopify Development Company in Kochi for Custom Online Stores',
+        subtitle: 'Custom Shopify stores built for speed and conversion.',
+        breadcrumb: [
+          { label: 'Home', href: '/' },
+          { label: 'Shopify Development', href: '/shopify-development' },
+        ],
+        settings: { id: 'shopify-hero', background: 'navy' },
+      },
+    }),
+  );
+  assert.ok(heroHtml.includes('text-balance w-full max-w-none'));
+  assert.ok(!heroHtml.includes('lg:text-wrap'));
+  assert.ok(!heroHtml.includes('xl:text-wrap'));
+
+  const introHtml = renderToStaticMarkup(
+    React.createElement(IntroSplit, {
+      headingId: 'global-intro-heading',
+      section: {
+        layout: 'intro_split',
+        variant: 'visual-right',
+        body: { kind: 'paragraphs', paragraphs: ['Paragraph one.'] },
+        settings: { id: 'global-intro', eyebrow: 'INTRO', heading: 'Balanced Section Heading Example', background: 'white' },
+      },
+    }),
+  );
+  assert.ok(introHtml.includes('text-balance'));
+  assert.ok(!introHtml.includes('[text-wrap:wrap]'));
+  assert.ok(!introHtml.includes('h-[3px] w-12 rounded-full bg-[#1AB728]'));
+
+  const processHtml = renderToStaticMarkup(
+    React.createElement(ProcessSteps, {
+      headingId: 'global-process-heading',
+      section: {
+        layout: 'process_steps',
+        variant: 'stepper',
+        settings: { id: 'global-process', eyebrow: 'PROCESS', heading: 'Our Structured Process', background: 'white' },
+        steps: [{ title: 'Discover', text: 'Audit requirements.' }],
+      },
+    }),
+  );
+  assert.ok(!processHtml.includes('h-[3px] w-12 rounded-full bg-[#16C64F]'));
+
+  const cardDarkHtml = renderToStaticMarkup(
+    React.createElement(CardGrid, {
+      headingId: 'global-dark-cards-heading',
+      section: {
+        layout: 'card_grid',
+        variant: 'dark',
+        settings: { id: 'global-dark-cards', eyebrow: 'BENEFITS', heading: 'Why Choose Grehasoft', background: 'navy' },
+        items: [{ title: 'Fast Delivery', text: 'Reliable timelines.' }],
+      },
+    }),
+  );
+  assert.ok(!cardDarkHtml.includes('Q 45 1 108 6'));
+
+  const compareHtml = renderToStaticMarkup(
+    React.createElement(MediaFeatures, {
+      headingId: 'global-compare-heading',
+      section: {
+        layout: 'media_features',
+        variant: 'compare',
+        body: { kind: 'paragraphs', paragraphs: ['First paragraph.', 'Second paragraph.'] },
+        settings: { id: 'global-compare', eyebrow: 'COMPARE', heading: 'Upgrade Your Website', background: 'white' },
+        items: [{ title: 'Modern UI', text: 'Clean design.' }],
+      },
+    }),
+  );
+  assert.ok(!compareHtml.includes('Q 58 1 128 5'));
+
+  const locationHtml = renderToStaticMarkup(
+    React.createElement(LocationBand, {
+      headingId: 'global-location-heading',
+      section: {
+        layout: 'location_band',
+        body: { kind: 'paragraphs', paragraphs: ['Serving businesses across Kerala.'] },
+        areas: ['Kochi', 'Ernakulam'],
+        settings: { id: 'global-location', eyebrow: 'LOCATION', heading: 'Serving Kochi and Kerala', background: 'white' },
+      },
+    }),
+  );
+  assert.ok(!locationHtml.includes('h-[3px] w-14 rounded-full bg-[#1AB728]'));
 });

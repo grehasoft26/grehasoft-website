@@ -1134,7 +1134,7 @@ test('ServiceHero global visual rule: no-image heroes align left across variants
   assert.ok(noImageSplitStr.includes('text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]'));
   assert.ok(noImageSplitStr.includes('relative grid items-center container-custom'));
   assert.ok(!noImageSplitStr.includes('max-w-[1380px]'));
-  assert.ok(noImageSplitStr.includes('w-full max-w-none lg:text-wrap'));
+  assert.ok(noImageSplitStr.includes('text-balance w-full max-w-none'));
   assert.ok(!noImageSplitStr.includes('whitespace-nowrap'));
   assert.ok(!noImageSplitStr.includes('truncate'));
   assert.ok(noImageSplitStr.includes('text-[#1AB728]'));
@@ -1174,7 +1174,7 @@ test('ServiceHero global visual rule: no-image heroes align left across variants
     const wdesTree = ServiceHero({ section: wdesHero });
     const wdesStr = collectClasses(wdesTree);
     assert.ok(wdesStr.includes('w-full text-left'));
-    assert.ok(wdesStr.includes('w-full max-w-none lg:text-wrap'));
+    assert.ok(wdesStr.includes('text-balance w-full max-w-none'));
     assert.ok(!wdesStr.includes('xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]'));
     assert.equal(findElementsByType(wdesTree, Visual).length, 0);
 
@@ -1236,8 +1236,7 @@ test('Image & illustration refinement: IntroSplit framed card, MediaFeatures no-
     },
   });
   const introImgCls = collectClasses(introWithImg);
-  assert.ok(introImgCls.includes('w-full max-w-none [text-wrap:wrap]'));
-  assert.ok(!introImgCls.includes('text-balance'));
+  assert.ok(introImgCls.includes('text-balance w-full max-w-none'));
   assert.ok(introImgCls.includes('lg:items-stretch'));
   assert.ok(introImgCls.includes('lg:absolute lg:inset-0'));
   assert.ok(introImgCls.includes('rounded-[24px]'));
@@ -1323,7 +1322,7 @@ test('Image & illustration refinement: IntroSplit framed card, MediaFeatures no-
     });
     const ctaCls = collectClasses(ctaTree);
     assert.ok(ctaCls.includes('py-10 md:py-14'));
-    assert.ok(ctaCls.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(ctaCls.includes('text-balance mx-auto w-full max-w-none'));
     assert.ok(!ctaCls.includes('xl:whitespace-nowrap'));
     assert.ok(!ctaCls.includes('max-w-3xl'));
     assert.ok(!ctaCls.includes('block text-white'));
@@ -1482,9 +1481,8 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
         section: { ...services, settings: { ...services.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(svcHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(svcHtml.includes('text-balance w-full max-w-none'));
     assert.ok(!svcHtml.includes('lg:col-span-6'));
-    assert.ok(!svcHtml.includes('text-balance'));
   }
 
   // Section 06: Why Businesses Use WordPress -> full-width heading + 2-column paragraphs without card chrome
@@ -1497,7 +1495,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
         section: { ...whyWp, settings: { ...whyWp.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(whyWpHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(whyWpHtml.includes('text-balance w-full max-w-none'));
     assert.ok(whyWpHtml.includes('md:grid-cols-2'));
     assert.ok(!whyWpHtml.includes('max-w-3xl'));
   }
@@ -1517,7 +1515,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
     );
     assert.ok(indHtml.includes('text-left'));
     assert.ok(!indHtml.includes('text-center'));
-    assert.ok(indHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(indHtml.includes('text-balance w-full max-w-none'));
     assert.ok(indHtml.includes('lg:grid-cols-4'));
     assert.ok(indHtml.includes('flex items-center gap-3'));
     assert.ok(indHtml.includes('text-[#1AB728]'));
@@ -1539,7 +1537,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
     );
     assert.ok(techHtml.includes('text-left'));
     assert.ok(!techHtml.includes('text-center'));
-    assert.ok(techHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(techHtml.includes('text-balance w-full max-w-none'));
   }
 
   // Section 10: 7 Process Steps (stepper, full-width left-aligned header, internal titles only without floating badges)
@@ -1556,7 +1554,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
       }),
     );
     assert.ok(procHtml.includes('text-left'));
-    assert.ok(procHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(procHtml.includes('text-balance w-full max-w-none'));
     assert.ok(!procHtml.includes('-top-3.5'));
     assert.ok(procHtml.includes('01 — Discovery &amp; Planning'));
   }
@@ -1577,7 +1575,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
     );
     assert.ok(!proofHtml.includes('Years of Experience'));
     assert.ok(proofHtml.includes('lg:items-stretch'));
-    assert.ok(proofHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(proofHtml.includes('text-balance w-full max-w-none'));
     assert.ok(!proofHtml.includes('<ul'));
   }
 
@@ -1596,7 +1594,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
       }),
     );
     assert.ok(wpProjHtml.includes('text-left'));
-    assert.ok(wpProjHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(wpProjHtml.includes('text-balance w-full max-w-none'));
     assert.ok(wpProjHtml.includes('xl:!text-[2.1rem]'));
     assert.ok(wpProjHtml.includes('lg:grid-cols-3'));
     assert.ok(wpProjHtml.includes('flex items-center gap-3'));
@@ -1619,7 +1617,7 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
         section: { ...businessValue, settings: { ...businessValue.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(bvHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(bvHtml.includes('text-balance w-full max-w-none'));
     assert.ok(bvHtml.includes('xl:!text-[2.25rem]'));
     assert.ok(bvHtml.includes('md:grid-cols-2'));
     assert.ok(!bvHtml.includes('rounded-[22px]'));
@@ -1727,8 +1725,7 @@ test('eCommerce Development Phase 3: 12-section import JSON parses cleanly with 
     }
     const introTree = IntroSplit({ headingId: 'ec-intro-h', section: intro });
     const introStr = JSON.stringify(introTree);
-    assert.ok(introStr.includes('w-full max-w-none [text-wrap:wrap]'));
-    assert.ok(!introStr.includes('text-balance'));
+    assert.ok(introStr.includes('text-balance w-full max-w-none'));
     assert.ok(introStr.includes('lg:items-stretch'));
     assert.ok(introStr.includes('lg:absolute lg:inset-0'));
     assert.ok(!introStr.includes('aspect-[16/11]'));
@@ -1829,7 +1826,7 @@ test('eCommerce Development Phase 3: 12-section import JSON parses cleanly with 
       }),
     );
     assert.ok(!projHtml.includes('xl:whitespace-nowrap'));
-    assert.ok(projHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(projHtml.includes('text-balance w-full max-w-none'));
     assert.ok(projHtml.includes('lg:[&amp;_ul]:grid-cols-3'));
     assert.ok(projHtml.includes('sm:[&amp;_ul]:grid-cols-2'));
     assert.ok(
@@ -1969,7 +1966,7 @@ test('Static HTML Website Development: 10-section import JSON parses cleanly wit
         section: { ...seoSec, settings: { ...seoSec.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(seoHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(seoHtml.includes('text-balance w-full max-w-none'));
     assert.ok(!seoHtml.includes('lg:border-l'));
     assert.ok(seoHtml.includes('flex items-center gap-3'));
     assert.ok(seoHtml.includes('text-[#1AB728]'));
@@ -1988,7 +1985,7 @@ test('Static HTML Website Development: 10-section import JSON parses cleanly wit
         section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(procHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(procHtml.includes('text-balance w-full max-w-none'));
     assert.ok(!procHtml.includes('lg:border-l'));
     assert.ok(procHtml.includes('grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5'));
     assert.ok(!procHtml.includes('top-[64px] -bottom-6'));
@@ -2009,7 +2006,7 @@ test('Static HTML Website Development: 10-section import JSON parses cleanly wit
         section: { ...tech, settings: { ...tech.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(techHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(techHtml.includes('text-balance w-full max-w-none'));
     assert.ok(techHtml.includes('text-left'));
     assert.ok(techHtml.includes('lg:grid-cols-3'));
     assert.ok(techHtml.includes('flex items-center gap-3'));
@@ -2031,7 +2028,7 @@ test('Static HTML Website Development: 10-section import JSON parses cleanly wit
         section: { ...biz, settings: { ...biz.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(bizHtml.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(bizHtml.includes('text-balance w-full max-w-none'));
     assert.ok(bizHtml.includes('text-left'));
     assert.ok(!bizHtml.includes('lg:sticky'));
     assert.ok(bizHtml.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'));
@@ -2411,7 +2408,7 @@ test('Facebook Ads Service Page: 12-section import JSON parses cleanly with exac
       }),
     );
     assert.ok(html.includes('lg:grid-cols-6'));
-    assert.ok(html.includes('w-full max-w-none [text-wrap:wrap]'));
+    assert.ok(html.includes('text-balance w-full max-w-none'));
     assert.ok(html.includes('text-[#1AB728]'));
   }
 

@@ -151,7 +151,7 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
         {settings.heading && (
           <h2
             id={headingId}
-            className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+            className={`${SECTION_H2_CLASS} w-full max-w-none`}
           >
             <span
               className={dark ? 'text-white' : 'box-decoration-slice bg-clip-text text-transparent'}
@@ -161,10 +161,6 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             </span>
           </h2>
         )}
-        <span
-          aria-hidden="true"
-          className="mt-3 block h-[3px] w-12 rounded-full bg-[#1AB728]"
-        />
       </header>
 
       {/* Level 2: Two-column intro content + top-aligned sticky visual */}
@@ -309,7 +305,7 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.625rem] !leading-[1.18] sm:!text-[1.9rem] md:!text-[2.125rem] lg:!text-[2.25rem] xl:!text-[2.45rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.625rem] !leading-[1.18] sm:!text-[1.9rem] md:!text-[2.125rem] lg:!text-[2.25rem] xl:!text-[2.45rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
@@ -437,7 +433,7 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:wrap] text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none text-left text-[1.85rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2rem] xl:text-[2.25rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
@@ -490,11 +486,6 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
                 </span>
               </h2>
             )}
-
-            {/* Subtle curved green accent stroke */}
-            <svg aria-hidden="true" viewBox="0 0 130 10" fill="none" className="mt-3 h-2.5 w-32">
-              <path d="M 2 7 Q 58 1 128 5" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
-            </svg>
           </div>
 
           {/* Column 2 – First Paragraph */}

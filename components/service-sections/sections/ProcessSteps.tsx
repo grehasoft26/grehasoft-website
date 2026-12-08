@@ -149,17 +149,13 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span
-            aria-hidden="true"
-            className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]"
-          />
           {settings.intro && (
             <p
               className={`mt-3 w-full max-w-none text-[15px] leading-[1.68] md:text-base ${
@@ -175,10 +171,6 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
           <div className="lg:col-span-6">
             <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
             <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
-            <span
-              aria-hidden="true"
-              className="mt-3 block h-[3px] w-12 rounded-full bg-[#16C64F]"
-            />
           </div>
           {settings.intro && (
             <p

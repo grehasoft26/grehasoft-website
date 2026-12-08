@@ -68,17 +68,13 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
         {settings.heading && (
           <h2
             id={headingId}
-            className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.625rem] !leading-[1.18] sm:!text-[1.9rem] md:!text-[2.125rem] lg:!text-[2.25rem] xl:!text-[2.45rem]`}
+            className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.625rem] !leading-[1.18] sm:!text-[1.9rem] md:!text-[2.125rem] lg:!text-[2.25rem] xl:!text-[2.45rem]`}
           >
             <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
               {settings.heading}
             </span>
           </h2>
         )}
-        <span
-          aria-hidden="true"
-          className="mt-3 block h-[3px] w-12 rounded-full bg-[#1AB728]"
-        />
       </header>
 
       {/* Level 2: Two-column content + dynamic-height visual row */}

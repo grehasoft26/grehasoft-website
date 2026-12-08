@@ -108,7 +108,7 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} mx-auto w-full max-w-none [text-wrap:wrap] text-[1.75rem] leading-[1.18] sm:text-[2.1rem] md:text-[2.3rem] lg:text-[2.45rem] xl:text-[2.65rem]`}
+                className={`${SECTION_H2_CLASS} mx-auto w-full max-w-none text-[1.75rem] leading-[1.18] sm:text-[2.1rem] md:text-[2.3rem] lg:text-[2.45rem] xl:text-[2.65rem]`}
               >
                 {headingMatch ? (
                   <>
@@ -125,21 +125,6 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
                 )}
               </h2>
             )}
-
-            {/* Subtle curved green accent line below heading */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 180 12"
-              fill="none"
-              className="mx-auto mt-2.5 h-2.5 w-36"
-            >
-              <path
-                d="M 3 9 Q 85 1 177 6"
-                stroke="#1AB728"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-            </svg>
 
             {settings.intro && (
               <p className="mx-auto mt-3.5 max-w-4xl text-[16.5px] font-semibold leading-[1.55] text-white md:text-[18px]">

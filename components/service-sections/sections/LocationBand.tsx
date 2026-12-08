@@ -307,15 +307,13 @@ export default function LocationBand({ section, headingId }: { section: Location
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:pretty] text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none text-left text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading.replace(/\s+([^\s]+)\s+([^\s]+)$/, ' $1\u00A0$2')}
                 </span>
               </h2>
             )}
-
-            <div aria-hidden="true" className="mt-4 h-[3px] w-14 rounded-full bg-[#1AB728]" />
           </header>
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-stretch lg:gap-10">
@@ -390,15 +388,13 @@ export default function LocationBand({ section, headingId }: { section: Location
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:pretty] text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none text-left text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading}
                 </span>
               </h2>
             )}
-
-            <div aria-hidden="true" className="mt-4 h-[3px] w-14 rounded-full bg-[#1AB728]" />
           </header>
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-start lg:gap-10">
@@ -487,8 +483,6 @@ export default function LocationBand({ section, headingId }: { section: Location
                 </span>
               </h2>
             )}
-
-            <div aria-hidden="true" className="mt-4 h-[3px] w-14 rounded-full bg-[#1AB728]" />
 
             {paragraphs ? (
               <div className="mt-5 space-y-4">

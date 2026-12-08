@@ -204,7 +204,7 @@ export default function ServiceSections({
             {section.settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {section.settings.heading}
@@ -241,7 +241,7 @@ export default function ServiceSections({
                 {section.settings.heading && (
                   <h2
                     id={headingId}
-                    className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+                    className={`${SECTION_H2_CLASS} w-full max-w-none`}
                   >
                     <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                       {section.settings.heading}

@@ -92,14 +92,13 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading}
                 </span>
               </h2>
             )}
-            <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
             <div className="mt-4 space-y-3 text-[15px] leading-[1.7] text-text-gray md:text-base">
               {leadParagraphs.map((p, i) => (
                 <p key={i} className={i === 0 ? 'font-medium text-[#05044A]' : undefined}>
@@ -190,14 +189,13 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.3rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none text-left !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.3rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
         </header>
 
         {/* Equal-height two-column content below the full-width heading */}
@@ -313,7 +311,7 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.55rem] !leading-[1.18] !tracking-[-0.025em] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.6rem] xl:!text-[1.8rem]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.55rem] !leading-[1.18] !tracking-[-0.025em] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.6rem] xl:!text-[1.8rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading}
@@ -413,7 +411,7 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} text-[1.75rem] sm:text-[2rem] md:text-[2.125rem] xl:text-[2.25rem] xl:whitespace-nowrap`}
+              className={`${SECTION_H2_CLASS} text-[1.75rem] sm:text-[2rem] md:text-[2.125rem] xl:text-[2.25rem] xl:whitespace-nowrap`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}

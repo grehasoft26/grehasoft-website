@@ -58,7 +58,7 @@ export default function ServiceHero({ section }: { section: ServiceHeroSection }
           )}
           <h1
             className={`text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.06] lg:leading-[1.05] tracking-[-0.035em] text-white text-balance ${
-              hasVisual ? 'xl:max-w-[42rem] xl:text-wrap' : 'w-full max-w-none lg:text-wrap'
+              hasVisual ? 'xl:max-w-[42rem]' : 'w-full max-w-none'
             }`}
           >
             {h1}

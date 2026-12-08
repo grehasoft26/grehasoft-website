@@ -43,7 +43,7 @@ export default function GbpWhyChooseSection({ whyChoose }: Props) {
         {/* Longer line at 1280px+: 1072px of the 1216px container; at 1024px (36px): 877 of 960px. */}
         <h2
           id="gbp-why-title"
-          className="w-fit max-w-full pb-1 text-balance text-[1.75rem] font-black leading-tight sm:text-3xl md:text-4xl lg:text-[2.25rem] lg:text-wrap xl:text-[2.5rem]"
+          className="w-fit max-w-full pb-1 text-balance text-[1.75rem] font-black leading-tight sm:text-3xl md:text-4xl lg:text-[2.25rem] xl:text-[2.5rem]"
           style={BRAND_HEADING_GRADIENT}
         >
           <HeadingText title={whyChoose.title} />

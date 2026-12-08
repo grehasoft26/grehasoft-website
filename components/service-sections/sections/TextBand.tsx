@@ -356,7 +356,7 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading}
@@ -611,7 +611,7 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.85rem] md:!text-[2rem] lg:!text-[2.1rem] xl:!text-[2.25rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.85rem] md:!text-[2rem] lg:!text-[2.1rem] xl:!text-[2.25rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}

@@ -336,14 +336,13 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {introParagraphs.length > 0 && (
             <div className="mt-4 w-full max-w-none space-y-3 text-[15px] leading-[1.7] text-text-gray md:text-base">
               {introParagraphs.map((p, i) => (
@@ -387,14 +386,13 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {introParagraphs.length > 0 && (
             <div className="mt-4 w-full max-w-none space-y-3.5 text-[15px] leading-[1.7] text-text-gray md:text-base">
               {introParagraphs.map((p, i) => (
@@ -436,7 +434,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           <SectionHeading
             id={headingId}
             tone={tone}
-            className="mx-auto w-full max-w-none text-center [text-wrap:wrap] lg:whitespace-nowrap lg:!text-[2rem] xl:!text-[2.35rem]"
+            className="mx-auto w-full max-w-none text-center lg:whitespace-nowrap lg:!text-[2rem] xl:!text-[2.35rem]"
           >
             {settings.heading}
           </SectionHeading>
@@ -529,14 +527,13 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
             <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-text-gray md:text-base">
               {settings.intro}
@@ -596,14 +593,13 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}
               </span>
             </h2>
           )}
-          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
           {settings.intro && (
             <p className="mt-3 w-full max-w-none text-[15px] leading-[1.68] text-text-gray md:text-base">
               {settings.intro}
@@ -734,9 +730,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none ${
-                  settings.id === 'ecommerce-performance-scale' ? '[text-wrap:pretty]' : '[text-wrap:wrap]'
-                } text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none text-[1.8rem] sm:text-[2.125rem] md:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
                   {settings.id === 'ecommerce-performance-scale'
@@ -773,19 +767,12 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] text-[1.7rem] sm:text-[2rem] md:text-[2.15rem] lg:text-[2.25rem] xl:text-[2.4rem]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none text-[1.7rem] sm:text-[2rem] md:text-[2.15rem] lg:text-[2.25rem] xl:text-[2.4rem]`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={DARK_HEADING_GRADIENT}>
                   {settings.heading}
                 </span>
               </h2>
-            )}
-
-            {/* Subtle curved green accent stroke below H2 */}
-            {settings.id !== 'static-html-seo-foundations' && (
-              <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-2.5 h-2.5 w-24">
-                <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
-              </svg>
             )}
 
             {settings.intro && (
@@ -820,11 +807,6 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                   </span>
                 </h2>
               )}
-
-              {/* Subtle curved green accent stroke below H2 */}
-              <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-3 h-2.5 w-24">
-                <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
-              </svg>
 
               {hasVisual && settings.intro && (
                 <p className="mt-5 text-[15px] leading-[1.7] text-white/80 md:text-base">
@@ -1203,7 +1185,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] ${isStaticHtmlTech
+              className={`${SECTION_H2_CLASS} w-full max-w-none ${isStaticHtmlTech
                 ? '!text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]'
                 : '!text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]'
                 }`}
@@ -1212,12 +1194,6 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                 {settings.heading}
               </span>
             </h2>
-          )}
-          {isStaticHtmlTech && (
-            <span
-              aria-hidden="true"
-              className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]"
-            />
           )}
           {settings.intro &&
             (settings.id === 'why-choose-grehasoft-seo' && settings.intro.includes('\n• ') ? (() => {
@@ -1360,7 +1336,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] text-left`}
+              className={`${SECTION_H2_CLASS} w-full max-w-none text-left`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}

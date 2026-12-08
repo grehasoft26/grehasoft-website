@@ -74,7 +74,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]${
+              className={`${SECTION_H2_CLASS} w-full max-w-none${
                 isCompactHeader
                   ? ' !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.1rem] xl:!text-[2.25rem]'
                   : ''
@@ -161,7 +161,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading}
@@ -210,7 +210,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             {settings.heading && (
               <h2
                 id={headingId}
-                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap]`}
+                className={`${SECTION_H2_CLASS} w-full max-w-none`}
               >
                 <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                   {settings.heading}
