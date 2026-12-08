@@ -270,6 +270,7 @@ export default function LocationBand({ section, headingId }: { section: Location
   const paragraphs = body.kind === 'paragraphs' ? body.paragraphs : null;
   const lowerAreas = areas.map((a) => a.toLowerCase());
   const isKeralaAreas = lowerAreas.includes('kochi') && lowerAreas.includes('kerala');
+  const isWordPressLocation = settings.id === 'wordpress-developers-kochi-kerala';
 
   return (
     <SectionShell
@@ -455,7 +456,13 @@ export default function LocationBand({ section, headingId }: { section: Location
           </div>
         </>
       ) : (
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div
+          className={
+            isWordPressLocation
+              ? 'grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10'
+              : 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10'
+          }
+        >
           {/* Left Column: Eyebrow, Heading, Paragraphs with Icons */}
           <div className="lg:col-span-6">
             {settings.eyebrow && (
@@ -515,9 +522,19 @@ export default function LocationBand({ section, headingId }: { section: Location
 
           {/* Right Column: Dynamic Service Reach Visual + Centered Office Address Card */}
           {(areas.length > 0 || address) && (
-            <div className="flex flex-col items-center lg:col-span-6">
+            <div
+              className={
+                isWordPressLocation
+                  ? 'flex flex-col items-center justify-between lg:col-span-6'
+                  : 'flex flex-col items-center lg:col-span-6'
+              }
+            >
               {areas.length > 0 && (
-                isKeralaAreas ? <KeralaReachMap areas={areas} /> : <GenericReachRings areas={areas} />
+                isKeralaAreas ? (
+                  <KeralaReachMap areas={areas} fitLabels={isWordPressLocation} />
+                ) : (
+                  <GenericReachRings areas={areas} />
+                )
               )}
               {address && (
                 <address className="mt-3 inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-[#1AB728]/20 bg-[linear-gradient(90deg,#FFFFFF_0%,#F1FBF3_100%)] px-4 py-2.5 not-italic shadow-[0_10px_28px_-18px_rgba(5,4,74,0.22)] sm:rounded-full sm:pr-6">

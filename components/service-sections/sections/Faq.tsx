@@ -155,17 +155,24 @@ export default function Faq({ section, headingId }: { section: FaqSection; headi
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
         {/* Left Column: Eyebrow, Heading, FAQ Illustration */}
         <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-          {settings.eyebrow && (
-            <div className="mb-3 flex items-center gap-3">
-              <Eyebrow tone="light" className="!mb-0">
-                {settings.eyebrow}
-              </Eyebrow>
-              <span
-                aria-hidden="true"
-                className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#0753F6]/50 via-[#1AB728]/50 to-transparent sm:inline-block"
-              />
-            </div>
-          )}
+          {(() => {
+            const eyebrow =
+              settings.eyebrow ||
+              (settings.id === 'wordpress-development-faq' ? 'COMMON QUESTIONS' : undefined);
+            return (
+              eyebrow && (
+                <div className="mb-3 flex items-center gap-3">
+                  <Eyebrow tone="light" className="!mb-0">
+                    {eyebrow}
+                  </Eyebrow>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#0753F6]/50 via-[#1AB728]/50 to-transparent sm:inline-block"
+                  />
+                </div>
+              )
+            );
+          })()}
 
           {settings.heading && (
             <h2
