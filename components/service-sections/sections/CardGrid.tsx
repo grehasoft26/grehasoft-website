@@ -678,11 +678,6 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
               </h2>
             )}
 
-            {/* Subtle curved green accent stroke below H2 */}
-            <svg aria-hidden="true" viewBox="0 0 110 10" fill="none" className="mt-3 h-2.5 w-24">
-              <path d="M 2 7 Q 45 1 108 6" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
-            </svg>
-
             {settings.intro && (
               <p className="mt-5 w-full max-w-none text-[15px] leading-[1.7] text-white/80 md:text-base">
                 {settings.intro}

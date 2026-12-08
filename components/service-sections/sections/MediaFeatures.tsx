@@ -442,11 +442,6 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
             </h2>
           )}
 
-          {/* Subtle curved green accent stroke */}
-          <svg aria-hidden="true" viewBox="0 0 130 10" fill="none" className="mt-3 h-2.5 w-32">
-            <path d="M 2 7 Q 58 1 128 5" stroke="#1AB728" strokeWidth="3.2" strokeLinecap="round" />
-          </svg>
-
           {settings.intro && (
             <p className="mt-4 w-full max-w-none text-base font-medium leading-relaxed text-[#05044A]">
               {settings.intro}
