@@ -184,6 +184,17 @@ export default function Faq({ section, headingId }: { section: FaqSection; headi
             </p>
           )}
 
+          {settings.id === 'bp-faq' && section.note && (() => {
+            const [tipLabel = '', ...tipLines] = section.note.split('\n');
+            const tipText = tipLines.join(' ').trim();
+            return (
+              <div className="mt-5 rounded-2xl border border-[#0753F6]/12 bg-white/80 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#1AB728]">{tipLabel.trim()}</p>
+                {tipText && <p className="mt-1.5 text-[15px] font-medium italic leading-relaxed text-[#05044A]">{tipText}</p>}
+              </div>
+            );
+          })()}
+
           <FaqIllustration />
 
           {settings.cta && (

@@ -56,7 +56,7 @@ function Checklist({ items }: { items: TitledItem[] }) {
             <CheckCircle2 aria-hidden="true" strokeWidth={1.75} className="h-7 w-7 shrink-0 text-primary" />
             <h3 className="pt-[3px] text-[17px] font-bold leading-[1.3] text-accent md:text-lg">{item.title}</h3>
           </div>
-          <p className="mt-1 text-[15px] font-normal leading-[1.55] text-[#444444]">{item.text}</p>
+          {item.text && <p className="mt-1 text-[15px] font-normal leading-[1.55] text-[#444444]">{item.text}</p>}
         </li>
       ))}
     </ul>
@@ -265,6 +265,106 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
+  // Branding Packages: "What Makes Our Branding Process Different" — 2 intro paragraphs + 4 feature tag cards (no invented descriptions).
+  if (settings.id === 'bp-process-difference') {
+    const introParagraphs = (settings.intro ?? '').split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-6 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+          {introParagraphs.length > 0 && (
+            <div className="mt-4 w-full max-w-none space-y-3 text-[15px] leading-[1.7] text-text-gray md:text-base">
+              {introParagraphs.map((p, i) => (
+                <p key={i} className={i === 0 ? 'font-medium text-[#05044A]' : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
+        </header>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {items.map((item, i) => {
+            const isEven = i % 2 === 1;
+            return (
+              <li
+                key={item.title}
+                className={`flex items-center gap-3.5 rounded-[18px] p-5 shadow-[0_8px_22px_-16px_rgba(5,4,74,0.16)] ${
+                  isEven
+                    ? 'border border-[#C9E8D1] bg-[#EAF8EE]'
+                    : 'border border-[#C9DCFF] bg-[#EAF2FF]'
+                }`}
+              >
+                <ItemIcon name={item.icon} tone="light" size="sm" />
+                <h3 className="min-w-0 flex-1 text-[15.5px] font-bold leading-snug text-[#05044A]">{item.title}</h3>
+              </li>
+            );
+          })}
+        </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  // Branding Packages: "Why Your Business Needs Professional Branding Packages" — 3 paragraphs, pull quote, and 6 full-sentence benefit cards.
+  if (settings.id === 'bp-why-branding') {
+    const introParagraphs = (settings.intro ?? '').split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-7 w-full max-w-none text-left md:mb-9">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+          {introParagraphs.length > 0 && (
+            <div className="mt-4 w-full max-w-none space-y-3.5 text-[15px] leading-[1.7] text-text-gray md:text-base">
+              {introParagraphs.map((p, i) => (
+                <p key={i} className={i === 0 ? 'font-medium text-[#05044A]' : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
+          {section.note && (
+            <blockquote className="mt-6 rounded-2xl border-l-4 border-[#1AB728] bg-[#F5F9FF] px-5 py-4 text-[15.5px] font-medium italic leading-relaxed text-[#05044A] md:px-6 md:text-base">
+              {section.note}
+            </blockquote>
+          )}
+        </header>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {items.map((item) => (
+            <li
+              key={item.title}
+              className="flex h-full flex-col gap-3.5 rounded-[20px] border border-dark/[0.08] bg-white p-5 shadow-[0_12px_28px_-22px_rgba(5,4,74,0.2)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6"
+            >
+              <ItemIcon name={item.icon} tone="light" size="sm" />
+              <p className="text-[15px] font-medium leading-[1.65] text-[#05044A]">{item.title}</p>
+            </li>
+          ))}
+        </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   if (variant === 'showcase' && settings.id === 'custom-website-design') {
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
@@ -346,6 +446,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {ctas && <div className="flex justify-center [&>div]:justify-center">{ctas}</div>}
         </div>
         <div className="mt-8 md:mt-10"><Checklist items={items} /></div>
+        {settings.id === 'bp-conversion-strategy' && section.note && (
+          <p className="mx-auto mt-7 max-w-3xl text-center text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+            {section.note}
+          </p>
+        )}
       </SectionShell>
     );
   }
@@ -411,7 +516,12 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
-  if (settings.id === 'dm-services' || settings.id === 'swdev-services') {
+  if (
+    settings.id === 'dm-services' ||
+    settings.id === 'swdev-services' ||
+    settings.id === 'bp-brand-ecosystems' ||
+    settings.id === 'bp-packages'
+  ) {
     const titleLinks = settings.id === 'swdev-services';
     return (
       <SectionShell

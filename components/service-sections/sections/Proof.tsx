@@ -76,6 +76,212 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
     settings.id === 'experience-expertise';
   const pointsGridCols = points.length === 4 ? 'md:grid-cols-2 xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3';
 
+  if (settings.id === 'bp-global-experience') {
+    const leadParagraphs = paragraphs && paragraphs.length > 1 ? paragraphs.slice(0, -1) : paragraphs ?? [];
+    const quoteText = paragraphs && paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="relative overflow-hidden !py-10 md:!py-14"
+      >
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <Eyebrow tone="light">{settings.eyebrow}</Eyebrow>
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+            <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+            <div className="mt-4 space-y-3 text-[15px] leading-[1.7] text-text-gray md:text-base">
+              {leadParagraphs.map((p, i) => (
+                <p key={i} className={i === 0 ? 'font-medium text-[#05044A]' : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          {quoteText && (
+            <div className="flex lg:col-span-5">
+              <blockquote className="relative flex w-full flex-col justify-center overflow-hidden rounded-[22px] border border-[#0753F6]/15 bg-[linear-gradient(155deg,#F5F9FF_0%,#EDF4FF_60%,#EFFBF2_100%)] p-6 shadow-[0_14px_34px_-22px_rgba(5,4,74,0.22)]">
+                <span aria-hidden="true" className="mb-3 block h-1 w-12 rounded-full bg-[#1AB728]" />
+                <p className="text-[15.5px] font-medium italic leading-[1.68] text-[#05044A] md:text-base">
+                  &ldquo;{quoteText}&rdquo;
+                </p>
+              </blockquote>
+            </div>
+          )}
+        </div>
+
+        {settings.intro && (
+          <h3 className="mt-8 text-[17px] font-bold leading-snug text-[#05044A] md:mt-10 md:text-lg">
+            {settings.intro}
+          </h3>
+        )}
+
+        {points.length > 0 && (
+          <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+            {points.map((point, i) => {
+              const Icon = getIcon(point.icon, BadgeCheck);
+              const isGreen = i % 2 === 1;
+              const desktopSlot =
+                points.length === 5
+                  ? i === 3
+                    ? 'lg:col-span-2 lg:col-start-2'
+                    : i === 4
+                      ? 'lg:col-span-2 lg:col-start-4'
+                      : 'lg:col-span-2'
+                  : 'lg:col-span-2';
+              const tabletOddLast =
+                points.length % 2 === 1 && i === points.length - 1
+                  ? 'md:col-span-2 md:mx-auto md:w-1/2 lg:mx-0 lg:w-full'
+                  : '';
+              return (
+                <li
+                  key={point.title}
+                  className={`flex h-full items-start gap-3.5 rounded-[20px] border border-dark/[0.08] bg-white p-5 shadow-[0_12px_28px_-22px_rgba(5,4,74,0.18)] ${tabletOddLast} ${desktopSlot}`}
+                >
+                  <span
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                      isGreen ? 'bg-[#1AB728]/12 text-[#1AB728]' : 'bg-[#0753F6]/10 text-[#0753F6]'
+                    }`}
+                  >
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-[16px] font-bold leading-snug text-[#1AB728]">{point.title}</h4>
+                    <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[#444444]">{point.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </SectionShell>
+    );
+  }
+
+  if (settings.id === 'bp-collaboration') {
+    const assetTitle = paragraphs?.[0];
+    const assetDesc = paragraphs?.[1];
+    const geoNote = paragraphs?.[2];
+    const strategicPanel = points[0];
+    const strategicParas = strategicPanel ? strategicPanel.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) : [];
+    const expBlock = points[1];
+    const ctaBox = points[2];
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="relative overflow-hidden !py-10 md:!py-14"
+      >
+        {/* Full-width left-aligned section header at original heading size */}
+        <header className="mb-6 w-full max-w-none text-left md:mb-7">
+          <Eyebrow tone="light">{settings.eyebrow}</Eyebrow>
+          {settings.heading && (
+            <h2
+              id={headingId}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:wrap] !text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.3rem]`}
+            >
+              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                {settings.heading}
+              </span>
+            </h2>
+          )}
+          <span aria-hidden="true" className="mt-2.5 block h-[3px] w-12 rounded-full bg-[#16C64F]" />
+        </header>
+
+        {/* Equal-height two-column content below the full-width heading */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-6">
+          {/* Left column: Brand asset card + Scalable Geographic Integration card */}
+          <div className="flex flex-col gap-4 text-left lg:col-span-5">
+            {(assetTitle || assetDesc) && (
+              <div className="flex flex-1 flex-col justify-center rounded-[20px] border border-[#0753F6]/12 bg-white p-5 text-left shadow-[0_12px_30px_-22px_rgba(5,4,74,0.2)]">
+                {assetTitle && <h3 className="text-[17px] font-bold leading-snug text-[#05044A]">{assetTitle}</h3>}
+                {assetDesc && <p className="mt-2 text-[15px] leading-[1.65] text-text-gray">{assetDesc}</p>}
+              </div>
+            )}
+
+            {geoNote && (
+              <div className="flex flex-1 flex-col justify-center rounded-[20px] border border-[#C9E8D1] bg-[#EAF8EE] p-5 text-left text-[15px] leading-[1.65] text-[#05044A]">
+                <p>{geoNote}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Right column: Complete Strategic Solutions panel (natural content height, zero excess whitespace) */}
+          <div className="flex flex-col text-left lg:col-span-7">
+            {strategicPanel && (
+              <div className="flex h-full flex-col justify-center rounded-[22px] border border-dark/[0.08] bg-white p-5 text-left shadow-[0_14px_34px_-22px_rgba(5,4,74,0.2)] md:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dark/[0.08] pb-3">
+                  <h3 className="text-lg font-bold leading-snug text-[#05044A]">{strategicPanel.title}</h3>
+                  {strategicPanel.subtitle && (
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#1AB728]">
+                      {strategicPanel.subtitle}
+                    </span>
+                  )}
+                </div>
+
+                {strategicParas[0] && (
+                  <p className="mt-3.5 text-left text-[15px] leading-[1.65] text-text-gray">{strategicParas[0]}</p>
+                )}
+
+                {(statValue || statLabel || expBlock) && (
+                  <div className="mt-3.5 rounded-2xl border border-[#0753F6]/12 bg-[linear-gradient(145deg,#F6FAFF_0%,#EDF4FF_60%,#EFFBF2_100%)] p-4 text-left">
+                    <div className="flex flex-wrap items-center gap-3.5">
+                      <span
+                        className="text-[2rem] font-black leading-none tracking-[-0.04em]"
+                        style={BRAND_GRADIENT_TEXT}
+                      >
+                        {statValue || expBlock?.subtitle}
+                      </span>
+                      <span className="border-l-2 border-[#1AB728]/45 pl-3.5 text-sm font-bold text-[#05044A]">
+                        {statLabel || expBlock?.title}
+                      </span>
+                    </div>
+                    {expBlock?.text && (
+                      <p className="mt-2 text-left text-[14.5px] leading-[1.62] text-[#333B52]">{expBlock.text}</p>
+                    )}
+                  </div>
+                )}
+
+                {strategicParas.slice(1).map((p, i) => (
+                  <p key={i} className="mt-3.5 text-left text-[15px] leading-[1.65] text-text-gray">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Compact full-width CTA bar preserving original collaboration CTA */}
+        {(ctaBox || settings.cta) && (
+          <div className="mt-5 flex flex-col gap-4 rounded-[22px] bg-[#05044A] bg-[linear-gradient(145deg,#05044A_0%,#0B1E66_70%,#0F4A4A_100%)] p-5 text-left text-white shadow-[0_18px_38px_-20px_rgba(5,4,74,0.45)] sm:flex-row sm:items-center sm:justify-between md:p-6">
+            <div className="min-w-0">
+              {ctaBox?.title && <h3 className="text-lg font-bold leading-snug text-white">{ctaBox.title}</h3>}
+              {ctaBox?.text && <p className="mt-1.5 text-[15px] leading-[1.6] text-white/80">{ctaBox.text}</p>}
+            </div>
+            {settings.cta && (
+              <div className="shrink-0">
+                <CtaLink link={settings.cta} tone="dark" />
+              </div>
+            )}
+          </div>
+        )}
+      </SectionShell>
+    );
+  }
+
   if (isWordPressExperience) {
     return (
       <SectionShell

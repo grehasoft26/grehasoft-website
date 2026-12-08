@@ -47,8 +47,9 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'erp-industries' ||
     settings.id === 'cbs-functions' ||
     settings.id === 'landing-industries' ||
-    settings.id === 'shopify-industries';
-  const isSmmIndustries = settings.id === 'smm-industries';
+    settings.id === 'shopify-industries' ||
+    settings.id === 'bp-local-expertise';
+  const isSmmIndustries = settings.id === 'smm-industries' || settings.id === 'bp-industries';
   const isLeftAlignedHorizontalCards =
     settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries;
 
@@ -141,7 +142,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             );
           })}
         </ul>
-        {isSmmIndustries && section.note && (
+        {(isSmmIndustries || settings.id === 'bp-local-expertise') && section.note && (
           <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
             {section.note}
           </p>

@@ -72,6 +72,7 @@ const toItems = (v: unknown): TitledItem[] =>
         ...(opt(it.icon) ? { icon: str(it.icon) } : {}),
         ...(img ? { image: img } : {}),
         ...(cta ? { cta } : {}),
+        ...(opt(it.subtitle) ? { subtitle: str(it.subtitle) } : {}),
       };
     })
     .filter((it) => it.title);
@@ -111,7 +112,14 @@ export function adaptSection(raw: unknown): ServiceSection | string {
     case 'intro_split': {
       const body = toRichText(raw.body);
       if (isEmptyRichText(body)) return 'intro_split: missing body';
-      return { layout, settings, variant: v(['visual-right', 'visual-left'], 'visual-right'), body, visual: toVisual(raw.visual) };
+      const stats = arr(raw.stats)
+        .filter(isObj)
+        .map((st) => ({ ...(opt(st.value) ? { value: str(st.value) } : {}), label: str(st.label) }))
+        .filter((st) => st.label);
+      return {
+        layout, settings, variant: v(['visual-right', 'visual-left'], 'visual-right'), body, visual: toVisual(raw.visual),
+        ...(stats.length ? { stats } : {}),
+      };
     }
     case 'card_grid': {
       const items = toItems(raw.items);
@@ -188,7 +196,11 @@ export function adaptSection(raw: unknown): ServiceSection | string {
         .map((q) => ({ question: str(q.question), answer: str(q.answer) }))
         .filter((q) => q.question && q.answer);
       if (!items.length) return 'faq: no questions';
-      const section: FaqSection = { layout, settings, variant: v(['split', 'stacked'], 'split'), items, includeInSchema: raw.include_in_schema !== false };
+      const note = opt(raw.note);
+      const section: FaqSection = {
+        layout, settings, variant: v(['split', 'stacked'], 'split'), items, includeInSchema: raw.include_in_schema !== false,
+        ...(note ? { note } : {}),
+      };
       return section;
     }
     case 'final_cta': {

@@ -6,7 +6,11 @@ import {
   Home, Landmark, Layers, LayoutDashboard, LayoutGrid, LayoutTemplate, Link2, ListTree, MapPin, Menu, Monitor,
   MonitorSmartphone, MousePointerClick, Network, Palette, PenTool, Plane, RefreshCw, Rocket, Route, Search,
   SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Sprout, Stethoscope, Tag, Target, TrendingUp,
-  Type, Users, Wallet, Wrench, Zap, type LucideIcon,
+  Type, Users, Wallet, Wrench, Zap,
+  // Branding Packages page icons (names as stored in WordPress post 5224).
+  BadgeHelp, BriefcaseBusiness, Compass, Cpu, Download, Eye, FileText, Heart, Layers3, Package, Shield, Shirt,
+  ShoppingBag, SlidersHorizontal, UtensilsCrossed,
+  type LucideIcon,
 } from 'lucide-react';
 import type { RichText, SectionVisual } from '@/lib/service-sections/types';
 import { sanitizeRichTextHtml } from '@/lib/service-sections/sanitize';
@@ -20,6 +24,8 @@ export const ICONS: Record<string, LucideIcon> = {
   MonitorSmartphone, MousePointerClick, Network, Palette, PenTool, Plane, RefreshCw, Rocket, Route, Search,
   SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Sprout, Stethoscope, Tag, Target, TrendingUp,
   Type, Users, Wallet, Wrench, Zap,
+  BadgeHelp, BriefcaseBusiness, Compass, Cpu, Download, Eye, FileText, Heart, Layers3, Package, Shield, Shirt,
+  ShoppingBag, SlidersHorizontal, UtensilsCrossed,
 };
 
 /** Resolve an ACF icon name to a Lucide component with a safe fallback when missing or unknown. */

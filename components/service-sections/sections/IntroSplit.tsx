@@ -122,6 +122,25 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               } [&_ul]:!mt-2.5 [&_ul]:grid [&_ul]:grid-cols-1 [&_ul]:gap-x-5 [&_ul]:gap-y-2.5 [&_ul]:rounded-2xl [&_ul]:border [&_ul]:border-[#0753F6]/10 [&_ul]:bg-[#F6FAFF]/80 [&_ul]:p-4 sm:[&_ul]:grid-cols-2 sm:[&_ul]:px-5 sm:[&_ul]:py-4 [&_li]:relative [&_li]:pl-4 [&_li]:text-[14px] [&_li]:font-medium [&_li]:leading-[1.42] [&_li]:text-[#05044A]/90 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.42rem] [&_li]:before:h-2 [&_li]:before:w-2 [&_li]:before:rounded-full [&_li]:before:bg-[#1AB728] [&_li]:before:content-['']`}
             />
           )}
+          {settings.id === 'bp-intro' && section.stats && section.stats.length > 0 && (
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {section.stats.map((stat) => (
+                <li
+                  key={`${stat.value ?? ''}-${stat.label}`}
+                  className={`rounded-2xl border px-4 py-3.5 ${
+                    dark ? 'border-white/15 bg-white/[0.05]' : 'border-[#0753F6]/12 bg-[#F6FAFF]'
+                  }`}
+                >
+                  {stat.value && (
+                    <p className={`text-lg font-bold leading-snug ${dark ? 'text-white' : 'text-[#0753F6]'}`}>{stat.value}</p>
+                  )}
+                  <p className={`${stat.value ? 'mt-0.5 text-sm' : 'text-lg font-bold'} leading-snug ${dark ? 'text-white/75' : stat.value ? 'text-[#444444]' : 'text-[#0753F6]'}`}>
+                    {stat.label}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
           {(settings.cta || settings.ctaSecondary) && (
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <CtaLink link={settings.cta} variant="accent" tone={tone} />
