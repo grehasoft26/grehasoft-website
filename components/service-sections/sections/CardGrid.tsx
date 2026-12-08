@@ -886,12 +886,20 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
 
   if (variant === 'icon' && items.length === 4 && settings.id !== 'landing-conversion-ux' && settings.id !== 'shopify-technologies' && settings.id !== 'linkedin-markets' && settings.id !== 'leadgen-why-grehasoft') {
     return (
-      <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId} className="!py-10 md:!py-14">
+      <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : settings.id === 'search-visibility' ? 'tint' : 'white'} labelledBy={headingId} className="!py-10 md:!py-14">
         <header className="mb-6 text-left md:mb-7">
           <Eyebrow tone={tone}>
             {settings.eyebrow}
           </Eyebrow>
-          <SectionHeading id={headingId} tone={tone} className="xl:whitespace-nowrap">
+          <SectionHeading
+            id={headingId}
+            tone={tone}
+            className={
+              settings.id === 'search-visibility' || settings.id === 'ai-why-grehasoft'
+                ? undefined
+                : 'xl:whitespace-nowrap'
+            }
+          >
             {settings.heading}
           </SectionHeading>
           {settings.intro && (
@@ -1352,6 +1360,183 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             </p>
           )}
         {settings.id !== 'dm-why-grehasoft' && ctas}
+      </SectionShell>
+    );
+  }
+
+  // AI Marketing: "Smarter Digital Discovery" — full-width stacked header + paragraphs above a compact
+  // 2-column card grid where each card pairs its icon and brand-green heading horizontally.
+  if (settings.id === 'ai-discovery') {
+    const introParts = (settings.intro ?? '')
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const hasCoverLabel =
+      introParts.length > 1 && /:\s*$/.test(introParts[introParts.length - 1]);
+    const coverLabel = hasCoverLabel ? introParts[introParts.length - 1] : null;
+    const mergedIntro = (hasCoverLabel ? introParts.slice(0, -1) : introParts).join(' ');
+
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="!py-10 md:!py-14"
+      >
+        <header className="w-full max-w-none text-left">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {mergedIntro && (
+            <p className="mt-3.5 w-full max-w-none text-left text-[15.5px] leading-[1.7] text-text-gray md:text-base">
+              {mergedIntro}
+            </p>
+          )}
+          {coverLabel && (
+            <p className="mt-5 w-full max-w-none text-left text-[15.5px] font-semibold text-dark md:text-base">
+              {coverLabel}
+            </p>
+          )}
+        </header>
+        <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+          {items.map((item, idx) => {
+            const isCenteredLastOdd = items.length % 2 === 1 && idx === items.length - 1;
+            return (
+              <li
+                key={item.title}
+                className={`flex h-full flex-col rounded-[18px] border border-dark/[0.08] bg-white p-5 shadow-[0_10px_24px_-20px_rgba(5,4,74,0.22)] transition-colors hover:border-primary/25 ${
+                  isCenteredLastOdd
+                    ? 'md:col-span-2 md:mx-auto md:w-full md:max-w-[calc(50%-0.5rem)] lg:max-w-[calc(50%-0.625rem)]'
+                    : ''
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <ItemIcon name={item.icon} tone={tone} size="sm" />
+                  <h3 className="min-w-0 text-[16px] font-bold leading-snug text-[#1AB728] lg:text-[17px]">
+                    {item.title}
+                  </h3>
+                </div>
+                {item.text && (
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-text-gray md:text-[15px]">
+                    {item.text}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  // AI Marketing: "Content with Purpose" — full-width stacked header + paragraph above alternating
+  // light-blue (#EAF2FF) and light-green (#EAF8EE) cards via the shared AnimatedFeatureGrid.
+  if (settings.id === 'ai-content-creation') {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="!py-10 md:!py-14"
+      >
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className="mt-3.5 w-full max-w-none text-left text-[15.5px] leading-[1.7] text-text-gray md:text-base">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <AnimatedFeatureGrid items={items} tone={tone} columns="auto" className="mt-0" />
+        {section.note && (
+          <p className="mt-6 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+            {section.note}
+          </p>
+        )}
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  // AI Marketing: Connected Marketing cards render inline internal <a href="..."> links as clickable Next.js Links
+  // and preserve the closing note callout without affecting other CardGrid sections.
+  if (settings.id === 'ai-connected') {
+    const renderInlineLinks = (paragraph: string) => {
+      const parts: Array<string | { href: string; label: string }> = [];
+      const linkRegex = /<a\s+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+      let lastIndex = 0;
+      let match: RegExpExecArray | null;
+      while ((match = linkRegex.exec(paragraph)) !== null) {
+        if (match.index > lastIndex) parts.push(paragraph.slice(lastIndex, match.index));
+        parts.push({ href: match[1], label: match[2] });
+        lastIndex = match.index + match[0].length;
+      }
+      if (lastIndex < paragraph.length) parts.push(paragraph.slice(lastIndex));
+      return parts.map((part, idx) =>
+        typeof part === 'string' ? (
+          <span key={idx}>{part}</span>
+        ) : (
+          <Link
+            key={idx}
+            href={toInternalHref(part.href)}
+            className="font-semibold text-[#4ADE80] underline decoration-[#4ADE80]/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+          >
+            {part.label}
+          </Link>
+        ),
+      );
+    };
+
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+        <header className="mb-8 w-full max-w-none text-left md:mb-10">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className="mt-4 w-full max-w-none text-base leading-relaxed text-text-gray md:text-lg">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => {
+            const paragraphs = item.text
+              .split(/\n\s*\n/)
+              .map((p) => p.trim())
+              .filter(Boolean);
+            return (
+              <li
+                key={item.title}
+                className="flex h-full flex-col rounded-[18px] border border-white/10 bg-[linear-gradient(150deg,#05044A_0%,#05044A_72%,#08115A_88%,#0F4A4A_96%,#1AB728_118%)] p-6 shadow-[0_16px_34px_-22px_rgba(5,4,74,0.55)]"
+              >
+                <div className="flex items-center gap-3">
+                  <ItemIcon name={item.icon} tone="dark" size="sm" />
+                  <h3 className="min-w-0 flex-1 text-lg font-bold leading-snug text-white">{item.title}</h3>
+                </div>
+                <div className="mt-3 flex flex-1 flex-col gap-3 text-[15px] leading-relaxed text-white/80">
+                  {paragraphs.map((p, idx) => (
+                    <p key={idx} className={idx === paragraphs.length - 1 && paragraphs.length > 1 ? 'mt-auto pt-2 text-white/90' : ''}>
+                      {renderInlineLinks(p)}
+                    </p>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {section.note && (
+          <p className="mt-8 w-full max-w-none text-[15px] font-medium leading-relaxed text-[#05044A] md:text-base">
+            {section.note}
+          </p>
+        )}
+        {ctas}
       </SectionShell>
     );
   }

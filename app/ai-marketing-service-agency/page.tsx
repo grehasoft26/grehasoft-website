@@ -1,84 +1,131 @@
 import type { Metadata } from 'next';
-import { reconcileSitewideEntities, resolveServiceSchema } from '@/lib/schema';
 import { cache } from 'react';
-import AiMarketingTemplate from '@/components/templates/AiMarketingTemplate';
-import { mapAiMarketingAcf } from '@/lib/adapters/ai-marketing-acf';
-import { getPage } from '@/lib/backend-api';
-import { aiMarketingContent } from '@/lib/content/ai-marketing';
-import { buildAiMarketingJsonLd } from '@/lib/ai-marketing-schema';
+import { getService } from '@/lib/backend-api';
+import {
+  faqItemsFromSections,
+  prepareAcfJsonLd,
+  resolveServiceSchema,
+  withServiceBreadcrumb,
+  withVisibleFaqs,
+} from '@/lib/schema';
 import {
   buildPageMetadata,
   readWordPressCanonical,
   resolveServiceCanonicalUrl,
-  serializeJsonLd,
 } from '@/lib/seo';
-import type { AiMarketingContent } from '@/types/ai-marketing';
+import {
+  resolveFlexibleLayoutForService,
+  type WordPressServiceSectionsRecord,
+} from '@/lib/service-sections/wordpress';
+import { JsonLdList } from '@/components/seo/JsonLd';
+import ServiceSections from '@/components/service-sections/ServiceSections';
 
+const SERVICE_SLUG = 'ai-marketing-service-agency';
+const EXPECTED_WP_SERVICE_ID = 7634;
+const SCHEMA_SOURCE = `service/${SERVICE_SLUG}`;
+
+// Preserves the existing production ISR cadence. Content comes directly from
+// WordPress Services CPT entry 7634 via NestJS `GET /services/ai-marketing-service-agency`.
 export const revalidate = 60;
 
-// Content comes from the WordPress page's ACF fields (via NestJS GET /pages/:slug),
-// mapped by lib/adapters/ai-marketing-acf.ts. The local content file is the
-// whole-page fallback when the API, the page or any ACF field is unavailable or invalid.
-// The canonical path, JSON-LD and enquiry form configuration stay code-controlled.
+interface AiMarketingServiceRecord extends WordPressServiceSectionsRecord {
+  title?: { rendered?: string };
+  yoast_canonical?: string;
+  yoast_head_json?: Record<string, unknown>;
+  acf?: WordPressServiceSectionsRecord['acf'] & {
+    schema_json?: unknown;
+  };
+}
 
-const PAGE_SLUG = 'ai-marketing-service-agency';
+/** One NestJS/WordPress request per render, shared by generateMetadata and the page. */
+const getAiMarketingServiceData = cache(async () => {
+  const service = (await getService(SERVICE_SLUG)) as AiMarketingServiceRecord | null;
 
-/** One NestJS request per render, shared by generateMetadata and the page. */
-const getAiMarketingPage = cache(
-  async (): Promise<{ content: AiMarketingContent; wpCanonical?: string; wpSchemaJson?: unknown }> => {
-    let page: unknown = null;
-    try {
-      page = await getPage(PAGE_SLUG);
-    } catch (error) {
-      console.error('[AI marketing] Failed to load WordPress page:', error);
-    }
+  if (!service) {
+    throw new Error(
+      `[ai-marketing-service-agency] WordPress service "${SERVICE_SLUG}" (ID ${EXPECTED_WP_SERVICE_ID}) could not be loaded.`,
+    );
+  }
 
-    if (!page) {
-      console.warn('[AI marketing] WordPress page unavailable; using local content.');
-      return { content: aiMarketingContent };
-    }
+  if (service.id !== EXPECTED_WP_SERVICE_ID) {
+    console.warn(
+      `[ai-marketing-service-agency] Expected WordPress service ID ${EXPECTED_WP_SERVICE_ID}, received ${service.id}.`,
+    );
+  }
 
-    const acf = typeof page === 'object' && page !== null && 'acf' in page ? (page as { acf?: Record<string, unknown> }).acf : undefined;
-    return {
-      content: mapAiMarketingAcf(acf) ?? aiMarketingContent,
-      wpCanonical: readWordPressCanonical(page),
-      wpSchemaJson: acf?.schema_json,
-    };
-  },
-);
+  const flexible = resolveFlexibleLayoutForService(service);
+  if (flexible.issues.length > 0) {
+    console.warn('[ai-marketing-service-agency] skipped WordPress flexible section rows:', flexible.issues);
+  }
+
+  if (!flexible.useFlexible || flexible.sections.length === 0) {
+    throw new Error(
+      `[ai-marketing-service-agency] WordPress service ${service.id} did not return valid flexible sections.`,
+    );
+  }
+
+  const canonical = resolveServiceCanonicalUrl(
+    readWordPressCanonical(service),
+    `/${SERVICE_SLUG}`,
+    SCHEMA_SOURCE,
+  );
+
+  return {
+    service,
+    serviceId: service.id,
+    sections: flexible.sections,
+    featuredMedia: flexible.featuredMedia,
+    canonical,
+  };
+});
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Title and description come from the ACF SEO tab (local content as fallback), not Yoast.
-  const { content, wpCanonical } = await getAiMarketingPage();
-  const { seo } = content;
+  const { service } = await getAiMarketingServiceData();
 
+  // Production route omits any noindex/nofollow override so it remains indexable.
   return buildPageMetadata({
-    path: seo.path,
-    wpCanonical,
-    canonicalSource: PAGE_SLUG,
-    fallbackTitle: seo.title,
-    fallbackDescription: seo.description,
+    path: `/${SERVICE_SLUG}`,
+    yoast: service.yoast_head_json,
+    wpCanonical: readWordPressCanonical(service),
+    canonicalSource: SCHEMA_SOURCE,
+    fallbackTitle: service.title?.rendered,
   });
 }
 
 export default async function AiMarketingServiceAgencyPage() {
-  const { content, wpCanonical, wpSchemaJson } = await getAiMarketingPage();
-  const pageUrl = resolveServiceCanonicalUrl(wpCanonical, content.seo.path, PAGE_SLUG);
-  const fallbackDoc = reconcileSitewideEntities(buildAiMarketingJsonLd(content), PAGE_SLUG);
-  const { document: jsonLd } = resolveServiceSchema({
-    wpRawSchema: wpSchemaJson,
-    fallbackSchema: fallbackDoc,
-    expectedCanonicalUrl: pageUrl,
-    source: PAGE_SLUG,
+  const { service, serviceId, sections, featuredMedia, canonical } =
+    await getAiMarketingServiceData();
+
+  const preparedAcf = prepareAcfJsonLd(service.acf?.schema_json, SCHEMA_SOURCE, canonical);
+  const { document: acfSchema } = resolveServiceSchema({
+    wpRawSchema: preparedAcf,
+    fallbackSchema: null,
+    expectedCanonicalUrl: canonical,
+    source: SCHEMA_SOURCE,
   });
+  const flexibleSchema = withServiceBreadcrumb(
+    withVisibleFaqs(acfSchema, faqItemsFromSections(sections), canonical, SCHEMA_SOURCE),
+    sections,
+    canonical,
+    service.title?.rendered ?? 'AI Marketing Services',
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
-      <AiMarketingTemplate content={content} />
+      <JsonLdList documents={flexibleSchema} />
+      <main
+        className="min-h-screen bg-white"
+        data-sections-source="wordpress-services"
+        data-wp-cpt="services"
+        data-wp-service-id={String(serviceId)}
+        data-sections-count={String(sections.length)}
+      >
+        {featuredMedia ? (
+          <ServiceSections sections={sections} featuredMedia={featuredMedia} />
+        ) : (
+          <ServiceSections sections={sections} />
+        )}
+      </main>
     </>
   );
 }
