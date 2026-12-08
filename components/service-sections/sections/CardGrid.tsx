@@ -1191,18 +1191,37 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       >
         <header className={`${isStaticHtmlTech ? 'mb-6 md:mb-7' : 'mb-7 md:mb-8'} w-full max-w-none text-left`}>
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
-          {settings.heading && (
-            <h2
-              id={headingId}
-              className={`${SECTION_H2_CLASS} w-full max-w-none ${isStaticHtmlTech
-                ? '!text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]'
-                : '!text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]'
-                }`}
-            >
-              <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
-                {settings.heading}
-              </span>
-            </h2>
+          {settings.id === 'dm-why-grehasoft' && (settings.cta || settings.ctaSecondary) ? (
+            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+              {settings.heading && (
+                <h2
+                  id={headingId}
+                  className={`${SECTION_H2_CLASS} min-w-0 flex-1 !text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]`}
+                >
+                  <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                    {settings.heading}
+                  </span>
+                </h2>
+              )}
+              <div className="flex shrink-0 flex-wrap gap-3">
+                <CtaLink link={settings.cta} tone={tone} />
+                <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+              </div>
+            </div>
+          ) : (
+            settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS} w-full max-w-none ${isStaticHtmlTech
+                  ? '!text-[1.6rem] !leading-[1.16] sm:!text-[1.9rem] md:!text-[2.05rem] lg:!text-[2.15rem] xl:!text-[2.35rem]'
+                  : '!text-[1.55rem] !leading-[1.18] sm:!text-[1.8rem] md:!text-[1.95rem] lg:!text-[1.95rem] xl:!text-[2.1rem]'
+                  }`}
+              >
+                <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+                  {settings.heading}
+                </span>
+              </h2>
+            )
           )}
           {settings.intro &&
             (settings.id === 'why-choose-grehasoft-seo' && settings.intro.includes('\n• ') ? (() => {
@@ -1329,7 +1348,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
               {section.note}
             </p>
           )}
-        {ctas}
+        {settings.id !== 'dm-why-grehasoft' && ctas}
       </SectionShell>
     );
   }
