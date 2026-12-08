@@ -638,7 +638,16 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                 </div>
                 {item.cta && !titleLinks && (
                   <div className="mt-5">
-                    <CtaLink link={item.cta} variant="secondary" tone="light" />
+                    {settings.id === 'dm-services' ? (
+                      <CtaLink
+                        link={item.cta}
+                        variant="primary"
+                        tone={i % 2 === 0 ? 'light' : 'dark'}
+                        className={i % 2 === 1 ? 'focus-visible:outline-primary' : undefined}
+                      />
+                    ) : (
+                      <CtaLink link={item.cta} variant="secondary" tone="light" />
+                    )}
                   </div>
                 )}
               </li>
