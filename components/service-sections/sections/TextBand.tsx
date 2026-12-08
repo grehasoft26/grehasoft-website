@@ -636,6 +636,28 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     );
   }
 
+  if (settings.id === 'redesign-performance') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
+        <header className="w-full max-w-none text-left">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className={`mt-4 w-full max-w-none text-left text-lg md:text-xl font-medium leading-relaxed ${dark ? 'text-white' : 'text-dark'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <div className="mt-5 w-full max-w-none text-left">
+          <RichTextBlock text={body} tone={tone} className="w-full max-w-none" />
+        </div>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
