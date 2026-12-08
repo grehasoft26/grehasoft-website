@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import type { CtaLink, LeadGenerationContent } from '@/types/lead-generation';
+import { Eyebrow } from '@/components/service-sections/SectionHeader';
 
 interface Props {
   faq: LeadGenerationContent['faq'];
@@ -12,6 +13,9 @@ export default function FaqSection({ faq, cta }: Props) {
       <div className="container-custom grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
+            <Eyebrow tone="light" className="mb-3">
+              COMMON QUESTIONS
+            </Eyebrow>
             <h2
               id="lead-faq-title"
               className="text-[1.75rem] font-black leading-tight text-dark md:text-4xl lg:text-[2.5rem]"

@@ -125,11 +125,12 @@ export default function Faq({ section, headingId }: { section: FaqSection; headi
   const { settings, items, variant = 'split' } = section;
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const surface = settings.background === 'tint' ? 'tint' : 'white';
+  const eyebrow = settings.eyebrow || 'COMMON QUESTIONS';
 
   if (variant === 'stacked') {
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={settings.heading ? headingId : undefined}>
-        <SectionHeader id={headingId} eyebrow={settings.eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} align="center" className="mb-8 md:mb-10" />
+        <SectionHeader id={headingId} eyebrow={eyebrow} heading={settings.heading} intro={settings.intro} tone={tone} align="center" className="mb-8 md:mb-10" />
         <div className="mx-auto max-w-3xl"><FaqAccordion items={items} tone={tone} surface={surface} /></div>
       </SectionShell>
     );
@@ -155,24 +156,15 @@ export default function Faq({ section, headingId }: { section: FaqSection; headi
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
         {/* Left Column: Eyebrow, Heading, FAQ Illustration */}
         <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-          {(() => {
-            const eyebrow =
-              settings.eyebrow ||
-              (settings.id === 'wordpress-development-faq' ? 'COMMON QUESTIONS' : undefined);
-            return (
-              eyebrow && (
-                <div className="mb-3 flex items-center gap-3">
-                  <Eyebrow tone="light" className="!mb-0">
-                    {eyebrow}
-                  </Eyebrow>
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#0753F6]/50 via-[#1AB728]/50 to-transparent sm:inline-block"
-                  />
-                </div>
-              )
-            );
-          })()}
+          <div className="mb-3 flex items-center gap-3">
+            <Eyebrow tone="light" className="!mb-0">
+              {eyebrow}
+            </Eyebrow>
+            <span
+              aria-hidden="true"
+              className="hidden h-[1.5px] w-16 bg-gradient-to-r from-[#0753F6]/50 via-[#1AB728]/50 to-transparent sm:inline-block"
+            />
+          </div>
 
           {settings.heading && (
             <h2

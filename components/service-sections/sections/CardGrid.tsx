@@ -1360,7 +1360,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           {settings.heading && (
             <h2
               id={headingId}
-              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none text-left [text-wrap:wrap]`}
+              className={`${SECTION_H2_CLASS.replace(' text-balance', '')} w-full max-w-none [text-wrap:wrap] text-left`}
             >
               <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
                 {settings.heading}

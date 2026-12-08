@@ -1,4 +1,5 @@
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
+import { Eyebrow } from '@/components/service-sections/SectionHeader';
 import { BRAND_HEADING_GRADIENT, CENTRED_HEADING_CLASS } from './headingStyles';
 import GbpFaqAccordion from './GbpFaqAccordion';
 
@@ -19,6 +20,9 @@ export default function GbpFaqSection({ faq }: Props) {
   return (
     <section aria-labelledby="gbp-faq-title" className="bg-white py-8 md:py-10">
       <div className="container-custom">
+        <Eyebrow tone="light" className="mb-3 justify-center">
+          COMMON QUESTIONS
+        </Eyebrow>
         <h2 id="gbp-faq-title" className={`${CENTRED_HEADING_CLASS} text-center`} style={BRAND_HEADING_GRADIENT}>
           {faq.title}
         </h2>
