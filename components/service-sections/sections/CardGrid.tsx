@@ -94,7 +94,15 @@ const DARK_SLOTS_7 = [
 const DARK_DENSE_CHAR_THRESHOLD = 180;
 
 /** Dark glassmorphism cards driven by ACF `items` (5 in one row on xl for concise copy, 3+2 centered for dense 5, or 4+3 centered for 7). */
-function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compact?: boolean }) {
+function DarkGlassCards({
+  items,
+  compact = false,
+  inlineHeader = false,
+}: {
+  items: TitledItem[];
+  compact?: boolean;
+  inlineHeader?: boolean;
+}) {
   const odd = items.length % 2 === 1;
   const hasDenseCopy = items.some((item) => item.text.length > DARK_DENSE_CHAR_THRESHOLD);
   const useBalanced3Plus2 = items.length === 5 && (hasDenseCopy || compact);
@@ -158,6 +166,25 @@ function DarkGlassCards({ items, compact = false }: { items: TitledItem[]; compa
                     {item.text}
                   </p>
                 )}
+              </>
+            ) : inlineHeader ? (
+              <>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-white ${isGreen
+                      ? 'border-[#4ADE80]/60 bg-gradient-to-br from-[#1AB728] to-[#0E7A20] shadow-[0_0_16px_rgba(26,183,40,0.45)]'
+                      : 'border-[#60A5FA]/60 bg-gradient-to-br from-[#0753F6] to-[#0336A8] shadow-[0_0_16px_rgba(7,83,246,0.45)]'
+                      }`}
+                  >
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+                  </span>
+                  <h3 className="min-w-0 flex-1 text-[16px] font-bold leading-snug text-white xl:text-[17px]">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="mt-3 w-full text-[13.5px] leading-[1.6] text-white/75 xl:text-[14px]">
+                  {item.text}
+                </p>
               </>
             ) : (
               <>
@@ -632,7 +659,9 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'pinterest-why-grehasoft' ||
       settings.id === 'pinterest-business-value' ||
       settings.id === 'twitter-strategy';
-    const isWhyGrehasoftWebsiteDesign = settings.id === 'why-grehasoft-website-design';
+    const isWhyGrehasoftWebsiteDesign =
+      settings.id === 'why-grehasoft-website-design' ||
+      settings.id === 'why-grehasoft-website-development';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -775,7 +804,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
 
         {/* Glassmorphism Feature Cards */}
         <div className={isStaticHtmlSeo ? 'mt-6 md:mt-8' : 'mt-10 md:mt-12'}>
-          <DarkGlassCards items={items} compact={isStaticHtmlSeo} />
+          <DarkGlassCards
+            items={items}
+            compact={isStaticHtmlSeo}
+            inlineHeader={settings.id === 'why-grehasoft-website-development'}
+          />
         </div>
         {(settings.id === 'dm-local-seo' ||
           settings.id === 'landing-business-achievements' ||

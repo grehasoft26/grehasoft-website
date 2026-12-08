@@ -412,14 +412,17 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
   const fiveCardLayout = n === 5;
   const paragraphs = body?.kind === 'paragraphs' ? body.paragraphs : null;
 
+  const isFullWidthRedesignHeader =
+    settings.id === 'website-redesign' || settings.id === 'website-redesign-support';
+
   const combinedRedesignParagraph =
-    settings.id === 'website-redesign' && paragraphs && paragraphs.length > 0
+    isFullWidthRedesignHeader && paragraphs && paragraphs.length > 0
       ? paragraphs.map((p) => p.trim()).filter(Boolean).join(' ')
       : null;
 
   return (
     <>
-      {settings.id === 'website-redesign' ? (
+      {isFullWidthRedesignHeader ? (
         <header className="w-full text-left">
           <div className="mb-3 flex items-center gap-3">
             <Eyebrow tone={tone} className="!mb-0">
