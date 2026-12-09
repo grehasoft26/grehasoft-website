@@ -827,38 +827,42 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
   }
 
   return (
-    <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
-          <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
-          {settings.intro && <p className={`mt-4 text-lg md:text-xl font-medium leading-relaxed ${dark ? 'text-white' : 'text-dark'}`}>{settings.intro}</p>}
-          {ctas}
-        </div>
-        <div className="relative lg:col-span-7">
-          <div className={`rounded-[22px] p-6 md:p-8 ${dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-dark/[0.08] bg-white'}`}>
-            <RichTextBlock
-              text={body}
-              tone={tone}
-              className={
-                settings.id === 'brand-impression' ||
-                settings.id === 'ios-business-value' ||
-                settings.id === 'backend-integrations' ||
-                settings.id === 'frontend-strategy' ||
-                settings.id === 'cloud-business-value' ||
-                settings.id === 'cloud-local-expertise' ||
-                settings.id === 'cloud-consulting' ||
-                settings.id === 'crm-suitability' ||
-                settings.id === 'api-efficiency' ||
-                settings.id === 'api-requirements' ||
-                settings.id === 'sem-cost'
-                  ? '[&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5'
-                  : ''
-              }
-            />
-          </div>
-        </div>
-      </div>
+    <SectionShell
+      id={settings.id}
+      background={settings.background}
+      labelledBy={headingId}
+      guides={false}
+      className="!py-10 md:!py-14"
+    >
+      <header className="w-full max-w-none text-left">
+        <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+        <SectionHeading
+          id={headingId}
+          tone={tone}
+          className="w-full max-w-none text-left !text-[1.75rem] sm:!text-[2rem] md:!text-[2.125rem] lg:!text-[2.25rem]"
+        >
+          {settings.heading}
+        </SectionHeading>
+        {settings.intro && (
+          <p
+            className={`mt-4 w-full max-w-none text-left text-lg font-medium leading-relaxed md:text-xl ${
+              dark ? 'text-white' : 'text-dark'
+            }`}
+          >
+            {settings.intro}
+          </p>
+        )}
+      </header>
+      <RichTextBlock
+        text={body}
+        tone={tone}
+        className={`mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 ${
+          dark
+            ? '[&_ul]:marker:text-white/60 [&_a]:font-semibold [&_a]:text-[#7DD3FC] [&_a]:underline [&_a]:decoration-[#7DD3FC]/50 [&_a]:underline-offset-4 [&_a:hover]:text-white [&_a:hover]:decoration-white'
+            : '[&_ul]:marker:text-primary/70 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:text-dark [&_a:hover]:decoration-dark'
+        }`}
+      />
+      {ctas}
     </SectionShell>
   );
 }

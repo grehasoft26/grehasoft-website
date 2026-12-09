@@ -266,6 +266,108 @@ test('TextBand renders uploaded ACF image visual via Visual and respects light b
   assert.ok(!nonDesignDevHtml.includes('Design to deployment workflow'));
 });
 
+test('TextBand default text-only fallback uses full-width stacked layout without bordered card while preserving tone, bullets, links, intro and CTAs', () => {
+  const lightHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'tb-default-light',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'sem-ppc-vs-seo',
+          background: 'white',
+          eyebrow: 'PAID SEARCH STRATEGY',
+          heading: 'Strategic Google Ads & PPC Campaign Management',
+          intro: 'Intro summary between heading and body.',
+          cta: { label: 'Book a Strategy Call', href: '/contact-us' },
+        },
+        body: {
+          kind: 'html',
+          html: '<p>Explore our <a href="/seo">SEO services</a> alongside PPC.</p><ul><li>Keyword intent</li><li>Landing page alignment</li></ul>',
+        },
+      },
+    }),
+  );
+
+  // 1-3: Eyebrow, heading, intro, body, CTA stacked full-width without old 2-col split or bordered card
+  assert.ok(!lightHtml.includes('lg:grid-cols-12'));
+  assert.ok(!lightHtml.includes('rounded-[22px]'));
+  assert.ok(lightHtml.includes('w-full max-w-none text-left'));
+  const eyebrowIdx = lightHtml.indexOf('PAID SEARCH STRATEGY');
+  const headingIdx = lightHtml.indexOf('Strategic Google Ads &amp; PPC Campaign Management');
+  const introIdx = lightHtml.indexOf('Intro summary between heading and body.');
+  const bodyIdx = lightHtml.indexOf('Explore our');
+  const ctaIdx = lightHtml.indexOf('Book a Strategy Call');
+  assert.ok(eyebrowIdx > -1 && headingIdx > eyebrowIdx);
+  assert.ok(introIdx > headingIdx && bodyIdx > introIdx && ctaIdx > bodyIdx);
+
+  // 4, 6, 7: Light readability, generic bullet list styling, inline link styling
+  assert.ok(lightHtml.includes('bg-white text-text-gray'));
+  assert.ok(lightHtml.includes('[&amp;_ul]:list-disc'));
+  assert.ok(lightHtml.includes('[&amp;_ul]:space-y-2'));
+  assert.ok(lightHtml.includes('[&amp;_ul]:pl-5'));
+  assert.ok(lightHtml.includes('[&amp;_a]:underline'));
+  assert.ok(lightHtml.includes('href="/seo"'));
+
+  // 5: Navy background preserves dark-tone readability without translucent card
+  const navyHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'tb-default-navy',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'cloud-business-value',
+          background: 'navy',
+          eyebrow: 'Business Value',
+          heading: 'What Well-Planned Cloud Infrastructure Can Help Your Business Achieve',
+          intro: 'Cloud intro on dark background.',
+        },
+        body: {
+          kind: 'html',
+          html: '<p>Reliable operations with <a href="/contact-us">cloud planning</a>.</p><ul><li>Scalability</li></ul>',
+        },
+      },
+    }),
+  );
+  assert.ok(navyHtml.includes('bg-dark text-white/80'));
+  assert.ok(navyHtml.includes('text-white'));
+  assert.ok(navyHtml.includes('[&amp;_a]:text-[#7DD3FC]'));
+  assert.ok(!navyHtml.includes('bg-white/[0.05]'));
+  assert.ok(!navyHtml.includes('rounded-[22px]'));
+
+  // 11 & 12: Centred and cta-card variants remain unchanged
+  const centredHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'tb-centred',
+      section: {
+        layout: 'text_band',
+        variant: 'centred',
+        settings: { background: 'white', heading: 'Centred Band' },
+        body: { kind: 'paragraphs', paragraphs: ['Centred copy.'] },
+      },
+    }),
+  );
+  assert.ok(centredHtml.includes('mx-auto max-w-3xl'));
+
+  const ctaCardHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'tb-cta-card',
+      section: {
+        layout: 'text_band',
+        variant: 'cta-card',
+        settings: {
+          background: 'tint',
+          heading: 'Ready to Get Started?',
+          cta: { label: 'Contact Us', href: '/contact-us' },
+        },
+        body: { kind: 'paragraphs', paragraphs: ['Speak with our team.'] },
+      },
+    }),
+  );
+  assert.ok(ctaCardHtml.includes('rounded-[28px]'));
+});
+
 
 
 test('ProcessSteps respects stepper and vertical variants, ACF step icons, fallback icons, and blue/green accent highlights', () => {
