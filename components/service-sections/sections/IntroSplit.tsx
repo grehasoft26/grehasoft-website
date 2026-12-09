@@ -3,6 +3,7 @@ import SectionShell from '../SectionShell';
 import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { RichTextBlock, Visual } from '../parts';
+import { sectionEyebrow } from '../eyebrowFallbacks';
 
 /**
  * Introduction.
@@ -21,7 +22,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            <Eyebrow tone={tone}>{sectionEyebrow(settings)}</Eyebrow>
             <SectionHeading id={headingId} tone={tone}>{settings.heading}</SectionHeading>
           </div>
           <div className="lg:col-span-7 lg:border-l lg:border-dark/10 lg:pl-10">
@@ -54,6 +55,17 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
 
   const paragraphs = body.kind === 'paragraphs' ? body.paragraphs : null;
   const isImage = visual.kind === 'image';
+  // Twitter intro: its illustration is portrait (4:5). From lg up the default card fills the row and crops the image
+  // with object-cover into a landscape frame once the text column gets short (1366px+). Here the image always keeps its
+  // own aspect ratio, uncropped:
+  // - 1024-1099px: a card capped at 380px, aligned to the outer edge, with the text vertically centred (equal columns
+  //   would make the ratio-derived card slightly wider than its column there);
+  // - 1100px+: equal columns; the card is positioned over its column's full height, so its top and bottom match the
+  //   text column exactly, and its width follows from the image's 4:5 ratio (aligned to the outer edge). The
+  //   min-[1100px] utilities that override an lg: one are marked important: Tailwind emits arbitrary min-[…] rules
+  //   before the lg: ones, so without `!` the lg: value would win.
+  // Below lg nothing changes.
+  const portraitCard = isImage && settings.id === 'twitter-intro';
 
   return (
     <SectionShell
@@ -64,7 +76,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
     >
       {/* Level 1: Global full-width section header spanning across both columns */}
       <header className="mb-6 w-full max-w-none md:mb-8">
-        <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+        <Eyebrow tone={tone}>{sectionEyebrow(settings)}</Eyebrow>
         {settings.heading && (
           <h2
             id={headingId}
@@ -78,7 +90,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
       </header>
 
       {/* Level 2: Two-column content + dynamic-height visual row */}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:items-stretch lg:gap-10 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-12">
+      <div className={`grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-10 xl:gap-12 ${portraitCard ? 'lg:items-center min-[1100px]:!grid-cols-2 min-[1100px]:!items-stretch' : 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:items-stretch'}`}>
         {/* Content Column (~58–60%): determines the desktop row height */}
         <div className={variant === 'visual-left' ? 'lg:order-2' : ''}>
           {settings.intro && (
@@ -149,11 +161,15 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
         <div
           className={`relative mx-auto w-full max-w-[560px] lg:max-w-none ${
             variant === 'visual-left' ? 'lg:order-1' : ''
-          }`}
+          } ${portraitCard ? `lg:flex min-[1100px]:!block ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}` : ''}`}
         >
           <div
             className={`overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
-              isImage ? 'relative lg:absolute lg:inset-0' : 'relative flex h-full items-center justify-center'
+              portraitCard
+                ? `relative lg:w-full lg:max-w-[380px] min-[1100px]:absolute min-[1100px]:inset-y-0 min-[1100px]:!w-auto min-[1100px]:!max-w-none ${variant === 'visual-left' ? 'min-[1100px]:left-0' : 'min-[1100px]:right-0'}`
+                : isImage
+                  ? 'relative lg:absolute lg:inset-0'
+                  : 'relative flex h-full items-center justify-center'
             } ${
               dark
                 ? 'border-white/15 bg-white/[0.06] ring-1 ring-[#1AB728]/20'
@@ -169,14 +185,16 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
             />
-            <div className={`relative overflow-hidden rounded-[18px] ${isImage ? 'lg:h-full lg:w-full' : 'w-full'}`}>
+            <div className={`relative overflow-hidden rounded-[18px] ${portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : isImage ? 'lg:h-full lg:w-full' : 'w-full'}`}>
               <Visual
                 visual={visual}
                 sizes="(max-width: 1023px) 92vw, 520px"
                 className={
-                  isImage
-                    ? 'block h-auto w-full !rounded-[18px] lg:!h-full lg:!w-full lg:object-cover lg:object-center'
-                    : 'block h-auto w-full'
+                  portraitCard
+                    ? 'block h-auto w-full !rounded-[18px] min-[1100px]:!h-full min-[1100px]:!object-contain'
+                    : isImage
+                      ? 'block h-auto w-full !rounded-[18px] lg:!h-full lg:!w-full lg:object-cover lg:object-center'
+                      : 'block h-auto w-full'
                 }
               />
             </div>

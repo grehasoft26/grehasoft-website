@@ -10,6 +10,7 @@ import LayoutThumb from './LayoutThumb';
 import ShowcaseCarousel from './ShowcaseCarousel';
 import WebDesignSolutionsSlider from './WebDesignSolutionsSlider';
 import AnimatedFeatureGrid from './AnimatedFeatureGrid';
+import { sectionEyebrow } from '../eyebrowFallbacks';
 
 /** Bento: the first two items are wide feature cards (from 1024px), the rest share the next row. */
 function Bento({ items }: { items: TitledItem[] }) {
@@ -1200,7 +1201,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
         className={isStaticHtmlTech ? '!py-10 md:!py-14' : undefined}
       >
         <header className={`${isStaticHtmlTech ? 'mb-6 md:mb-7' : 'mb-7 md:mb-8'} w-full max-w-none text-left`}>
-          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <Eyebrow tone={tone}>{sectionEyebrow(settings)}</Eyebrow>
           {settings.id === 'dm-why-grehasoft' && (settings.cta || settings.ctaSecondary) ? (
             <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
               {settings.heading && (
