@@ -335,7 +335,9 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
           id={headingId}
           tone={tone}
           className={
-            settings.id === 'ecommerce-seo-architecture' || settings.id === 'facebook-ads-reach'
+            settings.id === 'ecommerce-seo-architecture' ||
+            settings.id === 'facebook-ads-reach' ||
+            settings.id === 'instagram-advertising'
               ? undefined
               : 'xl:whitespace-nowrap'
           }
