@@ -183,7 +183,7 @@ export default function Faq({ section, headingId }: { section: FaqSection; headi
             </p>
           )}
 
-          {settings.id === 'bp-faq' && section.note && (() => {
+          {(settings.id === 'branding-faq' || settings.id === 'bp-faq') && section.note && (() => {
             const [tipLabel = '', ...tipLines] = section.note.split('\n');
             const tipText = tipLines.join(' ').trim();
             return (

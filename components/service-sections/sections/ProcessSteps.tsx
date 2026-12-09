@@ -326,7 +326,7 @@ export default function ProcessSteps({ section, headingId }: { section: ProcessS
                   <span
                     className={`absolute -top-3.5 left-5 inline-flex h-7 min-w-[44px] items-center justify-center rounded-lg px-2.5 text-xs font-bold tabular-nums tracking-wide ${badgeClasses}`}
                   >
-                    {stepNum}
+                    {settings.id === 'branding-process' && step.label ? step.label : stepNum}
                   </span>
                 )}
 

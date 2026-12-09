@@ -73,6 +73,7 @@ const toItems = (v: unknown): TitledItem[] =>
         ...(img ? { image: img } : {}),
         ...(cta ? { cta } : {}),
         ...(opt(it.subtitle) ? { subtitle: str(it.subtitle) } : {}),
+        ...(opt(it.label) ? { label: str(it.label) } : {}),
       };
     })
     .filter((it) => it.title);

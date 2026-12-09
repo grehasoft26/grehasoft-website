@@ -1,0 +1,406 @@
+[
+  {
+    "acf_fc_layout": "service_hero",
+    "section_settings": {
+      "section_id": "branding-hero",
+      "background": "navy",
+      "variant": "centred"
+    },
+    "breadcrumb": [
+      {
+        "title": "Home",
+        "url": "/"
+      },
+      {
+        "title": "Branding and Graphic Design",
+        "url": "/branding-and-graphic-design"
+      }
+    ],
+    "h1": "Branding Agency in Kochi, Kerala",
+    "subtitle": "Build a memorable brand that inspires trust, creates lasting impressions, and drives business growth with Grehasoft, one of the best Branding Agency in Kochi, Kerala."
+  },
+  {
+    "acf_fc_layout": "intro_split",
+    "section_settings": {
+      "section_id": "branding-intro",
+      "eyebrow": "Branding Innovation",
+      "heading": "Crafting Identities that Connect & Inspire",
+      "background": "white",
+      "variant": "visual-right"
+    },
+    "body": "<p>A strong brand is much more than a logo—it is the personality, voice, and visual identity that shapes how customers perceive your business. In today's competitive marketplace, businesses need a distinctive brand that communicates credibility, builds emotional connections, and creates memorable customer experiences. A professionally developed brand helps organizations establish authority, increase recognition, and stand out in crowded markets.\n</p>\n\n<p>At Grehasoft, we provide comprehensive branding solutions that combine strategic thinking with creative design. As a leading<strong> Branding Agency in Kochi</strong>, we help businesses develop unique brand identities that reflect their values, communicate their vision, and resonate with their target audience.\n</p>\n\n<p>Our branding expertise covers brand strategy, logo design, corporate identity, visual identity systems, typography, color strategy, marketing collateral, packaging design, brand guidelines, digital branding, and complete brand communication. Every element is carefully designed to ensure consistency across print, digital, social media, websites, and marketing campaigns.</p>\n\n<p>Whether you're launching a startup, rebranding an established business, introducing a new product, or refreshing your company's identity, our experienced branding specialists create impactful visual systems that strengthen your market presence and support long-term business growth.</p>\n\n<p>At Grehasoft, we don't just design brands—we build meaningful identities that create trust, inspire confidence, and help businesses grow in today's competitive digital landscape.</p>",
+    "visual": {
+      "id": 5519,
+      "url": "https://cms.grehasoft.com/wp-content/uploads/2026/06/branding-and-logo.webp",
+      "alt": "Branding and logo design by Grehasoft, a branding agency in Kochi, Kerala",
+      "width": 1448,
+      "height": 1086
+    },
+    "stats": [
+      {
+        "value": "10+ Years",
+        "label": "Creative Excellence"
+      },
+      {
+        "value": "100+ Brands Successfully",
+        "label": "Designed & Positioned"
+      },
+      {
+        "value": "",
+        "label": "Data-Driven"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "branding-advantages",
+      "eyebrow": "Strategic Value",
+      "heading": "Unrivaled Advantages of Strategic Branding",
+      "intro": "A professionally developed brand creates a lasting impression long before customers interact with your products or services. Strategic branding builds credibility, improves customer trust, strengthens market positioning, and creates emotional connections that influence purchasing decisions. At Grehasoft, we create brand identities that combine creativity with strategy, ensuring every visual element communicates your business values while supporting long-term growth.",
+      "background": "tint",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Fingerprint",
+        "subtitle": "Premium Visual Real Estate",
+        "title": "Instant Brand Recognition",
+        "text": "Create a memorable visual identity with a distinctive logo, typography, color palette, and brand assets that make your business instantly recognizable across digital and print platforms.\n\nEstablish an elite voice that elevates click-through ratios across print and web campaigns alike."
+      },
+      {
+        "icon": "ChartLine",
+        "subtitle": "Market Value Dominance",
+        "title": "Strong Market Positioning",
+        "text": "Businesses with beautiful, well-documented design systems successfully escape commodity price battles. High-quality visuals establish immediate authority and justify premium pricing structures.\n\nDifferentiate your business with a strategic brand identity that clearly communicates your unique value proposition, helping customers understand why they should choose your products or services."
+      },
+      {
+        "icon": "Handshake",
+        "subtitle": "Immediate Credibility",
+        "title": "Long-Term Customer Trust",
+        "text": "Consistent branding across websites, social media, packaging, advertising, and marketing materials builds credibility, strengthens customer loyalty, and enhances your professional reputation.\n\nDeliver deep, structural reliability at the first point of contact with your potential leads."
+      }
+    ],
+    "note": "\"Strong brands are built with purpose, strategy, and consistency—transforming businesses into memorable experiences that customers recognize, trust, and recommend.\""
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "branding-services",
+      "eyebrow": "Our Marketing Expertise",
+      "heading": "Our Design & Branding Expertise",
+      "intro": "Your brand is one of your most valuable business assets. It shapes how customers perceive your company, influences purchasing decisions, and differentiates you from competitors. At Grehasoft, we provide end-to-end branding services that help businesses establish a consistent, memorable, and professional identity across every customer touchpoint.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Palette",
+        "title": "Graphic Design",
+        "text": "Visually stunning and high-impact graphics designed to grab attention, deliver messages, and build brand reputation across digital platforms.",
+        "cta": {
+          "title": "Explore Tech",
+          "url": "/graphic-design"
+        }
+      },
+      {
+        "icon": "BadgeCheck",
+        "title": "Logo Design & Identity",
+        "text": "Custom-crafted, iconic logos that convey your company's vision, value system, and industry authority with instant recall value.",
+        "cta": {
+          "title": "Explore Tech",
+          "url": "/logo-design"
+        }
+      },
+      {
+        "icon": "Package",
+        "title": "Branding Packages",
+        "text": "All-inclusive corporate branding kits, typography structures, style guides, and master palettes designed from baseline research.",
+        "cta": {
+          "title": "Explore Tech",
+          "url": "/branding-packages"
+        }
+      },
+      {
+        "icon": "MonitorSmartphone",
+        "title": "User Interface (UI/UX) Design",
+        "text": "Polished layouts, web elements design, and high-fidelity mockups crafted strictly to maximize retention and conversion loops.",
+        "cta": {
+          "title": "Explore Tech",
+          "url": "/ui-ux-design"
+        }
+      },
+      {
+        "icon": "FileText",
+        "title": "Brochure & Flyer Design",
+        "text": "Professional, custom-tailored print and digital marketing collateral to reinforce your field campaigns and corporate pitches.",
+        "cta": {
+          "title": "Explore Tech",
+          "url": "/brochure-flyer-design"
+        }
+      },
+      {
+        "icon": "CreditCard",
+        "title": "Business Cards & Stationery",
+        "text": "Premium design files for corporate business cards, letterheads, brand envelopes, and physical assets that establish authority immediately.",
+        "cta": {
+          "title": "Explore Tech",
+          "url": "/business-card-design"
+        }
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "branding-deliverables",
+      "eyebrow": "BRAND DELIVERABLES",
+      "heading": "What You'll Receive with Our Branding Services",
+      "intro": "Our branding solutions include everything your business needs to establish a professional and consistent visual identity. Every deliverable is designed to help you communicate confidently across digital and offline platforms.",
+      "background": "navy",
+      "variant": "5-col"
+    },
+    "items": [
+      {
+        "icon": "FileText",
+        "title": "Brand Strategy Document",
+        "text": ""
+      },
+      {
+        "icon": "Badge",
+        "title": "Professional Logo Files",
+        "text": ""
+      },
+      {
+        "icon": "BookOpenCheck",
+        "title": "Complete Brand Guidelines",
+        "text": ""
+      },
+      {
+        "icon": "Palette",
+        "title": "Typography & Color System",
+        "text": ""
+      },
+      {
+        "icon": "BriefcaseBusiness",
+        "title": "Business Stationery",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "card_grid",
+    "section_settings": {
+      "section_id": "branding-why-grehasoft",
+      "eyebrow": "WHY CHOOSE GREHASOFT",
+      "heading": "Why Businesses Choose Grehasoft for Branding",
+      "intro": "Building a successful brand requires more than creative visuals. It demands a clear strategy, market understanding, consistent communication, and a memorable identity that reflects your business values. At Grehasoft, we combine strategic thinking with creative excellence to develop brands that not only look professional but also create lasting impressions and meaningful customer relationships.\nWhether you're launching a startup, refreshing an established business, or expanding into new markets, our branding specialists help you create an identity that supports long-term business growth.",
+      "background": "white",
+      "variant": "icon"
+    },
+    "items": [
+      {
+        "icon": "Lightbulb",
+        "title": "Strategic Brand Thinking",
+        "text": "Every successful brand starts with strategy. We conduct business discovery, competitor analysis, and audience research to create a brand identity that communicates your unique value proposition and supports your business objectives."
+      },
+      {
+        "icon": "Palette",
+        "title": "Creative Design Excellence",
+        "text": "Our experienced designers create distinctive logos, visual identities, marketing materials, and digital assets that combine creativity with functionality, ensuring your brand stands out across every platform."
+      },
+      {
+        "icon": "Search",
+        "title": "Research-Driven Branding",
+        "text": "We study your industry, competitors, customer behavior, and market trends before designing your brand identity, ensuring every creative decision is backed by strategic insights."
+      },
+      {
+        "icon": "Fingerprint",
+        "title": "Complete Brand Identity Systems",
+        "text": "Beyond logo design, we develop complete identity systems including typography, color palettes, iconography, stationery, brand guidelines, social media assets, and marketing collateral for consistent communication."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Consistent Brand Experience",
+        "text": "Your customers should experience the same professional identity across your website, social media, advertisements, packaging, presentations, and printed materials. We ensure complete brand consistency across every touchpoint."
+      },
+      {
+        "icon": "BriefcaseBusiness",
+        "title": "Marketing-Ready Brand Assets",
+        "text": "We provide production-ready files, editable source files, brand manuals, social media kits, print-ready artwork, and digital assets so your marketing team can maintain a consistent brand presence."
+      },
+      {
+        "icon": "Users",
+        "title": "Collaborative Design Process",
+        "text": "We believe great brands are built through collaboration. Throughout the project, we maintain transparent communication, gather regular feedback, and involve you in every major creative decision."
+      },
+      {
+        "icon": "Handshake",
+        "title": "Long-Term Brand Partnership",
+        "text": "Our relationship doesn't end after project delivery. We continue supporting your business with new marketing creatives, campaign designs, packaging updates, brand expansion, and future design requirements."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "process_steps",
+    "section_settings": {
+      "section_id": "branding-process",
+      "eyebrow": "OUR CREATIVE PROCESS",
+      "heading": "Our Branding Process",
+      "intro": "Building a successful brand requires more than creative design—it demands research, strategy, collaboration, and consistency. Our structured branding process ensures every visual element aligns with your business goals and creates a lasting impression on your audience.",
+      "background": "tint",
+      "variant": "stepper"
+    },
+    "steps": [
+      {
+        "label": "Step 1",
+        "icon": "Search",
+        "title": "Brand Discovery",
+        "text": "We understand your business, industry, target audience, vision, values, competitors, and long-term objectives to build a strong branding foundation."
+      },
+      {
+        "label": "Step 2",
+        "icon": "ChartColumnIncreasing",
+        "title": "Market & Competitor Research",
+        "text": "Our branding specialists analyze market trends, customer behavior, and competitor positioning to identify opportunities that differentiate your brand."
+      },
+      {
+        "label": "Step 3",
+        "icon": "Target",
+        "title": "Brand Strategy Development",
+        "text": "We define your brand positioning, messaging, personality, value proposition, tone of voice, and visual direction before moving into the creative phase."
+      },
+      {
+        "label": "Step 4",
+        "icon": "Palette",
+        "title": "Creative Design & Identity",
+        "text": "Our designers develop logos, typography, color systems, visual identity assets, marketing materials, and brand concepts that reflect your business personality."
+      },
+      {
+        "label": "Step 5",
+        "icon": "BookOpenCheck",
+        "title": "Brand Guidelines & Implementation",
+        "text": "We prepare detailed brand guidelines and help implement your new identity across websites, social media, marketing collateral, packaging, and business communication."
+      },
+      {
+        "label": "Step 6",
+        "icon": "Rocket",
+        "title": "Brand Launch & Ongoing Support",
+        "text": "Following launch, we continue supporting your brand through design updates, campaign creatives, marketing assets, and future brand expansion initiatives."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "icon_grid",
+    "section_settings": {
+      "section_id": "branding-industries",
+      "eyebrow": "INDUSTRIES WE SERVE",
+      "heading": "Branding Solutions for Every Industry",
+      "intro": "Every industry has its own audience, competitive landscape, and brand positioning requirements. Our branding solutions are customized to communicate the right message while building strong customer relationships across different sectors.",
+      "background": "white",
+      "variant": "4-col"
+    },
+    "items": [
+      {
+        "icon": "HeartPulse",
+        "title": "Healthcare",
+        "text": "Professional healthcare branding, clinic identities, hospital marketing materials, and patient-focused communication systems."
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Education",
+        "text": "School, college, coaching institute, and eLearning branding that builds trust among students, parents, and educational partners."
+      },
+      {
+        "icon": "ShoppingBag",
+        "title": "Retail & eCommerce",
+        "text": "Retail branding, product packaging, store identity, shopping experiences, and digital brand assets for online businesses."
+      },
+      {
+        "icon": "Factory",
+        "title": "Manufacturing",
+        "text": "Corporate branding, industrial marketing materials, product catalogs, exhibition branding, and B2B communication assets."
+      },
+      {
+        "icon": "Hotel",
+        "title": "Hospitality & Tourism",
+        "text": "Hotel branding, restaurant identities, menus, tourism marketing, and hospitality communication design."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Startups & SaaS",
+        "text": "Complete startup branding including logos, websites, pitch decks, brand guidelines, product identity, and digital assets."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Financial Services",
+        "text": "Professional branding for financial institutions, insurance companies, investment firms, and fintech businesses."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "faq",
+    "section_settings": {
+      "section_id": "branding-faq",
+      "eyebrow": "Support & Insights",
+      "heading": "Frequent Questions",
+      "intro": "Learn more about vector standards, timeline schedules, intellectual property, and branding book guidelines.",
+      "background": "tint",
+      "variant": "split"
+    },
+    "include_in_schema": true,
+    "note": "Creative Tip\n\"Strategic design represents raw business architecture. Avoid generic vector templates to claim authentic value.\"",
+    "items": [
+      {
+        "question": "Why is branding important for my business?",
+        "answer": "Branding helps your business build trust, improve recognition, differentiate from competitors, and create lasting customer relationships. A strong brand increases credibility and supports long-term business growth."
+      },
+      {
+        "question": "What is included in a complete branding package?",
+        "answer": "Our branding packages typically include brand strategy, logo design, color palette, typography, visual identity, brand guidelines, business stationery, marketing collateral, and digital branding assets."
+      },
+      {
+        "question": "How long does a branding project take?",
+        "answer": "Depending on the project scope, branding projects generally take 2–6 weeks, including research, strategy, design, revisions, and final delivery."
+      },
+      {
+        "question": "Can you redesign my existing brand?",
+        "answer": "Yes. We offer professional rebranding services that modernize your visual identity while maintaining your brand's existing recognition and customer trust."
+      },
+      {
+        "question": "Will I receive editable source files?",
+        "answer": "Yes. Upon project completion, you'll receive high-resolution files along with editable source formats suitable for print, digital media, and future design updates."
+      },
+      {
+        "question": "Do you also design marketing materials?",
+        "answer": "Absolutely. We design brochures, flyers, social media creatives, banners, business cards, packaging, presentations, and complete marketing collateral aligned with your brand identity."
+      },
+      {
+        "question": "Can you create branding for startups?",
+        "answer": "Yes. We specialize in startup branding, helping new businesses establish a professional identity that supports growth, investor confidence, and customer recognition."
+      },
+      {
+        "question": "Why choose Grehasoft as your branding partner?",
+        "answer": "Grehasoft combines strategic thinking, creative expertise, and market research to build memorable brands that strengthen business identity, improve customer trust, and support sustainable growth."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "final_cta",
+    "section_settings": {
+      "section_id": "start-branding",
+      "eyebrow": "Ready to Transform?",
+      "heading": "Build Your Next Digital Solution With Grehasoft",
+      "background": "navy",
+      "cta": {
+        "title": "Get Started Now",
+        "url": "/contact-us"
+      },
+      "cta_secondary": {
+        "title": "View Our Work",
+        "url": "/portfolio"
+      }
+    },
+    "body": "Whether you need a business website, e-commerce platform, custom software, mobile application, SEO strategy or digital marketing campaign, Grehasoft can help you plan and develop the right digital solution around your business objectives."
+  }
+]

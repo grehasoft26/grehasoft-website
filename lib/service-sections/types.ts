@@ -47,8 +47,10 @@ export interface TitledItem {
   image?: { url: string; alt: string };
   /** Optional item-level CTA link (used by scoped service-card grids such as dm-services). */
   cta?: SectionLink;
-  /** Optional small line above the title (used by scoped sections such as bp-collaboration). */
+  /** Optional small line above the title (rendered only by scoped sections: `bp-collaboration`, `branding-advantages`). */
   subtitle?: string;
+  /** Optional visible step label replacing the automatic number (rendered only by `branding-process`). */
+  label?: string;
 }
 
 /** An intro statistic: a value (may be empty) and its label. */
@@ -72,7 +74,7 @@ export interface ServiceHeroSection extends Base<'service_hero', 'split-visual' 
 export interface IntroSplitSection extends Base<'intro_split', 'visual-right' | 'visual-left'> {
   body: RichText;
   visual?: SectionVisual;
-  /** Optional statistics row below the body (rendered by scoped intro sections such as bp-intro). */
+  /** Optional statistics row below the body (rendered by scoped intro sections such as `bp-intro`; hidden on `branding-intro`). */
   stats?: IntroStat[];
 }
 export interface CardGridSection extends Base<'card_grid', 'icon' | 'numbered' | 'list' | 'dark' | 'bento' | 'checklist' | 'showcase'> {
@@ -122,7 +124,7 @@ export interface FaqSection extends Base<'faq', 'split' | 'stacked'> {
   items: { question: string; answer: string }[];
   /** Feeds the future FAQ schema generator (SEO phase); not used for output yet. */
   includeInSchema: boolean;
-  /** Optional tip below the heading: first line is its label, the rest its text (rendered by scoped FAQ sections such as bp-faq). */
+  /** Optional tip below the heading: first line is its label, the rest its text (rendered only by `bp-faq` and `branding-faq`). */
   note?: string;
 }
 export interface FinalCtaSection extends Base<'final_cta'> {

@@ -1,6 +1,6 @@
 import type { IconGridSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
-import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS } from '../SectionHeader';
+import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { ItemIcon } from '../parts';
 
@@ -19,6 +19,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'instagram-industries' ||
     settings.id === 'graphic-design-industries' ||
     settings.id === 'logo-design-industries' ||
+    settings.id === 'branding-industries' ||
     settings.id === 'swdev-industries' ||
     settings.id === 'ui-ux-industries' ||
     settings.id === 'technology-industries' ||
@@ -268,6 +269,46 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             ))}
           </ul>
         </div>
+      </SectionShell>
+    );
+  }
+
+  // Branding and Graphic Design deliverables: centred heading without the 768px header cap (one line on desktop when it
+  // fits), tighter section/header spacing, and compact tiles with the icon and title side by side.
+  // Columns: 1 / 2 (sm) / 3 (md) / 5 (lg), except 1024-1090px (max-[1091px] means width < 1091px): five tiles leave
+  // titles ~100px wide there (3-line wraps, overflow at 1024), so it is 3 columns on a 6-track grid (each tile spans
+  // 2 tracks) and a short last row is centred.
+  if (settings.id === 'branding-deliverables') {
+    const n = items.length;
+    const lastRowStart = n % 3 === 0 ? -1 : n - (n % 3);
+    const narrowLgCentre = (i: number) =>
+      i === lastRowStart ? (n % 3 === 2 ? 'lg:max-[1091px]:col-start-2' : 'lg:max-[1091px]:col-start-3') : '';
+    return (
+      <SectionShell id={settings.id} background={dark ? 'navy' : 'white'} labelledBy={headingId} className="!py-10 md:!py-14">
+        <header className="mb-6 text-center md:mb-8">
+          <Eyebrow tone={tone} className="justify-center">{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="mx-auto w-full max-w-none text-center">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className={`mx-auto mt-3 max-w-3xl text-base leading-relaxed md:text-lg ${dark ? 'text-white/70' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-4 lg:max-[1091px]:grid-cols-6">
+          {items.map((item, i) => (
+            <li
+              key={item.title}
+              className={`flex items-center gap-3 rounded-[18px] p-4 lg:max-[1091px]:col-span-2 ${narrowLgCentre(i)} ${
+                dark ? 'bg-white/[0.05] ring-1 ring-white/10' : 'border border-[#C9DCFF] bg-[#EAF2FF]'
+              }`}
+            >
+              <ItemIcon name={item.icon} tone={tone} size="sm" />
+              <h3 className={`min-w-0 flex-1 text-base font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+            </li>
+          ))}
+        </ul>
       </SectionShell>
     );
   }

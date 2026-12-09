@@ -4,6 +4,7 @@ import { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '.
 import CtaLink from '../CtaLink';
 import { RichTextBlock, Visual } from '../parts';
 import { sectionEyebrow } from '../eyebrowFallbacks';
+import { sectionBody } from '../introOverrides';
 
 /**
  * Introduction.
@@ -12,7 +13,9 @@ import { sectionEyebrow } from '../eyebrowFallbacks';
  *   supporting both `visual-right` (default) and `visual-left`.
  */
 export default function IntroSplit({ section, headingId }: { section: IntroSplitSection; headingId: string }) {
-  const { settings, body, visual, variant } = section;
+  const { settings, visual, variant } = section;
+  // Section-specific paragraph omissions (presentation only; WordPress content unchanged). See introOverrides.ts.
+  const body = sectionBody(settings, section.body);
   const tone = settings.background === 'navy' ? 'dark' : 'light';
   const dark = tone === 'dark';
 
@@ -66,6 +69,35 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
   //   before the lg: ones, so without `!` the lg: value would win.
   // Below lg nothing changes.
   const portraitCard = isImage && settings.id === 'twitter-intro';
+  // branding-intro: the artwork is landscape (4:3) and sits at its natural height in the right column, centred
+  // vertically against the text column (default column split). The section's stats cards are not rendered
+  // here (hideStats); the stats data and the shared stats row stay intact for other sections such as bp-intro.
+  // The artwork is drawn at 115% of the card width inside a band 1.15x its natural height (aspect 519/447, from
+  // the 519x389 source), shifted left 10.66% so the artwork stays centred. Measured on the image, the artwork
+  // spans 9.6%-95.9% of its width; this crop shows 9.3%-96.2%, so only the blank side margins are trimmed and
+  // nothing is cut top or bottom. 1.20x was tested and cuts the left icon tile.
+  const landscapeCard = isImage && settings.id === 'branding-intro';
+  const hideStats = settings.id === 'branding-intro';
+  const statsRow =
+    (settings.id === 'branding-intro' || settings.id === 'bp-intro') && section.stats && section.stats.length > 0 && (
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {section.stats.map((stat) => (
+          <li
+            key={`${stat.value ?? ''}-${stat.label}`}
+            className={`rounded-2xl border px-4 py-3.5 ${
+              dark ? 'border-white/15 bg-white/[0.05]' : 'border-[#0753F6]/12 bg-[#F6FAFF]'
+            }`}
+          >
+            {stat.value && (
+              <p className={`text-lg font-bold leading-snug ${dark ? 'text-white' : 'text-[#0753F6]'}`}>{stat.value}</p>
+            )}
+            <p className={`${stat.value ? 'mt-0.5 text-sm' : 'text-lg font-bold'} leading-snug ${dark ? 'text-white/75' : stat.value ? 'text-[#444444]' : 'text-[#0753F6]'}`}>
+              {stat.label}
+            </p>
+          </li>
+        ))}
+      </ul>
+    );
 
   return (
     <SectionShell
@@ -90,7 +122,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
       </header>
 
       {/* Level 2: Two-column content + dynamic-height visual row */}
-      <div className={`grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-10 xl:gap-12 ${portraitCard ? 'lg:items-center min-[1100px]:!grid-cols-2 min-[1100px]:!items-stretch' : 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:items-stretch'}`}>
+      <div className={`grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-10 xl:gap-12 ${portraitCard ? 'lg:items-center min-[1100px]:!grid-cols-2 min-[1100px]:!items-stretch' : landscapeCard ? 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:items-center' : 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:items-stretch'}`}>
         {/* Content Column (~58–60%): determines the desktop row height */}
         <div className={variant === 'visual-left' ? 'lg:order-2' : ''}>
           {settings.intro && (
@@ -130,25 +162,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               } [&_ul]:!mt-2.5 [&_ul]:grid [&_ul]:grid-cols-1 [&_ul]:gap-x-5 [&_ul]:gap-y-2.5 [&_ul]:rounded-2xl [&_ul]:border [&_ul]:border-[#0753F6]/10 [&_ul]:bg-[#F6FAFF]/80 [&_ul]:p-4 sm:[&_ul]:grid-cols-2 sm:[&_ul]:px-5 sm:[&_ul]:py-4 [&_li]:relative [&_li]:pl-4 [&_li]:text-[14px] [&_li]:font-medium [&_li]:leading-[1.42] [&_li]:text-[#05044A]/90 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.42rem] [&_li]:before:h-2 [&_li]:before:w-2 [&_li]:before:rounded-full [&_li]:before:bg-[#1AB728] [&_li]:before:content-['']`}
             />
           )}
-          {settings.id === 'bp-intro' && section.stats && section.stats.length > 0 && (
-            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {section.stats.map((stat) => (
-                <li
-                  key={`${stat.value ?? ''}-${stat.label}`}
-                  className={`rounded-2xl border px-4 py-3.5 ${
-                    dark ? 'border-white/15 bg-white/[0.05]' : 'border-[#0753F6]/12 bg-[#F6FAFF]'
-                  }`}
-                >
-                  {stat.value && (
-                    <p className={`text-lg font-bold leading-snug ${dark ? 'text-white' : 'text-[#0753F6]'}`}>{stat.value}</p>
-                  )}
-                  <p className={`${stat.value ? 'mt-0.5 text-sm' : 'text-lg font-bold'} leading-snug ${dark ? 'text-white/75' : stat.value ? 'text-[#444444]' : 'text-[#0753F6]'}`}>
-                    {stat.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
+          {!hideStats && statsRow}
           {(settings.cta || settings.ctaSecondary) && (
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <CtaLink link={settings.cta} variant="accent" tone={tone} />
@@ -167,7 +181,9 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
             className={`overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
               portraitCard
                 ? `relative lg:w-full lg:max-w-[380px] min-[1100px]:absolute min-[1100px]:inset-y-0 min-[1100px]:!w-auto min-[1100px]:!max-w-none ${variant === 'visual-left' ? 'min-[1100px]:left-0' : 'min-[1100px]:right-0'}`
-                : isImage
+                : landscapeCard
+                  ? 'relative'
+                  : isImage
                   ? 'relative lg:absolute lg:inset-0'
                   : 'relative flex h-full items-center justify-center'
             } ${
@@ -185,14 +201,16 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
             />
-            <div className={`relative overflow-hidden rounded-[18px] ${portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : isImage ? 'lg:h-full lg:w-full' : 'w-full'}`}>
+            <div className={`relative overflow-hidden rounded-[18px] ${portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:h-full lg:w-full' : 'w-full'}`}>
               <Visual
                 visual={visual}
                 sizes="(max-width: 1023px) 92vw, 520px"
                 className={
                   portraitCard
                     ? 'block h-auto w-full !rounded-[18px] min-[1100px]:!h-full min-[1100px]:!object-contain'
-                    : isImage
+                    : landscapeCard
+                      ? 'block h-auto w-full !rounded-[18px] !object-contain lg:absolute lg:left-[-10.66%] lg:top-0 lg:!h-full lg:!w-[115%] lg:max-w-none'
+                      : isImage
                       ? 'block h-auto w-full !rounded-[18px] lg:!h-full lg:!w-full lg:object-cover lg:object-center'
                       : 'block h-auto w-full'
                 }

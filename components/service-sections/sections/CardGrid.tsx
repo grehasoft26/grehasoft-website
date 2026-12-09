@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import { toInternalHref } from '@/lib/internal-href';
-import type { CardGridSection, TitledItem } from '@/lib/service-sections/types';
+import type { CardGridSection, SectionLink, TitledItem } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
 import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading, SplitHeader } from '../SectionHeader';
 import CtaLink from '../CtaLink';
@@ -327,6 +327,57 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
+  // Branding and Graphic Design: advantage cards keep their subtitle, description and tagline (the tagline is the
+  // item text's second paragraph), followed by the section's closing quote (`note`).
+  if (settings.id === 'branding-advantages') {
+    return (
+      <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
+        {/* Stacked, left-aligned header: label, heading, then the description at full section width. */}
+        <header className="mb-8 text-left md:mb-10">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className={`mt-4 w-full max-w-none text-base leading-relaxed md:text-lg ${tone === 'dark' ? 'text-white/70' : 'text-text-gray'}`}>
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
+          {items.map((item) => {
+            const [description = '', ...rest] = item.text.split(/\n\s*\n/);
+            const tagline = rest.join(' ').trim();
+            return (
+              <li
+                key={item.title}
+                className="flex h-full flex-col rounded-[18px] border border-dark/[0.08] bg-white p-6 shadow-[0_12px_28px_-22px_rgba(5,4,74,0.2)]"
+              >
+                <ItemIcon name={item.icon} tone={tone} size="sm" />
+                {item.subtitle && (
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-[#1AB728]">{item.subtitle}</p>
+                )}
+                <h3 className={`${item.subtitle ? 'mt-1.5' : 'mt-4'} text-lg font-bold leading-snug text-dark`}>{item.title}</h3>
+                <p className="mt-2 mb-4 text-[15px] leading-relaxed text-text-gray">{description.trim()}</p>
+                {tagline && (
+                  <p className="mt-auto border-t border-dark/[0.08] pt-4 text-sm font-medium italic leading-relaxed text-[#05044A]">
+                    {tagline}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {section.note && (
+          <blockquote className="mx-auto mt-8 max-w-3xl text-center text-base font-medium italic leading-relaxed text-[#05044A] md:mt-10 md:text-lg">
+            {section.note}
+          </blockquote>
+        )}
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   // Branding Packages: "What Makes Our Branding Process Different" — 2 intro paragraphs + 4 feature tag cards (no invented descriptions).
   if (settings.id === 'bp-process-difference') {
     const introParagraphs = (settings.intro ?? '').split(/\n+/).map((p) => p.trim()).filter(Boolean);
@@ -420,6 +471,32 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             </li>
           ))}
         </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  // Branding and Graphic Design: the intro keeps its paragraph break (one paragraph per line of `intro`).
+  if (settings.id === 'branding-why-grehasoft') {
+    const introParagraphs = (settings.intro ?? '').split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    return (
+      <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : settings.background} labelledBy={headingId}>
+        {/* Stacked, left-aligned header: label, heading (one line on desktop when it fits), then the intro paragraphs
+            at full section width. */}
+        <header className="mb-8 text-left md:mb-10">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {introParagraphs.length > 0 && (
+            <div className={`mt-4 w-full max-w-none space-y-3 text-base leading-relaxed md:text-lg ${tone === 'dark' ? 'text-white/70' : 'text-text-gray'}`}>
+              {introParagraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          )}
+        </header>
+        <Cards items={items} variant="icon" tone={tone} />
         {ctas}
       </SectionShell>
     );
@@ -577,11 +654,19 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
 
   if (
     settings.id === 'dm-services' ||
+    settings.id === 'branding-services' ||
     settings.id === 'swdev-services' ||
     settings.id === 'bp-brand-ecosystems' ||
     settings.id === 'bp-packages'
   ) {
     const titleLinks = settings.id === 'swdev-services';
+    // branding-services: the card buttons read "Explore Services" (WordPress still stores "Explore Tech"; presentation
+    // override only, links unchanged) and use the navy-to-blue brand gradient (#05044A -> #0753F6, left to right) with
+    // white text, keeping the outlined button's pill shape, 48px height, padding and focus outline. Hover brightens
+    // the gradient and lifts the button 2px (no lift under reduced motion).
+    const gradientCardCta = settings.id === 'branding-services';
+    const cardCta = (cta: SectionLink) =>
+      gradientCardCta && cta.label.trim() === 'Explore Tech' ? { ...cta, label: 'Explore Services' } : cta;
     return (
       <SectionShell
         id={settings.id}
@@ -647,7 +732,16 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
                         className={i % 2 === 1 ? 'focus-visible:outline-primary' : undefined}
                       />
                     ) : (
-                      <CtaLink link={item.cta} variant="secondary" tone="light" />
+                      <CtaLink
+                        link={cardCta(item.cta)}
+                        variant="secondary"
+                        tone="light"
+                        className={
+                          gradientCardCta
+                            ? '!border-white/15 bg-gradient-to-r from-[#05044a] to-[#0753f6] !text-white shadow-[0_10px_24px_-12px_rgb(7_83_246/0.6)] !transition-[filter,transform,box-shadow] !duration-300 hover:!border-white/15 hover:-translate-y-0.5 hover:!text-white hover:brightness-110 hover:shadow-[0_14px_28px_-12px_rgb(7_83_246/0.75)] motion-reduce:hover:translate-y-0'
+                            : undefined
+                        }
+                      />
                     )}
                   </div>
                 )}

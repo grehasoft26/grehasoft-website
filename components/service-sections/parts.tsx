@@ -7,9 +7,11 @@ import {
   MonitorSmartphone, MousePointerClick, Network, Palette, PenTool, Plane, RefreshCw, Rocket, Route, Search,
   SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Sprout, Stethoscope, Tag, Target, TrendingUp,
   Type, Users, Wallet, Wrench, Zap,
+  // Branding and Graphic Design page icons (names as stored in its WordPress data).
+  Badge, BookOpenCheck, BriefcaseBusiness, ChartColumnIncreasing, ChartLine, CreditCard, FileText, Fingerprint,
+  HeartPulse, Hotel, Lightbulb, Package, ShoppingBag,
   // Branding Packages page icons (names as stored in WordPress post 5224).
-  BadgeHelp, BriefcaseBusiness, Compass, Cpu, Download, Eye, FileText, Heart, Layers3, Package, Shield, Shirt,
-  ShoppingBag, SlidersHorizontal, UtensilsCrossed,
+  BadgeHelp, Compass, Cpu, Download, Eye, Heart, Layers3, Shield, Shirt, SlidersHorizontal, UtensilsCrossed,
   type LucideIcon,
 } from 'lucide-react';
 import type { RichText, SectionVisual } from '@/lib/service-sections/types';
@@ -24,8 +26,9 @@ export const ICONS: Record<string, LucideIcon> = {
   MonitorSmartphone, MousePointerClick, Network, Palette, PenTool, Plane, RefreshCw, Rocket, Route, Search,
   SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Sprout, Stethoscope, Tag, Target, TrendingUp,
   Type, Users, Wallet, Wrench, Zap,
-  BadgeHelp, BriefcaseBusiness, Compass, Cpu, Download, Eye, FileText, Heart, Layers3, Package, Shield, Shirt,
-  ShoppingBag, SlidersHorizontal, UtensilsCrossed,
+  Badge, BookOpenCheck, BriefcaseBusiness, ChartColumnIncreasing, ChartLine, CreditCard, FileText, Fingerprint,
+  HeartPulse, Hotel, Lightbulb, Package, ShoppingBag,
+  BadgeHelp, Compass, Cpu, Download, Eye, Heart, Layers3, Shield, Shirt, SlidersHorizontal, UtensilsCrossed,
 };
 
 /** Resolve an ACF icon name to a Lucide component with a safe fallback when missing or unknown. */
