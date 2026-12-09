@@ -739,6 +739,57 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     );
   }
 
+  if (settings.id === 'why-seo-matters-kochi') {
+    const mergedBody = (() => {
+      if (body?.kind === 'paragraphs') {
+        const paragraphs =
+          body.paragraphs.length > 2
+            ? [body.paragraphs[0], body.paragraphs.slice(1).join(' ')]
+            : body.paragraphs;
+        return { kind: 'paragraphs' as const, paragraphs };
+      }
+      if (body?.kind === 'html') {
+        const blocks = [...body.html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+          .map((m) => m[1].trim())
+          .filter(Boolean);
+        if (blocks.length > 2) {
+          return {
+            kind: 'html' as const,
+            html: `<p>${blocks[0]}</p><p>${blocks.slice(1).join(' ')}</p>`,
+          };
+        }
+      }
+      return body;
+    })();
+
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        guides={false}
+        className="!py-10 md:!py-14"
+      >
+        <header className="w-full max-w-none text-left">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading
+            id={headingId}
+            tone={tone}
+            className="w-full max-w-none text-left !text-[1.75rem] sm:!text-[2rem] md:!text-[2.125rem] lg:!text-[2.25rem]"
+          >
+            {settings.heading}
+          </SectionHeading>
+        </header>
+        <RichTextBlock
+          text={mergedBody}
+          tone={tone}
+          className="mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:text-dark [&_a:hover]:decoration-dark"
+        />
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   if (settings.id === 'leadgen-overseas') {
     return (
       <SectionShell

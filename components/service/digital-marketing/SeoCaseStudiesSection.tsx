@@ -83,19 +83,13 @@ export default function SeoCaseStudiesSection({ acf, caseStudiesData, embedded =
     }
   }
 
+  const arrowButtonBaseClass =
+    'z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2';
+
   const carousel = (
     <>
       {/* SWIPER CAROUSEL WRAPPER */}
       <div className="relative w-full group/swiper px-0 lg:px-14">
-
-        {/* Left Arrow Button */}
-        <button
-          ref={setPrevEl}
-          aria-label="Previous slide"
-          className="absolute left-2 lg:left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-        >
-          <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
-        </button>
 
         {/* Slider Container */}
         <Swiper
@@ -179,19 +173,41 @@ export default function SeoCaseStudiesSection({ acf, caseStudiesData, embedded =
           ))}
         </Swiper>
 
-        {/* Right Arrow Button */}
-        <button
-          ref={setNextEl}
-          aria-label="Next slide"
-          className="absolute right-2 lg:right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-        >
-          <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
-        </button>
+        {/* Navigation Arrows: centered below cards until lg (where lg:px-14 reserves side gutter) for embedded seo-case-studies */}
+        <div className={embedded ? 'mt-5 flex items-center justify-center gap-4 lg:contents' : 'contents'}>
+          <button
+            ref={setPrevEl}
+            aria-label="Previous slide"
+            className={`${arrowButtonBaseClass} ${
+              embedded
+                ? 'lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2'
+                : 'absolute left-2 lg:left-0 top-1/2 -translate-y-1/2'
+            }`}
+          >
+            <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
+          </button>
+
+          <button
+            ref={setNextEl}
+            aria-label="Next slide"
+            className={`${arrowButtonBaseClass} ${
+              embedded
+                ? 'lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2'
+                : 'absolute right-2 lg:right-0 top-1/2 -translate-y-1/2'
+            }`}
+          >
+            <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+          </button>
+        </div>
 
       </div>
 
       {/* Clickable Pagination Dots below Swiper container */}
-      <div className="seo-case-studies-pagination-dots flex justify-center items-center gap-1.5 mt-8 [&_.swiper-pagination-bullet]:bg-gray-300 [&_.swiper-pagination-bullet]:opacity-100 [&_.swiper-pagination-bullet-active]:!bg-primary [&_.swiper-pagination-bullet-active]:w-6 [&_.swiper-pagination-bullet]:w-2.5 [&_.swiper-pagination-bullet]:h-2.5 [&_.swiper-pagination-bullet]:mx-1.5 [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet]:duration-300 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:cursor-pointer" />
+      <div
+        className={`seo-case-studies-pagination-dots flex justify-center items-center gap-1.5 ${
+          embedded ? 'mt-4 lg:mt-8' : 'mt-8'
+        } [&_.swiper-pagination-bullet]:bg-gray-300 [&_.swiper-pagination-bullet]:opacity-100 [&_.swiper-pagination-bullet-active]:!bg-primary [&_.swiper-pagination-bullet-active]:w-6 [&_.swiper-pagination-bullet]:w-2.5 [&_.swiper-pagination-bullet]:h-2.5 [&_.swiper-pagination-bullet]:mx-1.5 [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet]:duration-300 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:cursor-pointer`}
+      />
     </>
   );
 
