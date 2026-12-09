@@ -17,6 +17,10 @@ import {
  
 } from "lucide-react";
 import { FaPinterest, FaTumblr } from "react-icons/fa";
+import { formatPhoneDisplay, mailtoHref, telHref } from '@/lib/contact-links';
+
+/** Footer phone/email links: same text as before, with a hover colour and a visible keyboard focus ring. */
+const CONTACT_LINK_CLASS = 'rounded-sm transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const socialMap: any = {
   facebook: Facebook,
@@ -191,7 +195,13 @@ menuArray.forEach((item) => {
                 Call Us
               </p>
               <p className="text-lg font-bold">
-                {footer?.phone}
+                {telHref(footer?.phone) ? (
+                  <a href={telHref(footer?.phone)!} className={CONTACT_LINK_CLASS}>
+                    {formatPhoneDisplay(footer?.phone)}
+                  </a>
+                ) : (
+                  footer?.phone
+                )}
               </p>
             </div>
           </div>
@@ -205,7 +215,13 @@ menuArray.forEach((item) => {
                 Email Us
               </p>
               <p className="text-lg font-bold">
-                {footer?.email}
+                {mailtoHref(footer?.email) ? (
+                  <a href={mailtoHref(footer?.email)!} className={CONTACT_LINK_CLASS}>
+                    {footer?.email}
+                  </a>
+                ) : (
+                  footer?.email
+                )}
               </p>
             </div>
           </div>

@@ -327,8 +327,12 @@ border-primary"
           {/* Mobile Toggle */}
 {!isMobileMenuOpen && (
   <button
+    type="button"
     className="xl:hidden p-2 z-[100]"
     onClick={() => setIsMobileMenuOpen(true)}
+    aria-label="Open menu"
+    aria-expanded={isMobileMenuOpen}
+    aria-controls="mobile-menu"
   >
     <Menu className={isScrolled ? "text-dark w-7 h-7" : "text-white w-7 h-7"} />
   </button>
@@ -339,6 +343,7 @@ border-primary"
 <AnimatePresence>
   {isMobileMenuOpen && (
     <motion.div
+      id="mobile-menu"
       initial={{ opacity: 0, x: "100%" }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: "100%" }}
@@ -348,7 +353,13 @@ border-primary"
       {/* Top Bar */}
       <div className="flex items-center justify-between px-6 py-5 ">
         <img src="/images/logo.png" alt="Grehasoft" className="h-10" />
-        <button onClick={() => setIsMobileMenuOpen(false)}>
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-label="Close menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
+        >
           <X className="w-7 h-7 text-dark" />
         </button>
       </div>

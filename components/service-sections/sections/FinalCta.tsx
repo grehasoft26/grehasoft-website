@@ -43,6 +43,10 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
 
   const headingMatch = settings.heading?.match(/^(.+?)\s+(Your Business\??)$/);
   const badgeText = settings.eyebrow || "Let's Build Together";
+  // Pinterest final CTA on phones (below sm): a 12px pill with tighter padding so the long badge stays on one line, and
+  // two full-width buttons of equal width (14px, 20px side padding, so the long secondary label fits on one line at
+  // 360px). From sm up nothing changes.
+  const pinterestMobile = settings.id === 'pinterest-final-cta';
 
   return (
     <section
@@ -93,7 +97,7 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
           </svg>
 
           <div className="relative mx-auto w-full text-center">
-            <p className="mb-2.5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
+            <p className={`mb-2.5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-sm ${pinterestMobile ? 'max-sm:gap-2 max-sm:px-3 max-sm:text-xs' : ''}`}>
               <Image
                 src="/images/icon.png"
                 alt=""
@@ -140,12 +144,12 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
 
             {(settings.cta || settings.ctaSecondary) && (
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <CtaLink link={settings.cta} tone="dark" />
+                <CtaLink link={settings.cta} tone="dark" className={pinterestMobile ? 'max-sm:w-full max-sm:px-5' : ''} />
                 <CtaLink
                   link={settings.ctaSecondary}
                   variant="secondary"
                   tone="dark"
-                  className="!border-[#3B82F6]/65 bg-white/[0.03] hover:!border-[#60A5FA] hover:!bg-[#0753F6]/15"
+                  className={`!border-[#3B82F6]/65 bg-white/[0.03] hover:!border-[#60A5FA] hover:!bg-[#0753F6]/15 ${pinterestMobile ? 'max-sm:w-full max-sm:px-5 max-sm:text-[14px]' : ''}`}
                 />
               </div>
             )}
