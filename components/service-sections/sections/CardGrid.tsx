@@ -540,28 +540,28 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             </p>
           )}
         </header>
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
           {items.map((item) => (
             <li
               key={item.title}
               className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-dark/[0.08] bg-white shadow-[0_14px_34px_-24px_rgba(5,4,74,0.22)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_20px_40px_-24px_rgba(7,83,246,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               {item.image && (
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <div className="flex h-28 w-full items-center justify-center border-b border-dark/[0.06] bg-white px-6 py-4 sm:h-32 md:h-36">
                   <img
                     src={item.image.url}
                     alt={item.image.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    className="max-h-full max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:max-w-[220px]"
                   />
                 </div>
               )}
-              <div className="flex flex-1 flex-col p-5 md:p-6">
+              <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-bold leading-snug text-[#1AB728] md:text-[19px]">
                   {item.title}
                 </h3>
                 {item.text && (
-                  <p className="mt-2.5 text-[15px] leading-[1.68] text-text-gray">
+                  <p className="mt-2 text-[15px] leading-[1.65] text-text-gray">
                     {item.text}
                   </p>
                 )}
