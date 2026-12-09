@@ -325,13 +325,17 @@ test('an empty select in an otherwise empty slot does not count as content', () 
 
 /* ------------------------------ route wiring ------------------------------ */
 
-test('the route fetches the WordPress page, maps it and falls back to local content', () => {
+test('the route fetches live WordPress Service 7635, resolves flexible sections, and preserves ISR/schema pipeline', () => {
   const route = fs.readFileSync('app/google-business-profile/page.tsx', 'utf8');
-  assert.match(route, /getPage\(PAGE_SLUG\)/);
-  assert.match(route, /const PAGE_SLUG = 'google-business-profile';/);
-  assert.match(route, /mapGoogleBusinessProfileAcf\(acf\) \?\? googleBusinessProfileContent/);
+  assert.match(route, /getService\(SERVICE_SLUG\)/);
+  assert.match(route, /const SERVICE_SLUG = 'google-business-profile';/);
+  assert.match(route, /const EXPECTED_WP_SERVICE_ID = 7635;/);
+  assert.match(route, /resolveFlexibleLayoutForService\(service\)/);
   assert.match(route, /cache\(async/, 'one request shared by metadata and page');
   assert.match(route, /^export const revalidate = 60;$/m, 'ACF edits refresh like Lead Generation, not once a year');
   assert.match(route, /export async function generateMetadata/);
-  assert.match(route, /buildGoogleBusinessProfileJsonLd\(content\)/, 'schema built from the same content as the page');
+  assert.match(route, /prepareAcfJsonLd\(/);
+  assert.match(route, /resolveServiceSchema\(/);
+  assert.match(route, /withVisibleFaqs\(/);
+  assert.match(route, /withServiceBreadcrumb\(/);
 });

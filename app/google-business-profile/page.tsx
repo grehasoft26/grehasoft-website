@@ -1,90 +1,133 @@
 import type { Metadata } from 'next';
-import { reconcileSitewideEntities, resolveServiceSchema } from '@/lib/schema';
 import { cache } from 'react';
-import GoogleBusinessProfileTemplate from '@/components/templates/GoogleBusinessProfileTemplate';
-import { mapGoogleBusinessProfileAcf } from '@/lib/adapters/google-business-profile-acf';
-import { getPage } from '@/lib/backend-api';
-import { googleBusinessProfileContent } from '@/lib/content/google-business-profile';
+import { getService } from '@/lib/backend-api';
 import {
-  buildGoogleBusinessProfileJsonLd,
-  serializeJsonLd,
-} from '@/lib/google-business-profile-schema';
+  faqItemsFromSections,
+  prepareAcfJsonLd,
+  resolveServiceSchema,
+  withServiceBreadcrumb,
+  withVisibleFaqs,
+} from '@/lib/schema';
 import {
   buildPageMetadata,
   readWordPressCanonical,
   resolveServiceCanonicalUrl,
 } from '@/lib/seo';
-import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
+import {
+  resolveFlexibleLayoutForService,
+  type WordPressServiceSectionsRecord,
+} from '@/lib/service-sections/wordpress';
+import { JsonLdList } from '@/components/seo/JsonLd';
+import ServiceSections from '@/components/service-sections/ServiceSections';
 
-// Content comes from the WordPress page's ACF fields (via NestJS GET /pages/:slug),
-// mapped by lib/adapters/google-business-profile-acf.ts. The local content file is the
-// whole-page fallback when the API, the page or any ACF field is unavailable or invalid.
-// The canonical URL, the schema provider, the in-page anchors and the enquiry form
-// configuration stay code-controlled. Same pattern as /ai-marketing-service-agency.
+const SERVICE_SLUG = 'google-business-profile';
+const EXPECTED_WP_SERVICE_ID = 7635;
+const SCHEMA_SOURCE = `service/${SERVICE_SLUG}`;
 
-// As on /lead-generation-services. Without it the WordPress fetch is stored in the Next.js data
-// cache for a year, so ACF edits would not appear until the next deploy.
+// Preserves the existing production ISR cadence. Content comes directly from
+// WordPress Services CPT entry 7635 via NestJS `GET /services/google-business-profile`.
 export const revalidate = 60;
 
-const PAGE_SLUG = 'google-business-profile';
+interface GbpServiceRecord extends WordPressServiceSectionsRecord {
+  title?: { rendered?: string };
+  yoast_canonical?: string;
+  yoast_head_json?: Record<string, unknown>;
+  acf?: WordPressServiceSectionsRecord['acf'] & {
+    schema_json?: unknown;
+  };
+}
 
-/** One NestJS request per render, shared by generateMetadata and the page. */
-const getGoogleBusinessProfilePage = cache(async (): Promise<{ content: GoogleBusinessProfileContent; wpCanonical?: string; wpSchemaJson?: unknown }> => {
-    let page: unknown = null;
-    try {
-      page = await getPage(PAGE_SLUG);
-    } catch (error) {
-      console.error('[Google Business Profile] Failed to load WordPress page:', error);
-    }
+/** One NestJS/WordPress request per render, shared by generateMetadata and the page. */
+const getGoogleBusinessProfileServiceData = cache(async () => {
+  const service = (await getService(SERVICE_SLUG)) as GbpServiceRecord | null;
 
-    if (!page) {
-      console.warn('[Google Business Profile] WordPress page unavailable; using local content.');
-      return { content: googleBusinessProfileContent };
-    }
+  if (!service) {
+    throw new Error(
+      `[google-business-profile] WordPress service "${SERVICE_SLUG}" (ID ${EXPECTED_WP_SERVICE_ID}) could not be loaded.`,
+    );
+  }
 
-    const acf = typeof page === 'object' && page !== null && 'acf' in page ? (page as { acf?: Record<string, unknown> }).acf : undefined;
-    return {
-      content: mapGoogleBusinessProfileAcf(acf) ?? googleBusinessProfileContent,
-      wpCanonical: readWordPressCanonical(page),
-      wpSchemaJson: acf?.schema_json,
-    };
-  },
-);
+  if (service.id !== EXPECTED_WP_SERVICE_ID) {
+    console.warn(
+      `[google-business-profile] Expected WordPress service ID ${EXPECTED_WP_SERVICE_ID}, received ${service.id}.`,
+    );
+  }
+
+  const flexible = resolveFlexibleLayoutForService(service);
+  if (flexible.issues.length > 0) {
+    console.warn('[google-business-profile] skipped WordPress flexible section rows:', flexible.issues);
+  }
+
+  if (!flexible.useFlexible || flexible.sections.length === 0) {
+    throw new Error(
+      `[google-business-profile] WordPress service ${service.id} did not return valid flexible sections.`,
+    );
+  }
+
+  const canonical = resolveServiceCanonicalUrl(
+    readWordPressCanonical(service),
+    `/${SERVICE_SLUG}`,
+    SCHEMA_SOURCE,
+  );
+
+  return {
+    service,
+    serviceId: service.id,
+    sections: flexible.sections,
+    featuredMedia: flexible.featuredMedia,
+    canonical,
+  };
+});
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Title and description come from the ACF SEO tab (local content as fallback), not Yoast.
-  const { content, wpCanonical } = await getGoogleBusinessProfilePage();
-  const { seo } = content;
+  const { service } = await getGoogleBusinessProfileServiceData();
 
+  // Production route omits any noindex/nofollow override so it remains indexable.
   const metadata = buildPageMetadata({
     path: '/google-business-profile',
-    wpCanonical,
-    canonicalSource: PAGE_SLUG,
-    fallbackTitle: seo.title,
-    fallbackDescription: seo.description,
+    yoast: service.yoast_head_json,
+    wpCanonical: readWordPressCanonical(service),
+    canonicalSource: SCHEMA_SOURCE,
+    fallbackTitle: service.title?.rendered,
   });
 
   return { ...metadata, openGraph: { ...metadata.openGraph, siteName: 'Grehasoft' } };
 }
 
 export default async function GoogleBusinessProfilePage() {
-  const { content, wpCanonical, wpSchemaJson } = await getGoogleBusinessProfilePage();
-  const pageUrl = resolveServiceCanonicalUrl(wpCanonical, '/google-business-profile', PAGE_SLUG);
-  const fallbackDoc = reconcileSitewideEntities(buildGoogleBusinessProfileJsonLd(content), PAGE_SLUG);
-  const { document: jsonLd } = resolveServiceSchema({
-    wpRawSchema: wpSchemaJson,
-    fallbackSchema: fallbackDoc,
-    expectedCanonicalUrl: pageUrl,
-    source: PAGE_SLUG,
+  const { service, serviceId, sections, featuredMedia, canonical } =
+    await getGoogleBusinessProfileServiceData();
+
+  const preparedAcf = prepareAcfJsonLd(service.acf?.schema_json, SCHEMA_SOURCE, canonical);
+  const { document: acfSchema } = resolveServiceSchema({
+    wpRawSchema: preparedAcf,
+    fallbackSchema: null,
+    expectedCanonicalUrl: canonical,
+    source: SCHEMA_SOURCE,
   });
+  const flexibleSchema = withServiceBreadcrumb(
+    withVisibleFaqs(acfSchema, faqItemsFromSections(sections), canonical, SCHEMA_SOURCE),
+    sections,
+    canonical,
+    service.title?.rendered ?? 'Google Business Profile',
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
-      <GoogleBusinessProfileTemplate content={content} />
+      <JsonLdList documents={flexibleSchema} />
+      <main
+        className="min-h-screen bg-white"
+        data-sections-source="wordpress-services"
+        data-wp-cpt="services"
+        data-wp-service-id={String(serviceId)}
+        data-sections-count={String(sections.length)}
+      >
+        {featuredMedia ? (
+          <ServiceSections sections={sections} featuredMedia={featuredMedia} />
+        ) : (
+          <ServiceSections sections={sections} />
+        )}
+      </main>
     </>
   );
 }

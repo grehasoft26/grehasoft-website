@@ -1364,6 +1364,105 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
     );
   }
 
+  // Google Business Profile: "Support for Eligible Local Businesses" — full-width stacked header + paragraph
+  // above a 3-col desktop / 2-col tablet / 1-col mobile grid with horizontal icon + #1AB728 headings.
+  if (settings.id === 'gbp-eligible') {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="!py-10 md:!py-14"
+      >
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className="mt-3.5 w-full max-w-none text-left text-[15.5px] leading-[1.7] text-text-gray md:text-base">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {items.map((item) => (
+            <li
+              key={item.title}
+              className="flex h-full flex-col rounded-[18px] border border-dark/[0.08] bg-white p-5 shadow-[0_10px_24px_-20px_rgba(5,4,74,0.2)] transition-colors hover:border-primary/25"
+            >
+              <div className="flex items-center gap-3">
+                <ItemIcon name={item.icon} tone={tone} size="sm" />
+                <h3 className="min-w-0 flex-1 text-[16.5px] font-bold leading-snug text-[#1AB728] lg:text-[17px]">
+                  {item.title}
+                </h3>
+              </div>
+              {item.text && (
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-text-gray md:text-[15px]">
+                  {item.text}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
+  // Google Business Profile: "Why Choose Grehasoft" — full-width stacked header + paragraph above
+  // 5 alternating light-green (#EAF8EE) / light-blue (#EAF2FF) cards with horizontal icon + heading rows.
+  if (settings.id === 'gbp-why-grehasoft') {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        className="!py-10 md:!py-14"
+      >
+        <header className="mb-7 w-full max-w-none text-left md:mb-8">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className="mt-3.5 w-full max-w-none text-left text-[15.5px] leading-[1.7] text-text-gray md:text-base">
+              {settings.intro}
+            </p>
+          )}
+        </header>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {items.map((item, idx) => {
+            const isGreen = idx % 2 === 0;
+            return (
+              <li
+                key={item.title}
+                className={`flex h-full flex-col rounded-[18px] border p-5 transition-colors ${
+                  isGreen
+                    ? 'border-[#C9E8D1]/70 bg-[#EAF8EE]'
+                    : 'border-[#C9DCFF]/70 bg-[#EAF2FF]'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <ItemIcon name={item.icon} tone={tone} size="sm" />
+                  <h3 className="min-w-0 flex-1 text-[16.5px] font-bold leading-snug text-dark lg:text-[17px]">
+                    {item.title}
+                  </h3>
+                </div>
+                {item.text && (
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-text-gray md:text-[15px]">
+                    {item.text}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {ctas}
+      </SectionShell>
+    );
+  }
+
   // AI Marketing: "Smarter Digital Discovery" — full-width stacked header + paragraphs above a compact
   // 2-column card grid where each card pairs its icon and brand-green heading horizontally.
   if (settings.id === 'ai-discovery') {
@@ -1542,10 +1641,17 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
   }
 
   const isEcommerceSolutions = settings.id === 'ecommerce-solutions';
-  const isFullWidthHeader = settings.id === 'wordpress-development-services' || isEcommerceSolutions;
+  const isFullWidthHeader =
+    settings.id === 'wordpress-development-services' ||
+    isEcommerceSolutions ||
+    settings.id === 'gbp-services';
 
   return (
-    <SectionShell id={settings.id} background={tone === 'dark' ? 'navy' : 'white'} labelledBy={headingId}>
+    <SectionShell
+      id={settings.id}
+      background={tone === 'dark' ? 'navy' : settings.id === 'gbp-services' ? settings.background : 'white'}
+      labelledBy={headingId}
+    >
       {isFullWidthHeader ? (
         <header className="mb-8 w-full max-w-none text-left md:mb-10">
           <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
