@@ -826,6 +826,26 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     );
   }
 
+  const resolvedBody = (() => {
+    if (body?.kind === 'paragraphs') {
+      const merged = body.paragraphs.map((p) => p.trim()).filter(Boolean).join(' ');
+      return merged ? { kind: 'paragraphs' as const, paragraphs: [merged] } : body;
+    }
+    if (body?.kind === 'html') {
+      const mergedHtml = body.html.replace(
+        /(?:<p[^>]*>[\s\S]*?<\/p>\s*){2,}/gi,
+        (run) => {
+          const blocks = [...run.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+            .map((m) => m[1].trim())
+            .filter(Boolean);
+          return blocks.length > 0 ? `<p>${blocks.join(' ')}</p>` : run;
+        },
+      );
+      return { kind: 'html' as const, html: mergedHtml };
+    }
+    return body;
+  })();
+
   return (
     <SectionShell
       id={settings.id}
@@ -854,12 +874,12 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
         )}
       </header>
       <RichTextBlock
-        text={body}
+        text={resolvedBody}
         tone={tone}
-        className={`mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 ${
+        className={`mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 ${
           dark
-            ? '[&_ul]:marker:text-white/60 [&_a]:font-semibold [&_a]:text-[#7DD3FC] [&_a]:underline [&_a]:decoration-[#7DD3FC]/50 [&_a]:underline-offset-4 [&_a:hover]:text-white [&_a:hover]:decoration-white'
-            : '[&_ul]:marker:text-primary/70 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:text-dark [&_a:hover]:decoration-dark'
+            ? '[&_ul]:marker:text-white/60 [&_ol]:marker:text-white/60 [&_a]:font-semibold [&_a]:text-[#7DD3FC] [&_a]:underline [&_a]:decoration-[#7DD3FC]/50 [&_a]:underline-offset-4 [&_a:hover]:text-white [&_a:hover]:decoration-white'
+            : '[&_ul]:marker:text-primary/70 [&_ol]:marker:text-primary/70 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:text-dark [&_a:hover]:decoration-dark'
         }`}
       />
       {ctas}

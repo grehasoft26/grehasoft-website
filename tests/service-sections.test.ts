@@ -368,6 +368,124 @@ test('TextBand default text-only fallback uses full-width stacked layout without
   assert.ok(ctaCardHtml.includes('rounded-[28px]'));
 });
 
+test('TextBand default text-only fallback consolidates ordinary paragraphs globally while preserving lists (UL/OL), bold, links, intro, CTAs, SEM cases and other variants', () => {
+  // 1. Multiple paragraph strings merge into 1 continuous paragraph for ANY default section ID (not just SEM)
+  const genericParagraphsHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'smm-campaign-strategy-heading',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'smm-campaign-strategy',
+          background: 'white',
+          eyebrow: 'CAMPAIGN STRATEGY',
+          heading: 'Strategic Campaigns That Support Business Growth',
+          intro: 'Optional intro stays separate.',
+          cta: { label: 'Book a Call', href: '/contact-us' },
+        },
+        body: {
+          kind: 'paragraphs',
+          paragraphs: ['First paragraph.', 'Second paragraph.', 'Third paragraph.'],
+        },
+      },
+    }),
+  );
+  // Eyebrow <p> + Intro <p> + 1 merged body <p> = 3 <p> elements
+  assert.equal((genericParagraphsHtml.match(/<p\b/g) || []).length, 3);
+  assert.ok(genericParagraphsHtml.includes('First paragraph. Second paragraph. Third paragraph.'));
+  assert.ok(genericParagraphsHtml.indexOf('Optional intro stays separate.') < genericParagraphsHtml.indexOf('First paragraph.'));
+  assert.ok(genericParagraphsHtml.indexOf('Third paragraph.') < genericParagraphsHtml.indexOf('Book a Call'));
+
+  // 2-4 & 12. Consecutive HTML paragraphs merge into 1 <p> while preserving bold + inline links (SEM sem-ppc-vs-seo)
+  const ppcVsSeoHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'sem-ppc-vs-seo-heading',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'sem-ppc-vs-seo',
+          background: 'white',
+          eyebrow: 'PPC & SEARCH ENGINE MARKETING',
+          heading: 'Where PPC Fits Within Search Engine Marketing',
+        },
+        body: {
+          kind: 'html',
+          html: '<p>Search Engine Marketing is broader.</p><p><strong>CORE RELATIONSHIP: Search Intent → Paid Advertisement → Relevant Landing Page → Conversion</strong></p><p><a href="/seo">Grehasoft’s separate SEO service</a> improves organic visibility.</p>',
+        },
+      },
+    }),
+  );
+  assert.equal((ppcVsSeoHtml.match(/<p\b/g) || []).length, 2); // Eyebrow + 1 merged body <p>
+  assert.ok(ppcVsSeoHtml.includes('<strong>CORE RELATIONSHIP: Search Intent → Paid Advertisement → Relevant Landing Page → Conversion</strong>'));
+  assert.ok(ppcVsSeoHtml.includes('href="/seo"'));
+
+  // 5-7 & 12. Paragraphs before and after <ul> merge independently, list stays in place (sem-cost)
+  const semCostHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'sem-cost-heading',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'sem-cost',
+          background: 'tint',
+          eyebrow: 'PPC COST',
+          heading: 'How Much Does Google Ads & PPC Advertising Cost?',
+        },
+        body: {
+          kind: 'html',
+          html: '<p>No single budget.</p><p>Costs vary by:</p><ul><li>Industry competition</li><li>Keyword demand</li></ul><p>Separate costs.</p><p>Measure and improve.</p>',
+        },
+      },
+    }),
+  );
+  assert.equal((semCostHtml.match(/<p\b/g) || []).length, 3); // Eyebrow + 1 lead-in <p> + 1 closing <p>
+  assert.ok(semCostHtml.includes('<ul><li>Industry competition</li><li>Keyword demand</li></ul>'));
+  assert.ok(semCostHtml.indexOf('No single budget. Costs vary by:') < semCostHtml.indexOf('<ul>'));
+  assert.ok(semCostHtml.indexOf('</ul>') < semCostHtml.indexOf('Separate costs. Measure and improve.'));
+
+  // 6-7 & 10. Ordered list (<ol>) preserved in place on navy background
+  const navyOlHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'api-efficiency-heading',
+      section: {
+        layout: 'text_band',
+        variant: 'split',
+        settings: {
+          id: 'api-efficiency',
+          background: 'navy',
+          eyebrow: 'BUSINESS EFFICIENCY',
+          heading: 'How API Integration Can Improve Business Operations',
+        },
+        body: {
+          kind: 'html',
+          html: '<p>Step lead 1.</p><p>Step lead 2:</p><ol><li>First step</li><li>Second step</li></ol><p>Closing 1.</p><p>Closing 2.</p>',
+        },
+      },
+    }),
+  );
+  assert.equal((navyOlHtml.match(/<p\b/g) || []).length, 3); // Eyebrow + 1 lead-in + 1 closing
+  assert.ok(navyOlHtml.includes('<ol><li>First step</li><li>Second step</li></ol>'));
+  assert.ok(navyOlHtml.includes('bg-dark text-white/80'));
+  assert.ok(navyOlHtml.includes('[&amp;_ol]:list-decimal'));
+
+  // 11. Other TextBand variants (centred) do NOT merge paragraphs
+  const centredHtml = renderToStaticMarkup(
+    React.createElement(TextBand, {
+      headingId: 'centred-multi-heading',
+      section: {
+        layout: 'text_band',
+        variant: 'centred',
+        settings: { background: 'white', heading: 'Centred Multi' },
+        body: { kind: 'paragraphs', paragraphs: ['Para A.', 'Para B.'] },
+      },
+    }),
+  );
+  assert.equal((centredHtml.match(/<p\b/g) || []).length, 2); // 2 separate paragraphs preserved
+});
+
 
 
 test('ProcessSteps respects stepper and vertical variants, ACF step icons, fallback icons, and blue/green accent highlights', () => {
