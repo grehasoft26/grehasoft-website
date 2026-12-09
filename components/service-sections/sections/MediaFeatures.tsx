@@ -334,7 +334,11 @@ function Panel({ section, headingId, tone }: { section: MediaFeaturesSection; he
         <SectionHeading
           id={headingId}
           tone={tone}
-          className={settings.id === 'ecommerce-seo-architecture' ? undefined : 'xl:whitespace-nowrap'}
+          className={
+            settings.id === 'ecommerce-seo-architecture' || settings.id === 'facebook-ads-reach'
+              ? undefined
+              : 'xl:whitespace-nowrap'
+          }
         >
           {settings.heading}
         </SectionHeading>
@@ -416,6 +420,8 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
 
   const isFullWidthRedesignHeader =
     settings.id === 'website-redesign' || settings.id === 'website-redesign-support';
+  const isStackedFacebookPerformance = settings.id === 'facebook-ads-performance';
+  const isFullWidthStackedHeader = isFullWidthRedesignHeader || isStackedFacebookPerformance;
 
   const combinedRedesignParagraph =
     isFullWidthRedesignHeader && paragraphs && paragraphs.length > 0
@@ -424,7 +430,7 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
 
   return (
     <>
-      {isFullWidthRedesignHeader ? (
+      {isFullWidthStackedHeader ? (
         <header className="w-full text-left">
           <div className="mb-3 flex items-center gap-3">
             <Eyebrow tone={tone} className="!mb-0">
@@ -457,6 +463,12 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
             <p className="mt-4 w-full max-w-none text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
               {combinedRedesignParagraph}
             </p>
+          ) : isStackedFacebookPerformance && paragraphs && paragraphs.length > 0 ? (
+            <div className="mt-4 w-full max-w-none space-y-3.5 text-left text-[15px] leading-[1.7] text-[#444444] md:text-[15.5px]">
+              {paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
           ) : (
             body && <RichTextBlock text={body} tone={tone} className="mt-4 w-full max-w-none" />
           )}
