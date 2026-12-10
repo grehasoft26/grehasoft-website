@@ -51,18 +51,24 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
     settings.id === 'shopify-industries' ||
     settings.id === 'bp-local-expertise';
   const isSmmIndustries = settings.id === 'smm-industries' || settings.id === 'bp-industries';
+  // Utility App "Applications Across Industries": left-aligned full-width header and compact cards with the icon beside
+  // the title (10 title-only cards: two columns up to 1279px so long single-word titles fit beside the icon, two rows
+  // of five from xl), slightly tighter padding than the other card sets and the original navy titles.
+  const isUtilityIndustries = settings.id === 'utility-app-industries';
   const isLeftAlignedHorizontalCards =
-    settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries;
+    settings.id === 'wordpress-industries' || isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries || isUtilityIndustries;
 
   if (isLeftAlignedHorizontalCards) {
-    const gridClasses = isSmmIndustries
+    const gridClasses = isUtilityIndustries
+      ? 'grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:gap-4 xl:grid-cols-5'
+      : isSmmIndustries
       ? 'grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4'
       : isFacebookAdsIndustries
         ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'
         : isStaticHtmlBusinessTypes
           ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5'
           : `grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 ${cols}`;
-    const isCompactHeader = isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries;
+    const isCompactHeader = isStaticHtmlBusinessTypes || isFacebookAdsIndustries || isSmmIndustries || isUtilityIndustries;
     return (
       <SectionShell
         id={settings.id}
@@ -124,7 +130,7 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
             return (
               <li
                 key={item.title}
-                className={`h-full rounded-[18px] p-5 ${
+                className={`h-full rounded-[18px] ${isUtilityIndustries ? 'p-4' : 'p-5'} ${
                   dark
                     ? 'bg-white/[0.05] ring-1 ring-white/10'
                     : isEven
@@ -134,7 +140,13 @@ export default function IconGrid({ section, headingId }: { section: IconGridSect
               >
                 <div className="flex items-center gap-3">
                   <ItemIcon name={item.icon} tone={tone} size="sm" />
-                  <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[#1AB728]">{item.title}</h3>
+                  <h3
+                    className={`min-w-0 flex-1 text-base font-bold leading-snug ${
+                      isUtilityIndustries ? (dark ? 'text-white' : 'text-dark') : 'text-[#1AB728]'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
                 </div>
                 {item.text && (
                   <p className={`mt-2.5 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
