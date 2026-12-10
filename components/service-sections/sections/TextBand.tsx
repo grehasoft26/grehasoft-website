@@ -381,6 +381,31 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
       );
     }
 
+    // Brochure & Flyer Design "Design Strategy": full content width and left-aligned (no centred 3xl column or 2xl
+    // heading cap; heading on one or two lines). Its paragraphs are shown in consecutive pairs (1+2, 3+4), each pair
+    // joined with a space; wording unchanged. Same eyebrow, heading, body text styles and CTA as the default band.
+    if (settings.id === 'design-strategy' && body.kind === 'paragraphs') {
+      const pairs: string[] = [];
+      for (let i = 0; i < body.paragraphs.length; i += 2) {
+        pairs.push(body.paragraphs.slice(i, i + 2).map((p) => p.trim()).filter(Boolean).join(' '));
+      }
+      return (
+        <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
+          <div className="w-full text-left">
+            <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+            <SectionHeading id={headingId} tone={tone} className="w-full max-w-none text-left">
+              {settings.heading}
+            </SectionHeading>
+            {settings.intro && (
+              <p className={`mt-4 text-base leading-relaxed md:text-lg ${dark ? 'text-white/70' : 'text-text-gray'}`}>{settings.intro}</p>
+            )}
+            <RichTextBlock text={{ kind: 'paragraphs', paragraphs: pairs }} tone={tone} className="mt-6 w-full max-w-none" />
+            {ctas}
+          </div>
+        </SectionShell>
+      );
+    }
+
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
         <div className="mx-auto max-w-3xl">
