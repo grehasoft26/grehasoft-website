@@ -688,6 +688,20 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
   }
 
   if (settings.id === 'redesign-performance') {
+    // Website Redesign "Performance Optimisation": all body paragraphs shown as one continuous paragraph (joined with a
+    // space, wording unchanged), so there is no paragraph spacing; same text styles as before.
+    const singleParagraph = (() => {
+      if (body?.kind === 'paragraphs') {
+        const joined = body.paragraphs.map((p) => p.trim()).filter(Boolean).join(' ');
+        return joined ? { kind: 'paragraphs' as const, paragraphs: [joined] } : body;
+      }
+      if (body?.kind === 'html') {
+        const blocks = [...body.html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[1].trim()).filter(Boolean);
+        const rest = body.html.replace(/<p[^>]*>[\s\S]*?<\/p>/gi, '').trim();
+        return blocks.length > 1 && !rest ? { kind: 'html' as const, html: `<p>${blocks.join(' ')}</p>` } : body;
+      }
+      return body;
+    })();
     return (
       <SectionShell id={settings.id} background={settings.background} labelledBy={headingId} guides={false}>
         <header className="w-full max-w-none text-left">
@@ -702,7 +716,7 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
           )}
         </header>
         <div className="mt-5 w-full max-w-none text-left">
-          <RichTextBlock text={body} tone={tone} className="w-full max-w-none" />
+          <RichTextBlock text={singleParagraph} tone={tone} className="w-full max-w-none" />
         </div>
         {ctas}
       </SectionShell>
