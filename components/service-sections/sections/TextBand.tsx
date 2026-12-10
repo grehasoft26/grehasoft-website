@@ -4,6 +4,15 @@ import SectionShell from '../SectionShell';
 import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 import { RichTextBlock, Visual } from '../parts';
+import { sanitizeRichTextHtml } from '@/lib/service-sections/sanitize';
+
+const CARD_LIST_IDS = new Set(['cloud-local-expertise', 'cloud-consulting']);
+/** Light blue, light green and off-white cards in turn, each with a matching subtle border and marker dot. */
+const CARD_LIST_STYLES = [
+  { card: 'border-[#0753F6]/[0.12] bg-[#EEF4FF]', dot: 'bg-[#0753F6]' },
+  { card: 'border-[#1AB728]/20 bg-[#EEFAF1]', dot: 'bg-[#1AB728]' },
+  { card: 'border-dark/[0.08] bg-[#FCFCFA]', dot: 'bg-[#05044A]/70' },
+];
 
 const DARK_HEADING_GRADIENT = {
   backgroundImage: 'linear-gradient(90deg, #1E7BFF 0%, #0753F6 32%, #02A8FA 100%)',
@@ -871,6 +880,17 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     return body;
   })();
 
+  // Server & Cloud "Working with Businesses Across Kerala…" and "What We Assess…": the body's bullet list becomes a
+  // grid of compact cards (one per point, wording untouched) below the unchanged intro paragraph.
+  const cardList = (() => {
+    if (!CARD_LIST_IDS.has(settings.id ?? '') || dark || resolvedBody?.kind !== 'html') return null;
+    const lists = resolvedBody.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
+    if (!lists || lists.length !== 1) return null;
+    const items = [...lists[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => m[1].trim()).filter(Boolean);
+    if (!items.length) return null;
+    return { intro: { kind: 'html' as const, html: resolvedBody.html.replace(lists[0], '') }, items };
+  })();
+
   return (
     <SectionShell
       id={settings.id}
@@ -898,6 +918,29 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
           </p>
         )}
       </header>
+      {cardList ? (
+        <>
+          <RichTextBlock
+            text={cardList.intro}
+            tone={tone}
+            className="mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base"
+          />
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+            {cardList.items.map((item, i) => {
+              const style = CARD_LIST_STYLES[i % CARD_LIST_STYLES.length];
+              return (
+                <li key={i} className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 md:px-5 md:py-4 ${style.card}`}>
+                  <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} />
+                  <span
+                    className="text-[15px] font-medium leading-snug text-dark md:text-base"
+                    dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(item) }}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : (
       <RichTextBlock
         text={resolvedBody}
         tone={tone}
@@ -907,6 +950,7 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
             : '[&_ul]:marker:text-primary/70 [&_ol]:marker:text-primary/70 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:text-dark [&_a:hover]:decoration-dark'
         }`}
       />
+      )}
       {ctas}
     </SectionShell>
   );

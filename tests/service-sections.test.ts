@@ -7508,7 +7508,14 @@ test('Server & Cloud Solutions Service Page: 13-section JSON parses cleanly with
           section: { ...band, settings: { ...band.settings, eyebrow: undefined } },
         }),
       );
-      assert.ok(html.includes('[&amp;_ul]:list-disc'));
+      if (idx === 5) {
+        assert.ok(html.includes('[&amp;_ul]:list-disc'));
+      } else {
+        // Sections 7 and 8 (cloud-local-expertise, cloud-consulting) show their six points as a card grid.
+        assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+        assert.ok(html.includes('grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3'));
+        assert.equal((html.match(/<li class="flex items-center gap-3 rounded-2xl border/g) || []).length, 6);
+      }
     }
   }
 
