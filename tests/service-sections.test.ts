@@ -7511,7 +7511,9 @@ test('Server & Cloud Solutions Service Page: 13-section JSON parses cleanly with
         }),
       );
       if (idx === 5) {
-        assert.ok(html.includes('[&amp;_ul]:list-disc'));
+        // Section 6 (cloud-business-value, navy) shows its six "Title: description" points as feature cards.
+        assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+        assert.equal((html.match(/<li class="flex h-full flex-col rounded-2xl border bg-\[#0B0A5C\]/g) || []).length, 6);
       } else {
         // Sections 7 and 8 (cloud-local-expertise, cloud-consulting) show their six points as a card grid.
         assert.ok(!html.includes('[&amp;_ul]:list-disc'));

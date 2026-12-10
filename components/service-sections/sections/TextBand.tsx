@@ -1,4 +1,5 @@
-import { Code2, Layers, Monitor, Rocket } from 'lucide-react';
+import { Activity, Code2, DatabaseBackup, Layers, Monitor, Rocket, ShieldCheck, SlidersHorizontal, TrendingUp, Wallet } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { TextBandSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
 import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
@@ -10,6 +11,19 @@ const CARD_LIST_IDS = new Set(['cloud-local-expertise', 'cloud-consulting', 'bac
 /** Card lists drawn as white cards whose text alternates brand green and blue (no marker dot). */
 const WHITE_CARD_LIST_IDS = new Set(['backend-integrations']);
 const WHITE_CARD_TEXT = ['text-[#1AB728]', 'text-[#0753F6]'];
+
+/**
+ * Dark sections whose "<strong>Title:</strong> description" bullet list becomes feature cards: one outline icon per
+ * point (in list order), the bold lead-in as a green title (trailing colon dropped) and the rest as the description.
+ */
+const FEATURE_CARD_ICONS: Record<string, LucideIcon[]> = {
+  'cloud-business-value': [SlidersHorizontal, TrendingUp, Activity, ShieldCheck, DatabaseBackup, Wallet],
+};
+/** Blue and green accents in turn: card border and icon tile. */
+const FEATURE_CARD_ACCENTS = [
+  { border: 'border-[#0753F6]/30', tile: 'bg-[#0753F6]/15 text-[#5B9BFF]' },
+  { border: 'border-[#1AB728]/30', tile: 'bg-[#1AB728]/15 text-[#1AB728]' },
+];
 /** Light blue, light green and off-white cards in turn, each with a matching subtle border and marker dot. */
 const CARD_LIST_STYLES = [
   { card: 'border-[#0753F6]/[0.12] bg-[#EEF4FF]', dot: 'bg-[#0753F6]' },
@@ -886,6 +900,26 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
   // Server & Cloud "Working with Businesses Across Kerala…" and "What We Assess…", Backend "Backend Integrations…": the
   // body's bullet list becomes a grid of compact cards (one per point, wording untouched) in place of the list, with the
   // body copy before and after it unchanged.
+  // Server & Cloud "What Well-Planned Cloud Infrastructure…": the six "Title: description" points as feature cards.
+  const featureCards = (() => {
+    const icons = FEATURE_CARD_ICONS[settings.id ?? ''];
+    if (!icons || resolvedBody?.kind !== 'html') return null;
+    const lists = resolvedBody.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
+    if (!lists || lists.length !== 1) return null;
+    const items = [...lists[0].matchAll(/<li[^>]*>\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/li>/gi)].map((m) => ({
+      title: m[1].trim().replace(/:\s*$/, ''),
+      text: m[2].trim(),
+    }));
+    if (items.length !== (lists[0].match(/<li/gi) ?? []).length || items.length > icons.length) return null;
+    const [before, ...rest] = resolvedBody.html.split(lists[0]);
+    const after = rest.join('').trim();
+    return {
+      intro: { kind: 'html' as const, html: before },
+      outro: after ? { kind: 'html' as const, html: after } : null,
+      items: items.map((item, i) => ({ ...item, Icon: icons[i] })),
+    };
+  })();
+
   const cardList = (() => {
     if (!CARD_LIST_IDS.has(settings.id ?? '') || dark || resolvedBody?.kind !== 'html') return null;
     const lists = resolvedBody.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
@@ -929,7 +963,37 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
           </p>
         )}
       </header>
-      {cardList ? (
+      {featureCards ? (
+        <>
+          <RichTextBlock
+            text={featureCards.intro}
+            tone={tone}
+            className="mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base"
+          />
+          <ul className="mt-6 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {featureCards.items.map(({ title, text, Icon }, i) => {
+              const accent = FEATURE_CARD_ACCENTS[i % FEATURE_CARD_ACCENTS.length];
+              return (
+                <li key={title} className={`flex h-full flex-col rounded-2xl border bg-[#0B0A5C] p-5 md:p-6 ${accent.border}`}>
+                  <div className="flex items-center gap-3">
+                    <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${accent.tile}`}>
+                      <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                    </span>
+                    <h3 className="text-[17px] font-bold leading-snug text-[#1AB728]" dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(title) }} />
+                  </div>
+                  <p
+                    className="mt-3 text-[15px] leading-[1.65] text-white/75"
+                    dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(text) }}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+          {featureCards.outro && (
+            <RichTextBlock text={featureCards.outro} tone={tone} className="mt-6 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base" />
+          )}
+        </>
+      ) : cardList ? (
         <>
           <RichTextBlock
             text={cardList.intro}
