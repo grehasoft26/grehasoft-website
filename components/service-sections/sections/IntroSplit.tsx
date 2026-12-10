@@ -58,6 +58,13 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
 
   const paragraphs = body.kind === 'paragraphs' ? body.paragraphs : null;
   const isImage = visual.kind === 'image';
+  // Default raster image (every intro without its own branch below): from lg up the framed card still spans the full
+  // height of the text column, so the text layout and the card's top/bottom alignment are unchanged. The image is no
+  // longer forced to fill that text-dependent frame with object-cover (which cropped portrait artwork top/bottom or
+  // left/right). Its wrapper fills the frame and centres it; the image keeps its own aspect ratio (width/height auto)
+  // and is only scaled down to fit (max-width/max-height 100%). Its intrinsic size (520px, from `sizes`) is never
+  // smaller than the column, so it is drawn at full column width when the frame is tall enough and zoomed out
+  // proportionally when it is not; never enlarged, never cropped. Below lg nothing changes.
   // Twitter intro: its illustration is portrait (4:5). From lg up the default card fills the row and crops the image
   // with object-cover into a landscape frame once the text column gets short (1366px+). Here the image always keeps its
   // own aspect ratio, uncropped:
@@ -201,7 +208,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
             />
-            <div className={`relative overflow-hidden rounded-[18px] ${portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:h-full lg:w-full' : 'w-full'}`}>
+            <div className={`relative overflow-hidden rounded-[18px] ${portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center' : 'w-full'}`}>
               <Visual
                 visual={visual}
                 sizes="(max-width: 1023px) 92vw, 520px"
@@ -211,7 +218,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
                     : landscapeCard
                       ? 'block h-auto w-full !rounded-[18px] !object-contain lg:absolute lg:left-[-10.66%] lg:top-0 lg:!h-full lg:!w-[115%] lg:max-w-none'
                       : isImage
-                      ? 'block h-auto w-full !rounded-[18px] lg:!h-full lg:!w-full lg:object-cover lg:object-center'
+                      ? 'block h-auto w-full !rounded-[18px] lg:!h-auto lg:!w-auto lg:max-h-full lg:max-w-full lg:!object-contain'
                       : 'block h-auto w-full'
                 }
               />
