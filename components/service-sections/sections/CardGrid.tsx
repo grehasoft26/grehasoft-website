@@ -1003,7 +1003,11 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
               settings.id === 'search-visibility' ||
               settings.id === 'ai-why-grehasoft' ||
               settings.id === 'ui-ux-design-experience' ||
-              settings.id === 'backend-focus'
+              settings.id === 'backend-focus' ||
+              settings.id === 'android-app-experience' ||
+              settings.id === 'utility-app-local-global' ||
+              settings.id === 'api-environments' ||
+              settings.id === 'technology-business-engineering'
                 ? undefined
                 : 'xl:whitespace-nowrap'
             }
