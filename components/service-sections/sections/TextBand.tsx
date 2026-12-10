@@ -6,7 +6,10 @@ import CtaLink from '../CtaLink';
 import { RichTextBlock, Visual } from '../parts';
 import { sanitizeRichTextHtml } from '@/lib/service-sections/sanitize';
 
-const CARD_LIST_IDS = new Set(['cloud-local-expertise', 'cloud-consulting']);
+const CARD_LIST_IDS = new Set(['cloud-local-expertise', 'cloud-consulting', 'backend-integrations']);
+/** Card lists drawn as white cards whose text alternates brand green and blue (no marker dot). */
+const WHITE_CARD_LIST_IDS = new Set(['backend-integrations']);
+const WHITE_CARD_TEXT = ['text-[#1AB728]', 'text-[#0753F6]'];
 /** Light blue, light green and off-white cards in turn, each with a matching subtle border and marker dot. */
 const CARD_LIST_STYLES = [
   { card: 'border-[#0753F6]/[0.12] bg-[#EEF4FF]', dot: 'bg-[#0753F6]' },
@@ -880,15 +883,23 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     return body;
   })();
 
-  // Server & Cloud "Working with Businesses Across Kerala…" and "What We Assess…": the body's bullet list becomes a
-  // grid of compact cards (one per point, wording untouched) below the unchanged intro paragraph.
+  // Server & Cloud "Working with Businesses Across Kerala…" and "What We Assess…", Backend "Backend Integrations…": the
+  // body's bullet list becomes a grid of compact cards (one per point, wording untouched) in place of the list, with the
+  // body copy before and after it unchanged.
   const cardList = (() => {
     if (!CARD_LIST_IDS.has(settings.id ?? '') || dark || resolvedBody?.kind !== 'html') return null;
     const lists = resolvedBody.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
     if (!lists || lists.length !== 1) return null;
     const items = [...lists[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => m[1].trim()).filter(Boolean);
     if (!items.length) return null;
-    return { intro: { kind: 'html' as const, html: resolvedBody.html.replace(lists[0], '') }, items };
+    const [before, ...rest] = resolvedBody.html.split(lists[0]);
+    const after = rest.join('').trim();
+    return {
+      intro: { kind: 'html' as const, html: before },
+      outro: after ? { kind: 'html' as const, html: after } : null,
+      items,
+      white: WHITE_CARD_LIST_IDS.has(settings.id ?? ''),
+    };
   })();
 
   return (
@@ -927,18 +938,36 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
           />
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {cardList.items.map((item, i) => {
+              const html = { __html: sanitizeRichTextHtml(item) };
+              if (cardList.white) {
+                return (
+                  <li
+                    key={i}
+                    className="flex items-center rounded-2xl border border-dark/[0.08] bg-white px-4 py-3.5 shadow-[0_10px_26px_-20px_rgba(5,4,74,0.22)] md:px-5 md:py-4"
+                  >
+                    <span
+                      className={`text-[15px] font-semibold leading-snug md:text-base ${WHITE_CARD_TEXT[i % WHITE_CARD_TEXT.length]}`}
+                      dangerouslySetInnerHTML={html}
+                    />
+                  </li>
+                );
+              }
               const style = CARD_LIST_STYLES[i % CARD_LIST_STYLES.length];
               return (
                 <li key={i} className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 md:px-5 md:py-4 ${style.card}`}>
                   <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} />
-                  <span
-                    className="text-[15px] font-medium leading-snug text-dark md:text-base"
-                    dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(item) }}
-                  />
+                  <span className="text-[15px] font-medium leading-snug text-dark md:text-base" dangerouslySetInnerHTML={html} />
                 </li>
               );
             })}
           </ul>
+          {cardList.outro && (
+            <RichTextBlock
+              text={cardList.outro}
+              tone={tone}
+              className="mt-6 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base"
+            />
+          )}
         </>
       ) : (
       <RichTextBlock

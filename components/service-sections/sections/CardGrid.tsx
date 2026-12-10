@@ -998,9 +998,12 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             id={headingId}
             tone={tone}
             className={
-              // These headings are too long for one line at xl (the UI/UX one is ~1450px against a 1216px content
+              // These headings are too long for one line at xl (the UI/UX one is ~1450px, Backend Engineering ~1500px, against a 1216px content
               // width), so nowrap would push them past the container; they wrap naturally (text-balance) instead.
-              settings.id === 'search-visibility' || settings.id === 'ai-why-grehasoft' || settings.id === 'ui-ux-design-experience'
+              settings.id === 'search-visibility' ||
+              settings.id === 'ai-why-grehasoft' ||
+              settings.id === 'ui-ux-design-experience' ||
+              settings.id === 'backend-focus'
                 ? undefined
                 : 'xl:whitespace-nowrap'
             }

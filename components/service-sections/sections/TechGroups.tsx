@@ -248,6 +248,10 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
     );
   }
 
+  // Backend Development "Backend Technologies for Modern Applications": the heading uses the full content width so it
+  // sits on one centred line where it fits (≈932px at 40px, so from 1024px); the intro paragraph keeps its 896px measure.
+  const isWideCentredHeading = settings.id === 'backend-technologies';
+
   return (
     <SectionShell id={settings.id} background={settings.background} labelledBy={headingId}>
       {isLeftAlignedHeader ? (
@@ -272,18 +276,18 @@ export default function TechGroups({ section, headingId }: { section: TechGroups
       ) : (
         <header
           className={`mx-auto mb-7 text-center md:mb-9 ${
-            settings.id === 'ecommerce-technology-stack' ? 'w-full max-w-none' : 'max-w-4xl'
+            settings.id === 'ecommerce-technology-stack' || isWideCentredHeading ? 'w-full max-w-none' : 'max-w-4xl'
           }`}
         >
           <Eyebrow tone={tone} className="justify-center">
             {settings.eyebrow}
           </Eyebrow>
-          <SectionHeading id={headingId} tone={tone} className="mx-auto max-w-4xl">
+          <SectionHeading id={headingId} tone={tone} className={isWideCentredHeading ? 'mx-auto w-full max-w-none' : 'mx-auto max-w-4xl'}>
             {settings.heading}
           </SectionHeading>
           {settings.intro && (
             <p
-              className={`mx-auto mt-3 w-full max-w-none text-[15px] leading-relaxed md:text-base ${
+              className={`mx-auto mt-3 w-full text-[15px] leading-relaxed md:text-base ${isWideCentredHeading ? 'max-w-4xl ' : 'max-w-none '}${
                 settings.id === 'ecommerce-technology-stack' ? '[text-wrap:pretty] ' : ''
               }${dark ? 'text-white/75' : 'text-[#444444]'}`}
             >

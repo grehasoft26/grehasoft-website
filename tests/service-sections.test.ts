@@ -6668,7 +6668,9 @@ test('Backend Development Service Page: 13-section JSON parses cleanly with verb
         section: { ...integrations, settings: { ...integrations.settings, eyebrow: undefined } },
       }),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc'));
+    // The six points render as white cards (alternating green / blue text) instead of a bullet list.
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    assert.equal((html.match(/<li class="flex items-center rounded-2xl border border-dark\/\[0\.08\] bg-white/g) || []).length, 6);
   }
 
   // Section 8: 5 Backend Strategy cards + closing qualification note

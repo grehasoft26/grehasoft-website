@@ -56,6 +56,92 @@ function StatHighlight({ statValue, statLabel }: { statValue?: string; statLabel
 }
 
 /**
+ * Backend Development "Local Expertise, Global Delivery" top block: eyebrow and H2 in a full-width row (one or two
+ * balanced lines); below it, the lead and supporting paragraphs in the left column and the evidence / CTA card in the
+ * right column, stretched to the same height as the paragraphs (stacked below 1024px, card at its natural height).
+ * Every paragraph and the CTA come from the section's own data.
+ */
+function FullWidthHeaderTop({
+  section,
+  headingId,
+  introParagraph,
+  middleParagraphs,
+  evidenceParagraph,
+}: {
+  section: ProofSection;
+  headingId: string;
+  introParagraph?: string;
+  middleParagraphs: string[];
+  evidenceParagraph: string | null;
+}) {
+  const { settings, body, statValue, statLabel } = section;
+  const hasCard = Boolean(evidenceParagraph || settings.cta || settings.ctaSecondary);
+  return (
+    <div>
+      <header className="w-full max-w-none text-left">
+        {settings.eyebrow && (
+          <div className="mb-3 flex items-center gap-3">
+            <Eyebrow tone="light" className="!mb-0">
+              {settings.eyebrow}
+            </Eyebrow>
+            <span aria-hidden="true" className="hidden h-px w-16 bg-gradient-to-r from-[#1AB728]/55 to-transparent sm:inline-block" />
+          </div>
+        )}
+        {settings.heading && (
+          <h2
+            id={headingId}
+            className={`${SECTION_H2_CLASS} w-full max-w-none text-[1.75rem] sm:text-[2rem] md:text-[2.25rem] xl:text-[2.5rem]`}
+          >
+            <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>
+              {settings.heading}
+            </span>
+          </h2>
+        )}
+      </header>
+
+      <div className="mt-5 grid grid-cols-1 gap-6 md:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+        <div className={`text-left ${hasCard ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
+          {introParagraph ? (
+            <p className="text-[15px] font-medium leading-[1.68] text-[#05044A]/90 md:text-[15.5px]">{introParagraph}</p>
+          ) : (
+            <RichTextBlock text={body} tone="light" />
+          )}
+          {middleParagraphs.length > 0 && (
+            <div className="mt-4 space-y-4 text-[15px] leading-[1.72] text-[#444444]">
+              {middleParagraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          )}
+          <StatHighlight statValue={statValue} statLabel={statLabel} />
+        </div>
+        {hasCard && (
+          <div className="flex lg:col-span-5">
+            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#0753F6]/12 bg-[linear-gradient(165deg,#F5F9FF_0%,#EDF4FF_100%)] p-5 shadow-[0_12px_30px_-22px_rgba(5,4,74,0.22)] md:px-6">
+              <svg aria-hidden="true" viewBox="0 0 120 72" fill="none" className="pointer-events-none absolute bottom-0 right-0 h-16 w-28">
+                <path d="M 120 72 H 16 C 46 56, 78 32, 120 12 V 72 Z" fill="#0753F6" fillOpacity="0.09" />
+                <path d="M 120 72 H 54 C 76 60, 96 44, 120 30 V 72 Z" fill="#02A8FA" fillOpacity="0.14" />
+              </svg>
+              <div className="relative z-10">
+                {evidenceParagraph && <p className="text-[15px] leading-[1.68] text-[#333B52]">{evidenceParagraph}</p>}
+              </div>
+              {(settings.cta || settings.ctaSecondary) && (
+                <div className="relative z-10 mt-5 flex flex-col items-start gap-3">
+                  <CtaLink link={settings.cta} tone="dark" className="focus-visible:outline-primary" />
+                  <CtaLink link={settings.ctaSecondary} variant="secondary" tone="light" />
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const FULL_WIDTH_HEADER_IDS = new Set(['backend-local-global']);
+
+/**
  * Experience & Proof section: 3-column desktop layout (left: eyebrow, gradient H2, intro + dynamic stat highlight;
  * middle: supporting body paragraphs with vertical divider; right: softly tinted evidence card with CTA) above
  * equal-width white feature cards driven by ACF `points` and `point.icon`.
@@ -393,7 +479,15 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.12)_0%,rgba(7,83,246,0.08)_55%,transparent_75%)] blur-2xl"
       />
 
-      {useCompactHeader ? (
+      {FULL_WIDTH_HEADER_IDS.has(settings.id ?? '') ? (
+        <FullWidthHeaderTop
+          section={section}
+          headingId={headingId}
+          introParagraph={introParagraph}
+          middleParagraphs={middleParagraphs}
+          evidenceParagraph={evidenceParagraph}
+        />
+      ) : useCompactHeader ? (
         /* Compact Header: full-width single-line desktop heading above intro (left) + compact stat & CTA (right) */
         <div>
           {settings.eyebrow && (
@@ -537,10 +631,12 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
             const Icon = getIcon(point.icon, BadgeCheck);
             const isGreen = i % 2 === 1;
             const isCenteredLastTablet = points.length === 3 && i === 2;
+            // Backend "Local Expertise" points have titles only: icon and title centred, shorter vertical padding.
+            const isCompactPoint = FULL_WIDTH_HEADER_IDS.has(settings.id ?? '') && !point.text;
             return (
               <li
                 key={point.title}
-                className={`relative flex items-start gap-4 overflow-hidden rounded-[22px] border border-dark/[0.08] bg-white p-6 shadow-[0_12px_32px_-20px_rgba(5,4,74,0.18)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+                className={`relative flex gap-4 overflow-hidden rounded-[22px] border border-dark/[0.08] bg-white ${isCompactPoint ? 'items-center px-6 py-[18px]' : 'items-start p-6'} shadow-[0_12px_32px_-20px_rgba(5,4,74,0.18)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
                   isCenteredLastTablet ? 'md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-full' : ''
                 }`}
               >
@@ -574,9 +670,11 @@ export default function Proof({ section, headingId }: { section: ProofSection; h
                   <h3 className="text-[17px] font-bold leading-snug text-[#1AB728]">
                     {point.title}
                   </h3>
-                  <p className="mt-2 text-[14.5px] leading-[1.62] text-[#444444]">
-                    {point.text}
-                  </p>
+                  {!isCompactPoint && (
+                    <p className="mt-2 text-[14.5px] leading-[1.62] text-[#444444]">
+                      {point.text}
+                    </p>
+                  )}
                 </div>
               </li>
             );
