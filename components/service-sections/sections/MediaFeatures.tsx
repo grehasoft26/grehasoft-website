@@ -118,7 +118,18 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
   );
 }
 
-const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro']);
+/**
+ * Text-height intros drawn with the IntroSplit default image card (as on the E-commerce intro): the same tinted
+ * gradient card, border, ring, shadow, 24px radius, 12/16px padding and soft corner glows, an 18px inner frame, and
+ * the whole image centred in it with object-contain (never cropped, stretched or enlarged); the card's background
+ * shows around it. From lg the card spans the full right column at the text column's height.
+ */
+const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
+/** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
+const COMPACT_FEATURE_LIST_IDS = new Set(['shopify-solutions', 'redesign-intro']);
+/** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
+const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
+const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro']);
 
 /** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
@@ -129,6 +140,16 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // intros: from 1024px the visual card takes exactly the height of the copy column (top and bottom edges aligned) and the
   // whole image is scaled down inside it.
   const isTextHeightVisual = TEXT_HEIGHT_VISUAL_IDS.has(settings.id ?? '');
+  // Shopify Development and Website Redesign intros: their feature points are titles only, so the rows are compact
+  // (12px vertical padding instead of 20px, title centred on its icon, no empty description line) and the list starts
+  // 4px sooner. Text, icons, dividers and type sizes are unchanged; the image card follows the shorter column
+  // (isTextHeightVisual).
+  const isCompactFeatureList = COMPACT_FEATURE_LIST_IDS.has(settings.id ?? '');
+  const isIntroSplitCardVisual = isTextHeightVisual && INTRO_SPLIT_CARD_VISUAL_IDS.has(settings.id ?? '');
+  // Shopify Development, Landing Page Design and Website Redesign intros: the same desktop column ratio and gaps as the
+  // IntroSplit intros (e.g. E-commerce): text 1.25fr : image 0.85fr with a 40px gap at lg, 1.3fr : 0.9fr with a 48px
+  // gap from xl (~59% : 41%) instead of 6 + 6 columns. Each keeps its own image treatment.
+  const isIntroSplitRatio = INTRO_SPLIT_RATIO_IDS.has(settings.id ?? '');
 
   if (!visual) {
     return (
@@ -170,8 +191,14 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
       </header>
 
       {/* Level 2: Two-column intro content + top-aligned sticky visual */}
-      <div className={`grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14 ${isTextHeightVisual ? 'items-start lg:items-stretch' : 'items-start'}`}>
-        <div className={`min-w-0 lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
+      <div
+        className={`grid gap-8 ${
+          isIntroSplitRatio
+            ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-10 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-12'
+            : 'lg:grid-cols-12 lg:gap-12 xl:gap-14'
+        } ${isTextHeightVisual ? 'items-start lg:items-stretch' : 'items-start'}`}
+      >
+        <div className={`min-w-0 ${isIntroSplitRatio ? '' : 'lg:col-span-6'} ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
           {settings.intro && settings.id !== 'shopify-solutions' && (
             <p className={`mb-4 text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
               {settings.intro}
@@ -198,13 +225,15 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
               ))}
             </ul>
           ) : (
-          <ul className={`mt-6 border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+          <ul className={`${isCompactFeatureList ? 'mt-5' : 'mt-6'} border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
             {items.map((item) => (
-              <li key={item.title} className={`flex gap-4 border-b py-5 ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+              <li key={item.title} className={`flex gap-4 border-b ${isCompactFeatureList ? 'items-center py-3' : 'py-5'} ${dark ? 'border-white/10' : 'border-dark/10'}`}>
                 <ItemIcon name={item.icon} tone={tone} plain />
                 <div className="min-w-0">
                   <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
-                  <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                  {!(isCompactFeatureList && !item.text) && (
+                    <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                  )}
                 </div>
               </li>
             ))}
@@ -218,11 +247,30 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           )}
         </div>
         <div
-          className={`min-w-0 lg:col-span-6 ${
+          className={`min-w-0 ${isIntroSplitRatio ? '' : 'lg:col-span-6'} ${
             isTextHeightVisual ? 'lg:relative' : 'lg:sticky lg:top-28 lg:self-start'
           } ${variant === 'visual-left' ? 'lg:order-1' : ''}`}
         >
-          {isTextHeightVisual ? (
+          {isIntroSplitCardVisual ? (
+            // Same markup and classes as IntroSplit's default image card (E-commerce intro, light tone).
+            <div className="relative overflow-hidden rounded-[24px] border border-[#0753F6]/12 bg-[linear-gradient(150deg,#F6FAFF_0%,#FFFFFF_55%,#F2FCF5_100%)] p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] ring-1 ring-[#1AB728]/12 sm:p-4 lg:absolute lg:inset-0">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.16)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
+              />
+              <div className="relative overflow-hidden rounded-[18px] lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center">
+                <Visual
+                  visual={visual}
+                  sizes="(max-width: 1023px) 92vw, 520px"
+                  className="block h-auto w-full !rounded-[18px] lg:!h-auto lg:!w-auto lg:max-h-full lg:max-w-full lg:!object-contain"
+                />
+              </div>
+            </div>
+          ) : isTextHeightVisual ? (
             // Out of flow from 1024px so the copy alone sets the row height; the card fills that height and shrinks to
             // the width of the image scaled to fit it (aspect ratio kept, nothing cropped), hugging the column's outer
             // edge. Below 1024px it stacks under the copy at full width, as before.
