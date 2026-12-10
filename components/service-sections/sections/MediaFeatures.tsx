@@ -423,10 +423,13 @@ function Compare({ section, headingId, tone }: { section: MediaFeaturesSection; 
   const isFullWidthRedesignHeader =
     settings.id === 'website-redesign' || settings.id === 'website-redesign-support';
   const isStackedFacebookPerformance = settings.id === 'facebook-ads-performance';
-  const isFullWidthStackedHeader = isFullWidthRedesignHeader || isStackedFacebookPerformance;
+  // Graphic Design "Creative Strategy": full-width left-aligned header (heading on one line where it fits) and its two
+  // WordPress paragraphs shown as one continuous paragraph (joined with a space; wording unchanged) below it.
+  const isGraphicDesignStrategy = settings.id === 'graphic-design-strategy';
+  const isFullWidthStackedHeader = isFullWidthRedesignHeader || isStackedFacebookPerformance || isGraphicDesignStrategy;
 
   const combinedRedesignParagraph =
-    isFullWidthRedesignHeader && paragraphs && paragraphs.length > 0
+    (isFullWidthRedesignHeader || isGraphicDesignStrategy) && paragraphs && paragraphs.length > 0
       ? paragraphs.map((p) => p.trim()).filter(Boolean).join(' ')
       : null;
 

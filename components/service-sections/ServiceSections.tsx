@@ -139,6 +139,14 @@ export function resolveWebsiteDesignIntroSection(
  * gets a stable heading id for aria-labelledby. A page renders only the sections it has, in whatever order it lists
  * them; the hero, when present, is expected first (it holds the page's H1).
  */
+/**
+ * Sections that are still stored in WordPress but are not rendered on the site, by section ID. The page renders as if
+ * the row were absent: no wrapper, padding or background is output and every other section is unchanged.
+ * - `graphic-design-project-cta`: the mid-page "Start Your Design Project" band on Graphic Design; the page keeps its
+ *   closing CTA (`start-graphic-design`).
+ */
+export const HIDDEN_SECTION_IDS: ReadonlySet<string> = new Set(['graphic-design-project-cta']);
+
 export default function ServiceSections({
   sections,
   logoGallery,
@@ -154,6 +162,7 @@ export default function ServiceSections({
 
   for (let i = 0; i < sections.length; i++) {
     const section = sections[i];
+    if (section.settings.id && HIDDEN_SECTION_IDS.has(section.settings.id)) continue;
     const next = sections[i + 1];
 
     // WordPress Development: display "Custom WordPress Website Development" and
