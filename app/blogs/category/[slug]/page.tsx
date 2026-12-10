@@ -123,6 +123,7 @@ export default function CategoryPage({ params }: { params: Promise<{ slug: strin
               <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-text-gray" />
               <input
                 type="text"
+                aria-label="Search blog posts"
                 placeholder="Search blog posts..."
                 value={search}
                 onChange={(e) => {

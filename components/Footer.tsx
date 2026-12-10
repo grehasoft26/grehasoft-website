@@ -31,6 +31,16 @@ const socialMap: any = {
   tumblr: FaTumblr,
 };
 
+/** Platform names for the icon-only social links' accessible names ("Visit Grehasoft on …"). */
+const socialLabels: Record<string, string> = {
+  facebook: "Facebook",
+  twitter: "X",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  pinterest: "Pinterest",
+  tumblr: "Tumblr",
+};
+
 const DEFAULT_FOOTER = {
   description: "Grehasoft is a leading IT solutions provider specializing in cutting-edge software development, cloud services, and digital transformation.",
   phone: "+918921540183",
@@ -146,9 +156,10 @@ menuArray.forEach((item) => {
     href={social.href}
     target="_blank"
     rel="noopener noreferrer"
+    aria-label={`Visit Grehasoft on ${socialLabels[social.name] ?? social.name} (opens in a new tab)`}
     className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-all duration-300"
   >
-    <social.icon className="w-5 h-5" />
+    <social.icon className="w-5 h-5" aria-hidden="true" focusable="false" />
   </Link>
 ))}
             </div>
