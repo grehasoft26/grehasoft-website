@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import { getLogoGallery } from '@/lib/api';
 import { getService } from '@/lib/backend-api';
+import { rewriteServiceUrlAliases } from '@/lib/internal-href';
 import {
   buildPageMetadata,
   readWordPressCanonical,
@@ -107,7 +108,9 @@ export default async function Page({
     `/${slug}`,
     `service/${slug}`,
   );
-  const preparedAcf = prepareAcfJsonLd(acf.schema_json, `service/${slug}`, pageUrl);
+  // Some services' ACF schema_json still names an alternative URL (SERVICE_URL_ALIASES); point it at this page's URL
+  // so the WordPress Service schema matches the canonical instead of being rejected.
+  const preparedAcf = prepareAcfJsonLd(rewriteServiceUrlAliases(acf.schema_json), `service/${slug}`, pageUrl);
   const { document: acfSchema } = resolveServiceSchema({
     wpRawSchema: preparedAcf,
     fallbackSchema: null,

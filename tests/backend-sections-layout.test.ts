@@ -107,7 +107,7 @@ test('backend-integrations: six white cards alternating green/blue text, closing
   // Intro copy before the cards; closing paragraph and CTA after them; no plain bullet list.
   assert.ok(html.indexOf('Depending on project scope, backend integration may include:') < grid);
   assert.ok(html.indexOf('The scope and feasibility of each integration depend on the systems involved') > grid);
-  assert.ok(html.indexOf('href="/api-development-integration"') > grid);
+  assert.ok(html.indexOf('href="/api-integration"') > grid);
   assert.ok(!html.includes('[&_ul]:list-disc'));
   assert.equal((html.match(/<ul/g) ?? []).length, 1);
 });

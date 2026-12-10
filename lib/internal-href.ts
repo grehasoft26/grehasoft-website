@@ -7,14 +7,26 @@ const SITE_HOSTS = new Set([
   'mediumpurple-jackal-917517.hostingersite.com',
 ]);
 
+/**
+ * Service URLs that are not the WordPress slug, mapped to the WordPress slug, which is the page's real URL (the
+ * backend resolves services by slug). Some ACF `custom_slug` and `schema_json` values still carry these alternatives.
+ * Mirrored by permanent redirects in next.config.js.
+ */
+export const SERVICE_URL_ALIASES: Record<string, string> = {
+  '/api-development-integration': '/api-integration',
+  '/business-card-design': '/visiting-card-letter-head',
+  '/software-web-apps': '/software-programming',
+};
+
 // Legacy paths that no longer exist, mapped to their current routes.
 // Mirrored by permanent redirects in next.config.js.
 const LEGACY_PATHS: Record<string, string> = {
+  ...SERVICE_URL_ALIASES,
   '/contact': '/contact-us',
   '/branding': '/branding-and-graphic-design',
   '/branding/logo-design': '/logo-design',
   '/branding/packages': '/branding-packages',
-  '/branding/business-cards': '/business-card-design',
+  '/branding/business-cards': '/visiting-card-letter-head',
   '/branding/ui-ux': '/ui-ux-design',
   '/youtube': '/youtube-marketing',
   '/about-us/awards-and-recognitions': '/awards-and-recognitions',
@@ -23,7 +35,7 @@ const LEGACY_PATHS: Record<string, string> = {
   '/seo1': '/seo',
   '/digital-marketing1': '/digital-marketing',
   '/mobile-app-development1': '/mobile-app-development',
-  '/software-web-apps1': '/software-web-apps',
+  '/software-web-apps1': '/software-programming',
   '/technology-services1': '/technology-services',
   '/ecommerce-development1': '/ecommerce-development',
   '/social-media-marketing1': '/social-media-marketing',
@@ -32,12 +44,12 @@ const LEGACY_PATHS: Record<string, string> = {
   '/ui-ux-design1': '/ui-ux-design',
   '/wordpress-development1': '/wordpress-development',
   '/logo-design1': '/logo-design',
-  '/custom-development': '/software-web-apps',
-  '/services/software-programming': '/software-web-apps',
-  '/services/visiting-cards-letter-heads': '/business-card-design',
+  '/custom-development': '/software-programming',
+  '/services/software-programming': '/software-programming',
+  '/services/visiting-cards-letter-heads': '/visiting-card-letter-head',
   '/branding-packages1': '/branding-packages',
   '/brochure-flyer-design1': '/brochure-flyer-design',
-  '/business-card-design1': '/business-card-design',
+  '/business-card-design1': '/visiting-card-letter-head',
   '/landing-page-design1': '/landing-page-design',
   '/search-engine-marketing1': '/search-engine-marketing',
   '/ecommerce-development1/custom': '/ecommerce-development',
@@ -55,7 +67,7 @@ const LEGACY_PATHS: Record<string, string> = {
   '/social-media-marketing1/pinterest1': '/pinterest',
   '/social-media-marketing1/twitter1': '/twitter',
   '/social-media-marketing1/youtube': '/youtube-marketing',
-  '/software-web-apps1/api-integrations': '/api-development-integration',
+  '/software-web-apps1/api-integrations': '/api-integration',
   '/software-web-apps1/booking': '/booking-system-development',
   '/software-web-apps1/business-tools': '/custom-business-software-development',
   '/software-web-apps1/crm': '/crm-software-development',
@@ -113,7 +125,24 @@ export function servicePath(
     .flatMap((s) => (s || '').split('/'))
     .filter(Boolean);
 
-  return `/${segments.join('/')}`;
+  const path = `/${segments.join('/')}`;
+  return SERVICE_URL_ALIASES[path] || path;
+}
+
+/**
+ * Replaces alternative service URLs (see SERVICE_URL_ALIASES) inside stored text such as an ACF `schema_json`, so
+ * absolute and relative references point at the WordPress-slug URL. Matches whole path segments only.
+ */
+export function rewriteServiceUrlAliases<T>(value: T): T {
+  if (typeof value !== 'string') return value;
+  let out: string = value;
+  for (const [from, to] of Object.entries(SERVICE_URL_ALIASES)) {
+    const escaped = from.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&');
+    // Preceded by the site host or a quote/space (a relative path); followed by a path, hash, query or string end.
+    const pattern = new RegExp(`(grehasoft\\.com|["'\\s])${escaped}(?=[/#?"'\\s]|$)`, 'g');
+    out = out.replace(pattern, (_match, prefix: string) => `${prefix}${to}`);
+  }
+  return out as T;
 }
 
 /** Category terms of a WordPress post (from `_embed`), in WordPress order. */

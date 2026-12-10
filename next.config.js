@@ -43,7 +43,7 @@ const nextConfig = {
       { source: '/branding', destination: '/branding-and-graphic-design', permanent: true },
       { source: '/branding/logo-design', destination: '/logo-design', permanent: true },
       { source: '/branding/packages', destination: '/branding-packages', permanent: true },
-      { source: '/branding/business-cards', destination: '/business-card-design', permanent: true },
+      { source: '/branding/business-cards', destination: '/visiting-card-letter-head', permanent: true },
       { source: '/branding/ui-ux', destination: '/ui-ux-design', permanent: true },
       { source: '/youtube', destination: '/youtube-marketing', permanent: true },
       { source: '/about-us/awards-and-recognitions', destination: '/awards-and-recognitions', permanent: true },
@@ -54,7 +54,7 @@ const nextConfig = {
       { source: '/seo1', destination: '/seo', permanent: true },
       { source: '/digital-marketing1', destination: '/digital-marketing', permanent: true },
       { source: '/mobile-app-development1', destination: '/mobile-app-development', permanent: true },
-      { source: '/software-web-apps1', destination: '/software-web-apps', permanent: true },
+      { source: '/software-web-apps1', destination: '/software-programming', permanent: true },
       { source: '/technology-services1', destination: '/technology-services', permanent: true },
       { source: '/ecommerce-development1', destination: '/ecommerce-development', permanent: true },
       { source: '/social-media-marketing1', destination: '/social-media-marketing', permanent: true },
@@ -67,12 +67,12 @@ const nextConfig = {
       // CMS service page on the same topic (PHASE_4_REVIEW_FOLLOWUP.md §5–§7).
       // /ecommerce-development1/magento, /ecommerce-development1/opencart and
       // /website-development1/dynamic-website have no equivalent and return 404.
-      { source: '/custom-development', destination: '/software-web-apps', permanent: true },
-      { source: '/services/software-programming', destination: '/software-web-apps', permanent: true },
-      { source: '/services/visiting-cards-letter-heads', destination: '/business-card-design', permanent: true },
+      { source: '/custom-development', destination: '/software-programming', permanent: true },
+      { source: '/services/software-programming', destination: '/software-programming', permanent: true },
+      { source: '/services/visiting-cards-letter-heads', destination: '/visiting-card-letter-head', permanent: true },
       { source: '/branding-packages1', destination: '/branding-packages', permanent: true },
       { source: '/brochure-flyer-design1', destination: '/brochure-flyer-design', permanent: true },
-      { source: '/business-card-design1', destination: '/business-card-design', permanent: true },
+      { source: '/business-card-design1', destination: '/visiting-card-letter-head', permanent: true },
       { source: '/landing-page-design1', destination: '/landing-page-design', permanent: true },
       { source: '/search-engine-marketing1', destination: '/search-engine-marketing', permanent: true },
       { source: '/ecommerce-development1/custom', destination: '/ecommerce-development', permanent: true },
@@ -90,7 +90,7 @@ const nextConfig = {
       { source: '/social-media-marketing1/pinterest1', destination: '/pinterest', permanent: true },
       { source: '/social-media-marketing1/twitter1', destination: '/twitter', permanent: true },
       { source: '/social-media-marketing1/youtube', destination: '/youtube-marketing', permanent: true },
-      { source: '/software-web-apps1/api-integrations', destination: '/api-development-integration', permanent: true },
+      { source: '/software-web-apps1/api-integrations', destination: '/api-integration', permanent: true },
       { source: '/software-web-apps1/booking', destination: '/booking-system-development', permanent: true },
       { source: '/software-web-apps1/business-tools', destination: '/custom-business-software-development', permanent: true },
       { source: '/software-web-apps1/crm', destination: '/crm-software-development', permanent: true },
@@ -106,6 +106,10 @@ const nextConfig = {
       { source: '/website-development1/static-website', destination: '/static-html-websites', permanent: true },
       // The static redesign page is consolidated into the CMS service page.
       { source: '/website-redesign', destination: '/website-redesign-services', permanent: true },
+      // Alternative service URLs (some ACF custom_slug / schema values) -> the WordPress-slug URL. See SERVICE_URL_ALIASES.
+      { source: '/api-development-integration', destination: '/api-integration', permanent: true },
+      { source: '/business-card-design', destination: '/visiting-card-letter-head', permanent: true },
+      { source: '/software-web-apps', destination: '/software-programming', permanent: true },
       {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',

@@ -73,7 +73,7 @@ const sitemapData = [
       { name: 'Complete Corporate Packages', href: '/branding-packages' },
       { name: 'Graphic Design', href: '/graphic-design' },
       { name: 'Brochure & Flyer Layouts', href: '/brochure-flyer-design' },
-      { name: 'Business Cards & Stationery', href: '/business-card-design' },
+      { name: 'Business Cards & Stationery', href: '/visiting-card-letter-head' },
       { name: 'Elite UI/UX Experience Design', href: '/ui-ux-design' },
     ],
   },
@@ -82,7 +82,7 @@ const sitemapData = [
     icon: <Code className="w-5 h-5 text-pink-500" />,
     description: 'Custom cloud modules, interactive admin panels, calendar booking systems, and workflow automation databases.',
     links: [
-      { name: 'Software Overview', href: '/software-web-apps' },
+      { name: 'Software Overview', href: '/software-programming' },
       { name: 'SaaS Client Web Apps', href: '/custom-web-app-development' },
       { name: 'ERP Core Platforms', href: '/erp-software-development' },
       { name: 'CRM Contact Class Systems', href: '/crm-software-development' },
@@ -90,7 +90,7 @@ const sitemapData = [
       { name: 'Interactive Booking calendars', href: '/booking-system-development' },
       { name: 'Stock Inventory Tracks', href: '/inventory-management-software' },
       { name: 'Operational Business Tools', href: '/custom-business-software-development' },
-      { name: 'Clean API Sync Pathways', href: '/api-development-integration' },
+      { name: 'Clean API Sync Pathways', href: '/api-integration' },
     ],
   },
   {

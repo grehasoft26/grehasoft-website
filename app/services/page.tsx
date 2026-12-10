@@ -87,7 +87,7 @@ const serviceCategories = [
       { name: "Logo Design", desc: "Timeless vector emblems with high-contrast scaling that encapsulate your core brand storytelling.", href: "/logo-design" },
       { name: "Branding Packages", desc: "Complete operational kits containing brand guides, color swatches, font pairings, and design system templates.", href: "/branding-packages" },
       { name: "Brochure & Flyer Design", desc: "Elegant print and digital layouts optimized to introduce products or events with maximum visual balance.", href: "/brochure-flyer-design" },
-      { name: "Business Cards & Letterheads", desc: "Premium paper and PDF designs that preserve corporate visual consistency during customer handshakes.", href: "/business-card-design" },
+      { name: "Business Cards & Letterheads", desc: "Premium paper and PDF designs that preserve corporate visual consistency during customer handshakes.", href: "/visiting-card-letter-head" },
       { name: "UI/UX Design", desc: "Human-centric research, responsive wireframes, Figma prototyping, and thorough usability audits.", href: "/ui-ux-design" },
     ]
   },
@@ -124,7 +124,7 @@ const serviceCategories = [
       { name: "Booking Systems", desc: "Integrate multi-currency calendars, hourly time-slots, therapist routing, and automated SMS reminders.", href: "/booking-system-development" },
       { name: "Inventory Management", desc: "Track physical warehouse assets, automate low-stock notifications, and export barcode scans.", href: "/inventory-management-software" },
       { name: "Custom Business Tools", desc: "Formulate calculators, dynamic report exporters, and digital document signing pathways.", href: "/custom-business-software-development" },
-      { name: "API Integrations", desc: "Synergize third-party payment gateways, CRM storage, shipping APIs, and maps services smoothly.", href: "/api-development-integration" },
+      { name: "API Integrations", desc: "Synergize third-party payment gateways, CRM storage, shipping APIs, and maps services smoothly.", href: "/api-integration" },
     ]
   },
   {

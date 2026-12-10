@@ -101,7 +101,7 @@ export default function AboutPage() {
     {
       title: 'Custom Software Solutions',
       desc: 'Robust custom software engineering designed specifically, securely, and scalably to solve business problems.',
-      href: '/software-web-apps',
+      href: '/software-programming',
       icon: <Cpu className="w-6 h-6" />
     },
     {

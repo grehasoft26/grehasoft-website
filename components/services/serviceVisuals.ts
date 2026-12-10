@@ -87,7 +87,7 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   '/logo-design': Gem,
   '/branding-packages': Package,
   '/brochure-flyer-design': BookOpen,
-  '/business-card-design': IdCard,
+  '/visiting-card-letter-head': IdCard,
   '/ui-ux-design': PenTool,
   // Mobile App Development
   '/android-app-development': Smartphone,
@@ -104,7 +104,7 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   '/booking-system-development': CalendarClock,
   '/inventory-management-software': Boxes,
   '/custom-business-software-development': Calculator,
-  '/api-development-integration': PlugZap,
+  '/api-integration': PlugZap,
   // Technology Infrastructure Services
   '/backend-development': Server,
   '/frontend-development': Component,
