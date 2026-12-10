@@ -443,7 +443,7 @@ export default function Hero({ slides = [] }: HeroProps) {
         items-start
         lg:items-center
         overflow-hidden
-        bg-[#0B1B3A]
+        bg-[#05044A]
         lg:bg-dark
         pt-16
         lg:pt-0
