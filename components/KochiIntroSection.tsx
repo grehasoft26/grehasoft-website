@@ -36,8 +36,8 @@ export default function KochiIntroSection() {
         {/* ---------------- Heading block: eyebrow, H1 and subtitle, full width above both columns ---------------- */}
         {/* Centred as one group within the content column at every width; the intro paragraphs below stay
             left-aligned for readability. The H1 keeps 52px on two balanced lines on all desktop widths. */}
-        <header className="text-center">
-          <p className="flex items-center justify-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#1AB728] sm:text-xs">
+        <header className="text-left xl:text-center">
+          <p className="flex items-center justify-start gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#1AB728] sm:text-xs xl:justify-center">
             <EyebrowMark />
             Kochi&apos;s Premier IT Leader
           </p>
@@ -56,7 +56,7 @@ export default function KochiIntroSection() {
         <div className="mt-6 grid items-center gap-12 md:mt-8 md:gap-14 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-16">
           {/* Left: introduction */}
           <div className="flex min-w-0 flex-col justify-center">
-            <div className="max-w-[36rem] space-y-5 text-base leading-[1.75] text-dark">
+            <div className="max-w-[36rem] space-y-5 text-base leading-[1.75] text-dark md:max-w-none xl:max-w-[36rem]">
               <p className="md:text-[17px] md:leading-[1.7]">
                 Grehasoft is an IT company in Kochi providing end-to-end IT and digital solutions for businesses. Our capabilities include website development, custom software, mobile applications, e-commerce, SEO, digital marketing and online advertising, helping businesses build and strengthen their digital presence.
               </p>
