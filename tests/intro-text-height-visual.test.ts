@@ -35,7 +35,7 @@ const SCOPED = [
   ['website-redesign-services', 'redesign-intro'],
 ] as const;
 
-for (const [page, id] of SCOPED.filter(([, x]) => x !== 'redesign-intro')) {
+for (const [page, id] of SCOPED.filter(([, x]) => x !== 'redesign-intro' && x !== 'shopify-solutions')) {
   test(`${id}: visual card stretches to the copy column and fits the whole image`, () => {
     const section = load(page, id);
     assert.equal(section.variant, 'visual-right');
@@ -58,8 +58,8 @@ test('other visual-right intros keep the sticky full-width visual card', () => {
   }
 });
 
-test('shopify and redesign intros: compact feature rows (12px padding, centred, no empty description); others keep 20px rows', () => {
-  for (const [page, id] of [['shopify-development', 'shopify-solutions'], ['website-redesign-services', 'redesign-intro']] as const) {
+test('redesign intro: compact feature rows (12px padding, centred, no empty description); others keep 20px rows', () => {
+  for (const [page, id] of [['website-redesign-services', 'redesign-intro']] as const) {
   const html = render(load(page, id));
   const rows = html.match(/<li class="flex gap-4 border-b [^"]*"/g) ?? [];
   assert.ok(rows.length > 0);
@@ -94,4 +94,25 @@ test('redesign-intro: E-commerce (IntroSplit) image card at the text height; who
   // The other text-height intros keep their own image-width card.
   const crm = render(load('crm-software-development', 'crm-intro'));
   assert.ok(crm.includes('lg:h-full lg:max-w-full lg:p-6 xl:p-7') && !crm.includes('ring-[#1AB728]/12 sm:p-4 lg:absolute'));
+});
+
+test('shopify-solutions: copy beside a full-column image card in row 1; badge and six feature cards in a full-width row 2', () => {
+  const section = load('shopify-development', 'shopify-solutions');
+  const html = render(section).replace(/&amp;/g, '&');
+  const grid = html.indexOf('grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)]');
+  const row2 = html.indexOf('<div class="mt-8 md:mt-10">');
+  assert.ok(grid > -1 && row2 > grid, 'row 2 after the two-column row');
+  const row1 = html.slice(grid, row2);
+  // Row 1: copy only (no badge, no feature list), image card spanning the column at the copy's height, image centred.
+  // (The test illustration has its own <ul>, so look for the feature-row markup itself.)
+  assert.ok(!row1.includes('<li class="flex gap-4 border-b') && !row1.includes('<li class="flex h-full items-center gap-3.5') && !row1.includes('bg-[#F2FCF5]'));
+  assert.ok(row1.includes('lg:h-full lg:max-w-full lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(row1.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+  // Row 2: the badge, then one card per feature point (icon + title) in a 3 / 2 / 1 column grid.
+  const r2 = html.slice(row2);
+  assert.ok(r2.includes(`<span>${section.settings.intro}</span>`) && r2.indexOf('bg-[#F2FCF5]') < r2.indexOf('<ul'));
+  assert.ok(r2.includes('<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4 mt-5">'));
+  const cards = r2.match(/<li class="flex h-full items-center gap-3\.5 rounded-2xl border px-5 py-4 border-\[#0753F6\]\/10 bg-\[#F6F8FD\]">/g) ?? [];
+  assert.equal(cards.length, section.items.length);
+  for (const item of section.items) assert.ok(r2.includes(item.title), item.title);
 });

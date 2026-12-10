@@ -126,7 +126,7 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
  */
 const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
 /** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
-const COMPACT_FEATURE_LIST_IDS = new Set(['shopify-solutions', 'redesign-intro']);
+const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
 const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
 const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro']);
@@ -140,11 +140,15 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // intros: from 1024px the visual card takes exactly the height of the copy column (top and bottom edges aligned) and the
   // whole image is scaled down inside it.
   const isTextHeightVisual = TEXT_HEIGHT_VISUAL_IDS.has(settings.id ?? '');
-  // Shopify Development and Website Redesign intros: their feature points are titles only, so the rows are compact
+  // Website Redesign intro: its feature points are titles only, so the rows are compact
   // (12px vertical padding instead of 20px, title centred on its icon, no empty description line) and the list starts
   // 4px sooner. Text, icons, dividers and type sizes are unchanged; the image card follows the shorter column
   // (isTextHeightVisual).
   const isCompactFeatureList = COMPACT_FEATURE_LIST_IDS.has(settings.id ?? '');
+  // Shopify Development intro: two rows. Row 1 keeps only the body copy beside the image card (IntroSplit ratio, card at
+  // the copy's height); row 2 spans the full width with the experience badge (settings.intro) and the feature points as
+  // light cards: icon + title, 3 x 2 from lg, 2 columns from sm, 1 below.
+  const isStackedFeatures = settings.id === 'shopify-solutions';
   const isIntroSplitCardVisual = isTextHeightVisual && INTRO_SPLIT_CARD_VISUAL_IDS.has(settings.id ?? '');
   // Shopify Development, Landing Page Design and Website Redesign intros: the same desktop column ratio and gaps as the
   // IntroSplit intros (e.g. E-commerce): text 1.25fr : image 0.85fr with a 40px gap at lg, 1.3fr : 0.9fr with a 48px
@@ -205,13 +209,7 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             </p>
           )}
           <RichTextBlock text={body} tone={tone} className={isSwdevIntro ? '!space-y-3' : ''} />
-          {settings.intro && settings.id === 'shopify-solutions' && (
-            <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-[#1AB728]/30 bg-[#F2FCF5] px-4 py-2.5 text-[15px] font-bold text-[#05044A]">
-              <ItemIcon name="BadgeCheck" tone="light" size="sm" />
-              <span>{settings.intro}</span>
-            </div>
-          )}
-          {isSwdevIntro ? (
+          {isStackedFeatures ? null : isSwdevIntro ? (
             // Software Development intro: the four experience stats as a compact 2 x 2 grid of cards.
             <ul className="mt-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
               {items.map((item) => (
@@ -275,7 +273,13 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             // the width of the image scaled to fit it (aspect ratio kept, nothing cropped), hugging the column's outer
             // edge. Below 1024px it stacks under the copy at full width, as before.
             <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}`}>
-              <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8 lg:h-full lg:max-w-full lg:p-6 xl:p-7">
+              <div
+                className={`rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8 lg:h-full lg:max-w-full ${
+                  // Shopify (copy only in row 1): the card spans the whole column with the image centred in it, so no gap
+                  // opens between the copy and a narrow image-width card.
+                  isStackedFeatures ? 'lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4' : 'lg:p-6 xl:p-7'
+                }`}
+              >
                 <Visual
                   visual={visual}
                   className="lg:!h-full lg:!w-auto lg:max-w-full !object-contain"
@@ -311,6 +315,33 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           )}
         </div>
       </div>
+
+      {isStackedFeatures && (
+        <div className="mt-8 md:mt-10">
+          {settings.intro && (
+            <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#1AB728]/30 bg-[#F2FCF5] px-4 py-2.5 text-[15px] font-bold text-[#05044A]">
+              <ItemIcon name="BadgeCheck" tone="light" size="sm" />
+              <span>{settings.intro}</span>
+            </div>
+          )}
+          <ul className={`grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4 ${settings.intro ? 'mt-5' : ''}`}>
+            {items.map((item) => (
+              <li
+                key={item.title}
+                className={`flex h-full items-center gap-3.5 rounded-2xl border px-5 py-4 ${dark ? 'border-white/10 bg-white/[0.05]' : 'border-[#0753F6]/10 bg-[#F6F8FD]'}`}
+              >
+                <ItemIcon name={item.icon} tone={tone} plain />
+                <div className="min-w-0">
+                  <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+                  {item.text && (
+                    <p className={`mt-1 text-[15px] leading-snug ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
