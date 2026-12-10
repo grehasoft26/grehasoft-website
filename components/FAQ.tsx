@@ -95,7 +95,7 @@ export default function FAQ() {
 
             {/* Search Input Panel */}
             <div className="bg-white p-4 rounded-box-lg overflow-hidden shadow-sm border border-gray-100 ring-1 ring-gray-900/5">
-              <span className="text-[10px] uppercase font-black text-text-gray tracking-widest block mb-2.5">
+              <span className="text-[12px] sm:text-[10px] uppercase font-black text-text-gray tracking-widest block mb-2.5">
                 Search Questions
               </span>
               <div className="relative">
@@ -113,7 +113,7 @@ export default function FAQ() {
 
             {/* Interactive Tab Selector buttons */}
             <div className="bg-white p-4 rounded-box-lg overflow-hidden shadow-sm border border-gray-100 ring-1 ring-gray-900/5">
-              <span className="text-[10px] uppercase font-black text-text-gray tracking-widest block mb-2.5 px-1">
+              <span className="text-[12px] sm:text-[10px] uppercase font-black text-text-gray tracking-widest block mb-2.5 px-1">
                 Filter by Category
               </span>
               <div className="flex flex-col gap-1">
@@ -209,7 +209,7 @@ export default function FAQ() {
                         <div className="flex items-center gap-3 min-w-0">
                           {/* Sequential Tag Indicator */}
                           <span aria-hidden="true" className={cn(
-                            "flex-shrink-0 w-6 h-6 rounded-lg text-[10px] font-black flex items-center justify-center font-mono",
+                            "flex-shrink-0 w-6 h-6 rounded-lg text-[12px] sm:text-[10px] font-black flex items-center justify-center font-mono",
                             isExpanded ? "bg-primary/10 text-primary" : "bg-gray-100 text-text-gray/80"
                           )}>
                             Q{index + 1}

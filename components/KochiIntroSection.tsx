@@ -37,7 +37,7 @@ export default function KochiIntroSection() {
         {/* Centred as one group within the content column at every width; the intro paragraphs below stay
             left-aligned for readability. The H1 keeps 52px on two balanced lines on all desktop widths. */}
         <header className="text-center">
-          <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1AB728] sm:text-xs">
+          <p className="flex items-center justify-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#1AB728] sm:text-xs">
             <EyebrowMark />
             Kochi&apos;s Premier IT Leader
           </p>
@@ -90,7 +90,7 @@ export default function KochiIntroSection() {
                 >
                   <card.icon className={`size-7 shrink-0 sm:mt-0.5 sm:size-8 xl:size-7 ${card.tone}`} strokeWidth={1.4} aria-hidden="true" />
                   <div className="flex min-w-0 flex-col-reverse">
-                    <dt className="text-[11px] font-medium leading-snug text-balance text-dark sm:text-[13px] xl:text-[12.5px]">{card.label}</dt>
+                    <dt className="text-[12px] font-medium leading-snug text-balance text-dark sm:text-[13px] xl:text-[12.5px]">{card.label}</dt>
                     <dd className="text-lg font-bold leading-6 text-dark sm:text-xl">{card.value}</dd>
                   </div>
                 </div>

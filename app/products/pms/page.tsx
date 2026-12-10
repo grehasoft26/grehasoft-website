@@ -299,7 +299,7 @@ export default function PMSPage() {
                       <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
                       <span className="text-xs font-bold text-slate-300 uppercase tracking-widest font-mono">Workforce Monitor</span>
                     </div>
-                    <div className="px-2.5 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-black tracking-wider uppercase font-mono">
+                    <div className="px-2.5 py-0.5 rounded-full bg-accent/10 text-accent text-[12px] sm:text-[10px] font-black tracking-wider uppercase font-mono">
                       LIVE ACTIVE
                     </div>
                   </div>
@@ -314,7 +314,7 @@ export default function PMSPage() {
                         </div>
                         <div>
                           <p className="text-xs font-bold text-white">Active Staff Sessions</p>
-                          <p className="text-[10px] text-slate-400">Automatic activity polling</p>
+                          <p className="text-[12px] sm:text-[10px] text-slate-400">Automatic activity polling</p>
                         </div>
                       </div>
                       <span className="text-sm font-black text-white font-mono">24 / 24</span>
@@ -328,7 +328,7 @@ export default function PMSPage() {
                         </div>
                         <div>
                           <p className="text-xs font-bold text-white">Workplace Productivity</p>
-                          <p className="text-[10px] text-slate-400">Average team efficiency</p>
+                          <p className="text-[12px] sm:text-[10px] text-slate-400">Average team efficiency</p>
                         </div>
                       </div>
                       <span className="text-sm font-black text-accent font-mono">98.4%</span>
@@ -342,7 +342,7 @@ export default function PMSPage() {
                         </div>
                         <div>
                           <p className="text-xs font-bold text-white">Sprint Roadmap Velocity</p>
-                          <p className="text-[10px] text-slate-400">Project tasks completed</p>
+                          <p className="text-[12px] sm:text-[10px] text-slate-400">Project tasks completed</p>
                         </div>
                       </div>
                       <span className="text-sm font-black text-white font-mono">94%</span>
@@ -350,7 +350,7 @@ export default function PMSPage() {
                   </div>
 
                   {/* Small floating activity radar snippet */}
-                  <div className="absolute -bottom-4 -right-4 bg-dark border border-white/10 p-3 rounded-box-sm shadow-lg flex items-center gap-2 font-mono text-[10px] text-slate-300">
+                  <div className="absolute -bottom-4 -right-4 bg-dark border border-white/10 p-3 rounded-box-sm shadow-lg flex items-center gap-2 font-mono text-[12px] sm:text-[10px] text-slate-300">
                     <Clock className="w-3.5 h-3.5 text-accent animate-spin" style={{ animationDuration: '4s' }} />
                     <span>Real-time Syncing Now</span>
                   </div>

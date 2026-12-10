@@ -220,7 +220,7 @@ export default function ServicesPage() {
               </p>
               
               <div className="p-8 bg-primary rounded-box-lg text-white shadow-xl">
-                <span className="text-[10px] uppercase font-bold tracking-widest opacity-60 block mb-3 font-mono">Consultant Tip</span>
+                <span className="text-[12px] sm:text-[10px] uppercase font-bold tracking-widest opacity-60 block mb-3 font-mono">Consultant Tip</span>
                 <p className="text-base italic leading-relaxed font-normal">
                   "Establishing custom design systems inside Figma prior to developers typing any code saves over 50% in development loop delays."
                 </p>

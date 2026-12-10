@@ -448,7 +448,7 @@ export default function Portfolio({
 
                   {/* BOTTOM */}
                   <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent z-10">
-                    <span className="text-green-400 text-[11px] uppercase tracking-[2px] font-semibold">
+                    <span className="text-green-400 text-[12px] sm:text-[11px] uppercase tracking-[2px] font-semibold">
                       {acf.subtitle ||
                         "Web Development"}
                     </span>

@@ -118,7 +118,8 @@ menuArray.forEach((item) => {
   }));
 
   return (
-    <footer className="bg-dark text-white pt-12 pb-6 md:pt-14 md:pb-8 overflow-hidden">
+    // Phones: extra bottom space so the last footer rows scroll clear of the floating WhatsApp button.
+    <footer className="bg-dark text-white pt-12 pb-24 md:pt-14 md:pb-8 overflow-hidden">
       <div className="container-custom">
         {/* Phones: two columns, the brand block spanning both and the menus side by side (an odd last menu spans both,
             its links in two content-sized columns). From md the existing 2-column / 5-column layouts apply. */}

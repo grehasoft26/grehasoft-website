@@ -49,7 +49,7 @@ export default function TrustedITSection() {
             <div>
               <p className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/20 rounded-full mb-5">
                 <EyebrowMark />
-                <span className="text-[11px] font-bold text-accent uppercase tracking-[0.16em]">
+                <span className="text-[12px] sm:text-[11px] font-bold text-accent uppercase tracking-[0.16em]">
                   About Grehasoft
                 </span>
               </p>
@@ -114,7 +114,7 @@ export default function TrustedITSection() {
             <div className="relative z-10 flex flex-col h-full">
               <p className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 border border-white/10 rounded-full mb-5">
                 <EyebrowMark />
-                <span className="text-[11px] font-bold text-[#1AB728] uppercase tracking-[0.16em]">
+                <span className="text-[12px] sm:text-[11px] font-bold text-[#1AB728] uppercase tracking-[0.16em]">
                   Global Footprint
                 </span>
               </p>
@@ -138,7 +138,7 @@ export default function TrustedITSection() {
                     {/* On phones the number sits beside the title and the description spans the full card width. */}
                     <span
                       aria-hidden="true"
-                      className="flex h-7 w-7 sm:h-8 sm:w-8 sm:row-span-2 shrink-0 items-center justify-center rounded-box-xs border border-white/10 bg-white/10 text-[11px] sm:text-xs font-bold text-accent"
+                      className="flex h-7 w-7 sm:h-8 sm:w-8 sm:row-span-2 shrink-0 items-center justify-center rounded-box-xs border border-white/10 bg-white/10 text-[12px] sm:text-xs font-bold text-accent"
                     >
                       {String(index + 1).padStart(2, '0')}
                     </span>

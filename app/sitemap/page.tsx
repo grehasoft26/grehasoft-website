@@ -197,7 +197,7 @@ export default function SitemapPage() {
                     </div>
                     <div>
                       <h3 className="font-extrabold text-dark text-base leading-snug">{section.title}</h3>
-                      <span className="text-[9px] text-gray-400 font-bold uppercase tracking-widest font-mono">
+                      <span className="text-[12px] sm:text-[9px] text-gray-400 font-bold uppercase tracking-widest font-mono">
                         {section.links.length} Links
                       </span>
                     </div>

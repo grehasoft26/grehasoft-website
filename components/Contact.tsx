@@ -254,7 +254,7 @@ export default function Contact({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                      <p className="text-[12px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                         {item.title}
                       </p>
 

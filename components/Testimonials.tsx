@@ -97,7 +97,7 @@ export default function Testimonials() {
               ))}
             </div>
 
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-accent px-2.5 py-1 rounded-full bg-accent/5 border border-accent/15 uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-[12px] sm:text-[11px] font-bold text-accent px-2.5 py-1 rounded-full bg-accent/5 border border-accent/15 uppercase tracking-wider">
               <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" />
               <span>{test.metrics}</span>
             </div>
@@ -126,7 +126,7 @@ export default function Testimonials() {
           </div>
 
           <div className="flex flex-col gap-0.5 sm:items-end">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-text-gray">
+            <span className="text-[12px] sm:text-[10px] uppercase font-bold tracking-wider text-text-gray">
               IMPACT REALIZED
             </span>
             <div className="inline-flex items-center gap-1.5 bg-primary/5 text-primary text-xs font-extrabold px-2.5 py-1 rounded-box-sm border border-primary/10 w-fit">
@@ -180,7 +180,7 @@ export default function Testimonials() {
 
         {/* Marquee Control Bar */}
         <div className="flex items-center justify-between gap-3 mb-3">
-          <span className="text-[11px] font-bold text-text-gray/80 uppercase tracking-widest">
+          <span className="text-[12px] sm:text-[11px] font-bold text-text-gray/80 uppercase tracking-widest">
             Verified Client Reviews
           </span>
           <button

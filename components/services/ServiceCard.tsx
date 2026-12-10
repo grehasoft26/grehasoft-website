@@ -56,7 +56,7 @@ export default function ServiceCard({ service, isFront, shade, reducedMotion, on
           </span>
         </div>
 
-        <p className={`mt-[9cqw] flex items-center gap-2 text-[clamp(10px,3.5cqw,12px)] font-semibold uppercase tracking-[0.14em] ${toneClasses.text}`}>
+        <p className={`mt-[9cqw] flex items-center gap-2 text-[12px] sm:text-[clamp(10px,3.5cqw,12px)] font-semibold uppercase tracking-[0.14em] ${toneClasses.text}`}>
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${toneClasses.dot}`} aria-hidden="true" />
           <span className="truncate">{service.categoryName}</span>
         </p>

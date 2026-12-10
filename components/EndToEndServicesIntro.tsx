@@ -62,7 +62,7 @@ export default function EndToEndServicesIntro() {
                 <p className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full">
                   <EyebrowMark />
 
-                  <span className="text-[11px] font-black text-accent uppercase tracking-[0.18em]">
+                  <span className="text-[12px] sm:text-[11px] font-black text-accent uppercase tracking-[0.18em]">
                     Unified Strategy &amp; Solutions
                   </span>
                 </p>
@@ -122,7 +122,7 @@ export default function EndToEndServicesIntro() {
                     Our End-to-End Lifecycle
                   </span>
                 </p>
-                <span className="shrink-0 text-[10px] font-bold text-gray-500 uppercase tracking-widest bg-gray-50 border border-gray-200/60 px-2.5 py-1 rounded-box-xs">
+                <span className="shrink-0 text-[12px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-widest bg-gray-50 border border-gray-200/60 px-2.5 py-1 rounded-box-xs">
                   Phase 01 — 04
                 </span>
               </div>

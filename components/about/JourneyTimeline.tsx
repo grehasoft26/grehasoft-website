@@ -147,7 +147,7 @@ function MilestoneCard({ m }: { m: JourneyMilestone }) {
       {dark && <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/35 blur-3xl" />}
       <div className="relative flex items-start gap-4">
         <div className="min-w-0 flex-1">
-          <span className={`mb-3 inline-block rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest ${badge}`}>{m.badge}</span>
+          <span className={`mb-3 inline-block rounded-full px-2.5 py-1 text-[12px] sm:text-[10px] font-black uppercase tracking-widest ${badge}`}>{m.badge}</span>
           <h3 className={`mb-2 text-lg font-bold leading-snug md:text-xl ${dark ? 'text-white' : 'text-dark'}`}>{m.title}</h3>
           <p className={`text-sm leading-relaxed ${dark ? 'text-white/75' : 'text-gray-500'}`}>{m.desc}</p>
         </div>

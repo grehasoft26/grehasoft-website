@@ -191,7 +191,7 @@ export default function AboutPage() {
                 className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5"
               >
                 <EyebrowMark />
-                <span className="text-accent font-black uppercase tracking-wider text-[10px]">
+                <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px]">
                   Welcome to Grehasoft
                 </span>
               </motion.div>
@@ -246,7 +246,7 @@ export default function AboutPage() {
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/15 rounded-full blur-[80px] pointer-events-none" />
                 
                 <div className="relative z-10">
-                  <span className="text-accent font-black tracking-widest text-[9px] bg-accent/20 px-3 py-1.5 rounded-full inline-block uppercase mb-6">
+                  <span className="text-accent font-black tracking-widest text-[12px] sm:text-[9px] bg-accent/20 px-3 py-1.5 rounded-full inline-block uppercase mb-6">
                     Our Impact
                   </span>
                   
@@ -269,7 +269,7 @@ export default function AboutPage() {
                     <Globe className="w-5 h-5 animate-spin-slow" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-white/50 uppercase font-black">Regional Reach</p>
+                    <p className="text-[12px] sm:text-[10px] text-white/50 uppercase font-black">Regional Reach</p>
                     <p className="text-xs font-bold text-white">India • Middle East • Europe • USA</p>
                   </div>
                 </div>
@@ -338,7 +338,7 @@ export default function AboutPage() {
         
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl lg:max-w-none mx-auto mb-10 md:mb-12">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
+            <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
               <EyebrowMark />
               Multi-Service IT Solutions Provider
             </span>
@@ -380,7 +380,7 @@ export default function AboutPage() {
                 <div className="border-t border-gray-50 pt-3 mt-4">
                   <Link 
                     href={service.href}
-                    className="flex justify-between items-center group/btn text-[10px] font-black uppercase text-primary tracking-widest"
+                    className="flex justify-between items-center group/btn text-[12px] sm:text-[10px] font-black uppercase text-primary tracking-widest"
                   >
                     <span>Learn More</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-gray-400 group-hover/btn:text-primary group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
@@ -406,7 +406,7 @@ export default function AboutPage() {
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl lg:max-w-none mx-auto text-center mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-flex items-center gap-2.5">
+            <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-flex items-center gap-2.5">
               <EyebrowMark />
               Milestones of Growth
             </span>
@@ -437,7 +437,7 @@ export default function AboutPage() {
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/25 rounded-full px-4 py-1.5">
                   <EyebrowMark />
-                  <span className="text-accent font-black uppercase tracking-wider text-[10px]">
+                  <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px]">
                     Dedicated Partnership Commitment
                   </span>
                 </div>
@@ -494,7 +494,7 @@ export default function AboutPage() {
                         <Sparkles className="w-5 h-5" />
                       </div>
                       <div>
-                        <p className="text-[10px] text-white/40 uppercase tracking-widest font-black">Ready To Scale?</p>
+                        <p className="text-[12px] sm:text-[10px] text-white/40 uppercase tracking-widest font-black">Ready To Scale?</p>
                         <h4 className="text-base font-black text-white">Let's Build Something Great</h4>
                       </div>
                     </div>
@@ -545,7 +545,7 @@ export default function AboutPage() {
         <div className="container-custom">
           
           <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-flex items-center gap-2.5">
+            <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-3 inline-flex items-center gap-2.5">
               <EyebrowMark />
               Why We Stand Out
             </span>

@@ -81,7 +81,7 @@ export default function BrandStoryPage() {
         <div className="container-custom">
           
           <div className="text-center md:text-left max-w-2xl mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-[0.2em] text-[10px] mb-2 block">
+            <span className="text-accent font-black uppercase tracking-[0.2em] text-[12px] sm:text-[10px] mb-2 block">
               <span className="inline-flex items-center gap-2.5">
                 <EyebrowMark />
               Chronicles
@@ -108,7 +108,7 @@ export default function BrandStoryPage() {
               <div>
                 <div className="flex justify-between items-center mb-4">
                   <span className="text-3xl font-black text-primary/30">2007</span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#d8a832] bg-[#d8a832]/10 px-3 py-1 rounded-full">
+                  <span className="text-[12px] sm:text-[10px] font-black uppercase tracking-widest text-[#d8a832] bg-[#d8a832]/10 px-3 py-1 rounded-full">
                     January Debut
                   </span>
                 </div>
@@ -122,7 +122,7 @@ export default function BrandStoryPage() {
                 </p>
               </div>
 
-              <div className="border-t border-gray-100 pt-4 mt-5 flex items-center justify-between text-[10px] text-gray-400 font-extrabold uppercase">
+              <div className="border-t border-gray-100 pt-4 mt-5 flex items-center justify-between text-[12px] sm:text-[10px] text-gray-400 font-extrabold uppercase">
                 <span>Freelance Foundation</span>
                 <span>Work from Home</span>
               </div>
@@ -139,7 +139,7 @@ export default function BrandStoryPage() {
               <div>
                 <div className="flex justify-between items-center mb-4">
                   <span className="text-3xl font-black text-primary/30">2013</span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+                  <span className="text-[12px] sm:text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
                     Official Headspace
                   </span>
                 </div>
@@ -153,7 +153,7 @@ export default function BrandStoryPage() {
                 </p>
               </div>
 
-              <div className="border-t border-gray-100 pt-4 mt-5 flex items-center justify-between text-[10px] text-gray-400 font-extrabold uppercase">
+              <div className="border-t border-gray-100 pt-4 mt-5 flex items-center justify-between text-[12px] sm:text-[10px] text-gray-400 font-extrabold uppercase">
                 <span>Kerala IT Mission Support</span>
                 <span>Structured Studio</span>
               </div>
@@ -170,7 +170,7 @@ export default function BrandStoryPage() {
               <div>
                 <div className="flex justify-between items-center mb-4">
                   <span className="text-3xl font-black text-primary/30">Present</span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#9333ea] bg-[#9333ea]/10 px-3 py-1 rounded-full">
+                  <span className="text-[12px] sm:text-[10px] font-black uppercase tracking-widest text-[#9333ea] bg-[#9333ea]/10 px-3 py-1 rounded-full">
                     Global Reach
                   </span>
                 </div>
@@ -187,7 +187,7 @@ export default function BrandStoryPage() {
                 </p>
               </div>
 
-              <div className="border-t border-gray-100 pt-4 mt-5 flex items-center justify-between text-[10px] text-gray-400 font-extrabold uppercase">
+              <div className="border-t border-gray-100 pt-4 mt-5 flex items-center justify-between text-[12px] sm:text-[10px] text-gray-400 font-extrabold uppercase">
                 <span>Worldwide Clients</span>
                 <span>Full-Suite Digitizations</span>
               </div>
@@ -208,7 +208,7 @@ export default function BrandStoryPage() {
             
             {/* Left side text */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-flex items-center gap-2.5">
+              <span className="text-[12px] sm:text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-flex items-center gap-2.5">
                 <EyebrowMark />
                 No Sales Gimmicks
               </span>
@@ -240,7 +240,7 @@ export default function BrandStoryPage() {
                     className="px-5 py-4 lg:py-2.5 flex flex-col justify-center rounded-box-lg bg-gray-50 border border-gray-100 hover:border-primary/20 hover:bg-white transition-all duration-300"
                   >
                     <div className="flex items-center gap-3 mb-1">
-                      <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-dark text-[10px] font-bold">
+                      <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-dark text-[12px] sm:text-[10px] font-bold">
                         ✓
                       </div>
                       <h3 className="text-sm font-black text-dark tracking-tight">
@@ -269,7 +269,7 @@ export default function BrandStoryPage() {
           {/* No width limit from 1024px so the heading (from 1280px) and the paragraph can each sit on one line; both wrap
               naturally below that. */}
           <div className="max-w-3xl lg:max-w-none mx-auto text-center mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
+            <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
               <EyebrowMark />
               Modern Evolution
             </span>
@@ -295,7 +295,7 @@ export default function BrandStoryPage() {
               transition={{ duration: 0.6 }}
               className="bg-white px-4 py-4 md:px-5 rounded-box-lg border border-gray-100 relative overflow-hidden group hover:shadow-lg transition-all"
             >
-              <div className="absolute top-0 right-0 px-4 py-1.5 bg-gray-100 text-[10px] font-black uppercase text-gray-400 rounded-bl-box-lg">
+              <div className="absolute top-0 right-0 px-4 py-1.5 bg-gray-100 text-[12px] sm:text-[10px] font-black uppercase text-gray-400 rounded-bl-box-lg">
                 Archived Identity
               </div>
 
@@ -335,7 +335,7 @@ export default function BrandStoryPage() {
               transition={{ duration: 0.6 }}
               className="bg-white px-5 py-5 md:px-6 rounded-box-lg border border-primary/20 shadow-xl relative overflow-hidden group"
             >
-              <div className="absolute top-0 right-0 px-4 py-1.5 bg-primary text-[10px] font-black uppercase text-white rounded-bl-box-lg">
+              <div className="absolute top-0 right-0 px-4 py-1.5 bg-primary text-[12px] sm:text-[10px] font-black uppercase text-white rounded-bl-box-lg">
                 Current Standard
               </div>
 
@@ -391,7 +391,7 @@ export default function BrandStoryPage() {
               <div className="space-y-2.5">
                 {brandNewSymbols.map((item, key) => (
                   <div key={key} className="bg-white px-5 py-3 rounded-box-lg border border-gray-100 flex items-start gap-3.5 shadow-sm">
-                    <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary text-[10px] font-bold flex-shrink-0 mt-0.5 animate-pulse">
+                    <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary text-[12px] sm:text-[10px] font-bold flex-shrink-0 mt-0.5 animate-pulse">
                       ★
                     </div>
                     <div>
@@ -413,7 +413,7 @@ export default function BrandStoryPage() {
         <div className="container-custom">
           
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
-            <span className="text-accent font-black uppercase tracking-wider text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
+            <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[10px] bg-primary/5 rounded-full px-3 py-1 mb-2 inline-flex items-center gap-2.5">
               <EyebrowMark />
               Absolute Constants
             </span>
@@ -454,7 +454,7 @@ export default function BrandStoryPage() {
               
               {/* Left Column: Big typography message of appreciation */}
               <div className="lg:col-span-5 space-y-4">
-                <span className="text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-flex items-center gap-2.5">
+                <span className="text-[12px] sm:text-[10px] font-black uppercase text-accent tracking-widest bg-primary/5 px-3 py-1.5 rounded-full inline-flex items-center gap-2.5">
                   <EyebrowMark />
                   A Message of Gratitude
                 </span>
@@ -484,10 +484,10 @@ export default function BrandStoryPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-gray-100">
                       <div>
                         <h4 className="font-extrabold text-sm text-dark">The Grehasoft Collective</h4>
-                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">Software Engineering & Advisory Services</p>
+                        <p className="text-[12px] sm:text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">Software Engineering & Advisory Services</p>
                       </div>
                       <div className="text-right">
-                        <span className="text-[11px] font-black text-primary bg-primary/5 border border-primary/10 rounded-full px-3.5 py-1.5 inline-block uppercase tracking-wider">
+                        <span className="text-[12px] sm:text-[11px] font-black text-primary bg-primary/5 border border-primary/10 rounded-full px-3.5 py-1.5 inline-block uppercase tracking-wider">
                           Kochi, India
                         </span>
                       </div>

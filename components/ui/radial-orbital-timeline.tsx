@@ -340,7 +340,7 @@ export default function RadialOrbitalTimeline({
               onClick={() => select(index)}
               aria-label={`Show stage ${stage.number}: ${stage.title}`}
               aria-pressed={index === selected}
-              className={`flex h-11 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              className={`flex h-11 flex-col items-center justify-center gap-1 rounded-xl text-[12px] sm:text-[11px] font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                 index === active ? 'bg-primary text-white' : 'bg-white/[0.06] text-white/60 hover:bg-white/[0.12] hover:text-white'
               }`}
             >

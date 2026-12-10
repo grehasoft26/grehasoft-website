@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
               className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-4"
             >
               <EyebrowMark />
-              <span className="text-accent font-black uppercase tracking-wider text-[11px]">
+              <span className="text-accent font-black uppercase tracking-wider text-[12px] sm:text-[11px]">
                 Why Grehasoft?
               </span>
             </motion.p>
@@ -124,7 +124,7 @@ export default function WhyChooseUs() {
             {/* Main Dark Card Content */}
             <div className="relative z-10 flex flex-col gap-4 lg:gap-5 lg:flex-1 lg:mb-5">
               <div>
-                <span className="text-accent font-bold uppercase tracking-widest text-[11px] bg-accent/15 border border-accent/20 px-3 py-1 rounded-full inline-block mb-3.5">
+                <span className="text-accent font-bold uppercase tracking-widest text-[12px] sm:text-[11px] bg-accent/15 border border-accent/20 px-3 py-1 rounded-full inline-block mb-3.5">
                   We Stand Out Because:
                 </span>
 
@@ -161,7 +161,7 @@ export default function WhyChooseUs() {
                       {['India', 'Middle East', 'Europe', 'USA'].map((region) => (
                         <span
                           key={region}
-                          className="text-[11px] font-bold bg-white/10 text-white/90 px-2.5 py-0.5 rounded-full border border-white/10 hover:border-primary/50 transition-colors"
+                          className="text-[12px] sm:text-[11px] font-bold bg-white/10 text-white/90 px-2.5 py-0.5 rounded-full border border-white/10 hover:border-primary/50 transition-colors"
                         >
                           {region}
                         </span>
@@ -195,7 +195,7 @@ export default function WhyChooseUs() {
 
             {/* Bottom Status Tag */}
             <div className="relative z-10 border-t border-white/10 mt-auto pt-4 flex items-center justify-between">
-              <p className="text-[11px] text-white/55 uppercase tracking-widest font-bold">
+              <p className="text-[12px] sm:text-[11px] text-white/55 uppercase tracking-widest font-bold">
                 Performance Verified
               </p>
               <ArrowUpRight className="text-accent w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -252,7 +252,7 @@ export default function WhyChooseUs() {
 
           <div className="mt-4 flex justify-center items-center gap-3">
             <div className="w-8 h-0.5 bg-primary/20" />
-            <span className="text-[11px] font-black uppercase tracking-widest text-primary">
+            <span className="text-[12px] sm:text-[11px] font-black uppercase tracking-widest text-primary">
               Our Pledge of Professionalism
             </span>
             <div className="w-8 h-0.5 bg-primary/20" />
