@@ -118,11 +118,16 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
   );
 }
 
+const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro']);
+
 /** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
   const { settings, body, visual, items, variant } = section;
   const dark = tone === 'dark';
   const isSwdevIntro = settings.id === 'swdev-intro';
+  // Frontend Development, Server & Cloud Solutions and Workflow Automation intros: from 1024px the visual card takes
+  // exactly the height of the copy column (top and bottom edges aligned) and the whole image is scaled down inside it.
+  const isTextHeightVisual = TEXT_HEIGHT_VISUAL_IDS.has(settings.id ?? '');
 
   if (!visual) {
     return (
@@ -164,7 +169,7 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
       </header>
 
       {/* Level 2: Two-column intro content + top-aligned sticky visual */}
-      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+      <div className={`grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14 ${isTextHeightVisual ? 'items-start lg:items-stretch' : 'items-start'}`}>
         <div className={`min-w-0 lg:col-span-6 ${variant === 'visual-left' ? 'lg:order-2' : ''}`}>
           {settings.intro && settings.id !== 'shopify-solutions' && (
             <p className={`mb-4 text-lg font-medium leading-[1.6] ${dark ? 'text-white/90' : 'text-[#05044A]'}`}>
@@ -211,8 +216,24 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             </div>
           )}
         </div>
-        <div className={`min-w-0 lg:col-span-6 lg:sticky lg:top-28 lg:self-start ${variant === 'visual-left' ? 'lg:order-1' : ''}`}>
-          {isSwdevIntro ? (
+        <div
+          className={`min-w-0 lg:col-span-6 ${
+            isTextHeightVisual ? 'lg:relative' : 'lg:sticky lg:top-28 lg:self-start'
+          } ${variant === 'visual-left' ? 'lg:order-1' : ''}`}
+        >
+          {isTextHeightVisual ? (
+            // Out of flow from 1024px so the copy alone sets the row height; the card fills that height and shrinks to
+            // the width of the image scaled to fit it (aspect ratio kept, nothing cropped), hugging the column's outer
+            // edge. Below 1024px it stacks under the copy at full width, as before.
+            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}`}>
+              <div className="rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8 lg:h-full lg:max-w-full lg:p-6 xl:p-7">
+                <Visual
+                  visual={visual}
+                  className="lg:!h-full lg:!w-auto lg:max-w-full !object-contain"
+                />
+              </div>
+            </div>
+          ) : isSwdevIntro ? (
             // Software Development intro: media 5770's content spans ~10-81% of its height; a 1024:1200 frame
             // positioned at 27% keeps the laptop and cards fully visible and drops the empty band below them.
             // Frame classes match the Graphic Design intro's layered visual card (IntroSplit, light tone): tinted gradient
