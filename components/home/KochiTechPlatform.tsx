@@ -471,6 +471,11 @@ const COLLAPSE_DELAY_MS = 180;
 const EXPAND_DELAY_MS = 160;
 /** Must match the phone breakpoint in KochiTechPlatform.module.css (in-visual cards hidden, grid shown). */
 const PHONE_QUERY = '(max-width: 639px)';
+/** Touch or non-desktop viewports that receive the one-time automatic viewport fold-and-open animation. */
+const TOUCH_AUTOPLAY_QUERY = '(hover: none), (pointer: coarse), (max-width: 1023px)';
+/** Duration (ms) the plates stay folded before springing back open during auto-play / card replay. */
+const AUTOPLAY_FOLD_HOLD_MS = 650;
+const CARD_REPLAY_HOLD_MS = 460;
 /** How the visual was last folded; selects the folded hint (see `.root[data-input]` in the CSS module). */
 type InputMethod = 'mouse' | 'touch' | 'keyboard';
 
@@ -491,7 +496,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const plateRefs = useRef<(SVGGElement | null)[]>([]);
   const castRefs = useRef<(SVGEllipseElement | null)[]>([]);
   const logoRefs = useRef<(SVGGElement | null)[]>([]);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileCardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const lineRefs = useRef<(SVGLineElement | null)[]>([]);
   const trackRefs = useRef<(SVGLineElement | null)[]>([]);
   const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
@@ -511,6 +517,10 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const controlsRef = useRef<AnimationPlaybackControls | null>(null);
   // The one pending hover change (fold after COLLAPSE_DELAY_MS, or reopen after EXPAND_DELAY_MS).
   const pendingTimer = useRef<number | null>(null);
+  // Pending reopen timer for the one-time mobile/tablet viewport pulse or card tap replay.
+  const pulseTimer = useRef<number | null>(null);
+  const hasAutoPlayedRef = useRef(false);
+  const activeServiceRef = useRef<string | null>(null);
   const syncPause = useRef<() => void>(() => {});
 
   // Pointer parallax (desktop mice only).
@@ -581,6 +591,38 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     }
   };
 
+  const cancelPulse = () => {
+    if (pulseTimer.current !== null) {
+      window.clearTimeout(pulseTimer.current);
+      pulseTimer.current = null;
+    }
+  };
+
+  /** Imperatively updates selected service card + subtle plate highlight without React re-renders. */
+  const setActiveService = (service: Service | null) => {
+    activeServiceRef.current = service?.id ?? null;
+    const root = rootRef.current;
+    if (root) {
+      if (service) root.dataset.activePlate = `${service.plate}`;
+      else delete root.dataset.activePlate;
+    }
+    SERVICES.forEach((s, i) => {
+      const active = service?.id === s.id;
+      const desktopBtn = cardRefs.current[i];
+      const mobileBtn = mobileCardRefs.current[i];
+      if (desktopBtn) {
+        desktopBtn.setAttribute('aria-pressed', `${active}`);
+        if (active) desktopBtn.dataset.active = '';
+        else delete desktopBtn.dataset.active;
+      }
+      if (mobileBtn) {
+        mobileBtn.setAttribute('aria-pressed', `${active}`);
+        if (active) mobileBtn.dataset.active = '';
+        else delete mobileBtn.dataset.active;
+      }
+    });
+  };
+
   /**
    * Records how the visitor is folding the visual (taken from the input event itself, never from the
    * viewport size), so the folded hint gives the matching way back: move the mouse away, tap, or press
@@ -610,6 +652,20 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       controlsRef.current = animate(progress, next ? 1 : 0, next ? OPEN_SPRING : CLOSE_SPRING);
     }
     syncPause.current();
+  };
+
+  /** Plays one smooth fold-and-open cycle using the existing progress spring (no-op under reduced motion). */
+  const playFoldAndOpen = (holdMs: number) => {
+    cancelPulse();
+    if (reduceRef.current) {
+      setOpen(true);
+      return;
+    }
+    setOpen(false);
+    pulseTimer.current = window.setTimeout(() => {
+      pulseTimer.current = null;
+      setOpen(true);
+    }, holdMs);
   };
   /**
    * Mouse hover: fold after COLLAPSE_DELAY_MS, reopen after EXPAND_DELAY_MS. A newer request replaces a
@@ -659,18 +715,33 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     };
 
     let viewObserver: IntersectionObserver | undefined;
+    const touchAutoPlay = window.matchMedia(TOUCH_AUTOPLAY_QUERY);
     if ('IntersectionObserver' in window) {
-      viewObserver = new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        // Off screen, restore the open default: if the page scrolled away while the mouse rested on the
-        // visual (some browsers send no pointerleave until the mouse moves), it never stays folded.
-        // setOpen only touches refs, so the first render's instance is safe to call here.
-        if (!inView) {
-          hoverRef.current = false;
-          setOpen(true);
-        }
-        applyPause();
-      });
+      viewObserver = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          // Off screen, restore the open default: if the page scrolled away while the mouse rested on the
+          // visual (some browsers send no pointerleave until the mouse moves), it never stays folded.
+          // setOpen only touches refs, so the first render's instance is safe to call here.
+          if (!inView) {
+            cancelPulse();
+            hoverRef.current = false;
+            setOpen(true);
+          } else if (
+            !hasAutoPlayedRef.current &&
+            !reduce.matches &&
+            touchAutoPlay.matches &&
+            entry.intersectionRatio >= 0.25
+          ) {
+            // Mobile / tablet: play one automatic 3-layer fold-and-open cycle when entering the viewport.
+            hasAutoPlayedRef.current = true;
+            setInputMethod('touch');
+            playFoldAndOpen(AUTOPLAY_FOLD_HOLD_MS);
+          }
+          applyPause();
+        },
+        { threshold: [0, 0.25] },
+      );
       viewObserver.observe(root);
     }
     // Phones list the services in a grid below the visual (the in-visual cards are hidden there), so
@@ -728,6 +799,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       enterObserver?.disconnect();
       controlsRef.current?.stop();
       if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
+      if (pulseTimer.current !== null) window.clearTimeout(pulseTimer.current);
       document.removeEventListener('visibilitychange', applyPause);
       reduce.removeEventListener('change', applyPause);
       reduce.removeEventListener('change', updateParallax);
@@ -770,11 +842,39 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     // Keyboard (Enter / Space, detail 0) and touch / pen taps toggle. A mouse click is left to hover,
     // which already folds the visual, so a click never fights the hover state.
     if (event.detail === 0) {
+      cancelPulse();
+      hasAutoPlayedRef.current = true;
       setInputMethod('keyboard');
       setOpen(!openRef.current);
     } else if (pointerType.current !== 'mouse') {
+      cancelPulse();
+      hasAutoPlayedRef.current = true;
       setInputMethod('touch');
       setOpen(!openRef.current);
+    }
+  };
+  const onCardPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+    pointerType.current = event.pointerType;
+  };
+  const onCardClick = (service: Service, event: MouseEvent<HTMLButtonElement>) => {
+    const isKeyboard = event.detail === 0;
+    const isTouchOrPen = pointerType.current !== 'mouse';
+    // Preserve desktop mouse hover untouched: mouse clicks on cards do not override hover state.
+    if (!isKeyboard && !isTouchOrPen) return;
+    cancelPulse();
+    hasAutoPlayedRef.current = true;
+    setInputMethod(isKeyboard ? 'keyboard' : 'touch');
+    if (activeServiceRef.current === service.id) {
+      // Tapping the already-active card toggles the 3-layer fold/open animation.
+      setOpen(!openRef.current);
+    } else {
+      // Selecting a different card highlights its corresponding plate and replays/opens the animation.
+      setActiveService(service);
+      if (openRef.current) {
+        playFoldAndOpen(CARD_REPLAY_HOLD_MS);
+      } else {
+        setOpen(true);
+      }
     }
   };
   const onCoreKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -880,7 +980,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                 <ellipse ref={shadowRef} cx={CX} cy={shadowY} rx={BASE.half * ISO_X * 2.1} ry={BASE.half * ISO_Y * 1.35} fill={url('contact')} opacity={INITIAL.shadow} />
 
                 {/* Plate 0 — base, with its glowing underside edge */}
-                <g ref={setAt(plateRefs, 0)} transform={INITIAL.plates[0].matrix}>
+                <g ref={setAt(plateRefs, 0)} transform={INITIAL.plates[0].matrix} className={`${styles.plateGroup} ${styles.plate0}`}>
                   <Glow d={base.frontBottom} stroke={url('brand')} />
                   <SlabShape s={base} url={url} />
                   <path d={base.frontBottom} stroke={url('brand')} strokeWidth="2.4" fill="none" strokeLinecap="round" />
@@ -893,7 +993,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                 </g>
 
                 {/* Plate 1 — middle, carrying the light-emitting seam */}
-                <g ref={setAt(plateRefs, 1)} transform={INITIAL.plates[1].matrix}>
+                <g ref={setAt(plateRefs, 1)} transform={INITIAL.plates[1].matrix} className={`${styles.plateGroup} ${styles.plate1}`}>
                   <PlateShadow plate={PLATES[1]} url={url} refCb={setAt(castRefs, 1)} />
                   <Glow d={mid.frontBottom} stroke={url('brand')} />
                   <SlabShape s={mid} url={url} />
@@ -908,7 +1008,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                 </g>
 
                 {/* Plate 2 — top deck with the raised Grehasoft hub (leads the reveal) */}
-                <g ref={setAt(plateRefs, 2)} transform={INITIAL.plates[2].matrix}>
+                <g ref={setAt(plateRefs, 2)} transform={INITIAL.plates[2].matrix} className={`${styles.plateGroup} ${styles.plate2}`}>
                   <PlateShadow plate={PLATES[2]} url={url} refCb={setAt(castRefs, 2)} />
                   <SlabShape s={deck} url={url} groove={false} />
                   <g clipPath={url('deckClip')} stroke="#0753F6" strokeOpacity="0.08" strokeWidth="1">
@@ -961,8 +1061,12 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                     className={styles.cardSlot}
                     style={{ top: `${fmt(yPct(openCornerY(s.plate)))}%`, left: `${s.side === 'left' ? CARD.edge : 100 - CARD.edge - CARD.width}%`, width: `${CARD.width}%` }}
                   >
-                    <div
+                    <button
+                      type="button"
                       ref={setAt(cardRefs, i)}
+                      aria-pressed="false"
+                      onPointerDown={onCardPointerDown}
+                      onClick={(e) => onCardClick(s, e)}
                       className={`${styles.card} ${styles[s.tone]} ${s.side === 'left' ? styles.fromRight : styles.fromLeft}`}
                       style={{ opacity: INITIAL.services[i].cardOpacity, transform: INITIAL.services[i].cardTransform }}
                     >
@@ -974,7 +1078,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                         <br />
                         {s.label[1]}
                       </span>
-                    </div>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -1015,14 +1119,23 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     {/* Phones: the visual is too narrow for cards beside the plates, so the services sit below it as a
         grid (Syntra's stage list). Only one of the two lists is ever displayed, so nothing is announced twice. */}
     <ul aria-label="Grehasoft services" className={styles.mobileList}>
-      {SERVICES.map((s) => (
-        <li key={s.id} className={`${styles.mobileCard} ${styles[s.tone]}`}>
-          <span className={styles.mobileIcon}>
-            <TileIcon icon={s.icon} />
-          </span>
-          <span className={styles.mobileLabel}>
-            {s.label[0]} {s.label[1]}
-          </span>
+      {SERVICES.map((s, i) => (
+        <li key={s.id}>
+          <button
+            type="button"
+            ref={setAt(mobileCardRefs, i)}
+            aria-pressed="false"
+            onPointerDown={onCardPointerDown}
+            onClick={(e) => onCardClick(s, e)}
+            className={`${styles.mobileCard} ${styles[s.tone]}`}
+          >
+            <span className={styles.mobileIcon}>
+              <TileIcon icon={s.icon} />
+            </span>
+            <span className={styles.mobileLabel}>
+              {s.label[0]} {s.label[1]}
+            </span>
+          </button>
         </li>
       ))}
     </ul>
