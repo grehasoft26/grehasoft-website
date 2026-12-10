@@ -797,6 +797,14 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
       settings.id === 'why-grehasoft-website-design' ||
       settings.id === 'why-grehasoft-website-development' ||
       settings.id === 'ecommerce-performance-scale';
+    // LMS "Learning Across Different Environments", Booking System "Business Value" and Custom Business Software
+    // "Kochi-Based Development": the same full-width, left-aligned header (heading row, intro directly below at full
+    // width) instead of the heading/intro split; their cards are unchanged.
+    const isFullWidthDarkHeader =
+      isWhyGrehasoftWebsiteDesign ||
+      settings.id === 'lms-learning-models' ||
+      settings.id === 'booking-business-value' ||
+      settings.id === 'cbs-market-reach';
     const hasVisual = Boolean(section.visual);
     return (
       <SectionShell
@@ -817,7 +825,7 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
           className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.32)_0%,rgba(7,83,246,0.2)_55%,transparent_75%)] blur-2xl"
         />
 
-        {isWhyGrehasoftWebsiteDesign ? (
+        {isFullWidthDarkHeader ? (
           <header className="w-full max-w-none text-left">
             {settings.eyebrow && (
               <div className="mb-3 flex items-center gap-3">
