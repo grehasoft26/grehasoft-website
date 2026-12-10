@@ -233,30 +233,3 @@ test('LinkedIn Marketing: 13-section import JSON preserves exact order, verbatim
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
 });
-
-test('LinkedIn Marketing: /linkedin-new preview fetches post 5025, stays noindex/nofollow, canonical /linkedin, and uses approved 8-item OfferCatalog schema without FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/linkedin-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('LINKEDIN_SERVICE_ID = 5025'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/linkedin')"));
-  assert.ok(previewSrc.includes('LinkedIn Ads Agency in Kochi | B2B Lead Generation | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("'@type': 'BusinessAudience'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#/schema/organization/1'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('DigitalMarketingTemplate'));
-});

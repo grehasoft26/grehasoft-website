@@ -137,24 +137,7 @@ test('Google Business Profile flexible migration: renders clean Hero, clickable 
   assert.ok(!html.includes('<form'));
 });
 
-test('Google Business Profile preview route fetches live Service 7635 without local fallback, sets noindex/nofollow, and reconciles schema without duplicates', () => {
-  const routeSrc = fs.readFileSync(
-    path.join(process.cwd(), 'app/google-business-profile-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(routeSrc.includes("const SERVICE_SLUG = 'google-business-profile'"));
-  assert.ok(routeSrc.includes('const EXPECTED_WP_SERVICE_ID = 7635'));
-  assert.ok(routeSrc.includes('getService(SERVICE_SLUG)'));
-  assert.ok(routeSrc.includes('resolveFlexibleLayoutForService(service)'));
-  assert.ok(routeSrc.includes('robots: { index: false, follow: false }'));
-  assert.ok(routeSrc.includes('prepareAcfJsonLd('));
-  assert.ok(routeSrc.includes('resolveServiceSchema('));
-  assert.ok(routeSrc.includes('withVisibleFaqs('));
-  assert.ok(routeSrc.includes('withServiceBreadcrumb('));
-  assert.ok(routeSrc.includes('<JsonLdList documents={flexibleSchema} />'));
-  assert.ok(!routeSrc.includes('getPage('));
-  assert.ok(!routeSrc.includes('google-business-profile-service-sections-import.json'));
-
+test('Google Business Profile production route fetches live Service 7635 without local fallback, stays indexable, and reconciles schema without duplicates', () => {
   // Production route uses live Service 7635 without local fallback or route-level noindex/nofollow
   const prodSrc = fs.readFileSync(
     path.join(process.cwd(), 'app/google-business-profile/page.tsx'),
@@ -186,16 +169,16 @@ test('Google Business Profile preview route fetches live Service 7635 without lo
     ],
   });
   const canonical = 'https://grehasoft.com/google-business-profile';
-  const prepared = prepareAcfJsonLd(wpSchemaRaw, 'service/google-business-profile-new', canonical);
+  const prepared = prepareAcfJsonLd(wpSchemaRaw, 'service/google-business-profile', canonical);
   const resolved = resolveServiceSchema({
     wpRawSchema: prepared,
     fallbackSchema: null,
     expectedCanonicalUrl: canonical,
-    source: 'service/google-business-profile-new',
+    source: 'service/google-business-profile',
   });
   assert.equal(resolved.source, 'wordpress');
   const docs = withServiceBreadcrumb(
-    withVisibleFaqs(resolved.document, faqItemsFromSections(sections), canonical, 'service/google-business-profile-new'),
+    withVisibleFaqs(resolved.document, faqItemsFromSections(sections), canonical, 'service/google-business-profile'),
     sections,
     canonical,
     'Google Business Profile',

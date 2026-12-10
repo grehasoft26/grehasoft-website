@@ -223,31 +223,3 @@ test('Pinterest Marketing: 11-section import JSON preserves exact order, 10 serv
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
 });
-
-test('Pinterest Marketing: /pinterest-new preview fetches post 5026, stays noindex/nofollow, canonical /pinterest, exact source title, and 6-item OfferCatalog schema without FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/pinterest-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('PINTEREST_SERVICE_ID = 5026'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/pinterest')"));
-  assert.ok(previewSrc.includes('Pinterest Marketing Services in Kochi, Kerala| Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("'@type': 'BusinessAudience'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 6);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('DigitalMarketingTemplate'));
-});

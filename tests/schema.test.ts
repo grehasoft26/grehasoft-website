@@ -391,23 +391,6 @@ test('servicePageJsonLd builds consistent WebPage and Service nodes linked to #l
   assert.deepEqual(serviceNode({ url, name: 'Website Design Company in Kochi' }).name, 'Website Design Services');
 });
 
-test('all 7 migrated service previews emit a consistent Service node via servicePageJsonLd', () => {
-  const previews = [
-    'app/website-design-new/page.tsx',
-    'app/website-development-new/page.tsx',
-    'app/facebook-new/page.tsx',
-    'app/static-html-websites-new/page.tsx',
-    'app/wordpress-development-new/page.tsx',
-    'app/ecommerce-development-new/page.tsx',
-    'app/software-web-apps-new/page.tsx',
-  ];
-  for (const rel of previews) {
-    const src = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
-    assert.ok(src.includes('servicePageJsonLd('), `${rel} should use servicePageJsonLd`);
-    assert.ok(!src.includes('withServiceBreadcrumb([],'), `${rel} should pass its Service schema graph into withServiceBreadcrumb`);
-  }
-});
-
 test('WordPress-first canonical resolution prefers valid WP canonical and rejects CMS, HTTP, malformed, or missing values', () => {
   // 1. Valid WordPress canonical wins in priority order:
   //    yoast_canonical -> meta._yoast_wpseo_canonical -> yoast_head_json.canonical -> Next.js fallback

@@ -32,7 +32,6 @@ const IMPORT_PATH = path.join(
   'content',
   'branding-packages-service-sections-import.json',
 );
-const PREVIEW_ROUTE_PATH = path.join(process.cwd(), 'app', 'branding-packages-new', 'page.tsx');
 
 const rawRows = JSON.parse(fs.readFileSync(IMPORT_PATH, 'utf8'));
 const { sections, issues } = adaptSections(rawRows);
@@ -320,12 +319,7 @@ describe('Branding Packages flexible template migration (Post 5224)', () => {
     assert.ok(html.includes('Years Client Experience'));
   });
 
-  it('configures preview route metadata, canonical, noindex, and valid schema graph', () => {
-    const routeSource = fs.readFileSync(PREVIEW_ROUTE_PATH, 'utf8');
-    assert.ok(routeSource.includes('robots: { index: false, follow: false }'));
-    assert.ok(routeSource.includes("const BRANDING_PACKAGES_SLUG = 'branding-packages'"));
-    assert.ok(routeSource.includes('const BRANDING_PACKAGES_SERVICE_ID = 5224'));
-    assert.ok(routeSource.includes('alternates: { canonical: CANONICAL_URL }'));
+  it('builds one hero BreadcrumbList and a 10-question FAQPage from the imported sections', () => {
 
     const canonical = 'https://grehasoft.com/branding-packages';
     const graph = servicePageJsonLd({

@@ -133,16 +133,22 @@ test('withServiceBreadcrumb adds the trail when there is none, keeps one when th
   assert.deepEqual(withServiceBreadcrumb([faq], [], `${SITE}/seo`), [faq], 'no hero breadcrumb and no fallback');
 });
 
-test('production service pages and every service preview build the BreadcrumbList with the same hero-based helper', () => {
+test('every production service route builds the BreadcrumbList with the same hero-based helper', () => {
   const route = fs.readFileSync('app/[slug]/page.tsx', 'utf8');
   assert.match(route, /withServiceBreadcrumb\(\s*withVisibleFaqs\(acfSchema, faqItemsFromSections\(flexible\.sections\), pageUrl, `service\/\$\{slug\}`\),\s*flexible\.sections,\s*pageUrl,\s*service\?\.title\?\.rendered,?\s*\)/);
-  const previews = fs.readdirSync('app').filter((d) => d.endsWith('-new') && d !== 'branding-and-graphic-design-new');
-  assert.equal(previews.length, 46);
-  for (const dir of previews) {
+  // Service pages that have their own static production route instead of app/[slug].
+  const staticServiceRoutes = ['ai-marketing-service-agency', 'google-business-profile', 'lead-generation-services'];
+  for (const dir of staticServiceRoutes) {
     const src = fs.readFileSync(`app/${dir}/page.tsx`, 'utf8');
-    assert.match(src, /<JsonLdList documents=\{withServiceBreadcrumb\(\[[A-Z_]*\], (result\.)?sections, [^)]+\)?\)\} \/>/, dir);
+    assert.match(
+      src,
+      /withServiceBreadcrumb\(\s*withVisibleFaqs\(\w+, faqItemsFromSections\(sections\), canonical, SCHEMA_SOURCE\),\s*sections,\s*canonical,/,
+      dir,
+    );
+    assert.match(src, /<JsonLdList documents=\{flexibleSchema\} \/>/, dir);
     assert.doesNotMatch(src, /serializeJsonLd\(/, `${dir} renders its graph only through the helper`);
   }
+  assert.doesNotMatch(route, /serializeJsonLd\(/, 'app/[slug] renders its graph only through the helper');
 });
 
 /* ---------------------------------- BlogPosting ---------------------------------- */

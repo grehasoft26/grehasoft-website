@@ -131,25 +131,6 @@ test('AI Marketing flexible migration: renders clickable Connected Marketing lin
   assert.ok(!html.includes('<form'));
 });
 
-test('AI Marketing preview route loads live Service 7634 without local fallback, sets noindex/nofollow, and uses shared schema pipeline', () => {
-  const routeSrc = fs.readFileSync(
-    path.join(process.cwd(), 'app/ai-marketing-service-agency-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(routeSrc.includes("const SERVICE_SLUG = 'ai-marketing-service-agency'"));
-  assert.ok(routeSrc.includes('const EXPECTED_WP_SERVICE_ID = 7634'));
-  assert.ok(routeSrc.includes('getService(SERVICE_SLUG)'));
-  assert.ok(routeSrc.includes('resolveFlexibleLayoutForService(service)'));
-  assert.ok(routeSrc.includes('robots: { index: false, follow: false }'));
-  assert.ok(routeSrc.includes('prepareAcfJsonLd('));
-  assert.ok(routeSrc.includes('resolveServiceSchema('));
-  assert.ok(routeSrc.includes('withVisibleFaqs('));
-  assert.ok(routeSrc.includes('withServiceBreadcrumb('));
-  assert.ok(routeSrc.includes('<JsonLdList documents={flexibleSchema} />'));
-  assert.ok(!routeSrc.includes('getPage('));
-  assert.ok(!routeSrc.includes('ai-marketing-service-sections-import.json'));
-});
-
 test('AI Marketing production route loads live Service 7634 without local fallback, uses shared schema pipeline, and does not set noindex/nofollow', () => {
   const prodSrc = fs.readFileSync(
     path.join(process.cwd(), 'app/ai-marketing-service-agency/page.tsx'),

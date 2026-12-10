@@ -200,34 +200,3 @@ test('Twitter Marketing: 10-section import JSON preserves exact order, verbatim 
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
 });
-
-test('Twitter Marketing: /twitter-new preview fetches post 5027, stays noindex/nofollow, non-www canonical /twitter, and uses approved 8-item OfferCatalog schema without FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/twitter-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('TWITTER_SERVICE_ID = 5027'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/twitter')"));
-  assert.ok(previewSrc.includes('Twitter Marketing Services in Kochi | X Ads | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea'"));
-  assert.ok(previewSrc.includes("'@type': 'BusinessAudience'"));
-  assert.ok(previewSrc.includes('alternateName:'));
-  assert.ok(previewSrc.includes("category: 'Social Media Marketing'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('www.grehasoft.com'));
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('DigitalMarketingTemplate'));
-});

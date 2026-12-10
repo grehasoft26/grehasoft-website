@@ -122,25 +122,10 @@ test('Lead Generation flexible migration: preserves 100% content parity, special
   assert.ok(!html.includes('<form'));
 });
 
-test('Lead Generation preview route loads live Service 7633, sets noindex/nofollow, production canonical, and schema pipeline', () => {
-  const routeSrc = fs.readFileSync(
-    path.join(process.cwd(), 'app/lead-generation-services-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(routeSrc.includes('robots: { index: false, follow: false }'));
-  assert.ok(routeSrc.includes("const SERVICE_SLUG = 'lead-generation-services'"));
-  assert.ok(routeSrc.includes('const WP_SERVICE_ID = 7633'));
-  assert.ok(routeSrc.includes('getService(SERVICE_SLUG)'));
-  assert.ok(routeSrc.includes('resolveFlexibleLayoutForService(service)'));
-  assert.ok(routeSrc.includes('prepareAcfJsonLd('));
-  assert.ok(routeSrc.includes('resolveServiceSchema('));
-  assert.ok(routeSrc.includes('withVisibleFaqs('));
-  assert.ok(routeSrc.includes('withServiceBreadcrumb('));
-  assert.ok(!routeSrc.includes('getPage('));
-
+test('Lead Generation fallback schema graph reconciles to one Service, FAQPage, BreadcrumbList, and WebPage', () => {
   const graph = reconcileSitewideEntities(
     buildLeadGenerationJsonLd(leadGenerationContent),
-    'lead-generation-services-new',
+    'service/lead-generation-services',
   ) as { '@graph': Array<{ '@type': string }> };
   const types = graph['@graph'].map((n) => n['@type']);
   assert.equal(types.filter((t) => t === 'Service').length, 1);

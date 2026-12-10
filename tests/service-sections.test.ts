@@ -842,15 +842,6 @@ test('Phase D: resolveFlexibleLayoutForService keeps legacy layout_type on legac
 
 
 
-test('Phase D: /website-design-new preview uses WordPress fetcher, never local preview data, and stays noindex/nofollow', () => {
-  const previewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/website-design-new/page.tsx'), 'utf8');
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-  assert.ok(previewSrc.includes('index: false'));
-  assert.ok(previewSrc.includes('follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/website-design')"));
-});
-
 
 
 test('Builder plugin: Service Hero WordPress Media Image picker stays selected, opens wp.media, syncs JSON, and switches modes safely', () => {
@@ -1301,17 +1292,6 @@ test('Phase 1 adaptive layouts: Proof, CardGrid, and ProcessSteps optimize Websi
 });
 
 
-
-test('Website Development Phase B: /website-development-new preview fetches post 4750 and stays noindex/nofollow with canonical /website-development', () => {
-  const previewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/website-development-new/page.tsx'), 'utf8');
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('4750'));
-  assert.ok(previewSrc.includes('export const revalidate = 300;'));
-  assert.ok(previewSrc.includes('index: false'));
-  assert.ok(previewSrc.includes('follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/website-development')"));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
 
 
 
@@ -1867,18 +1847,6 @@ test('WordPress Development Phase 2: 15-section import JSON parses cleanly with 
 
 
 
-test('WordPress Development Phase 2: /wordpress-development-new preview targets post 5333 and stays noindex/nofollow with canonical /wordpress-development', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/wordpress-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('WORDPRESS_DEVELOPMENT_SERVICE_ID = 5333'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("canonical: absoluteUrl('/wordpress-development')"));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
-
 
 
 test('eCommerce Development Phase 3: 12-section import JSON parses cleanly with exact order, counts, HTML lists, 14 verbatim FAQs, CTAs, and no staging/invented URLs', () => {
@@ -2081,18 +2049,6 @@ test('eCommerce Development Phase 3: 12-section import JSON parses cleanly with 
 
 
 
-test('eCommerce Development Phase 3: /ecommerce-development-new preview targets post 5343 and stays noindex/nofollow with canonical /ecommerce-development', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/ecommerce-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('ECOMMERCE_DEVELOPMENT_SERVICE_ID = 5343'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("canonical: absoluteUrl('/ecommerce-development')"));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
-
 
 
 test('Static HTML Website Development: 10-section import JSON parses cleanly with exact order, counts, SEO disclaimer, vertical 6-step process, 9 FAQs, CTAs, and no staging/invented URLs', () => {
@@ -2280,18 +2236,6 @@ test('Static HTML Website Development: 10-section import JSON parses cleanly wit
 });
 
 
-
-test('Static HTML Website Development: /static-html-websites-new preview targets post 5332 and stays noindex/nofollow with canonical /static-html-websites', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/static-html-websites-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('STATIC_HTML_WEBSITES_SERVICE_ID = 5332'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("canonical: absoluteUrl('/static-html-websites')"));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
 
 
 
@@ -2516,32 +2460,6 @@ test('SEO Service Page: 14-section import JSON parses cleanly in exact source or
 
 
 
-test('SEO Service Page: /seo-new preview targets post 4788, stays noindex/nofollow with canonical /seo, and emits approved WebPage+Service+BreadcrumbList JSON-LD', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/seo-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('SEO_SERVICE_ID = 4788'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/seo')"));
-  assert.ok(previewSrc.includes('SEO Company in Kochi, Kerala | Professional SEO Services | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'State', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("'@type': 'BusinessAudience'"));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
-
 
 
 test('Facebook Ads Service Page: 12-section import JSON parses cleanly with exact counts, disclaimers, WhatsApp CTA, and scoped rendering', () => {
@@ -2752,18 +2670,6 @@ test('Facebook Ads Service Page: 12-section import JSON parses cleanly with exac
 
 
 
-test('Facebook Ads Service Page: /facebook-new preview targets post 5016 and stays noindex/nofollow with canonical /facebook', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/facebook-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('FACEBOOK_ADS_SERVICE_ID = 5016'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("canonical: absoluteUrl('/facebook')"));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
-
 
 
 test('Instagram Marketing Service Page: 13-section import JSON parses cleanly with exact order, counts, FAQs before Final CTA, WhatsApp CTA, and scoped rendering', () => {
@@ -2971,24 +2877,6 @@ test('Instagram Marketing Service Page: 13-section import JSON parses cleanly wi
 });
 
 
-
-test('Instagram Marketing Service Page: /instagram-new preview targets post 5018, stays noindex/nofollow, canonical /instagram, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/instagram-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('INSTAGRAM_MARKETING_SERVICE_ID = 5018'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/instagram')"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
 
 
 
@@ -3336,28 +3224,6 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
 
 
 
-test('Business Card Design Service Page: /business-card-design-new preview fetches post 5228, stays noindex/nofollow, canonical /business-card-design, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/business-card-design-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('BUSINESS_CARD_SERVICE_ID = 5228'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/business-card-design')"));
-  assert.ok(previewSrc.includes('Business Card Design Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 test('Brochure & Flyer Design Service Page: 12-section JSON parses cleanly with verbatim content, Media ID 5779, British English, and exact layouts', () => {
   const jsonPath = path.resolve(
@@ -3678,32 +3544,6 @@ test('Brochure & Flyer Design Service Page: 12-section JSON parses cleanly with 
 });
 
 
-test('Brochure & Flyer Design Service Page: /brochure-flyer-design-new preview fetches post 5227, stays noindex/nofollow, non-www canonical, and uses approved schema graph with 9 OfferCatalog items', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/brochure-flyer-design-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('BROCHURE_FLYER_SERVICE_ID = 5227'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/brochure-flyer-design')"));
-  assert.ok(previewSrc.includes('Brochure Design in Kochi, Kerala | Custom Flyer Design'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes('OfferCatalog'));
-  assert.ok(previewSrc.includes("'Global Markets'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 9);
-  assert.ok(!previewSrc.includes('www.grehasoft.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 
 test('YouTube Marketing Service Page: 15-section import JSON parses cleanly with exact order, counts, FAQs before Final CTA, WhatsApp CTA, and scoped rendering', () => {
@@ -3903,24 +3743,6 @@ test('YouTube Marketing Service Page: 15-section import JSON parses cleanly with
 
 
 
-test('YouTube Marketing Service Page: /youtube-marketing-new preview targets post 5021, stays noindex/nofollow, canonical /youtube-marketing, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/youtube-marketing-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('YOUTUBE_MARKETING_SERVICE_ID = 5021'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/youtube-marketing')"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
-
 
 test('Graphic Design Service Page: 12-section import JSON parses cleanly with exact order, counts, Media ID 5776, both CTAs, 9 FAQs, and scoped rendering', () => {
   const raw = fs.readFileSync(
@@ -4110,24 +3932,6 @@ test('Graphic Design Service Page: 12-section import JSON parses cleanly with ex
 });
 
 
-
-test('Graphic Design Service Page: /graphic-design-new preview targets post 5028, stays noindex/nofollow, canonical /graphic-design, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/graphic-design-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('GRAPHIC_DESIGN_SERVICE_ID = 5028'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/graphic-design')"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
 
 
 
@@ -4348,27 +4152,6 @@ test('Logo Design Service Page: 15-section import JSON parses cleanly with Media
 });
 
 
-
-test('Logo Design Service Page: /logo-design-new preview fetches post 5226 + getLogoGallery in parallel, stays noindex/nofollow, canonical /logo-design, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/logo-design-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('getLogoGallery'));
-  assert.ok(previewSrc.includes('Promise.all'));
-  assert.ok(previewSrc.includes('LOGO_DESIGN_SERVICE_ID = 5226'));
-  assert.ok(previewSrc.includes('logoGallery={logoGallery}'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/logo-design')"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('websiteDesignSections'));
-});
 
 
 test('UI/UX Design Service Page: 15-section JSON parses cleanly with Media ID 5781, neutral experience copy, 12 FAQs, CTAs, and exact layouts', () => {
@@ -4621,30 +4404,6 @@ test('UI/UX Design Service Page: 15-section JSON parses cleanly with Media ID 57
 });
 
 
-test('UI/UX Design Service Page: /ui-ux-design-new preview fetches post 5229, stays noindex/nofollow, canonical /ui-ux-design, and uses approved schema graph with 8 OfferCatalog items', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/ui-ux-design-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('UI_UX_DESIGN_SERVICE_ID = 5229'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/ui-ux-design')"));
-  assert.ok(previewSrc.includes('UI/UX Design Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes('OfferCatalog'));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 test('Mobile App Development Service Page: 11-section JSON parses cleanly with Media ID 5772, no stats strip, 7 services, 5 tech groups, 8 industries, 11 FAQs, and exact layouts', () => {
   const jsonPath = path.resolve(
     process.cwd(),
@@ -4865,34 +4624,6 @@ test('Mobile App Development Service Page: 11-section JSON parses cleanly with M
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Mobile App Development Service Page: /mobile-app-development-new preview fetches post 5475, stays noindex/nofollow, no-trailing-slash canonical, and uses 7-item OfferCatalog schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/mobile-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('MOBILE_APP_SERVICE_ID = 5475'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/mobile-app-development')"));
-  assert.ok(previewSrc.includes('Mobile App Development Company in Kochi | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes('OfferCatalog'));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 7);
-  assert.ok(previewSrc.includes('Cross-Platform App Development'));
-  assert.ok(previewSrc.includes('Existing Mobile App Modernisation'));
-  assert.ok(!previewSrc.includes('Hybrid App Development'));
-  assert.ok(!previewSrc.includes('mobile-app-development/'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('MainTemplate'));
-});
-
 test('Android App Development Service Page: 12-section JSON parses cleanly with Media ID 5492, 8 services, 8 capabilities, 6 tech groups, 7 process stages, 7 industries, 10 FAQs, and exact layouts', () => {
   const jsonPath = path.resolve(
     process.cwd(),
@@ -5089,31 +4820,6 @@ test('Android App Development Service Page: 12-section JSON parses cleanly with 
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Android App Development Service Page: /android-app-development-new preview fetches post 5384, stays noindex/nofollow, no-trailing-slash canonical, and uses 8-item OfferCatalog schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/android-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('ANDROID_APP_SERVICE_ID = 5384'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/android-app-development')"));
-  assert.ok(previewSrc.includes('Android App Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes('OfferCatalog'));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('android-app-development/'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 test('Hybrid App Development Service Page: 12-section JSON parses cleanly with Media ID 5494, exact counts (8/5/8/6/9/7/5/7/10), 9-card 3-col industries, and CTAs', () => {
@@ -5324,31 +5030,6 @@ test('Hybrid App Development Service Page: 12-section JSON parses cleanly with M
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Hybrid App Development Service Page: /hybrid-app-development-new preview fetches post 5386, stays noindex/nofollow, canonical /hybrid-app-development, and uses 8-item OfferCatalog schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/hybrid-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('HYBRID_APP_SERVICE_ID = 5386'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/hybrid-app-development')"));
-  assert.ok(previewSrc.includes('Hybrid App Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes('OfferCatalog'));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes('/#/schema/organization/1'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 test('iOS App Development Service Page: 12-section JSON parses cleanly with Option 1 hero, Media ID 5493, 6 bullets in business value, 9 services 3x3, 11 verbatim FAQs, and CTAs', () => {
@@ -5577,30 +5258,6 @@ test('iOS App Development Service Page: 12-section JSON parses cleanly with Opti
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('iOS App Development Service Page: /ios-app-development-new preview fetches post 5385, stays noindex/nofollow, canonical /ios-app-development, and uses WebPage + Service + BreadcrumbList graph without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/ios-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('IOS_APP_SERVICE_ID = 5385'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/ios-app-development')"));
-  assert.ok(previewSrc.includes('iOS App Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('"@type": "OfferCatalog"'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 test('Progressive Web App Development Service Page: 12-section JSON parses cleanly with Media ID 5495, 10+ general experience proof, 4 feature labels, qualifications, 11 FAQs before CTA, and exact layouts', () => {
   const jsonPath = path.resolve(
     process.cwd(),
@@ -5783,31 +5440,6 @@ test('Progressive Web App Development Service Page: 12-section JSON parses clean
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Progressive Web App Development Service Page: /progressive-web-app-development-new preview fetches post 5387, stays noindex/nofollow, canonical /progressive-web-app-development, and uses WebPage + Service + BreadcrumbList graph without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/progressive-web-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('PWA_SERVICE_ID = 5387'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/progressive-web-app-development')"));
-  assert.ok(previewSrc.includes('Progressive Web App Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BusinessAudience'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('"@type": "OfferCatalog"'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 test('Utility App Development Service Page: 13-section JSON parses cleanly with Media ID 5497, exact counts, 10 label-only industries, 7 process stages, 10 FAQs, and CTAs', () => {
@@ -5995,32 +5627,6 @@ test('Utility App Development Service Page: 13-section JSON parses cleanly with 
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Utility App Development Service Page: /utility-app-development-new preview fetches post 5390, stays noindex/nofollow, canonical /utility-app-development, and uses WebPage + Service + BreadcrumbList graph without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/utility-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('UTILITY_APP_SERVICE_ID = 5390'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/utility-app-development')"));
-  assert.ok(previewSrc.includes('Utility App Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BusinessAudience'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('"@type": "OfferCatalog"'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes('/#/schema/organization/1'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 
@@ -6246,34 +5852,6 @@ test('Business Application Development Service Page: 13-section JSON parses clea
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Business Application Development Service Page: /business-app-development-new preview fetches post 5388, stays noindex/nofollow, canonicalises to /business-app-development, and uses #localbusiness without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/business-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('BUSINESS_APP_SERVICE_ID = 5388'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/business-app-development')"));
-  assert.ok(
-    previewSrc.includes('Business Application Development Company in Kochi, Kerala | Grehasoft'),
-  );
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes("'International markets'"));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('"@type": "OfferCatalog"'));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 test('Technology Services Page: 9-section JSON parses cleanly with verbatim content, Media ID 5771, 4/7/6/5/8/9 counts, no invented tech chips, CTAs, and scoped layouts', () => {
   const jsonPath = path.resolve(
@@ -6460,40 +6038,6 @@ test('Technology Services Page: 9-section JSON parses cleanly with verbatim cont
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Technology Services Page: /technology-services-new preview fetches post 5477, uses Pair A metadata, noindex/nofollow, canonical /technology-services, #localbusiness, and original 5-item OfferCatalog without FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/technology-services-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('TECHNOLOGY_SERVICES_ID = 5477'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/technology-services')"));
-  assert.ok(previewSrc.includes('Technology Services Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(
-    previewSrc.includes(
-      'Grehasoft, a technology services company in Kochi, Kerala, offers backend, frontend, database, server, cloud and workflow automation services. Discuss your project.',
-    ),
-  );
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 5);
-  assert.ok(previewSrc.includes("name: 'Backend Development'"));
-  assert.ok(previewSrc.includes("name: 'Frontend Development'"));
-  assert.ok(previewSrc.includes("name: 'Databases'"));
-  assert.ok(previewSrc.includes("name: 'Server & Cloud'"));
-  assert.ok(previewSrc.includes("name: 'Workflow Automation'"));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('MainTemplate'));
 });
 
 
@@ -6791,31 +6335,6 @@ test('Backend Development Service Page: 13-section JSON parses cleanly with verb
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Backend Development Service Page: /backend-development-new preview fetches post 5242, stays noindex/nofollow, canonicalises to /backend-development, and uses #localbusiness + BusinessAudience without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/backend-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('BACKEND_DEVELOPMENT_SERVICE_ID = 5242'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/backend-development')"));
-  assert.ok(previewSrc.includes('Backend Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BusinessAudience'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
-});
-
 
 test('Frontend Development Service Page: 13-section JSON parses cleanly with verbatim content, Media ID 5782, 3/6/6/9/5/4/5/7/4/8/13 counts, CTAs, and scoped layouts', () => {
   const jsonPath = path.resolve(
@@ -7057,31 +6576,6 @@ test('Frontend Development Service Page: 13-section JSON parses cleanly with ver
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Frontend Development Service Page: /frontend-development-new preview fetches post 5300, stays noindex/nofollow, canonicalises to /frontend-development, and uses #localbusiness + Worldwide without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/frontend-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('FRONTEND_DEVELOPMENT_SERVICE_ID = 5300'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/frontend-development')"));
-  assert.ok(previewSrc.includes('Frontend Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes("'Worldwide'"));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });
 
 
@@ -7329,33 +6823,6 @@ test('Database Development Service Page: 13-section JSON parses cleanly with ver
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Database Development Service Page: /database-development-new preview fetches post 5324, stays noindex/nofollow, canonicalises to /database-development, and uses #localbusiness + 7 serviceTypes + Worldwide without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/database-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('DATABASE_DEVELOPMENT_SERVICE_ID = 5324'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/database-development')"));
-  assert.ok(previewSrc.includes('Database Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes("'Custom Database Development'"));
-  assert.ok(previewSrc.includes("'Database Management and Maintenance'"));
-  assert.ok(previewSrc.includes("'Worldwide'"));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });
 
 
@@ -7639,32 +7106,6 @@ test('Server & Cloud Solutions Service Page: 13-section JSON parses cleanly with
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Server & Cloud Solutions Service Page: /server-cloud-solutions-new preview fetches post 5325, stays noindex/nofollow, canonicalises to /server-cloud-solutions, and uses #localbusiness + BusinessAudience without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/server-cloud-solutions-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('SERVER_CLOUD_SERVICE_ID = 5325'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/server-cloud-solutions')"));
-  assert.ok(previewSrc.includes('Server & Cloud Solutions Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BusinessAudience'));
-  assert.ok(previewSrc.includes("'International markets'"));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
-});
-
 
 test('Workflow Automation Service Page: 11-section JSON parses cleanly with verbatim content, Media ID 5331, 2/6/8/6/4/7/5/8/12 counts, prose-only tech groups, CTAs, and scoped layouts', () => {
   const jsonPath = path.resolve(
@@ -7870,32 +7311,6 @@ test('Workflow Automation Service Page: 11-section JSON parses cleanly with verb
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Workflow Automation Service Page: /workflow-automation-new preview fetches post 5326, stays noindex/nofollow, canonicalises to /workflow-automation, and uses #localbusiness + 6 serviceTypes + 8-item OfferCatalog without FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/workflow-automation-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('WORKFLOW_AUTOMATION_SERVICE_ID = 5326'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/workflow-automation')"));
-  assert.ok(previewSrc.includes('Workflow Automation Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(previewSrc.includes("'Workflow Automation Software Development'"));
-  assert.ok(previewSrc.includes("'International markets'"));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });
 
 
@@ -8108,32 +7523,6 @@ test('Web Application Development Service Page: 12-section JSON parses cleanly w
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Web Application Development Service Page: /custom-web-app-development-new preview fetches post 5375, stays noindex/nofollow, canonicalises to /custom-web-app-development, and uses #localbusiness + 8-item OfferCatalog without FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/custom-web-app-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('CUSTOM_WEB_APP_SERVICE_ID = 5375'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/custom-web-app-development')"));
-  assert.ok(previewSrc.includes('Web Application Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(previewSrc.includes("'Learning Management System (LMS) Development'"));
-  assert.ok(previewSrc.includes("'International markets'"));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 
@@ -8359,34 +7748,6 @@ test('ERP Software Development Service Page: 13-section JSON parses cleanly with
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('ERP Software Development Service Page: /erp-software-development-new preview fetches post 5376, stays noindex/nofollow, canonicalises to /erp-software-development, and uses #localbusiness + 3 serviceTypes without OfferCatalog or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/erp-software-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('ERP_SOFTWARE_SERVICE_ID = 5376'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/erp-software-development')"));
-  assert.ok(previewSrc.includes('ERP Software Development Company in Kochi | Grehasoft'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes("'Custom ERP Software Development'"));
-  assert.ok(previewSrc.includes("'ERP Implementation Services'"));
-  assert.ok(previewSrc.includes("'ERP Software Integration'"));
-  assert.ok(previewSrc.includes("'International markets'"));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('service.acf'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 
@@ -8631,33 +7992,6 @@ test('CRM Software Development Service Page: 12-section JSON parses cleanly with
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('CRM Software Development Service Page: /crm-software-development-new preview fetches post 5377, stays noindex/nofollow, canonical /crm-software-development, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/crm-software-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('CRM_SOFTWARE_SERVICE_ID = 5377'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/crm-software-development')"));
-  assert.ok(previewSrc.includes('CRM Software Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('Custom CRM Software Development Services'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes('BusinessAudience'));
-  assert.ok(previewSrc.includes("'@type': 'State', name: 'Kerala'"));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 test('LMS Development Service Page: 12-section JSON parses cleanly with Media ID 5761, exact counts, scoped layouts, label-only industries, and branding production regression check', () => {
   const jsonPath = path.resolve(
@@ -8900,32 +8234,6 @@ test('LMS Development Service Page: 12-section JSON parses cleanly with Media ID
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('LMS Development Service Page: /lms-development-new preview fetches post 5378, stays noindex/nofollow, canonical /lms-development, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/lms-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('LMS_DEVELOPMENT_SERVICE_ID = 5378'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/lms-development')"));
-  assert.ok(previewSrc.includes('LMS Development Company in Kochi | Grehasoft'));
-  assert.ok(previewSrc.includes('Custom LMS Development Services'));
-  assert.ok(previewSrc.includes('Learning Management System Development'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 test('Booking System Development Service Page: 12-section JSON parses cleanly with Media ID 5763, exact counts, prose-only tech groups 4 & 5, scoped layouts, and branding production regression check', () => {
   const jsonPath = path.resolve(
@@ -9163,32 +8471,6 @@ test('Booking System Development Service Page: 12-section JSON parses cleanly wi
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Booking System Development Service Page: /booking-system-development-new preview fetches post 5379, stays noindex/nofollow, canonical /booking-system-development, and uses approved schema graph with 6-item OfferCatalog', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/booking-system-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('BOOKING_SYSTEM_SERVICE_ID = 5379'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/booking-system-development')"));
-  assert.ok(previewSrc.includes('Booking System Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("alternateName: 'Custom Booking Software Development'"));
-  assert.ok(previewSrc.includes("serviceType: 'Custom Booking System Development'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 6);
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 test('Inventory Management Software Service Page: 10-section JSON parses cleanly with Media ID 5764, exact counts, FAQ eyebrow/H3 semantics, scoped layouts, and branding production regression check', () => {
   const jsonPath = path.resolve(
@@ -9412,36 +8694,6 @@ test('Inventory Management Software Service Page: 10-section JSON parses cleanly
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Inventory Management Software Service Page: /inventory-management-software-new preview fetches post 5380, stays noindex/nofollow, canonical /inventory-management-software, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/inventory-management-software-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('INVENTORY_MANAGEMENT_SERVICE_ID = 5380'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/inventory-management-software')"));
-  assert.ok(
-    previewSrc.includes('Inventory Management Software Development Company in Kochi | Grehasoft'),
-  );
-  assert.ok(previewSrc.includes("alternateName: 'Inventory Management System Development'"));
-  assert.ok(previewSrc.includes("category: 'Custom Software Development'"));
-  assert.ok(previewSrc.includes("'@type': 'State', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("audienceType: 'Businesses seeking custom inventory management software'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 
@@ -9710,34 +8962,6 @@ test('API Integration Services Page: 13-section JSON parses cleanly with Media I
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('API Integration Services Page: /api-development-integration-new preview fetches post 5383, stays noindex/nofollow, canonical /api-development-integration, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/api-development-integration-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('API_INTEGRATION_SERVICE_ID = 5383'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/api-development-integration')"));
-  assert.ok(previewSrc.includes('API Integration Services Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes('API Development & Integration Services'));
-  assert.ok(previewSrc.includes('Payment Gateway API Integration'));
-  assert.ok(previewSrc.includes('Cloud API Integration'));
-  assert.ok(previewSrc.includes('containedInPlace'));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
 });
 
 
@@ -10012,32 +9236,6 @@ test('Custom Business Software Development Service Page: 13-section JSON parses 
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Custom Business Software Development Service Page: /custom-business-software-development-new preview fetches post 5381, stays noindex/nofollow, canonical /custom-business-software-development, and uses approved schema graph', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/custom-business-software-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('CUSTOM_BUSINESS_SOFTWARE_SERVICE_ID = 5381'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/custom-business-software-development')"));
-  assert.ok(previewSrc.includes('Custom Business Software Development in Kochi | Grehasoft'));
-  assert.ok(previewSrc.includes("serviceType: 'Custom business software development'"));
-  assert.ok(previewSrc.includes("'@type': 'State', name: 'Kerala'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('WebPage'));
-  assert.ok(previewSrc.includes('Service'));
-  assert.ok(previewSrc.includes('BreadcrumbList'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.ok(!previewSrc.includes('hasOfferCatalog'));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('BrandingTemplate'));
-});
-
 
 test('SEM / Google Ads & PPC Service Page: 17-section JSON parses cleanly in exact source order with Media ID 5773, core relationship callouts, /seo link, 3 CTAs, 10 cost bullets, 8 process stages, 16 FAQs, and digital-marketing production regression check', () => {
   const jsonPath = path.resolve(
@@ -10286,33 +9484,561 @@ test('SEM / Google Ads & PPC Service Page: 17-section JSON parses cleanly in exa
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('SEM / Google Ads & PPC Service Page: /search-engine-marketing-new preview fetches post 5001, stays noindex/nofollow, canonical /search-engine-marketing, and uses clean schema without staging Hostinger URL', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/search-engine-marketing-new/page.tsx'),
+test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact copy, Media ID 5686, 7 service CTAs, 8 process steps, 3 pricing packages, 12 industries, 5 measurement groups, 12 FAQs, and main production regression check', () => {
+  const jsonPath = path.resolve(
+    process.cwd(),
+    'wordpress/content/digital-marketing-service-sections-import.json',
+  );
+  const rawStr = fs.readFileSync(jsonPath, 'utf8');
+  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
+
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+
+  assert.deepEqual(issues, []);
+  assert.equal(rawRows.length, 12);
+  assert.equal(sections.length, 12);
+
+  assert.deepEqual(
+    sections.map((s) => s.settings.id),
+    [
+      'dm-hero',
+      'dm-strategy',
+      'dm-why-grehasoft',
+      'dm-local-seo',
+      'dm-services',
+      'dm-process',
+      'dm-results-timelines',
+      'dm-pricing',
+      'dm-industries',
+      'dm-measurement',
+      'dm-faq',
+      'dm-final-cta',
+    ],
+  );
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'media_features',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'process_steps',
+      'card_grid',
+      'tech_groups',
+      'tech_groups',
+      'tech_groups',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Digital Marketing Company in Kochi, Kerala');
+    assert.equal(
+      hero.subtitle,
+      'Grow online visibility, attract qualified leads and turn more visitors into customers with SEO, Google Ads, social media and performance-focused digital marketing.',
+    );
+  }
+
+  // 2. Digital Marketing Strategy (Media ID 5686, 2 paragraphs, 5 cards)
+  const strategy = sections[1];
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5686);
+  assert.equal(strategy.layout, 'media_features');
+  if (strategy.layout === 'media_features') {
+    assert.equal(strategy.items.length, 5);
+    assert.equal(strategy.body?.kind, 'paragraphs');
+    if (strategy.body?.kind === 'paragraphs') {
+      assert.equal(strategy.body.paragraphs.length, 2);
+    }
+    assert.equal(strategy.visual?.kind, 'image');
+    if (strategy.visual?.kind === 'image') {
+      assert.equal(
+        strategy.visual.url,
+        'https://cms.grehasoft.com/wp-content/uploads/2026/06/digital-marketing-2.webp',
+      );
+      assert.equal(strategy.visual.width, 1122);
+      assert.equal(strategy.visual.height, 1402);
+      assert.ok(strategy.visual.alt.length > 10);
+    }
+  }
+
+  // 3. Why Choose Grehasoft (7 cards + View Case Studies -> /portfolio)
+  const why = sections[2];
+  assert.equal(why.layout, 'card_grid');
+  if (why.layout === 'card_grid') {
+    assert.equal(why.items.length, 7);
+    assert.deepEqual(why.settings.cta, { label: 'View Case Studies', href: '/portfolio' });
+  }
+
+  // 4. Local SEO (2 intro paragraphs + 5 dark cards in balanced 3+2 + closing note)
+  const localSeo = sections[3];
+  assert.equal(localSeo.layout, 'card_grid');
+  if (localSeo.layout === 'card_grid') {
+    assert.equal(localSeo.variant, 'dark');
+    assert.equal(localSeo.items.length, 5);
+    assert.equal((localSeo.settings.intro || '').split('\n\n').length, 2);
+    assert.ok((localSeo.note || '').includes('Local SEO is one component of a wider digital marketing strategy.'));
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'dm-local-h',
+        section: { ...localSeo, settings: { ...localSeo.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+    assert.ok(html.includes('Local SEO is one component of a wider digital marketing strategy.'));
+  }
+
+  // 5. Digital Marketing Services (7 cards with exact approved CTA destinations)
+  const services = sections[4];
+  assert.equal(services.layout, 'card_grid');
+  if (services.layout === 'card_grid') {
+    assert.equal(services.items.length, 7);
+    assert.deepEqual(
+      services.items.map((it) => it.cta),
+      [
+        { label: 'Explore SEO Services', href: '/seo' },
+        { label: 'Explore Google Ads Services', href: '/search-engine-marketing' },
+        { label: 'Explore Social Media Marketing', href: '/social-media-marketing' },
+        { label: 'Explore Local SEO Services', href: '/google-business-profile' },
+        { label: 'Explore Content Marketing', href: 'https://wa.me/918921540183' },
+        { label: 'Explore Performance Marketing', href: '/lead-generation-services' },
+        { label: 'Explore CRO Services', href: '/contact-us' },
+      ],
+    );
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'dm-srv-h',
+        section: { ...services, settings: { ...services.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('href="/seo"'));
+    assert.ok(html.includes('href="/search-engine-marketing"'));
+    assert.ok(html.includes('href="/social-media-marketing"'));
+    assert.ok(html.includes('href="/google-business-profile"'));
+    assert.ok(html.includes('href="https://wa.me/918921540183"'));
+    assert.ok(html.includes('href="/lead-generation-services"'));
+    assert.ok(html.includes('href="/contact-us"'));
+  }
+
+  // 6. Structured Process (8 steps, separate number fields 01-08, no duplicated prefixes in title)
+  const proc = sections[5];
+  const rawSteps = rawRows[5].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06', '07', '08'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 8);
+    for (const step of proc.steps) {
+      assert.ok(!/^(Step\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'dm-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('01'));
+    assert.ok(html.includes('08'));
+  }
+
+  // 7. Results & Timelines (6 cards + closing note)
+  const results = sections[6];
+  assert.equal(results.layout, 'card_grid');
+  if (results.layout === 'card_grid') {
+    assert.equal(results.items.length, 6);
+    assert.ok((results.note || '').includes('rather than a fixed promise of rankings, traffic or revenue.'));
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'dm-res-h',
+        section: { ...results, settings: { ...results.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('rather than a fixed promise of rankings, traffic or revenue.'));
+  }
+
+  // 8. Digital Marketing Cost (3 pricing packages with exact prices, bullets, closing note, and CTA)
+  const pricing = sections[7];
+  assert.equal(pricing.layout, 'tech_groups');
+  if (pricing.layout === 'tech_groups') {
+    assert.equal(pricing.groups.length, 3);
+    assert.deepEqual(
+      pricing.groups.map((g) => ({ title: g.title, subtitle: g.subtitle, count: g.chips.length })),
+      [
+        { title: 'Starter — Local Visibility', subtitle: '₹15,000 – ₹30,000 per month', count: 5 },
+        { title: 'Growth — Lead Generation', subtitle: '₹35,000 – ₹75,000 per month', count: 6 },
+        { title: 'Performance — Multi-Channel Growth', subtitle: '₹80,000 – ₹1,50,000 per month', count: 5 },
+      ],
+    );
+    assert.deepEqual(pricing.settings.cta, {
+      label: 'Request a Digital Marketing Proposal',
+      href: 'https://wa.me/918921540183',
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(TechGroups, {
+        headingId: 'dm-prc-h',
+        section: { ...pricing, settings: { ...pricing.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('₹15,000 – ₹30,000 per month'));
+    assert.ok(html.includes('₹35,000 – ₹75,000 per month'));
+    assert.ok(html.includes('₹80,000 – ₹1,50,000 per month'));
+    assert.ok(html.includes('Typical services may include:'));
+    assert.ok(html.includes('Request a Digital Marketing Proposal'));
+  }
+
+  // 9. Industry-Specific Strategy (12 industries with Relevant services chips)
+  const industries = sections[8];
+  assert.equal(industries.layout, 'tech_groups');
+  if (industries.layout === 'tech_groups') {
+    assert.equal(industries.groups.length, 12);
+    for (const g of industries.groups) {
+      assert.ok(g.text.length > 10);
+      assert.ok(g.chips.length >= 3);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(TechGroups, {
+        headingId: 'dm-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('Relevant services:'));
+    assert.ok(html.includes('Healthcare and Hospitals'));
+    assert.ok(html.includes('Startups and Growing Businesses'));
+  }
+
+  // 10. Performance Measurement (5 metric groups x 5 metrics + closing note)
+  const measurement = sections[9];
+  assert.equal(measurement.layout, 'tech_groups');
+  if (measurement.layout === 'tech_groups') {
+    assert.equal(measurement.groups.length, 5);
+    assert.deepEqual(
+      measurement.groups.map((g) => ({ title: g.title, count: g.chips.length })),
+      [
+        { title: 'Lead Generation', count: 5 },
+        { title: 'E-Commerce', count: 5 },
+        { title: 'SEO', count: 5 },
+        { title: 'Local Search', count: 5 },
+        { title: 'Paid Advertising', count: 5 },
+      ],
+    );
+    assert.ok((measurement.note || '').includes('rather than reporting activity without context.'));
+    const html = renderToStaticMarkup(
+      React.createElement(TechGroups, {
+        headingId: 'dm-meas-h',
+        section: { ...measurement, settings: { ...measurement.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('Return on advertising spend'));
+    assert.ok(html.includes('rather than reporting activity without context.'));
+  }
+
+  // 11. FAQ (12 exact Q&As, includeInSchema=false)
+  const faq = sections[10];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.items.length, 12);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What is digital marketing?');
+    assert.equal(faq.items[11].question, 'How do I choose a digital marketing company in Kochi?');
+  }
+
+  // 12. Final CTA (1 paragraph + both approved CTAs)
+  const finalCta = sections[11];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.ok((finalCta.body || '').includes('Grow your business with a digital marketing strategy aligned with your audience'));
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Talk to Grehasoft',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Explore Digital Marketing Services',
+      href: '#dm-services',
+    });
+  }
+
+  // Production regression: post 5411 retains layout_type 'main' -> MainTemplate
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5411,
+    slug: 'digital-marketing',
+    acf: { layout_type: 'main', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+
+test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.digital_marketing.seo_case_studies, the production route passes it to ServiceSections, and seo-case-studies renders gracefully without duplicate heading or CTA', () => {
+  const sampleCaseStudies = {
+    section_tag: 'Proven Success',
+    section_title: 'Our SEO Case Studies',
+    case_study_1_image: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/rafal.jpg',
+    case_study_1_title: '#1 Google Ranking for "Embroidery Service in Ajman"',
+    case_study_1_description: 'Local SEO case study 1.',
+    case_study_6_image: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/gastroliver-clinic.jpg',
+    case_study_6_title: 'Ranked #1 for "Hepatologist in Kochi"',
+    case_study_6_description: 'Local SEO case study 6.',
+  };
+
+  const sampleJson = JSON.stringify([
+    {
+      acf_fc_layout: 'text_band',
+      section_settings: {
+        section_id: 'seo-case-studies',
+        eyebrow: 'PROVEN APPLICATION',
+        heading: 'Our SEO Case Studies',
+        background: 'white',
+        variant: 'centred',
+        cta: { title: 'View Our Portfolio', url: '/portfolio' },
+      },
+      body: ['Our SEO case studies show how search optimization can be applied across different industries.'],
+    },
+  ]);
+
+  const resolved = resolveServiceSectionsFromRecord({
+    id: 4788,
+    slug: 'seo',
+    acf: {
+      layout_type: 'flexible',
+      service_sections_json: sampleJson,
+      digital_marketing: { seo_case_studies: sampleCaseStudies },
+    },
+  });
+  assert.equal(resolved.source, 'wordpress');
+  assert.equal(resolved.sections.length, 1);
+  assert.deepEqual(resolved.seoCaseStudies, sampleCaseStudies);
+
+  // When seoCaseStudies is omitted, ServiceSections renders the heading, intro, and CTA once with no error
+  const renderedWithoutData = renderToStaticMarkup(
+    React.createElement(ServiceSections, {
+      sections: resolved.sections.map((s) => ({
+        ...s,
+        settings: { ...s.settings, eyebrow: undefined },
+      })),
+    }),
+  );
+  assert.equal(renderedWithoutData.split('Our SEO Case Studies').length - 1, 1);
+  assert.equal(renderedWithoutData.split('View Our Portfolio').length - 1, 1);
+  assert.ok(renderedWithoutData.includes('href="/portfolio"'));
+  assert.ok(!renderedWithoutData.includes('No SEO Case Studies Available.'));
+
+  // Verify the production app/[slug]/page.tsx route wires seoCaseStudies
+  const prodRouteSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/[slug]/page.tsx'), 'utf8');
+  assert.ok(prodRouteSrc.includes('acf.digital_marketing?.seo_case_studies'));
+  assert.ok(prodRouteSrc.includes('seoCaseStudies'));
+
+  const carouselSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'components/service/digital-marketing/SeoCaseStudiesSection.tsx'),
     'utf8',
   );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('SEM_SERVICE_ID = 5001'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/search-engine-marketing')"));
-  assert.ok(previewSrc.includes('Google Ads Agency in Kochi, Kerala | PPC Management | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('Western Kochi'));
-  assert.ok(previewSrc.includes('Selected international markets'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 10);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('DigitalMarketingTemplate'));
+  assert.ok(carouselSrc.includes('embedded = false'));
+  assert.ok(carouselSrc.includes('caseStudiesData'));
 });
+
+
+
+test('Website Redesign Services Page: 13-section JSON parses cleanly with exact order, Media ID 5528, 8 services, 7 process stages, 7 industries, 12 FAQs, approved CTAs, layout guards, and technology production regression check', () => {
+  const jsonPath = path.resolve(
+    process.cwd(),
+    'wordpress/content/website-redesign-services-sections-import.json',
+  );
+  const rawStr = fs.readFileSync(jsonPath, 'utf8');
+  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
+
+  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
+  const { sections, issues } = parseServiceSectionsJson(rawStr);
+
+  assert.deepEqual(issues, []);
+  assert.equal(rawRows.length, 13);
+  assert.equal(sections.length, 13);
+
+  const ids = sections.map((s) => s.settings.id);
+  assert.equal(new Set(ids).size, 13);
+  assert.deepEqual(ids, [
+    'redesign-hero',
+    'redesign-intro',
+    'redesign-why-grehasoft',
+    'redesign-performance',
+    'redesign-services',
+    'redesign-improvements',
+    'redesign-signs',
+    'redesign-seo-protection',
+    'redesign-process',
+    'redesign-platforms',
+    'redesign-industries',
+    'redesign-faq',
+    'redesign-final-cta',
+  ]);
+
+  assert.deepEqual(
+    sections.map((s) => s.layout),
+    [
+      'service_hero',
+      'media_features',
+      'card_grid',
+      'text_band',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'card_grid',
+      'process_steps',
+      'card_grid',
+      'icon_grid',
+      'faq',
+      'final_cta',
+    ],
+  );
+
+  // 1. Hero
+  const hero = sections[0];
+  assert.equal(hero.layout, 'service_hero');
+  if (hero.layout === 'service_hero') {
+    assert.equal(hero.h1, 'Website Redesign Services in Kochi for Growing Businesses');
+    assert.equal(
+      hero.subtitle,
+      'Modernise your existing website with better usability, responsive design and an SEO-aware structure.',
+    );
+  }
+
+  // 2. Intro (Media ID 5528, 3 paragraphs, 4 highlights)
+  const intro = sections[1];
+  const rawVisual = rawRows[1].visual as Record<string, unknown>;
+  assert.equal(rawVisual.id, 5528);
+  assert.equal(intro.layout, 'media_features');
+  if (intro.layout === 'media_features') {
+    assert.equal(intro.items.length, 4);
+    assert.equal(intro.body?.kind, 'paragraphs');
+    if (intro.body?.kind === 'paragraphs') assert.equal(intro.body.paragraphs.length, 3);
+    assert.equal(intro.visual?.kind, 'image');
+    if (intro.visual?.kind === 'image') {
+      assert.equal(
+        intro.visual.url,
+        'https://cms.grehasoft.com/wp-content/uploads/2026/06/website-redesign.webp',
+      );
+      assert.equal(intro.visual.width, 1147);
+      assert.equal(intro.visual.height, 1372);
+      assert.ok(intro.visual.alt.length > 10);
+    }
+  }
+
+  // 5 & 7. Services (8 cards) & Signs (8 cards) -> 2-column layout
+  for (const idx of [4, 6]) {
+    const sec = sections[idx];
+    assert.equal(sec.layout, 'card_grid');
+    if (sec.layout === 'card_grid') {
+      assert.equal(sec.items.length, 8);
+      const html = renderToStaticMarkup(
+        React.createElement(CardGrid, {
+          headingId: `red-g-${idx}`,
+          section: { ...sec, settings: { ...sec.settings, eyebrow: undefined } },
+        }),
+      );
+      assert.ok(html.includes('md:grid-cols-2'));
+      assert.ok(!html.includes('lg:grid-cols-3'));
+    }
+  }
+
+  // 6. Business Improvement (5 dark cards -> balanced 3+2)
+  const improvements = sections[5];
+  assert.equal(improvements.layout, 'card_grid');
+  if (improvements.layout === 'card_grid') {
+    assert.equal(improvements.variant, 'dark');
+    assert.equal(improvements.items.length, 5);
+    const html = renderToStaticMarkup(
+      React.createElement(CardGrid, {
+        headingId: 'red-imp-h',
+        section: { ...improvements, settings: { ...improvements.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-6'));
+  }
+
+  // 9. Process (7 stages numbered 01-07, no duplicated Stage 01 — prefix, 4+3 layout)
+  const proc = sections[8];
+  const rawSteps = rawRows[8].steps as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    rawSteps.map((s) => s.number),
+    ['01', '02', '03', '04', '05', '06', '07'],
+  );
+  assert.equal(proc.layout, 'process_steps');
+  if (proc.layout === 'process_steps') {
+    assert.equal(proc.steps.length, 7);
+    for (const step of proc.steps) {
+      assert.ok(!/^(Stage\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(ProcessSteps, {
+        headingId: 'red-proc-h',
+        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('lg:grid-cols-8'));
+    assert.ok(html.includes('01'));
+    assert.ok(html.includes('07'));
+  }
+
+  // 11. Industries (7 cards with descriptions in 2-col layout)
+  const industries = sections[10];
+  assert.equal(industries.layout, 'icon_grid');
+  if (industries.layout === 'icon_grid') {
+    assert.equal(industries.items.length, 7);
+    for (const item of industries.items) {
+      assert.ok(item.text.length > 10);
+    }
+    const html = renderToStaticMarkup(
+      React.createElement(IconGrid, {
+        headingId: 'red-ind-h',
+        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
+      }),
+    );
+    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
+  }
+
+  // 12. FAQ (12 exact Q&As, blank eyebrow, includeInSchema=false)
+  const faq = sections[11];
+  assert.equal(faq.layout, 'faq');
+  if (faq.layout === 'faq') {
+    assert.equal(faq.settings.eyebrow, undefined);
+    assert.equal(faq.items.length, 12);
+    assert.equal(faq.includeInSchema, false);
+    assert.equal(faq.items[0].question, 'What is website redesign?');
+    assert.equal(faq.items[11].question, 'Can website redesign help improve conversions?');
+  }
+
+  // 13. Final CTA (approved destinations)
+  const finalCta = sections[12];
+  assert.equal(finalCta.layout, 'final_cta');
+  if (finalCta.layout === 'final_cta') {
+    assert.deepEqual(finalCta.settings.cta, {
+      label: 'Request a Website Redesign Consultation',
+      href: 'https://wa.me/918921540183',
+    });
+    assert.deepEqual(finalCta.settings.ctaSecondary, {
+      label: 'Explore Grehasoft Services',
+      href: '/services',
+    });
+  }
+
+  // Production regression: post 5352 retains layout_type 'technology'
+  const legacyRes = resolveFlexibleLayoutForService({
+    id: 5352,
+    slug: 'website-redesign-services',
+    acf: { layout_type: 'technology', service_sections_json: rawStr },
+  });
+  assert.equal(legacyRes.useFlexible, false);
+  assert.equal(legacyRes.sections.length, 0);
+});
+
+
 
 test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact copy, Media ID 5686, 7 service CTAs, 8 process steps, 3 pricing packages, 12 industries, 5 measurement groups, 12 FAQs, and main production regression check', () => {
   const jsonPath = path.resolve(
@@ -10606,35 +10332,8 @@ test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact c
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Digital Marketing Pillar Page: /digital-marketing-new preview fetches post 5411, stays noindex/nofollow, canonical /digital-marketing, and uses approved schema graph with 3 pricing offers', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/digital-marketing-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('DM_SERVICE_ID = 5411'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/digital-marketing')"));
-  assert.ok(previewSrc.includes('Digital Marketing Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 3);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('MainTemplate'));
-});
 
-
-test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.digital_marketing.seo_case_studies, production and /seo-new routes pass it to ServiceSections, and seo-case-studies renders gracefully without duplicate heading or CTA', () => {
+test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.digital_marketing.seo_case_studies, the production route passes it to ServiceSections, and seo-case-studies renders gracefully without duplicate heading or CTA', () => {
   const sampleCaseStudies = {
     section_tag: 'Proven Success',
     section_title: 'Our SEO Case Studies',
@@ -10688,13 +10387,10 @@ test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.dig
   assert.ok(renderedWithoutData.includes('href="/portfolio"'));
   assert.ok(!renderedWithoutData.includes('No SEO Case Studies Available.'));
 
-  // Verify both production app/[slug]/page.tsx and preview app/seo-new/page.tsx wire seoCaseStudies
+  // Verify the production app/[slug]/page.tsx route wires seoCaseStudies
   const prodRouteSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/[slug]/page.tsx'), 'utf8');
   assert.ok(prodRouteSrc.includes('acf.digital_marketing?.seo_case_studies'));
   assert.ok(prodRouteSrc.includes('seoCaseStudies'));
-
-  const seoPreviewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/seo-new/page.tsx'), 'utf8');
-  assert.ok(seoPreviewSrc.includes('result.seoCaseStudies'));
 
   const carouselSrc = fs.readFileSync(
     path.resolve(process.cwd(), 'components/service/digital-marketing/SeoCaseStudiesSection.tsx'),
@@ -10896,644 +10592,6 @@ test('Website Redesign Services Page: 13-section JSON parses cleanly with exact 
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Website Redesign Services Page: /website-redesign-services-new preview fetches post 5352, stays noindex/nofollow, canonical /website-redesign-services, and uses approved 8-item OfferCatalog schema', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/website-redesign-services-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('REDESIGN_SERVICE_ID = 5352'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/website-redesign-services')"));
-  assert.ok(previewSrc.includes('Website Redesign Services in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
-});
-
-
-
-test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact copy, Media ID 5686, 7 service CTAs, 8 process steps, 3 pricing packages, 12 industries, 5 measurement groups, 12 FAQs, and main production regression check', () => {
-  const jsonPath = path.resolve(
-    process.cwd(),
-    'wordpress/content/digital-marketing-service-sections-import.json',
-  );
-  const rawStr = fs.readFileSync(jsonPath, 'utf8');
-  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
-
-  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
-  const { sections, issues } = parseServiceSectionsJson(rawStr);
-
-  assert.deepEqual(issues, []);
-  assert.equal(rawRows.length, 12);
-  assert.equal(sections.length, 12);
-
-  assert.deepEqual(
-    sections.map((s) => s.settings.id),
-    [
-      'dm-hero',
-      'dm-strategy',
-      'dm-why-grehasoft',
-      'dm-local-seo',
-      'dm-services',
-      'dm-process',
-      'dm-results-timelines',
-      'dm-pricing',
-      'dm-industries',
-      'dm-measurement',
-      'dm-faq',
-      'dm-final-cta',
-    ],
-  );
-
-  assert.deepEqual(
-    sections.map((s) => s.layout),
-    [
-      'service_hero',
-      'media_features',
-      'card_grid',
-      'card_grid',
-      'card_grid',
-      'process_steps',
-      'card_grid',
-      'tech_groups',
-      'tech_groups',
-      'tech_groups',
-      'faq',
-      'final_cta',
-    ],
-  );
-
-  // 1. Hero
-  const hero = sections[0];
-  assert.equal(hero.layout, 'service_hero');
-  if (hero.layout === 'service_hero') {
-    assert.equal(hero.h1, 'Digital Marketing Company in Kochi, Kerala');
-    assert.equal(
-      hero.subtitle,
-      'Grow online visibility, attract qualified leads and turn more visitors into customers with SEO, Google Ads, social media and performance-focused digital marketing.',
-    );
-  }
-
-  // 2. Digital Marketing Strategy (Media ID 5686, 2 paragraphs, 5 cards)
-  const strategy = sections[1];
-  const rawVisual = rawRows[1].visual as Record<string, unknown>;
-  assert.equal(rawVisual.id, 5686);
-  assert.equal(strategy.layout, 'media_features');
-  if (strategy.layout === 'media_features') {
-    assert.equal(strategy.items.length, 5);
-    assert.equal(strategy.body?.kind, 'paragraphs');
-    if (strategy.body?.kind === 'paragraphs') {
-      assert.equal(strategy.body.paragraphs.length, 2);
-    }
-    assert.equal(strategy.visual?.kind, 'image');
-    if (strategy.visual?.kind === 'image') {
-      assert.equal(
-        strategy.visual.url,
-        'https://cms.grehasoft.com/wp-content/uploads/2026/06/digital-marketing-2.webp',
-      );
-      assert.equal(strategy.visual.width, 1122);
-      assert.equal(strategy.visual.height, 1402);
-      assert.ok(strategy.visual.alt.length > 10);
-    }
-  }
-
-  // 3. Why Choose Grehasoft (7 cards + View Case Studies -> /portfolio)
-  const why = sections[2];
-  assert.equal(why.layout, 'card_grid');
-  if (why.layout === 'card_grid') {
-    assert.equal(why.items.length, 7);
-    assert.deepEqual(why.settings.cta, { label: 'View Case Studies', href: '/portfolio' });
-  }
-
-  // 4. Local SEO (2 intro paragraphs + 5 dark cards in balanced 3+2 + closing note)
-  const localSeo = sections[3];
-  assert.equal(localSeo.layout, 'card_grid');
-  if (localSeo.layout === 'card_grid') {
-    assert.equal(localSeo.variant, 'dark');
-    assert.equal(localSeo.items.length, 5);
-    assert.equal((localSeo.settings.intro || '').split('\n\n').length, 2);
-    assert.ok((localSeo.note || '').includes('Local SEO is one component of a wider digital marketing strategy.'));
-    const html = renderToStaticMarkup(
-      React.createElement(CardGrid, {
-        headingId: 'dm-local-h',
-        section: { ...localSeo, settings: { ...localSeo.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('lg:grid-cols-6'));
-    assert.ok(html.includes('Local SEO is one component of a wider digital marketing strategy.'));
-  }
-
-  // 5. Digital Marketing Services (7 cards with exact approved CTA destinations)
-  const services = sections[4];
-  assert.equal(services.layout, 'card_grid');
-  if (services.layout === 'card_grid') {
-    assert.equal(services.items.length, 7);
-    assert.deepEqual(
-      services.items.map((it) => it.cta),
-      [
-        { label: 'Explore SEO Services', href: '/seo' },
-        { label: 'Explore Google Ads Services', href: '/search-engine-marketing' },
-        { label: 'Explore Social Media Marketing', href: '/social-media-marketing' },
-        { label: 'Explore Local SEO Services', href: '/google-business-profile' },
-        { label: 'Explore Content Marketing', href: 'https://wa.me/918921540183' },
-        { label: 'Explore Performance Marketing', href: '/lead-generation-services' },
-        { label: 'Explore CRO Services', href: '/contact-us' },
-      ],
-    );
-    const html = renderToStaticMarkup(
-      React.createElement(CardGrid, {
-        headingId: 'dm-srv-h',
-        section: { ...services, settings: { ...services.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('href="/seo"'));
-    assert.ok(html.includes('href="/search-engine-marketing"'));
-    assert.ok(html.includes('href="/social-media-marketing"'));
-    assert.ok(html.includes('href="/google-business-profile"'));
-    assert.ok(html.includes('href="https://wa.me/918921540183"'));
-    assert.ok(html.includes('href="/lead-generation-services"'));
-    assert.ok(html.includes('href="/contact-us"'));
-  }
-
-  // 6. Structured Process (8 steps, separate number fields 01-08, no duplicated prefixes in title)
-  const proc = sections[5];
-  const rawSteps = rawRows[5].steps as Array<Record<string, unknown>>;
-  assert.deepEqual(
-    rawSteps.map((s) => s.number),
-    ['01', '02', '03', '04', '05', '06', '07', '08'],
-  );
-  assert.equal(proc.layout, 'process_steps');
-  if (proc.layout === 'process_steps') {
-    assert.equal(proc.steps.length, 8);
-    for (const step of proc.steps) {
-      assert.ok(!/^(Step\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
-    }
-    const html = renderToStaticMarkup(
-      React.createElement(ProcessSteps, {
-        headingId: 'dm-proc-h',
-        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('01'));
-    assert.ok(html.includes('08'));
-  }
-
-  // 7. Results & Timelines (6 cards + closing note)
-  const results = sections[6];
-  assert.equal(results.layout, 'card_grid');
-  if (results.layout === 'card_grid') {
-    assert.equal(results.items.length, 6);
-    assert.ok((results.note || '').includes('rather than a fixed promise of rankings, traffic or revenue.'));
-    const html = renderToStaticMarkup(
-      React.createElement(CardGrid, {
-        headingId: 'dm-res-h',
-        section: { ...results, settings: { ...results.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('rather than a fixed promise of rankings, traffic or revenue.'));
-  }
-
-  // 8. Digital Marketing Cost (3 pricing packages with exact prices, bullets, closing note, and CTA)
-  const pricing = sections[7];
-  assert.equal(pricing.layout, 'tech_groups');
-  if (pricing.layout === 'tech_groups') {
-    assert.equal(pricing.groups.length, 3);
-    assert.deepEqual(
-      pricing.groups.map((g) => ({ title: g.title, subtitle: g.subtitle, count: g.chips.length })),
-      [
-        { title: 'Starter — Local Visibility', subtitle: '₹15,000 – ₹30,000 per month', count: 5 },
-        { title: 'Growth — Lead Generation', subtitle: '₹35,000 – ₹75,000 per month', count: 6 },
-        { title: 'Performance — Multi-Channel Growth', subtitle: '₹80,000 – ₹1,50,000 per month', count: 5 },
-      ],
-    );
-    assert.deepEqual(pricing.settings.cta, {
-      label: 'Request a Digital Marketing Proposal',
-      href: 'https://wa.me/918921540183',
-    });
-    const html = renderToStaticMarkup(
-      React.createElement(TechGroups, {
-        headingId: 'dm-prc-h',
-        section: { ...pricing, settings: { ...pricing.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('₹15,000 – ₹30,000 per month'));
-    assert.ok(html.includes('₹35,000 – ₹75,000 per month'));
-    assert.ok(html.includes('₹80,000 – ₹1,50,000 per month'));
-    assert.ok(html.includes('Typical services may include:'));
-    assert.ok(html.includes('Request a Digital Marketing Proposal'));
-  }
-
-  // 9. Industry-Specific Strategy (12 industries with Relevant services chips)
-  const industries = sections[8];
-  assert.equal(industries.layout, 'tech_groups');
-  if (industries.layout === 'tech_groups') {
-    assert.equal(industries.groups.length, 12);
-    for (const g of industries.groups) {
-      assert.ok(g.text.length > 10);
-      assert.ok(g.chips.length >= 3);
-    }
-    const html = renderToStaticMarkup(
-      React.createElement(TechGroups, {
-        headingId: 'dm-ind-h',
-        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('Relevant services:'));
-    assert.ok(html.includes('Healthcare and Hospitals'));
-    assert.ok(html.includes('Startups and Growing Businesses'));
-  }
-
-  // 10. Performance Measurement (5 metric groups x 5 metrics + closing note)
-  const measurement = sections[9];
-  assert.equal(measurement.layout, 'tech_groups');
-  if (measurement.layout === 'tech_groups') {
-    assert.equal(measurement.groups.length, 5);
-    assert.deepEqual(
-      measurement.groups.map((g) => ({ title: g.title, count: g.chips.length })),
-      [
-        { title: 'Lead Generation', count: 5 },
-        { title: 'E-Commerce', count: 5 },
-        { title: 'SEO', count: 5 },
-        { title: 'Local Search', count: 5 },
-        { title: 'Paid Advertising', count: 5 },
-      ],
-    );
-    assert.ok((measurement.note || '').includes('rather than reporting activity without context.'));
-    const html = renderToStaticMarkup(
-      React.createElement(TechGroups, {
-        headingId: 'dm-meas-h',
-        section: { ...measurement, settings: { ...measurement.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('Return on advertising spend'));
-    assert.ok(html.includes('rather than reporting activity without context.'));
-  }
-
-  // 11. FAQ (12 exact Q&As, includeInSchema=false)
-  const faq = sections[10];
-  assert.equal(faq.layout, 'faq');
-  if (faq.layout === 'faq') {
-    assert.equal(faq.items.length, 12);
-    assert.equal(faq.includeInSchema, false);
-    assert.equal(faq.items[0].question, 'What is digital marketing?');
-    assert.equal(faq.items[11].question, 'How do I choose a digital marketing company in Kochi?');
-  }
-
-  // 12. Final CTA (1 paragraph + both approved CTAs)
-  const finalCta = sections[11];
-  assert.equal(finalCta.layout, 'final_cta');
-  if (finalCta.layout === 'final_cta') {
-    assert.ok((finalCta.body || '').includes('Grow your business with a digital marketing strategy aligned with your audience'));
-    assert.deepEqual(finalCta.settings.cta, {
-      label: 'Talk to Grehasoft',
-      href: 'https://wa.me/918921540183',
-    });
-    assert.deepEqual(finalCta.settings.ctaSecondary, {
-      label: 'Explore Digital Marketing Services',
-      href: '#dm-services',
-    });
-  }
-
-  // Production regression: post 5411 retains layout_type 'main' -> MainTemplate
-  const legacyRes = resolveFlexibleLayoutForService({
-    id: 5411,
-    slug: 'digital-marketing',
-    acf: { layout_type: 'main', service_sections_json: rawStr },
-  });
-  assert.equal(legacyRes.useFlexible, false);
-  assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Digital Marketing Pillar Page: /digital-marketing-new preview fetches post 5411, stays noindex/nofollow, canonical /digital-marketing, and uses approved schema graph with 3 pricing offers', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/digital-marketing-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('DM_SERVICE_ID = 5411'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/digital-marketing')"));
-  assert.ok(previewSrc.includes('Digital Marketing Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 3);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('MainTemplate'));
-});
-
-
-test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.digital_marketing.seo_case_studies, production and /seo-new routes pass it to ServiceSections, and seo-case-studies renders gracefully without duplicate heading or CTA', () => {
-  const sampleCaseStudies = {
-    section_tag: 'Proven Success',
-    section_title: 'Our SEO Case Studies',
-    case_study_1_image: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/rafal.jpg',
-    case_study_1_title: '#1 Google Ranking for "Embroidery Service in Ajman"',
-    case_study_1_description: 'Local SEO case study 1.',
-    case_study_6_image: 'https://cms.grehasoft.com/wp-content/uploads/2026/05/gastroliver-clinic.jpg',
-    case_study_6_title: 'Ranked #1 for "Hepatologist in Kochi"',
-    case_study_6_description: 'Local SEO case study 6.',
-  };
-
-  const sampleJson = JSON.stringify([
-    {
-      acf_fc_layout: 'text_band',
-      section_settings: {
-        section_id: 'seo-case-studies',
-        eyebrow: 'PROVEN APPLICATION',
-        heading: 'Our SEO Case Studies',
-        background: 'white',
-        variant: 'centred',
-        cta: { title: 'View Our Portfolio', url: '/portfolio' },
-      },
-      body: ['Our SEO case studies show how search optimization can be applied across different industries.'],
-    },
-  ]);
-
-  const resolved = resolveServiceSectionsFromRecord({
-    id: 4788,
-    slug: 'seo',
-    acf: {
-      layout_type: 'flexible',
-      service_sections_json: sampleJson,
-      digital_marketing: { seo_case_studies: sampleCaseStudies },
-    },
-  });
-  assert.equal(resolved.source, 'wordpress');
-  assert.equal(resolved.sections.length, 1);
-  assert.deepEqual(resolved.seoCaseStudies, sampleCaseStudies);
-
-  // When seoCaseStudies is omitted, ServiceSections renders the heading, intro, and CTA once with no error
-  const renderedWithoutData = renderToStaticMarkup(
-    React.createElement(ServiceSections, {
-      sections: resolved.sections.map((s) => ({
-        ...s,
-        settings: { ...s.settings, eyebrow: undefined },
-      })),
-    }),
-  );
-  assert.equal(renderedWithoutData.split('Our SEO Case Studies').length - 1, 1);
-  assert.equal(renderedWithoutData.split('View Our Portfolio').length - 1, 1);
-  assert.ok(renderedWithoutData.includes('href="/portfolio"'));
-  assert.ok(!renderedWithoutData.includes('No SEO Case Studies Available.'));
-
-  // Verify both production app/[slug]/page.tsx and preview app/seo-new/page.tsx wire seoCaseStudies
-  const prodRouteSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/[slug]/page.tsx'), 'utf8');
-  assert.ok(prodRouteSrc.includes('acf.digital_marketing?.seo_case_studies'));
-  assert.ok(prodRouteSrc.includes('seoCaseStudies'));
-
-  const seoPreviewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/seo-new/page.tsx'), 'utf8');
-  assert.ok(seoPreviewSrc.includes('result.seoCaseStudies'));
-
-  const carouselSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'components/service/digital-marketing/SeoCaseStudiesSection.tsx'),
-    'utf8',
-  );
-  assert.ok(carouselSrc.includes('embedded = false'));
-  assert.ok(carouselSrc.includes('caseStudiesData'));
-});
-
-
-
-test('Website Redesign Services Page: 13-section JSON parses cleanly with exact order, Media ID 5528, 8 services, 7 process stages, 7 industries, 12 FAQs, approved CTAs, layout guards, and technology production regression check', () => {
-  const jsonPath = path.resolve(
-    process.cwd(),
-    'wordpress/content/website-redesign-services-sections-import.json',
-  );
-  const rawStr = fs.readFileSync(jsonPath, 'utf8');
-  assert.ok(!rawStr.includes('hostingersite.com'), 'must not contain staging URLs');
-
-  const rawRows = JSON.parse(rawStr) as Array<Record<string, unknown>>;
-  const { sections, issues } = parseServiceSectionsJson(rawStr);
-
-  assert.deepEqual(issues, []);
-  assert.equal(rawRows.length, 13);
-  assert.equal(sections.length, 13);
-
-  const ids = sections.map((s) => s.settings.id);
-  assert.equal(new Set(ids).size, 13);
-  assert.deepEqual(ids, [
-    'redesign-hero',
-    'redesign-intro',
-    'redesign-why-grehasoft',
-    'redesign-performance',
-    'redesign-services',
-    'redesign-improvements',
-    'redesign-signs',
-    'redesign-seo-protection',
-    'redesign-process',
-    'redesign-platforms',
-    'redesign-industries',
-    'redesign-faq',
-    'redesign-final-cta',
-  ]);
-
-  assert.deepEqual(
-    sections.map((s) => s.layout),
-    [
-      'service_hero',
-      'media_features',
-      'card_grid',
-      'text_band',
-      'card_grid',
-      'card_grid',
-      'card_grid',
-      'card_grid',
-      'process_steps',
-      'card_grid',
-      'icon_grid',
-      'faq',
-      'final_cta',
-    ],
-  );
-
-  // 1. Hero
-  const hero = sections[0];
-  assert.equal(hero.layout, 'service_hero');
-  if (hero.layout === 'service_hero') {
-    assert.equal(hero.h1, 'Website Redesign Services in Kochi for Growing Businesses');
-    assert.equal(
-      hero.subtitle,
-      'Modernise your existing website with better usability, responsive design and an SEO-aware structure.',
-    );
-  }
-
-  // 2. Intro (Media ID 5528, 3 paragraphs, 4 highlights)
-  const intro = sections[1];
-  const rawVisual = rawRows[1].visual as Record<string, unknown>;
-  assert.equal(rawVisual.id, 5528);
-  assert.equal(intro.layout, 'media_features');
-  if (intro.layout === 'media_features') {
-    assert.equal(intro.items.length, 4);
-    assert.equal(intro.body?.kind, 'paragraphs');
-    if (intro.body?.kind === 'paragraphs') assert.equal(intro.body.paragraphs.length, 3);
-    assert.equal(intro.visual?.kind, 'image');
-    if (intro.visual?.kind === 'image') {
-      assert.equal(
-        intro.visual.url,
-        'https://cms.grehasoft.com/wp-content/uploads/2026/06/website-redesign.webp',
-      );
-      assert.equal(intro.visual.width, 1147);
-      assert.equal(intro.visual.height, 1372);
-      assert.ok(intro.visual.alt.length > 10);
-    }
-  }
-
-  // 5 & 7. Services (8 cards) & Signs (8 cards) -> 2-column layout
-  for (const idx of [4, 6]) {
-    const sec = sections[idx];
-    assert.equal(sec.layout, 'card_grid');
-    if (sec.layout === 'card_grid') {
-      assert.equal(sec.items.length, 8);
-      const html = renderToStaticMarkup(
-        React.createElement(CardGrid, {
-          headingId: `red-g-${idx}`,
-          section: { ...sec, settings: { ...sec.settings, eyebrow: undefined } },
-        }),
-      );
-      assert.ok(html.includes('md:grid-cols-2'));
-      assert.ok(!html.includes('lg:grid-cols-3'));
-    }
-  }
-
-  // 6. Business Improvement (5 dark cards -> balanced 3+2)
-  const improvements = sections[5];
-  assert.equal(improvements.layout, 'card_grid');
-  if (improvements.layout === 'card_grid') {
-    assert.equal(improvements.variant, 'dark');
-    assert.equal(improvements.items.length, 5);
-    const html = renderToStaticMarkup(
-      React.createElement(CardGrid, {
-        headingId: 'red-imp-h',
-        section: { ...improvements, settings: { ...improvements.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('lg:grid-cols-6'));
-  }
-
-  // 9. Process (7 stages numbered 01-07, no duplicated Stage 01 — prefix, 4+3 layout)
-  const proc = sections[8];
-  const rawSteps = rawRows[8].steps as Array<Record<string, unknown>>;
-  assert.deepEqual(
-    rawSteps.map((s) => s.number),
-    ['01', '02', '03', '04', '05', '06', '07'],
-  );
-  assert.equal(proc.layout, 'process_steps');
-  if (proc.layout === 'process_steps') {
-    assert.equal(proc.steps.length, 7);
-    for (const step of proc.steps) {
-      assert.ok(!/^(Stage\s*)?\d{2}\s*[—-]/i.test(step.title), `step title should not duplicate prefix: ${step.title}`);
-    }
-    const html = renderToStaticMarkup(
-      React.createElement(ProcessSteps, {
-        headingId: 'red-proc-h',
-        section: { ...proc, settings: { ...proc.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('lg:grid-cols-8'));
-    assert.ok(html.includes('01'));
-    assert.ok(html.includes('07'));
-  }
-
-  // 11. Industries (7 cards with descriptions in 2-col layout)
-  const industries = sections[10];
-  assert.equal(industries.layout, 'icon_grid');
-  if (industries.layout === 'icon_grid') {
-    assert.equal(industries.items.length, 7);
-    for (const item of industries.items) {
-      assert.ok(item.text.length > 10);
-    }
-    const html = renderToStaticMarkup(
-      React.createElement(IconGrid, {
-        headingId: 'red-ind-h',
-        section: { ...industries, settings: { ...industries.settings, eyebrow: undefined } },
-      }),
-    );
-    assert.ok(html.includes('grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5'));
-  }
-
-  // 12. FAQ (12 exact Q&As, blank eyebrow, includeInSchema=false)
-  const faq = sections[11];
-  assert.equal(faq.layout, 'faq');
-  if (faq.layout === 'faq') {
-    assert.equal(faq.settings.eyebrow, undefined);
-    assert.equal(faq.items.length, 12);
-    assert.equal(faq.includeInSchema, false);
-    assert.equal(faq.items[0].question, 'What is website redesign?');
-    assert.equal(faq.items[11].question, 'Can website redesign help improve conversions?');
-  }
-
-  // 13. Final CTA (approved destinations)
-  const finalCta = sections[12];
-  assert.equal(finalCta.layout, 'final_cta');
-  if (finalCta.layout === 'final_cta') {
-    assert.deepEqual(finalCta.settings.cta, {
-      label: 'Request a Website Redesign Consultation',
-      href: 'https://wa.me/918921540183',
-    });
-    assert.deepEqual(finalCta.settings.ctaSecondary, {
-      label: 'Explore Grehasoft Services',
-      href: '/services',
-    });
-  }
-
-  // Production regression: post 5352 retains layout_type 'technology'
-  const legacyRes = resolveFlexibleLayoutForService({
-    id: 5352,
-    slug: 'website-redesign-services',
-    acf: { layout_type: 'technology', service_sections_json: rawStr },
-  });
-  assert.equal(legacyRes.useFlexible, false);
-  assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Website Redesign Services Page: /website-redesign-services-new preview fetches post 5352, stays noindex/nofollow, canonical /website-redesign-services, and uses approved 8-item OfferCatalog schema', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/website-redesign-services-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('REDESIGN_SERVICE_ID = 5352'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/website-redesign-services')"));
-  assert.ok(previewSrc.includes('Website Redesign Services in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });
 
 
@@ -11816,33 +10874,6 @@ test('Social Media Marketing Service Page: 13-section JSON parses cleanly with e
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Social Media Marketing Service Page: /social-media-marketing-new preview fetches post 5010, stays noindex/nofollow, canonical /social-media-marketing, and uses complete 10-item OfferCatalog schema', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/social-media-marketing-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('SMM_SERVICE_ID = 5010'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/social-media-marketing')"));
-  assert.ok(previewSrc.includes('Social Media Marketing Agency in Kochi | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes('International Markets'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 10);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('DigitalMarketingTemplate'));
-});
-
 test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact copy, Media ID 5686, 7 service CTAs, 8 process steps, 3 pricing packages, 12 industries, 5 measurement groups, 12 FAQs, and main production regression check', () => {
   const jsonPath = path.resolve(
     process.cwd(),
@@ -12135,34 +11166,7 @@ test('Digital Marketing Pillar Page: 12-section JSON parses cleanly with exact c
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Digital Marketing Pillar Page: /digital-marketing-new preview fetches post 5411, stays noindex/nofollow, canonical /digital-marketing, and uses approved schema graph with 3 pricing offers', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/digital-marketing-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('DM_SERVICE_ID = 5411'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/digital-marketing')"));
-  assert.ok(previewSrc.includes('Digital Marketing Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 3);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('MainTemplate'));
-});
-
-test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.digital_marketing.seo_case_studies, production and /seo-new routes pass it to ServiceSections, and seo-case-studies renders gracefully without duplicate heading or CTA', () => {
+test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.digital_marketing.seo_case_studies, the production route passes it to ServiceSections, and seo-case-studies renders gracefully without duplicate heading or CTA', () => {
   const sampleCaseStudies = {
     section_tag: 'Proven Success',
     section_title: 'Our SEO Case Studies',
@@ -12216,13 +11220,10 @@ test('SEO Case Studies restoration (Option A): wordpress helper extracts acf.dig
   assert.ok(renderedWithoutData.includes('href="/portfolio"'));
   assert.ok(!renderedWithoutData.includes('No SEO Case Studies Available.'));
 
-  // Verify both production app/[slug]/page.tsx and preview app/seo-new/page.tsx wire seoCaseStudies
+  // Verify the production app/[slug]/page.tsx route wires seoCaseStudies
   const prodRouteSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/[slug]/page.tsx'), 'utf8');
   assert.ok(prodRouteSrc.includes('acf.digital_marketing?.seo_case_studies'));
   assert.ok(prodRouteSrc.includes('seoCaseStudies'));
-
-  const seoPreviewSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/seo-new/page.tsx'), 'utf8');
-  assert.ok(seoPreviewSrc.includes('result.seoCaseStudies'));
 
   const carouselSrc = fs.readFileSync(
     path.resolve(process.cwd(), 'components/service/digital-marketing/SeoCaseStudiesSection.tsx'),
@@ -12422,32 +11423,6 @@ test('Website Redesign Services Page: 13-section JSON parses cleanly with exact 
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Website Redesign Services Page: /website-redesign-services-new preview fetches post 5352, stays noindex/nofollow, canonical /website-redesign-services, and uses approved 8-item OfferCatalog schema', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/website-redesign-services-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('REDESIGN_SERVICE_ID = 5352'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/website-redesign-services')"));
-  assert.ok(previewSrc.includes('Website Redesign Services in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });
 
 
@@ -12656,32 +11631,6 @@ test('Landing Page Design: 12-section import JSON preserves exact order, verbati
   assert.equal(legacyRes.sections.length, 0);
 });
 
-test('Landing Page Design: /landing-page-design-new preview fetches post 5349, stays noindex/nofollow, canonical /landing-page-design, and uses approved 8-item OfferCatalog schema', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/landing-page-design-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('LANDING_PAGE_SERVICE_ID = 5349'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/landing-page-design')"));
-  assert.ok(previewSrc.includes('Landing Page Design Company in Kochi | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
-});
-
 test('Shopify Development: 10-section import JSON preserves exact order, separates trust highlight, excludes Shopify Plus, verifies 8 services, 6 stages, 6 industries, 10 FAQs, CTAs, and production regression safety', () => {
   const rawStr = fs.readFileSync(
     path.resolve(process.cwd(), 'wordpress/content/shopify-development-sections-import.json'),
@@ -12867,33 +11816,6 @@ test('Shopify Development: 10-section import JSON preserves exact order, separat
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('Shopify Development: /shopify-development-new preview fetches post 5347, stays noindex/nofollow, canonical /shopify-development, and uses approved 8-item OfferCatalog schema without Shopify Plus or FAQPage', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/shopify-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('SHOPIFY_SERVICE_ID = 5347'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/shopify-development')"));
-  assert.ok(previewSrc.includes('Shopify Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 8);
-  assert.ok(!previewSrc.includes('Shopify Plus'));
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });
 
 test('WooCommerce Development: 11-section import JSON preserves 100% verbatim copy, Media ID 5525, 3 projects, 9 services, 6 stages, 3 tech groups + note guard, 7 industries, 11 FAQs, CTAs, and production regression safety', () => {
@@ -13095,31 +12017,4 @@ test('WooCommerce Development: 11-section import JSON preserves 100% verbatim co
   });
   assert.equal(legacyRes.useFlexible, false);
   assert.equal(legacyRes.sections.length, 0);
-});
-
-test('WooCommerce Development: /woocommerce-development-new preview fetches post 5345, stays noindex/nofollow, canonical /woocommerce-development, and uses approved 9-item OfferCatalog schema', () => {
-  const previewSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'app/woocommerce-development-new/page.tsx'),
-    'utf8',
-  );
-  assert.ok(previewSrc.includes('fetchWordPressServiceSectionsById'));
-  assert.ok(previewSrc.includes('WOOCOMMERCE_SERVICE_ID = 5345'));
-  assert.ok(previewSrc.includes('index: false, follow: false'));
-  assert.ok(previewSrc.includes("absoluteUrl('/woocommerce-development')"));
-  assert.ok(previewSrc.includes('WooCommerce Development Company in Kochi, Kerala | Grehasoft'));
-  assert.ok(previewSrc.includes("'@type': 'WebPage'"));
-  assert.ok(previewSrc.includes("'@type': 'Service'"));
-  assert.ok(previewSrc.includes("'@type': 'BreadcrumbList'"));
-  assert.ok(previewSrc.includes("'@type': 'AdministrativeArea', name: 'Kerala'"));
-  assert.ok(previewSrc.includes('#localbusiness'));
-  assert.ok(previewSrc.includes('#website'));
-  assert.ok(previewSrc.includes("'@type': 'OfferCatalog'"));
-  assert.equal((previewSrc.match(/'@type': 'Offer'/g) || []).length, 9);
-  assert.ok(!previewSrc.includes('hostingersite.com'));
-  assert.ok(!previewSrc.includes('#organization'));
-  assert.ok(!previewSrc.includes("'@type': 'Organization'"));
-  assert.ok(!previewSrc.includes("'@type': 'FAQPage'"));
-  assert.ok(!previewSrc.includes('"@type": "FAQPage"'));
-  assert.ok(!previewSrc.includes('schema_json'));
-  assert.ok(!previewSrc.includes('TechnologyTemplate'));
 });

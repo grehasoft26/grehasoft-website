@@ -1,5 +1,5 @@
 /**
- * Website Design service page: local section data for the Phase B preview (/website-design-new).
+ * Website Design service page: local section data, now used only as a test fixture (production reads WordPress).
  *
  * Source: the approved Website Design content document. Copy is kept as written, except the approved edits:
  * brief-style phrases rewritten as natural page copy, no founding year (neutral wording until verified), and one FAQ
