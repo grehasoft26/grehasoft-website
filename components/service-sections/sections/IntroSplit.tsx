@@ -12,6 +12,19 @@ import { sectionBody } from '../introOverrides';
  * - With a visual: Framed Editorial Image + Lead Paragraph Hierarchy (~60% content / ~40% framed visual card),
  *   supporting both `visual-right` (default) and `visual-left`.
  */
+/** Intros whose image is shown without a card and fills the text column's height from xl (see `fillImage`). */
+const FILL_IMAGE_IDS = new Set([
+  'wordpress-expertise',
+  'graphic-design-solutions',
+  'logo-design-intro',
+  'webapp-intro',
+  'static-html-website-solutions',
+  'hybrid-app-intro',
+  'database-intro',
+  'ui-ux-intro',
+  'ios-app-intro',
+]);
+
 export default function IntroSplit({ section, headingId }: { section: IntroSplitSection; headingId: string }) {
   const { settings, visual, variant } = section;
   // Section-specific paragraph omissions (presentation only; WordPress content unchanged). See introOverrides.ts.
@@ -84,6 +97,13 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
   // spans 9.6%-95.9% of its width; this crop shows 9.3%-96.2%, so only the blank side margins are trimmed and
   // nothing is cut top or bottom. 1.20x was tested and cuts the left icon tile.
   const landscapeCard = isImage && settings.id === 'branding-intro';
+  // Cardless intros: no card around the image at any width (no border, background, padding, ring, shadow or glows);
+  // the image keeps its own rounded corners. From xl the image box spans the right column's full width and the text
+  // column's full height (top and bottom aligned, following the text if it changes) and the image covers it from the
+  // centre: never stretched, at least ~74% of the 16:9 artwork's width shown (only its blank side margins go). At
+  // 1024-1279px the narrower column would leave only ~45-60% of the width (cutting side labels), so there the image is
+  // shown whole at the column width, centred against the text. Below lg it stacks under the text as before.
+  const fillImage = isImage && FILL_IMAGE_IDS.has(settings.id ?? '');
   const hideStats = settings.id === 'branding-intro';
   const statsRow =
     (settings.id === 'branding-intro' || settings.id === 'bp-intro') && section.stats && section.stats.length > 0 && (
@@ -182,10 +202,10 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
         <div
           className={`relative mx-auto w-full max-w-[560px] lg:max-w-none ${
             variant === 'visual-left' ? 'lg:order-1' : ''
-          } ${portraitCard ? `lg:flex min-[1100px]:!block ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}` : ''}`}
+          } ${portraitCard ? `lg:flex min-[1100px]:!block ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}` : ''} ${fillImage ? 'lg:flex lg:items-center xl:block' : ''}`}
         >
           <div
-            className={`overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
+            className={fillImage ? 'relative w-full overflow-hidden rounded-[18px] xl:absolute xl:inset-0' : `overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
               portraitCard
                 ? `relative lg:w-full lg:max-w-[380px] min-[1100px]:absolute min-[1100px]:inset-y-0 min-[1100px]:!w-auto min-[1100px]:!max-w-none ${variant === 'visual-left' ? 'min-[1100px]:left-0' : 'min-[1100px]:right-0'}`
                 : landscapeCard
@@ -200,21 +220,27 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
             }`}
           >
             {/* Subtle restrained blue/green ambient glow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.16)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
-            />
-            <div className={`relative overflow-hidden rounded-[18px] ${portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center' : 'w-full'}`}>
+            {!fillImage && (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.16)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
+                />
+              </>
+            )}
+            <div className={`relative overflow-hidden rounded-[18px] ${fillImage ? 'xl:h-full' : portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center' : 'w-full'}`}>
               <Visual
                 visual={visual}
                 sizes="(max-width: 1023px) 92vw, 520px"
                 className={
                   portraitCard
                     ? 'block h-auto w-full !rounded-[18px] min-[1100px]:!h-full min-[1100px]:!object-contain'
+                    : fillImage
+                      ? 'block h-auto w-full !rounded-[18px] xl:!h-full xl:!object-cover xl:object-center'
                     : landscapeCard
                       ? 'block h-auto w-full !rounded-[18px] !object-contain lg:absolute lg:left-[-10.66%] lg:top-0 lg:!h-full lg:!w-[115%] lg:max-w-none'
                       : isImage

@@ -39,7 +39,7 @@ function parts(section: IntroSplitSection) {
 }
 
 test('default intro image: frame still spans the text column, image is centred and only scaled down to fit (no crop)', () => {
-  for (const id of ['business-app-intro', 'logo-design-intro', 'custom-ecommerce-development', 'bp-intro', undefined]) {
+  for (const id of ['business-app-intro', 'seo-intro', 'custom-ecommerce-development', 'bp-intro', undefined]) {
     const { visualCls, wrapperCls, gridCls, all } = parts(intro(id as string, portrait));
     // Text column and frame unchanged: the row stretches and the card fills the right column.
     assert.match(gridCls, /lg:items-stretch/);
@@ -70,7 +70,7 @@ test('Twitter and Branding keep their own image layouts; SVG illustrations are u
 });
 
 test('default intros keep their framed card and glows', () => {
-  const { all } = parts(intro('logo-design-intro', portrait));
+  const { all } = parts(intro('seo-intro', portrait));
   assert.ok(all.some((e) => typeof e.props?.className === 'string' && e.props.className.includes('rounded-[24px]')));
   assert.equal(all.filter((e) => typeof e.props?.className === 'string' && e.props.className.includes('blur-2xl')).length, 2);
 });
