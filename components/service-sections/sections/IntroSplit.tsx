@@ -23,7 +23,23 @@ const FILL_IMAGE_IDS = new Set([
   'database-intro',
   'ui-ux-intro',
   'ios-app-intro',
+  'youtube-marketing-services',
+  'brochure-design-intro',
+  'pwa-intro',
+  'mobile-app-intro',
+  'instagram-marketing-services',
+  'android-app-intro',
+  'seo-services-business-growth',
+  'api-intro',
 ]);
+/**
+ * Intros whose artwork has content up to its side edges, so the xl cover crop would cut it: the image sits in a compact
+ * card (very light background, 1px border, 20px corners, ~10px padding, no shadow). From lg the card spans the right
+ * column at exactly the text column's height (top and bottom aligned, following the text) and the whole image is
+ * centred in it with object-contain, capped at 100% of the card's width and height: never cropped, stretched or
+ * enlarged. Below lg the card hugs the image at its natural size, stacked under the text.
+ */
+const CONTAIN_IMAGE_IDS = new Set(['pwa-intro', 'api-intro', 'youtube-marketing-services']);
 
 export default function IntroSplit({ section, headingId }: { section: IntroSplitSection; headingId: string }) {
   const { settings, visual, variant } = section;
@@ -104,6 +120,7 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
   // 1024-1279px the narrower column would leave only ~45-60% of the width (cutting side labels), so there the image is
   // shown whole at the column width, centred against the text. Below lg it stacks under the text as before.
   const fillImage = isImage && FILL_IMAGE_IDS.has(settings.id ?? '');
+  const containImage = fillImage && CONTAIN_IMAGE_IDS.has(settings.id ?? '');
   const hideStats = settings.id === 'branding-intro';
   const statsRow =
     (settings.id === 'branding-intro' || settings.id === 'bp-intro') && section.stats && section.stats.length > 0 && (
@@ -202,10 +219,10 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
         <div
           className={`relative mx-auto w-full max-w-[560px] lg:max-w-none ${
             variant === 'visual-left' ? 'lg:order-1' : ''
-          } ${portraitCard ? `lg:flex min-[1100px]:!block ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}` : ''} ${fillImage ? 'lg:flex lg:items-center xl:block' : ''}`}
+          } ${portraitCard ? `lg:flex min-[1100px]:!block ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}` : ''} ${containImage ? '' : fillImage ? 'lg:flex lg:items-center xl:block' : ''}`}
         >
           <div
-            className={fillImage ? 'relative w-full overflow-hidden rounded-[18px] xl:absolute xl:inset-0' : `overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
+            className={containImage ? `relative w-full rounded-[20px] border p-2 sm:p-2.5 lg:absolute lg:inset-0 ${dark ? 'border-white/15 bg-white/[0.04]' : 'border-[#0753F6]/10 bg-[#F7F9FD]'}` : fillImage ? 'relative w-full overflow-hidden rounded-[18px] xl:absolute xl:inset-0' : `overflow-hidden rounded-[24px] border p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] sm:p-4 ${
               portraitCard
                 ? `relative lg:w-full lg:max-w-[380px] min-[1100px]:absolute min-[1100px]:inset-y-0 min-[1100px]:!w-auto min-[1100px]:!max-w-none ${variant === 'visual-left' ? 'min-[1100px]:left-0' : 'min-[1100px]:right-0'}`
                 : landscapeCard
@@ -232,13 +249,15 @@ export default function IntroSplit({ section, headingId }: { section: IntroSplit
                 />
               </>
             )}
-            <div className={`relative overflow-hidden rounded-[18px] ${fillImage ? 'xl:h-full' : portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center' : 'w-full'}`}>
+            <div className={`relative overflow-hidden rounded-[18px] ${containImage ? 'lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center !rounded-[14px]' : fillImage ? 'xl:h-full' : portraitCard ? 'min-[1100px]:aspect-[4/5] min-[1100px]:h-full' : landscapeCard ? 'w-full lg:aspect-[519/447]' : isImage ? 'lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center' : 'w-full'}`}>
               <Visual
                 visual={visual}
                 sizes="(max-width: 1023px) 92vw, 520px"
                 className={
                   portraitCard
                     ? 'block h-auto w-full !rounded-[18px] min-[1100px]:!h-full min-[1100px]:!object-contain'
+                    : containImage
+                      ? 'block h-auto w-full !rounded-[14px] !object-contain lg:!h-auto lg:!w-auto lg:max-h-full lg:max-w-full'
                     : fillImage
                       ? 'block h-auto w-full !rounded-[18px] xl:!h-full xl:!object-cover xl:object-center'
                     : landscapeCard

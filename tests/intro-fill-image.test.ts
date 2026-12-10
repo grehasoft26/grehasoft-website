@@ -49,9 +49,19 @@ const FILL_IDS = [
   'database-intro',
   'ui-ux-intro',
   'ios-app-intro',
+  'youtube-marketing-services',
+  'brochure-design-intro',
+  'pwa-intro',
+  'mobile-app-intro',
+  'instagram-marketing-services',
+  'android-app-intro',
+  'seo-services-business-growth',
+  'api-intro',
 ];
+/** Shown whole (object-contain) at every width instead of the xl cover fill. */
+const CONTAIN_IDS = ['pwa-intro', 'api-intro', 'youtube-marketing-services'];
 
-for (const id of FILL_IDS) {
+for (const id of FILL_IDS.filter((x) => !CONTAIN_IDS.includes(x))) {
   test(`${id}: no image card; image fills the text height from xl, shown whole and centred at lg`, () => {
     const { visual, ancestors, all } = parts(id);
     const container = ancestors[ancestors.length - 2];
@@ -73,3 +83,17 @@ test('other image intros keep the framed card', () => {
   assert.ok(!all.some((e) => e.props.className?.includes('xl:!object-cover')));
   assert.ok(all.some((e) => e.props.className?.includes('blur-2xl')));
 });
+
+for (const id of CONTAIN_IDS) {
+  test(`${id}: compact card at the text column's height; whole image (object-contain) centred inside`, () => {
+    const { visual, ancestors, all } = parts(id);
+    const container = ancestors[ancestors.length - 2];
+    const wrapper = ancestors[ancestors.length - 1];
+    assert.equal(container.props.className, 'relative w-full rounded-[20px] border p-2 sm:p-2.5 lg:absolute lg:inset-0 border-[#0753F6]/10 bg-[#F7F9FD]');
+    assert.ok(!/shadow/.test(container.props.className ?? ''), 'no shadow');
+    assert.ok(wrapper.props.className?.includes('lg:flex lg:h-full lg:w-full lg:items-center lg:justify-center'));
+    assert.equal(visual.props.className, 'block h-auto w-full !rounded-[14px] !object-contain lg:!h-auto lg:!w-auto lg:max-h-full lg:max-w-full');
+    assert.ok(!/object-cover/.test(visual.props.className ?? ''));
+    assert.ok(!all.some((e) => e.props.className?.includes('blur-2xl')), 'no glows');
+  });
+}
