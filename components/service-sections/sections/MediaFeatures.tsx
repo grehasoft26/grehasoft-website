@@ -118,15 +118,16 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
   );
 }
 
-const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro']);
+const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro']);
 
 /** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
   const { settings, body, visual, items, variant } = section;
   const dark = tone === 'dark';
   const isSwdevIntro = settings.id === 'swdev-intro';
-  // Frontend Development, Server & Cloud Solutions, Workflow Automation and Backend Development intros: from 1024px the visual card takes
-  // exactly the height of the copy column (top and bottom edges aligned) and the whole image is scaled down inside it.
+  // Frontend Development, Server & Cloud Solutions, Workflow Automation, Backend Development and CRM Software Development
+  // intros: from 1024px the visual card takes exactly the height of the copy column (top and bottom edges aligned) and the
+  // whole image is scaled down inside it.
   const isTextHeightVisual = TEXT_HEIGHT_VISUAL_IDS.has(settings.id ?? '');
 
   if (!visual) {

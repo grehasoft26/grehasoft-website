@@ -30,6 +30,7 @@ const SCOPED = [
   ['frontend-development', 'frontend-intro'],
   ['server-cloud-solutions', 'cloud-intro'],
   ['workflow-automation', 'workflow-intro'],
+  ['crm-software-development', 'crm-intro'],
 ] as const;
 
 for (const [page, id] of SCOPED) {
@@ -46,7 +47,7 @@ for (const [page, id] of SCOPED) {
 }
 
 test('other visual-right intros keep the sticky full-width visual card', () => {
-  for (const [page, id] of [['crm-software-development', 'crm-intro'], ['erp-software-development', 'erp-intro']] as const) {
+  for (const [page, id] of [['inventory-management-software', 'inventory-intro'], ['erp-software-development', 'erp-intro']] as const) {
     const html = render(load(page, id));
     assert.ok(html.includes('lg:sticky lg:top-28 lg:self-start'), id);
     assert.ok(html.includes('grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14 items-start"'), id);
