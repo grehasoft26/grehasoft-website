@@ -10,6 +10,7 @@ import { absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt } from
 import { blogPostingJsonLd, prepareAcfJsonLd, type JsonLdDocument } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 import { blogPostBreadcrumb } from '@/lib/breadcrumbs';
+import gradientStyles from '@/components/KochiIntroSection.module.css';
 
 interface PageProps {
   params: Promise<{
@@ -122,33 +123,38 @@ export default async function BlogDetails({ params }: PageProps) {
         description="Explore insights and updates"
         titleTag="p"
         breadcrumb={blogPostBreadcrumb(post, category)}
+        breadcrumbWrapLast
       />
 
       {/* TITLE SECTION */}
       <section className="section-padding">
         <div className="container-custom">
 
-          <h1
-            className="text-5xl font-bold text-dark mb-6"
-            dangerouslySetInnerHTML={{ __html: postData.title }}
-          />
+          {/* Title in the homepage brand gradient (.gradientText): an inline span, so every wrapped line gets the full
+              navy -> blue -> green gradient. Phones use the site's mobile section-H2 scale (SECTION_H2_CLASS: 28px, weight
+              900, line height 1.12, tracking -0.02em, balanced); from 768px the 48px title is unchanged. */}
+          <h1 className="text-5xl font-bold text-dark mb-6 max-md:text-[1.75rem] max-md:font-black max-md:leading-[1.12] max-md:tracking-[-0.02em] text-balance">
+            <span className={gradientStyles.gradientText} dangerouslySetInnerHTML={{ __html: postData.title }} />
+          </h1>
            <span className="px-3 py-1 bg-primary/10 text-primary rounded-full font-medium capitalize">
     {category.replace(/-/g, ' ')}
   </span>
-          <div className="flex items-center gap-6 text-sm text-text-gray border-b pb-6 mt-3">
-            <span>{postData.author}</span>
+          {/* Phones: the author on its own full-width row, then reading time, views and date on a second row. The row
+              wraps instead of overflowing; short values never break mid-phrase. From 768px it stays one row when it fits. */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-text-gray border-b pb-6 mt-3">
+            <span className="min-w-0 break-words max-md:basis-full">{postData.author}</span>
 
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4" />
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <Clock className="w-4 h-4 shrink-0" />
               3 min read
             </div>
 
-            <div className="flex items-center gap-2">
-              <Eye className="w-4 h-4" />
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <Eye className="w-4 h-4 shrink-0" />
               --
             </div>
 
-            <span className="ml-auto font-medium">{postData.date}</span>
+            <span className="ml-auto font-medium whitespace-nowrap">{postData.date}</span>
           </div>
 
         </div>
@@ -179,8 +185,9 @@ export default async function BlogDetails({ params }: PageProps) {
 
             {/* CENTER - CONTENT */}
             <div className="lg:col-span-6">
+              {/* Article section headings (h2-h6 from WordPress) in Grehasoft green, scoped to the article body only. */}
               <div
-                className="prose max-w-none"
+                className="prose max-w-none [&_:is(h2,h3,h4,h5,h6)]:text-accent"
                 dangerouslySetInnerHTML={{ __html: postData.contentHtml }}
               />
 

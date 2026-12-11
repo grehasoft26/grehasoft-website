@@ -24,6 +24,11 @@ interface PageHeaderProps {
   titleSize?: 'default' | 'service' | 'hub' | 'product';
   /** Shorter hero padding (128 / 56px instead of 160 / 80px) and a smaller title-to-description gap. Off by default. */
   compact?: boolean;
+  /**
+   * For long final crumbs (blog article titles): on phones the last chevron and crumb move together to a full-width
+   * second row; on tablets the trail wraps only when it does not fit; from 1024px the single row is unchanged.
+   */
+  breadcrumbWrapLast?: boolean;
 }
 
 // Size, line height and tracking per variant (the line height lives here so 'hub' can differ without affecting the others).
@@ -52,6 +57,7 @@ export default function PageHeader({
   breadcrumbSchema = true,
   titleSize = 'default',
   compact = false,
+  breadcrumbWrapLast = false,
 }: PageHeaderProps) {
   const pathname = usePathname();
 
@@ -82,13 +88,19 @@ export default function PageHeader({
           transition={{ duration: 0.8 }}
         >
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-6 max-w-3xl text-sm font-medium text-white/60">
+          <nav
+            aria-label="Breadcrumb"
+            className={`flex items-center gap-2 mb-6 max-w-3xl text-sm font-medium text-white/60 ${breadcrumbWrapLast ? 'max-lg:flex-wrap max-lg:gap-y-2' : ''}`}
+          >
             <Link href="/" className="hover:text-accent transition-colors">Home</Link>
             {breadcrumb
               .filter((item, index) => !(index === 0 && (item.href === '/' || item.name.trim().toLowerCase() === 'home')))
               .map((item, index, list) => (
-                <div key={index} className="flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4" />
+                <div
+                  key={index}
+                  className={`flex items-center gap-2 ${breadcrumbWrapLast && index === list.length - 1 ? 'min-w-0 max-md:basis-full max-md:items-start' : ''}`}
+                >
+                  <ChevronRight className={`w-4 h-4 ${breadcrumbWrapLast && index === list.length - 1 ? 'shrink-0 max-md:mt-0.5' : ''}`} />
                   <Link
                     href={item.href}
                     className={index === list.length - 1 ? 'text-accent' : 'hover:text-accent transition-colors'}
