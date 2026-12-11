@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Layers, Zap, Shield, BarChart } from 'lucide-react';
 import Link from 'next/link';
 import { toInternalHref } from '@/lib/internal-href';
-import PmsShowcaseSlider from '@/components/home/PmsShowcaseSlider';
+import PmsShowcaseVideo from '@/components/home/PmsShowcaseVideo';
 import ProductEcosystemIllustration from '@/components/products/ProductEcosystemIllustration';
 import { useEffect, useState } from 'react';
 
@@ -106,10 +106,10 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
             )}
           </motion.div>
 
-          {/* SLIDESHOW (left) + FEATURES 2 x 2 and CTAs (right) from xl, the slideshow taking about 46% of the content width
-              (0.95 : 1.05). From xl both columns stretch to the same height (the slideshow with its counter and controls),
-              and the right column puts the features at the top and the CTAs at the bottom, so both columns share top and
-              bottom edges. Below xl they stack: slideshow (up to 760px), features, then the CTAs centred. */}
+          {/* VIDEO (left) + FEATURES 2 x 2 and CTAs (right) from xl, the video taking about 46% of the content width
+              (0.95 : 1.05). From xl both columns stretch to the same height (the video frame), and the right column puts
+              the features at the top and the CTAs at the bottom, so both columns share top and bottom edges. Below xl
+              they stack: video (up to 760px), features, then the CTAs centred. */}
           <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-10 xl:gap-12 items-center xl:items-stretch">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -118,10 +118,10 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
               transition={{ duration: 0.8 }}
               className="relative mx-auto w-full max-w-[760px] xl:max-w-none"
             >
-              {/* PMS screenshot slideshow (local mock-data screenshots), filling the left column: about 555px wide from xl,
-                  up to 760px when stacked (below xl). No overlay badge: the eyebrow above the heading already says
+              {/* PMS product video (muted, looping, plays while on screen), filling the left column: about 555px wide from
+                  xl, up to 760px when stacked (below xl). No overlay badge: the eyebrow above the heading already says
                   "Our Flagship Product". */}
-              <PmsShowcaseSlider sizes="(max-width: 799px) 100vw, (max-width: 1279px) 760px, 580px" />
+              <PmsShowcaseVideo />
 
 
               <div className="absolute -top-20 -left-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl -z-10" />
@@ -133,10 +133,10 @@ export default function Products({ data, headingSize = 'default' }: ProductsProp
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="mx-auto flex w-full max-w-3xl xl:max-w-none flex-col gap-8 xl:justify-between xl:pt-[9px] xl:pb-5"
+              className="mx-auto flex w-full max-w-3xl xl:max-w-none flex-col gap-8 xl:justify-between xl:pt-[9px] xl:pb-[13px]"
             >
-              {/* From xl: pt-[9px] starts the features level with the slideshow image (inside its 9px frame); pb-5 lifts the
-                  CTA row 20px so its top lines up with the slide title row and its bottom sits within the controls row. */}
+              {/* From xl: pt-[9px] starts the features level with the top of the video (inside its frame) and pb-[13px]
+                  ends the CTA row level with the bottom of the video. */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 xl:gap-y-10">
                 {features.map((feature, index) => {
                   const Icon = feature.icon;

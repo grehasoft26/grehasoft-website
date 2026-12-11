@@ -220,7 +220,7 @@ export default function WhyChooseUs() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base sm:text-[17px] font-black text-dark tracking-tight leading-snug group-hover:text-primary transition-colors">
+                  <h3 className="text-base sm:text-[17px] font-black text-accent tracking-tight leading-snug group-hover:text-primary transition-colors">
                     {title}
                   </h3>
                   <p className="text-gray-600 text-sm leading-normal mt-0.5">

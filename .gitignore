@@ -9,6 +9,8 @@ coverage/
 !.env.example
 public/videos
 *.mp4
+# The homepage PMS showcase video ships with the site (components/home/PmsShowcaseVideo.tsx).
+!public/images/pms-showcase/GREHASOFT_PMS_Showcase.mp4
 # dependencies
 node_modules
 

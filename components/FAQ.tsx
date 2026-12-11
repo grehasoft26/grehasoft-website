@@ -11,7 +11,21 @@ import {
   Briefcase, 
   HelpCircle as HelpIcon,
   HelpCircle as SupportIcon,
-  MessageCircle
+  MessageCircle,
+  Lightbulb,
+  Building2,
+  Layers,
+  Workflow,
+  ShoppingCart,
+  Code2,
+  TrendingUp,
+  Route,
+  Globe,
+  Package,
+  Award,
+  MapPin,
+  Rocket,
+  type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -28,6 +42,24 @@ const categories = [
 
 // Homepage FAQ content (14 questions) lives in lib/content/home-faqs.ts; the homepage FAQPage schema uses the same list.
 const faqs = HOME_FAQS;
+
+// One icon per question (by FAQ id), chosen for what the question asks about; shown in place of a number.
+const FAQ_ICONS: Record<number, LucideIcon> = {
+  1: Lightbulb, // What does Grehasoft do?
+  2: Building2, // Is Grehasoft an IT company in Kochi?
+  3: Layers, // What types of digital solutions does Grehasoft provide?
+  4: Workflow, // Does Grehasoft provide end-to-end IT and digital solutions?
+  5: Briefcase, // Can I hire Grehasoft for only one service?
+  6: ShoppingCart, // Does Grehasoft develop websites and e-commerce platforms?
+  7: Code2, // Does Grehasoft develop custom software and mobile applications?
+  8: TrendingUp, // Does Grehasoft provide SEO and digital marketing services?
+  9: Route, // How does Grehasoft approach a digital project?
+  10: Globe, // Does Grehasoft work with businesses outside Kochi?
+  11: Package, // Does Grehasoft have its own software product?
+  12: Award, // What experience does Grehasoft have in IT and digital services?
+  13: MapPin, // Where is Grehasoft located?
+  14: Rocket, // How can a business start a project with Grehasoft?
+};
 
 export default function FAQ() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -132,10 +164,13 @@ export default function FAQ() {
                         "w-full text-left px-3.5 py-2.5 rounded-box-sm font-bold text-sm flex items-center gap-2.5 transition-all cursor-pointer",
                         isActive
                           ? "bg-primary text-white shadow-md shadow-primary/10"
-                          : "text-dark hover:bg-gray-50 bg-transparent border border-transparent hover:border-gray-100"
+                          : "hover:bg-gray-50 bg-transparent border border-transparent hover:border-gray-100",
+                        // The three category labels read in brand green when not selected; "All Questions" stays dark.
+                        !isActive && (cat.id === 'all' ? "text-dark" : "text-accent")
                       )}
                     >
-                      <Icon className={cn("w-4 h-4 flex-shrink-0", isActive ? "text-white" : "text-text-gray")} />
+                      {/* Category icons are brand blue when not selected (white on the selected blue button); "All Questions" keeps grey. */}
+                      <Icon className={cn("w-4 h-4 flex-shrink-0", isActive ? "text-white" : cat.id === 'all' ? "text-text-gray" : "text-primary")} />
                       <span>{cat.name}</span>
                     </button>
                   );
@@ -184,6 +219,9 @@ export default function FAQ() {
               {filteredFaqs.length > 0 ? (
                 filteredFaqs.map((faq, index) => {
                   const isExpanded = expandedId === faq.id;
+                  const FaqIcon = FAQ_ICONS[faq.id] ?? HelpIcon;
+                  // Alternates down the list as shown (also after filtering): blue, green, blue...
+                  const isBlue = index % 2 === 0;
                   return (
                     <motion.div
                       layout
@@ -207,12 +245,12 @@ export default function FAQ() {
                         className="w-full text-left px-5 py-3.5 md:px-6 md:py-4 flex items-center gap-3.5 justify-between cursor-pointer select-none"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          {/* Sequential Tag Indicator */}
+                          {/* Topic icon in a soft brand tile, alternating blue and green (decorative) */}
                           <span aria-hidden="true" className={cn(
-                            "flex-shrink-0 w-6 h-6 rounded-lg text-[12px] sm:text-[10px] font-black flex items-center justify-center font-mono",
-                            isExpanded ? "bg-primary/10 text-primary" : "bg-gray-100 text-text-gray/80"
+                            "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-box-sm",
+                            isBlue ? "bg-primary/10 text-primary" : "bg-accent/10 text-accent"
                           )}>
-                            Q{index + 1}
+                            <FaqIcon className="h-[18px] w-[18px]" strokeWidth={2} />
                           </span>
                           <span className={cn(
                             "min-w-0 text-[15px] md:text-base font-bold tracking-tight text-dark leading-snug text-pretty",
@@ -244,7 +282,7 @@ export default function FAQ() {
                         )}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-5 pb-4 md:px-6 md:pb-5 pl-[56px] md:pl-[60px] text-text-gray text-sm md:text-[15px] leading-relaxed border-t border-gray-100/80 pt-3">
+                          <div className="px-5 pb-4 md:px-6 md:pb-5 pl-[68px] md:pl-[72px] text-text-gray text-sm md:text-[15px] leading-relaxed border-t border-gray-100/80 pt-3">
                             {faq.answer}
                           </div>
                         </div>

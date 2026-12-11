@@ -1,18 +1,22 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowRight, Megaphone, Code, Laptop, Workflow } from 'lucide-react';
+import { ArrowRight, Megaphone, Code, Laptop, Workflow, ShoppingCart, Smartphone } from 'lucide-react';
 import Link from 'next/link';
 import styles from './KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
+// Two per row from sm (one per row at lg, where the column is narrow). `tone` is the title colour; the icon takes
+// the other brand colour (blue title, green icon, or the reverse).
 const capabilities = [
-  { title: 'Website & Technology Solutions', Icon: Laptop },
-  { title: 'SEO & Digital Marketing', Icon: Megaphone },
-  { title: 'Custom Software & Applications', Icon: Code },
-  { title: 'Digital Products & Business Platforms', Icon: Workflow },
-];
+  { title: 'Website & Technology Solutions', Icon: Laptop, tone: 'blue' },
+  { title: 'SEO & Digital Marketing', Icon: Megaphone, tone: 'green' },
+  { title: 'Custom Software & Applications', Icon: Code, tone: 'green' },
+  { title: 'Digital Products & Business Platforms', Icon: Workflow, tone: 'blue' },
+  { title: 'E-Commerce Solutions', Icon: ShoppingCart, tone: 'blue' },
+  { title: 'Mobile App Development', Icon: Smartphone, tone: 'green' },
+] as const;
 
 const featureCards = [
   {
@@ -71,14 +75,15 @@ export default function TrustedITSection() {
               </div>
 
               {/* Capability points */}
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
-                {capabilities.map(({ title, Icon }) => (
+              {/* auto-rows-fr: every row as tall as the tallest, so one- and two-line titles give even cards. */}
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 auto-rows-fr gap-2.5">
+                {capabilities.map(({ title, Icon, tone }) => (
                   <li
                     key={title}
                     className="flex items-center gap-2.5 min-w-0 bg-gray-50 border border-gray-100 py-2 px-3.5 rounded-box-sm"
                   >
-                    <Icon aria-hidden="true" className="w-4 h-4 text-primary shrink-0" />
-                    <span className="text-sm font-semibold leading-snug text-dark/90">{title}</span>
+                    <Icon aria-hidden="true" className={`w-4 h-4 shrink-0 ${tone === 'blue' ? 'text-accent' : 'text-primary'}`} />
+                    <span className={`text-sm font-semibold leading-snug ${tone === 'blue' ? 'text-primary' : 'text-accent'}`}>{title}</span>
                   </li>
                 ))}
               </ul>

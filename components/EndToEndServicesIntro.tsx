@@ -163,7 +163,7 @@ export default function EndToEndServicesIntro() {
                       {/* Content */}
                       <div className={`flex-1 min-w-0 pt-1.5 ${isLast ? '' : 'pb-3.5'}`}>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm sm:text-base font-bold text-dark group-hover:text-primary transition-colors duration-200">
+                          <h3 className="text-sm sm:text-base font-bold text-accent group-hover:text-primary transition-colors duration-200">
                             {step.title}
                           </h3>
                           <Icon className="w-3.5 h-3.5 text-gray-400 group-hover:text-accent transition-colors duration-200 hidden sm:block" aria-hidden="true" />
