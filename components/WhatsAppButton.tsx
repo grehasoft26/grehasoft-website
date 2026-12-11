@@ -22,7 +22,8 @@ export default function WhatsAppButton() {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      if (!mq.matches || y < TOP_ZONE) {
+      // Never hidden while docked in the footer (data-footer-docked, set by Footer).
+      if (!mq.matches || y < TOP_ZONE || document.documentElement.dataset.footerDocked !== undefined) {
         setHidden(false);
       } else if (y > lastY + THRESHOLD) {
         // Scrolling down (reading): move out of the way so it never sits over text or links.
@@ -45,7 +46,11 @@ export default function WhatsAppButton() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     mq.addEventListener("change", onMedia);
+    // Re-check when Footer docks/undocks it, so it is never left hidden (or out of the tab order) in the footer.
+    const dockObserver = new MutationObserver(onMedia);
+    dockObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-footer-docked"] });
     return () => {
+      dockObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       mq.removeEventListener("change", onMedia);
       if (frame) window.cancelAnimationFrame(frame);
@@ -61,11 +66,19 @@ export default function WhatsAppButton() {
       // Hidden on phones while scrolling down: out of view, not clickable and out of the tab order.
       tabIndex={hidden ? -1 : undefined}
       data-hidden={hidden ? "true" : undefined}
+      // Floats bottom-left; once the footer is reached (data-footer-docked on <html>, set by Footer) it docks
+      // into the footer's bottom row, centred in its 72px height, and is always shown there.
       className={`
         fixed
         bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4
         sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))] sm:left-5
         md:bottom-6 md:left-6
+        [[data-footer-docked]_&]:bottom-[calc(var(--footer-dock-bottom,0px)+12px)]
+        sm:[[data-footer-docked]_&]:bottom-[calc(var(--footer-dock-bottom,0px)+8px)]
+        [[data-footer-docked]_&]:left-[var(--footer-dock-left,1rem)]
+        [[data-footer-docked]_&]:pointer-events-auto
+        [[data-footer-docked]_&]:translate-y-0
+        [[data-footer-docked]_&]:opacity-100
         z-[9999]
 
         w-12 h-12
@@ -77,8 +90,10 @@ export default function WhatsAppButton() {
 
         flex items-center justify-center
 
-        transition-all duration-300
+        transition-[transform,translate,scale,opacity,box-shadow] duration-300
+        [[data-footer-dock-anim]_&]:transition-[transform,translate,scale,opacity,box-shadow,bottom,left]
         motion-reduce:transition-none
+        motion-reduce:[[data-footer-dock-anim]_&]:transition-none
         hover:scale-110
         hover:shadow-[0_0_25px_rgba(37,211,102,0.6)]
 

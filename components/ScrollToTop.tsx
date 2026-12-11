@@ -51,7 +51,9 @@ export default function ScrollToTop() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-gray-150 bg-white text-dark shadow-xl cursor-pointer hover:bg-gray-50 focus:outline-none transition-colors"
+          // Floats bottom-right; once the footer is reached (data-footer-docked on <html>, set by Footer) it docks into
+          // the footer's bottom row, centred in its 72px height. bottom/right animate only during that hand-over.
+          className="fixed bottom-8 right-8 [[data-footer-docked]_&]:bottom-[calc(var(--footer-dock-bottom,0px)+12px)] [[data-footer-docked]_&]:right-[var(--footer-dock-right,2rem)] z-50 flex h-12 w-12 items-center justify-center rounded-full border border-gray-150 bg-white text-dark shadow-xl cursor-pointer hover:bg-gray-50 focus:outline-none transition-colors duration-150 [[data-footer-dock-anim]_&]:transition-[color,background-color,border-color,bottom,right] [[data-footer-dock-anim]_&]:duration-300 motion-reduce:[[data-footer-dock-anim]_&]:transition-none"
           aria-label="Back to top"
         >
           <ArrowUp className="w-5 h-5 stroke-[2.5]" />

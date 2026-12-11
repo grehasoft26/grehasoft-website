@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import axios from "@/lib/axios";
 import { getPage, getMenu } from "@/lib/backend-api";
 import Link from "next/link";
@@ -58,9 +58,102 @@ interface FooterProps {
   initialMenu?: any[];
 }
 
+/** Start tracking the copyright row this far before it scrolls into view. */
+const TRACK_MARGIN = "0px 0px 240px 0px";
+/** Length (ms) of the slide between the floating and docked positions; must match duration-300 on the buttons. */
+const DOCK_ANIM_MS = 300;
+/** Undock threshold margin (px) below the dock threshold. */
+const DOCK_HYSTERESIS = 16;
+
 export default function Footer({ initialData, initialMenu }: FooterProps) {
   const [footerState, setFooterState] = useState<any>(initialData || null);
   const [menu, setMenu] = useState<any[]>(initialMenu || []);
+  const dividerRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+
+  /*
+   * Docks the floating WhatsApp and Back to Top buttons into the footer's bottom row. The copyright row scrolls up
+   * through the corners where they float, so once it enters the viewport the buttons "dock": <html> gets
+   * data-footer-docked, and they take their place in the dock row below the copyright row (centred in it, on the
+   * footer content's left and right edges), moving with the footer from then on. Leaving undocks them back to their
+   * floating spots. The hand-over slides over DOCK_ANIM_MS (data-footer-dock-anim); afterwards they follow the
+   * scroll exactly. Positions are published as CSS variables (--footer-dock-bottom/left/right) straight to the
+   * DOM, with rAF-throttled scroll/resize tracking switched on by an IntersectionObserver only near the footer.
+   */
+  useEffect(() => {
+    const divider = dividerRef.current;
+    const dock = dockRef.current;
+    if (!divider || !dock) return;
+    const root = document.documentElement;
+    let frame = 0;
+    let tracking = false;
+    let docked = false;
+    let animTimer = 0;
+
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const r = dock.getBoundingClientRect();
+      root.style.setProperty("--footer-dock-bottom", `${Math.round(vh - r.bottom)}px`);
+      root.style.setProperty("--footer-dock-left", `${Math.round(r.left)}px`);
+      root.style.setProperty("--footer-dock-right", `${Math.round(root.clientWidth - r.right)}px`);
+      // Dock as the copyright row enters the viewport; undock only once it is DOCK_HYSTERESIS px back below it, so
+      // scroll jitter at the threshold cannot toggle the state.
+      const top = divider.getBoundingClientRect().top;
+      const next = docked ? top < vh + DOCK_HYSTERESIS : top < vh;
+      if (next === docked) return;
+      docked = next;
+      root.dataset.footerDockAnim = "";
+      window.clearTimeout(animTimer);
+      animTimer = window.setTimeout(() => {
+        delete root.dataset.footerDockAnim;
+      }, DOCK_ANIM_MS);
+      if (docked) root.dataset.footerDocked = "";
+      else delete root.dataset.footerDocked;
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const setTracking = (on: boolean) => {
+      if (on === tracking) return;
+      tracking = on;
+      if (on) {
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule);
+      } else {
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+      }
+    };
+
+    update();
+    let observer: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setTracking(entry.isIntersecting);
+          // One exact update on every change, so leaving the footer always undocks.
+          schedule();
+        },
+        { rootMargin: TRACK_MARGIN },
+      );
+      observer.observe(divider);
+    } else {
+      setTracking(true);
+    }
+
+    return () => {
+      observer?.disconnect();
+      setTracking(false);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.clearTimeout(animTimer);
+      delete root.dataset.footerDocked;
+      delete root.dataset.footerDockAnim;
+      root.style.removeProperty("--footer-dock-bottom");
+      root.style.removeProperty("--footer-dock-left");
+      root.style.removeProperty("--footer-dock-right");
+    };
+  }, []);
 
   const footer = footerState || DEFAULT_FOOTER;
   const socialLinks = Object.keys(socialMap)
@@ -128,8 +221,8 @@ menuArray.forEach((item) => {
   }));
 
   return (
-    // Phones: extra bottom space so the last footer rows scroll clear of the floating WhatsApp button.
-    <footer className="bg-dark text-white pt-12 pb-24 md:pt-14 md:pb-8 overflow-hidden">
+    // Bottom padding is only the device safe area: the dock row below the copyright row holds the floating buttons.
+    <footer className="bg-dark text-white pt-12 md:pt-14 pb-[env(safe-area-inset-bottom)] overflow-hidden">
       <div className="container-custom">
         {/* Phones: two columns, the brand block spanning both and the menus side by side (an odd last menu spans both,
             its links in two content-sized columns). From md the existing 2-column / 5-column layouts apply. */}
@@ -254,7 +347,11 @@ menuArray.forEach((item) => {
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col md:flex-row items-center justify-between pt-6 border-t border-white/10 gap-3 md:gap-6">
+        <div
+          ref={dividerRef}
+          data-footer-divider
+          className="flex flex-col md:flex-row items-center justify-between pt-6 border-t border-white/10 gap-3 md:gap-6"
+        >
           <p className="text-white/40 text-sm">
             © {new Date().getFullYear()} Grehasoft. All Rights Reserved.
           </p>
@@ -269,6 +366,9 @@ menuArray.forEach((item) => {
             Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> by Grehasoft Team
           </p>
         </div>
+
+        {/* Dock row: WhatsApp (left) and Back to Top (right) settle here, centred, once the footer is reached. */}
+        <div ref={dockRef} data-footer-dock aria-hidden="true" className="mt-4 h-[72px]" />
       </div>
     </footer>
   );
