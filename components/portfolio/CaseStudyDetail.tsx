@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, CheckCircle2 } from "lucide-react";
 import CTABottomSection from "@/components/CTABottomSection";
@@ -12,6 +13,19 @@ import EyebrowMark from '@/components/ui/EyebrowMark';
 import introStyles from '@/components/KochiIntroSection.module.css';
 import { SectionHeading } from '@/components/service-sections/SectionHeader';
 import { portfolioBreadcrumb } from '@/lib/breadcrumbs';
+
+// The local fallback image (used when a project has no featured image) and the 3:2 ratio the portfolio
+// images are uploaded at, used when WordPress does not report a file's dimensions.
+const FALLBACK_IMAGE = { src: "/images/fallback.jpg", width: 1254, height: 1254 };
+const DEFAULT_RATIO = { width: 1536, height: 1024 };
+
+// A next/image source: the WordPress URL with its reported dimensions, or the local fallback image.
+function portfolioImage(src: unknown, details: any): { src: string; width: number; height: number } {
+  if (typeof src !== "string" || !src) return FALLBACK_IMAGE;
+  const width = Number(details?.width);
+  const height = Number(details?.height);
+  return width > 0 && height > 0 ? { src, width, height } : { src, ...DEFAULT_RATIO };
+}
 
 // Data is loaded on the server (app/portfolio/[slug]/page.tsx), so the case
 // study is in the initial HTML and unknown projects return a real 404.
@@ -29,9 +43,8 @@ export default function CaseStudyDetail({
   // details (summary, image, challenge/solution, results and the sidebar details), just before Related Works.
   const proposalTriggerRef = useRef<HTMLDivElement>(null);
 
-  const image =
-    data?._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-    "/images/fallback.jpg";
+  const featured = data?._embedded?.["wp:featuredmedia"]?.[0];
+  const image = portfolioImage(featured?.source_url, featured?.media_details);
 
   return (
 
@@ -231,10 +244,16 @@ export default function CaseStudyDetail({
 
                 <div className="rounded-box-lg overflow-hidden shadow-2xl">
 
-                  <img
-                    src={image}
-                    alt={data.title?.rendered}
-                    className="w-full"
+                  {/* Below the first screen and never the LCP element, so it loads lazily; next/image serves a
+                      resized WebP instead of the full-size WordPress original. */}
+                  <Image
+                    src={image.src}
+                    alt={data.title?.rendered ?? ''}
+                    width={image.width}
+                    height={image.height}
+                    sizes="(max-width: 767px) 100vw, 790px"
+                    loading="lazy"
+                    className="h-auto w-full"
                   />
 
                 </div>
@@ -338,8 +357,12 @@ export default function CaseStudyDetail({
               .slice(0, 2)
               .map((item) => {
 
-                const img =
-                  item._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+                // Cards are at most ~600px wide, so WordPress's "large" (1024px) size is enough.
+                const media = item._embedded?.["wp:featuredmedia"]?.[0];
+                const large = media?.media_details?.sizes?.large;
+                const img = large?.source_url
+                  ? portfolioImage(large.source_url, large)
+                  : portfolioImage(media?.source_url, media?.media_details);
 
                 return (
 
@@ -350,10 +373,14 @@ export default function CaseStudyDetail({
 
                     <div className="group">
 
-                      <img
-                        src={img}
-                        alt={item.title?.rendered}
-                        className="rounded-box-lg mb-4"
+                      <Image
+                        src={img.src}
+                        alt={item.title?.rendered ?? ''}
+                        width={img.width}
+                        height={img.height}
+                        sizes="(max-width: 767px) 100vw, 600px"
+                        loading="lazy"
+                        className="rounded-box-lg mb-4 h-auto w-full"
                       />
 
                       <h3 className="text-xl md:text-2xl font-bold leading-snug text-dark mb-1 group-hover:text-primary">

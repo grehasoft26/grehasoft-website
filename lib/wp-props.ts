@@ -27,17 +27,32 @@ const ogImages = (yoast: any): YoastHeadJson | undefined =>
     ? { og_image: yoast.og_image.map((img: any) => pick(img, ['width', 'height', 'url', 'type'])) }
     : undefined;
 
-// withAlt keeps the Media Library alt text (always a string, '' when unset).
-const featuredMedia = (item: any, withSizes = false, withAlt = false) => {
+// Pixel width and height of a media file or size, only when WordPress reports both as positive numbers.
+const mediaDimensions = (details: any): { width: number; height: number } | Record<string, never> => {
+  const width = Number(details?.width);
+  const height = Number(details?.height);
+  return width > 0 && height > 0 ? { width, height } : {};
+};
+
+// withSizes keeps the "large" size URL; withAlt keeps the Media Library alt text (always a string, '' when unset);
+// withDimensions keeps the pixel width and height of the original (and of "large", with withSizes), for next/image.
+const featuredMedia = (item: any, withSizes = false, withAlt = false, withDimensions = false) => {
   const media = item?._embedded?.['wp:featuredmedia'];
   if (!Array.isArray(media)) return undefined;
-  return media.map((m: any) => ({
-    source_url: m?.source_url,
-    ...(withAlt ? { alt_text: typeof m?.alt_text === 'string' ? m.alt_text.trim() : '' } : {}),
-    ...(withSizes && m?.media_details?.sizes?.large?.source_url
-      ? { media_details: { sizes: { large: { source_url: m.media_details.sizes.large.source_url } } } }
-      : {}),
-  }));
+  return media.map((m: any) => {
+    const large = m?.media_details?.sizes?.large;
+    const details = {
+      ...(withDimensions ? mediaDimensions(m?.media_details) : {}),
+      ...(withSizes && large?.source_url
+        ? { sizes: { large: { source_url: large.source_url, ...(withDimensions ? mediaDimensions(large) : {}) } } }
+        : {}),
+    };
+    return {
+      source_url: m?.source_url,
+      ...(withAlt ? { alt_text: typeof m?.alt_text === 'string' ? m.alt_text.trim() : '' } : {}),
+      ...(Object.keys(details).length ? { media_details: details } : {}),
+    };
+  });
 };
 
 /** Clients / ClientsCarouselSection: id, title, logo URL, website URL. */
@@ -76,21 +91,21 @@ const PORTFOLIO_DETAIL_ACF = [
   'result_1', 'result_2', 'result_3', 'result_4',
 ] as const;
 
-/** Portfolio detail page: the ACF fields it renders and the featured image. */
+/** Portfolio detail page: the ACF fields it renders and the featured image with its pixel dimensions. */
 export const trimPortfolioDetail = (project: any) => ({
   id: project?.id,
   title: { rendered: project?.title?.rendered ?? '' },
   acf: pick(project?.acf, PORTFOLIO_DETAIL_ACF),
-  _embedded: { 'wp:featuredmedia': featuredMedia(project) },
+  _embedded: { 'wp:featuredmedia': featuredMedia(project, false, false, true) },
 });
 
-/** "Related works" cards on the portfolio detail page. */
+/** "Related works" cards on the portfolio detail page: featured image, its "large" size, and their dimensions. */
 export const trimPortfolioRelated = (projects: WPList) =>
   (projects || []).map((project) => ({
     id: project?.id,
     slug: project?.slug,
     title: { rendered: project?.title?.rendered ?? '' },
-    _embedded: { 'wp:featuredmedia': featuredMedia(project) },
+    _embedded: { 'wp:featuredmedia': featuredMedia(project, true, false, true) },
   }));
 
 /** Blog cards: title, excerpt, date, author name, featured image (with alt text) and categories. */

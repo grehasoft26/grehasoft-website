@@ -31,6 +31,7 @@ import FinalCta from '../components/service-sections/sections/FinalCta';
 import ServiceSections, { formatLogoProjectAlt } from '../components/service-sections/ServiceSections';
 import IconGrid from '../components/service-sections/sections/IconGrid';
 import CtaLink from '../components/service-sections/CtaLink';
+import { makeNextImageRenderable } from './support/next-image';
 
 const require = createRequire(import.meta.url);
 const { renderToStaticMarkup } = require('react-dom/server') as {
@@ -10721,12 +10722,24 @@ test('Social Media Marketing Service Page: 13-section JSON parses cleanly with e
     for (const item of caseStudies.items) {
       assert.ok((item.image?.alt || '').length > 10);
     }
-    const html = renderToStaticMarkup(
-      React.createElement(CardGrid, {
-        headingId: 'smm-cs-h',
-        section: { ...caseStudies, settings: { ...caseStudies.settings, eyebrow: undefined } },
-      }),
-    );
+    // The case-study logos render through next/image, which only skips its next.config.js remote-host check
+    // (not loaded outside a Next build) under NODE_ENV 'test'.
+    makeNextImageRenderable();
+    const env = process.env as Record<string, string | undefined>;
+    const previousNodeEnv = env.NODE_ENV;
+    env.NODE_ENV = 'test';
+    let html: string;
+    try {
+      html = renderToStaticMarkup(
+        React.createElement(CardGrid, {
+          headingId: 'smm-cs-h',
+          section: { ...caseStudies, settings: { ...caseStudies.settings, eyebrow: undefined } },
+        }),
+      );
+    } finally {
+      if (previousNodeEnv === undefined) delete env.NODE_ENV;
+      else env.NODE_ENV = previousNodeEnv;
+    }
     assert.ok(html.includes('md:grid-cols-2'));
     assert.ok(html.includes('ksfe.png'));
     assert.ok(html.includes('global-bussiness-1.png'));

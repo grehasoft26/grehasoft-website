@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import { toInternalHref } from '@/lib/internal-href';
@@ -626,12 +627,18 @@ export default function CardGrid({ section, headingId }: { section: CardGridSect
             >
               {item.image && (
                 <div className="flex h-28 w-full items-center justify-center border-b border-dark/[0.06] bg-white px-6 py-4 sm:h-32 md:h-36">
-                  <img
-                    src={item.image.url}
-                    alt={item.image.alt}
-                    loading="lazy"
-                    className="max-h-full max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:max-w-[220px]"
-                  />
+                  {/* Positioned logo box (full height, 200/220px max width): next/image fills it with object-contain,
+                      so each logo keeps its proportions and is served resized instead of the full-size original. */}
+                  <span className="relative block h-full w-full max-w-[200px] sm:max-w-[220px]">
+                    <Image
+                      src={item.image.url}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 767px) 96px, 132px"
+                      loading="lazy"
+                      className="object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  </span>
                 </div>
               )}
               <div className="flex flex-1 flex-col p-5">
