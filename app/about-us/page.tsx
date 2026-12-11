@@ -306,7 +306,7 @@ export default function AboutPage() {
                         {pillar.icon}
                       </div>
                     )}
-                    <h3 className={`text-2xl font-black text-dark tracking-tight ${idx > 0 ? 'min-w-0' : 'mb-2'}`}>
+                    <h3 className={`text-2xl font-black text-accent tracking-tight ${idx > 0 ? 'min-w-0' : 'mb-2'}`}>
                       {pillar.title}
                     </h3>
                   </div>
@@ -351,7 +351,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          {/* Four columns from 1280px: with the icon beside the heading, 1024px columns would stack titles 4-5 lines deep. */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6">
             {customServices.map((service, index) => (
               <motion.div
                 key={index}
@@ -363,15 +364,15 @@ export default function AboutPage() {
                 className="bg-white px-6 py-5 rounded-box-lg border border-gray-100 hover:border-primary/20 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="mb-4 flex items-center">
-                    <div className="w-12 h-12 rounded-box-sm bg-primary/5 group-hover:bg-primary group-hover:text-white flex items-center justify-center text-primary border border-primary/5 transition-colors">
+                  {/* Icon left, heading beside it (vertically centred; long titles wrap beside the icon), description below. */}
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="w-12 h-12 shrink-0 rounded-box-sm bg-primary/5 group-hover:bg-primary group-hover:text-white flex items-center justify-center text-primary border border-primary/5 transition-colors">
                       {service.icon}
                     </div>
+                    <h3 className="min-w-0 text-base font-black text-accent tracking-tight group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
                   </div>
-                  
-                  <h3 className="text-base font-black text-dark mb-2 tracking-tight group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
                     {service.desc}
                   </p>
@@ -571,7 +572,7 @@ export default function AboutPage() {
                   <div className="w-10 h-10 rounded-box-sm bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
                     {str.icon}
                   </div>
-                  <h3 className="text-lg font-black text-dark tracking-tight">
+                  <h3 className="text-lg font-black text-accent tracking-tight">
                     {str.title}
                   </h3>
                 </div>
