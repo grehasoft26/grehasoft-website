@@ -333,8 +333,9 @@ export default function BrandStoryPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white px-5 py-5 md:px-6 rounded-box-lg border border-primary/20 shadow-xl relative overflow-hidden group"
+              className="bg-white px-5 py-5 max-sm:pt-12 max-sm:pb-6 md:px-6 rounded-box-lg border border-primary/20 shadow-xl relative overflow-hidden group"
             >
+              {/* Phones: the card's extra top padding (pt-12) keeps the logo clear of this corner badge. */}
               <div className="absolute top-0 right-0 px-4 py-1.5 bg-primary text-[12px] sm:text-[10px] font-black uppercase text-white rounded-bl-box-lg">
                 Current Standard
               </div>
