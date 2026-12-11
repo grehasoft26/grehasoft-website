@@ -127,6 +127,33 @@
   filter: drop-shadow(0 0 10px rgba(7, 83, 246, 0.42));
 }
 
+/* Phones mark the selected plate with a rim drawn in the artwork (PlateHighlight), shown by opacity alone:
+   a blurred drop-shadow on a moving SVG group is recomputed every frame of the reveal. */
+.plateHighlight {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+@media (max-width: 639px) {
+  .root[data-active-plate] .plateGroup {
+    filter: none;
+    transition: none;
+  }
+
+  .root[data-active-plate='0'] .plate0 .plateHighlight,
+  .root[data-active-plate='1'] .plate1 .plateHighlight,
+  .root[data-active-plate='2'] .plate2 .plateHighlight {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plateGroup,
+  .plateHighlight {
+    transition: none;
+  }
+}
+
 /* Visible cards take the pointer so a tap on one is not passed to the core button underneath. A mouse
    over a card is still over the visual, so it folds like anywhere else (no card hover effect). */
 .root[data-open] .card {
@@ -299,7 +326,8 @@
    KochiTechPlatform.tsx, never from the viewport): mouse, touch / pen tap, or keyboard. */
 .hintMouse,
 .hintTouch,
-.hintKeyboard {
+.hintKeyboard,
+.hintPhone {
   display: none;
 }
 
@@ -307,6 +335,13 @@
 .root[data-input='touch'] .hintTouch,
 .root[data-input='keyboard'] .hintKeyboard {
   display: inline;
+}
+
+/* Hide the folded hint on phones (≤ 639px); keep it visible on tablet and desktop (≥ 640px). */
+@media (max-width: 639px) {
+  .hint {
+    display: none;
+  }
 }
 
 .caption {
@@ -354,6 +389,13 @@
   }
 }
 
+/* Phones rest stacked, so the float is their only idle motion: kept gentler (3.5px instead of 6px). */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .float {
+    animation-name: floatPhone;
+  }
+}
+
 /* Phones: platform float and one orbit only. */
 @media (max-width: 767px) {
   .ringDrift {
@@ -388,6 +430,15 @@
   }
   to {
     translate: 0 -6px;
+  }
+}
+
+@keyframes floatPhone {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -3.5px;
   }
 }
 

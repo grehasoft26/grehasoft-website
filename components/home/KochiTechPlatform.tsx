@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { animate, motion, useMotionValue, useSpring, useTransform, type AnimationPlaybackControls } from 'motion/react';
 import { ChartNoAxesCombined, Code2, Laptop, Megaphone, MousePointer2, Rocket, ShoppingCart, Smartphone, type LucideIcon } from 'lucide-react';
 import styles from './KochiTechPlatform.module.css';
@@ -19,6 +19,11 @@ import styles from './KochiTechPlatform.module.css';
  *    leaving opens it again after a short grace period. Touch and keyboard toggle it from the core
  *    (tap, Enter/Space); Escape folds it; moving focus away, or the visual leaving the viewport,
  *    restores the open default.
+ *  - Phones (PHONE_QUERY) differ: the plates rest stacked (applied before the first client paint) with only
+ *    the light CSS float. Tapping a service in the grid below expands them, holds them apart once the
+ *    expansion has finished, then folds them back (`playPhoneReveal`, one sequence at a time). The selected
+ *    service stays marked, its plate rim lit by opacity alone; hover, focus loss and the touch autoplay do
+ *    not apply there, and the hidden cards, connectors and orbit dots cost nothing.
  *  - Everything is a pure function of `progress` (see `pose`), written straight to the DOM each frame:
  *    no React re-render while it moves, and the server renders exactly pose(1).
  *
@@ -337,6 +342,21 @@ function PlateShadow({ plate, url, refCb }: { plate: Plate; url: (n: string) => 
   return <ellipse ref={refCb} cx={CX} cy={plate.restTop + depth + 64} rx={plate.slab.half * 1.55} ry={plate.slab.half * 0.55} fill={url('cast')} opacity="0" />;
 }
 
+/**
+ * Phones: the selected service's plate, marked by a glowing rim on its top face. Layered strokes (like `Glow`)
+ * instead of a blur filter, shown and hidden by opacity only (see `.plateHighlight`). Non-scaling strokes keep
+ * the same weight while the plate shrinks apart.
+ */
+function PlateHighlight({ d }: { d: string }) {
+  return (
+    <g className={styles.plateHighlight} fill="none" stroke="#0753F6" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} strokeWidth="9" strokeOpacity="0.1" vectorEffect="non-scaling-stroke" />
+      <path d={d} strokeWidth="5" strokeOpacity="0.2" vectorEffect="non-scaling-stroke" />
+      <path d={d} strokeWidth="1.8" strokeOpacity="0.85" vectorEffect="non-scaling-stroke" />
+    </g>
+  );
+}
+
 /** The logo lying on a plate's top face, centred; it moves and scales with its plate's group. */
 function PlateLogo({ index, refCb, opacity }: { index: number; refCb: (el: SVGGElement | null) => void; opacity: number }) {
   const l = plateLogo(index);
@@ -462,8 +482,18 @@ function Orbits({ uid }: { uid: string }) {
 const POINTER_SPRING = { stiffness: 55, damping: 18, mass: 0.9 };
 // Near-critically damped (ζ ≈ 1.0–1.05): the quickest settle with no overshoot or bounce. Closing is a
 // little softer so it reads as the core folding back together, not a rewind.
-const OPEN_SPRING = { type: 'spring' as const, stiffness: 80, damping: 18, mass: 1, restDelta: 0.0005, restSpeed: 0.0005 };
-const CLOSE_SPRING = { type: 'spring' as const, stiffness: 62, damping: 16.5, mass: 1, restDelta: 0.0005, restSpeed: 0.0005 };
+// Rest thresholds: within 0.002 of the target (under half a pixel of plate travel at any width) the spring
+// finishes, instead of re-rendering the whole scene for ~0.5–0.8s of motion nobody can see.
+const OPEN_SPRING = { type: 'spring' as const, stiffness: 80, damping: 18, mass: 1, restDelta: 0.002, restSpeed: 0.02 };
+const CLOSE_SPRING = { type: 'spring' as const, stiffness: 62, damping: 16.5, mass: 1, restDelta: 0.002, restSpeed: 0.02 };
+/**
+ * Phones (PHONE_QUERY): the plates rest stacked. Tapping a service expands them (PHONE_EXPAND), holds them
+ * apart for PHONE_HOLD_MS once the expansion has actually finished, then folds them back (PHONE_CLOSE).
+ * Duration-based, bounce-free springs: predictable timing, and a tap mid-way keeps the current velocity.
+ */
+const PHONE_EXPAND = { type: 'spring' as const, visualDuration: 0.75, bounce: 0, restDelta: 0.002, restSpeed: 0.02 };
+const PHONE_CLOSE = { type: 'spring' as const, visualDuration: 0.9, bounce: 0, restDelta: 0.002, restSpeed: 0.02 };
+const PHONE_HOLD_MS = 2500;
 /** How long a mouse must rest on the visual before it folds (a pointer passing over it, or the page
  *  scrolling under a still mouse, does not fold it). */
 const COLLAPSE_DELAY_MS = 180;
@@ -471,7 +501,8 @@ const COLLAPSE_DELAY_MS = 180;
 const EXPAND_DELAY_MS = 160;
 /** Must match the phone breakpoint in KochiTechPlatform.module.css (in-visual cards hidden, grid shown). */
 const PHONE_QUERY = '(max-width: 639px)';
-/** Touch or non-desktop viewports that receive the one-time automatic viewport fold-and-open animation. */
+/** Touch or non-desktop viewports that receive the one-time automatic viewport fold-and-open animation
+ *  (tablets and touch desktops; phones are excluded, they rest stacked instead). */
 const TOUCH_AUTOPLAY_QUERY = '(hover: none), (pointer: coarse), (max-width: 1023px)';
 /** Duration (ms) the plates stay folded before springing back open during auto-play / card replay. */
 const AUTOPLAY_FOLD_HOLD_MS = 650;
@@ -522,6 +553,13 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const hasAutoPlayedRef = useRef(false);
   const activeServiceRef = useRef<string | null>(null);
   const syncPause = useRef<() => void>(() => {});
+  // Phones (PHONE_QUERY): stacked at rest, services tapped from the grid below the visual.
+  const phoneRef = useRef(false);
+  // Generation of the phone reveal sequence: every new tap, close or reset increments it, so a finished
+  // expansion or hold timer from an older sequence can never act.
+  const seqRef = useRef(0);
+  // The current pose writer (set by the layout effect), to rewrite every element when leaving the phone layout.
+  const applyRef = useRef<(p: number) => void>(() => {});
 
   // Pointer parallax (desktop mice only).
   const px = useMotionValue(0);
@@ -536,11 +574,23 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   // The shared reveal progress: 0 = stacked, 1 = apart. Starts apart.
   const progress = useMotionValue(1);
   const tiltY = useTransform(x, (v) => v * 4);
-  // While open the stack also leans back a little (Syntra), which adds depth.
-  const tiltX = useTransform([y, progress], ([v, p]: number[]) => v * -4 + p * 4);
+  // While open the stack also leans back a little (Syntra), which adds depth. Not on phones: at that size the
+  // 4° lean is under a pixel, and toggling a 3D transform there created and destroyed compositing layers at
+  // every fold and unfold.
+  const tiltX = useTransform([y, progress], ([v, p]: number[]) => v * -4 + (phoneRef.current ? 0 : p * 4));
 
-  // Every frame of the reveal: write the pose straight to the DOM (no React render).
-  useEffect(() => {
+  // Every frame of the reveal: write the pose straight to the DOM (no React render). A layout effect, so on
+  // phones the stacked rest pose replaces the server-rendered open pose before the first client paint.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    phoneRef.current = window.matchMedia(PHONE_QUERY).matches;
+    if (phoneRef.current && root) {
+      openRef.current = false;
+      delete root.dataset.open;
+      buttonRef.current?.setAttribute('aria-expanded', 'false');
+      listRef.current?.setAttribute('aria-hidden', 'true');
+      progress.jump(0);
+    }
     const apply = (p: number) => {
       const f = pose(p);
       f.plates.forEach((pl, i) => {
@@ -548,7 +598,9 @@ export default function KochiTechPlatform({ label }: { label: string }) {
         castRefs.current[i]?.setAttribute('opacity', `${pl.cast}`);
         logoRefs.current[i]?.setAttribute('opacity', `${pl.logo}`);
       });
-      f.services.forEach((sv, i) => {
+      // Phones hide the in-visual cards and connectors (the services are listed below the visual), so their
+      // ~100 per-frame writes are skipped there; leaving the phone layout rewrites them (see applyRef).
+      if (!phoneRef.current) f.services.forEach((sv, i) => {
         const card = cardRefs.current[i];
         if (card) {
           card.style.opacity = `${sv.cardOpacity}`;
@@ -580,6 +632,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       shadowRef.current?.setAttribute('opacity', `${f.shadow}`);
       if (hintRef.current) hintRef.current.style.opacity = `${f.hint}`;
     };
+    applyRef.current = apply;
     apply(progress.get());
     return progress.on('change', apply);
   }, [progress]);
@@ -632,10 +685,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     if (rootRef.current) rootRef.current.dataset.input = method;
   };
 
-  /** Open or fold the core: imperative, so it never re-renders the artwork. Cancels any pending hover change. */
-  const setOpen = (next: boolean) => {
-    cancelPending();
-    if (openRef.current === next) return;
+  /** Writes the open / folded state (data-open, aria-expanded, the list's aria-hidden) without moving anything. */
+  const writeOpenState = (next: boolean) => {
     openRef.current = next;
     const root = rootRef.current;
     if (root) {
@@ -644,6 +695,20 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     }
     buttonRef.current?.setAttribute('aria-expanded', `${next}`);
     listRef.current?.setAttribute('aria-hidden', `${!next}`);
+  };
+
+  /** Ends any phone reveal sequence: later completions and hold timers from it are ignored. */
+  const endSequence = () => {
+    seqRef.current += 1;
+    cancelPulse();
+  };
+
+  /** Open or fold the core: imperative, so it never re-renders the artwork. Cancels any pending hover change. */
+  const setOpen = (next: boolean) => {
+    cancelPending();
+    endSequence();
+    if (openRef.current === next) return;
+    writeOpenState(next);
     controlsRef.current?.stop();
     if (reduceRef.current) {
       progress.jump(next ? 1 : 0);
@@ -651,6 +716,65 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       // Starts from the current position and velocity, so a reversal mid-way stays continuous.
       controlsRef.current = animate(progress, next ? 1 : 0, next ? OPEN_SPRING : CLOSE_SPRING);
     }
+    syncPause.current();
+  };
+
+  /**
+   * Phones: expand the plates from wherever they are, hold them apart for PHONE_HOLD_MS once the expansion has
+   * finished, then fold them back. One sequence at a time: starting a new one (another tap), closing, or
+   * resetting increments seqRef, which stops the old sequence's completion and hold timer from acting. Under
+   * reduced motion the plates jump between the two poses instead of moving. Never moves focus.
+   */
+  const playPhoneReveal = (service: Service | null) => {
+    cancelPending();
+    endSequence();
+    const seq = seqRef.current;
+    if (service) setActiveService(service);
+    writeOpenState(true);
+    controlsRef.current?.stop();
+    controlsRef.current = null;
+    syncPause.current();
+    const close = () => {
+      if (seq !== seqRef.current) return;
+      pulseTimer.current = null;
+      writeOpenState(false);
+      syncPause.current();
+      if (reduceRef.current) progress.jump(0);
+      else controlsRef.current = animate(progress, 0, PHONE_CLOSE);
+    };
+    const hold = () => {
+      if (seq !== seqRef.current) return;
+      cancelPulse();
+      pulseTimer.current = window.setTimeout(close, PHONE_HOLD_MS);
+    };
+    if (reduceRef.current) {
+      progress.jump(1);
+      hold();
+    } else {
+      controlsRef.current = animate(progress, 1, { ...PHONE_EXPAND, onComplete: hold });
+    }
+  };
+
+  /** Phones: fold the plates now (animated; a jump under reduced motion), ending any reveal sequence. */
+  const closePhone = () => {
+    cancelPending();
+    endSequence();
+    writeOpenState(false);
+    controlsRef.current?.stop();
+    controlsRef.current = null;
+    syncPause.current();
+    if (reduceRef.current) progress.jump(0);
+    else controlsRef.current = animate(progress, 0, PHONE_CLOSE);
+  };
+
+  /** Snaps to a rest pose without animating (off screen, or crossing the phone breakpoint). */
+  const resetTo = (open: boolean) => {
+    cancelPending();
+    endSequence();
+    controlsRef.current?.stop();
+    controlsRef.current = null;
+    writeOpenState(open);
+    progress.jump(open ? 1 : 0);
     syncPause.current();
   };
 
@@ -687,8 +811,11 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     const desktop = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
     const svg = (name: string) => root.querySelector<SVGSVGElement>(`svg[data-smil="${name}"]`);
 
-    // Orbit nodes run only while visible and closed; connector beads only while visible and open.
+    // Orbit nodes run only while visible and closed; connector beads only while visible and open. Phones run
+    // neither: their connectors are hidden, and the orbit dots (SVG animateMotion, repainted on the main thread
+    // every frame) would run all the time there, since phones rest stacked.
     let inView = true;
+    const phone = window.matchMedia(PHONE_QUERY);
     const applyPause = () => {
       reduceRef.current = reduce.matches;
       const still = !inView || document.hidden || reduce.matches;
@@ -697,11 +824,11 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       const orbits = svg('orbits');
       const beads = svg('beads');
       if (orbits) {
-        if (still || openRef.current) orbits.pauseAnimations();
+        if (still || openRef.current || phoneRef.current) orbits.pauseAnimations();
         else orbits.unpauseAnimations();
       }
       if (beads) {
-        if (still || !openRef.current) beads.pauseAnimations();
+        if (still || !openRef.current || phoneRef.current) beads.pauseAnimations();
         else beads.unpauseAnimations();
       }
     };
@@ -720,16 +847,18 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       viewObserver = new IntersectionObserver(
         ([entry]) => {
           inView = entry.isIntersecting;
-          // Off screen, restore the open default: if the page scrolled away while the mouse rested on the
-          // visual (some browsers send no pointerleave until the mouse moves), it never stays folded.
-          // setOpen only touches refs, so the first render's instance is safe to call here.
+          // Off screen, restore the rest pose: open on tablets and desktops (if the page scrolled away while the
+          // mouse rested on the visual, some browsers send no pointerleave until the mouse moves, so it never
+          // stays folded), stacked on phones, with any reveal sequence ended. These helpers only touch refs, so
+          // the first render's instances are safe to call here.
           if (!inView) {
-            cancelPulse();
             hoverRef.current = false;
-            setOpen(true);
+            if (phoneRef.current) resetTo(false);
+            else setOpen(true);
           } else if (
             !hasAutoPlayedRef.current &&
             !reduce.matches &&
+            !phoneRef.current &&
             touchAutoPlay.matches &&
             entry.intersectionRatio >= 0.25
           ) {
@@ -744,10 +873,18 @@ export default function KochiTechPlatform({ label }: { label: string }) {
       );
       viewObserver.observe(root);
     }
+    // Crossing the phone breakpoint (rotation, resizing): phones rest stacked, larger screens open. Leaving the
+    // phone layout rewrites the whole pose, since phones skip the hidden cards and connectors.
+    const onPhoneChange = () => {
+      phoneRef.current = phone.matches;
+      hoverRef.current = false;
+      resetTo(!phone.matches);
+      applyRef.current(progress.get());
+      updateButton();
+    };
     // Phones list the services in a grid below the visual (the in-visual cards are hidden there), so
     // the core only folds and unfolds the plates: it must not claim to control the hidden card list.
     // The label names what the button controls; aria-expanded carries the open / folded state.
-    const phone = window.matchMedia(PHONE_QUERY);
     const updateButton = () => {
       const btn = buttonRef.current;
       if (!btn) return;
@@ -764,7 +901,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     reduce.addEventListener('change', applyPause);
     reduce.addEventListener('change', updateParallax);
     desktop.addEventListener('change', updateParallax);
-    phone.addEventListener('change', updateButton);
+    phone.addEventListener('change', onPhoneChange);
     applyPause();
     updateParallax();
     updateButton();
@@ -797,14 +934,17 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     return () => {
       viewObserver?.disconnect();
       enterObserver?.disconnect();
+      // Invalidate any reveal sequence first, so a completion or hold firing during teardown does nothing.
+      seqRef.current += 1;
       controlsRef.current?.stop();
       if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
       if (pulseTimer.current !== null) window.clearTimeout(pulseTimer.current);
+      pendingTimer.current = pulseTimer.current = null;
       document.removeEventListener('visibilitychange', applyPause);
       reduce.removeEventListener('change', applyPause);
       reduce.removeEventListener('change', updateParallax);
       desktop.removeEventListener('change', updateParallax);
-      phone.removeEventListener('change', updateButton);
+      phone.removeEventListener('change', onPhoneChange);
       syncPause.current = () => {};
     };
   }, [px, py, progress, listId]);
@@ -820,8 +960,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const onPointerEnter = (event: PointerEvent<HTMLDivElement>) => {
     // Only a mouse folds it on hover (touch and pen toggle it from the core instead). Entering anywhere,
     // the core, a service card or the space around them, schedules the fold; re-entering within the
-    // reopen grace period simply cancels that reopen.
-    if (event.pointerType !== 'mouse') return;
+    // reopen grace period simply cancels that reopen. Phones rest stacked and never fold on hover.
+    if (event.pointerType !== 'mouse' || phoneRef.current) return;
     hoverRef.current = true;
     setInputMethod('mouse');
     scheduleHover(false);
@@ -830,8 +970,8 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     px.set(0);
     py.set(0);
     // A touch "leaves" as the finger lifts; only a mouse leaving reopens the core (and cancels a fold
-    // that has not started yet).
-    if (event.pointerType !== 'mouse') return;
+    // that has not started yet). Not on phones, where the plates rest stacked.
+    if (event.pointerType !== 'mouse' || phoneRef.current) return;
     hoverRef.current = false;
     scheduleHover(true);
   };
@@ -839,6 +979,14 @@ export default function KochiTechPlatform({ label }: { label: string }) {
     pointerType.current = event.pointerType;
   };
   const onCoreClick = (event: MouseEvent<HTMLButtonElement>) => {
+    // Phones: any activation (tap, Enter / Space, or a mouse on a narrow window) previews the platform with
+    // the same expand, hold and close sequence as a service, or folds it if it is already open.
+    if (phoneRef.current) {
+      setInputMethod(event.detail === 0 ? 'keyboard' : 'touch');
+      if (openRef.current) closePhone();
+      else playPhoneReveal(null);
+      return;
+    }
     // Keyboard (Enter / Space, detail 0) and touch / pen taps toggle. A mouse click is left to hover,
     // which already folds the visual, so a click never fights the hover state.
     if (event.detail === 0) {
@@ -859,6 +1007,14 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const onCardClick = (service: Service, event: MouseEvent<HTMLButtonElement>) => {
     const isKeyboard = event.detail === 0;
     const isTouchOrPen = pointerType.current !== 'mouse';
+    // Phones: the grid below the visual is the only way to pick a service, so every activation selects it and
+    // plays the expand, hold and close sequence from the plates' current position (a new tap restarts it).
+    if (phoneRef.current) {
+      hasAutoPlayedRef.current = true;
+      setInputMethod(isKeyboard ? 'keyboard' : 'touch');
+      playPhoneReveal(service);
+      return;
+    }
     // Preserve desktop mouse hover untouched: mouse clicks on cards do not override hover state.
     if (!isKeyboard && !isTouchOrPen) return;
     cancelPulse();
@@ -880,12 +1036,15 @@ export default function KochiTechPlatform({ label }: { label: string }) {
   const onCoreKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'Escape') {
       setInputMethod('keyboard');
-      setOpen(false);
+      if (phoneRef.current) closePhone();
+      else setOpen(false);
     }
   };
   const onCoreBlur = () => {
     // Focus leaving the core restores the open default, unless a mouse is still resting on the visual
-    // (it reopens as that mouse leaves).
+    // (it reopens as that mouse leaves). Not on phones: there the plates rest stacked, and tapping a service
+    // (which moves focus off the core) must not start a competing open before its own sequence.
+    if (phoneRef.current) return;
     if (!hoverRef.current) setOpen(true);
   };
 
@@ -990,6 +1149,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                     return <circle key={t} cx={cx} cy={cy} r="2.6" fill="#8E97B3" opacity="0.7" />;
                   })}
                   <PlateLogo index={0} refCb={setAt(logoRefs, 0)} opacity={INITIAL.plates[0].logo} />
+                  <PlateHighlight d={base.top} />
                 </g>
 
                 {/* Plate 1 — middle, carrying the light-emitting seam */}
@@ -1005,6 +1165,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                     return <line key={t} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#05044A" strokeOpacity="0.1" strokeWidth="1.5" strokeLinecap="round" />;
                   })}
                   <PlateLogo index={1} refCb={setAt(logoRefs, 1)} opacity={INITIAL.plates[1].logo} />
+                  <PlateHighlight d={mid.top} />
                 </g>
 
                 {/* Plate 2 — top deck with the raised Grehasoft hub (leads the reveal) */}
@@ -1028,6 +1189,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
                       Grehasoft
                     </text>
                   </g>
+                  <PlateHighlight d={deck.top} />
                 </g>
               </svg>
 
@@ -1093,6 +1255,7 @@ export default function KochiTechPlatform({ label }: { label: string }) {
           <span className={styles.hintMouse}>Move away to show services</span>
           <span className={styles.hintTouch}>Tap to show services</span>
           <span className={styles.hintKeyboard}>Press Enter or Space to show services</span>
+          <span className={styles.hintPhone}>Tap a service to explore the platform</span>
         </p>
 
         {/* The core itself: tap, Enter or Space toggles it; Escape folds it (a mouse folds it by hovering) */}
