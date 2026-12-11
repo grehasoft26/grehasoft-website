@@ -166,15 +166,6 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
         {/* SWIPER CAROUSEL WRAPPER */}
         <div className="relative w-full group/swiper px-0 lg:px-14">
           
-          {/* Left Arrow Button */}
-          <button
-            ref={setPrevEl}
-            aria-label="Previous slide"
-            className="absolute left-2 lg:left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-          >
-            <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
-          </button>
-
           {/* Slider Container */}
           <Swiper
             modules={[Navigation, Autoplay, Keyboard]}
@@ -283,14 +274,28 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
             })}
           </Swiper>
 
-          {/* Right Arrow Button */}
-          <button
-            ref={setNextEl}
-            aria-label="Next slide"
-            className="absolute right-2 lg:right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-          >
-            <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
-          </button>
+          {/* Arrows. From md they are positioned against the carousel wrapper, vertically centred (md:contents removes
+              this row's own box). On phones (one card at a time) this is a full-width row below the card, Previous left,
+              Next right; the invisible ::before extends each 40px button to a 44px touch target. */}
+          <div className="max-md:mt-5 max-md:flex max-md:items-center max-md:justify-between md:contents">
+            {/* Left Arrow Button */}
+            <button
+              ref={setPrevEl}
+              aria-label="Previous slide"
+              className="absolute left-2 lg:left-0 top-1/2 -translate-y-1/2 max-md:relative max-md:inset-auto max-md:translate-y-0 max-md:before:absolute max-md:before:-inset-0.5 max-md:before:rounded-full z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            >
+              <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
+            </button>
+
+            {/* Right Arrow Button */}
+            <button
+              ref={setNextEl}
+              aria-label="Next slide"
+              className="absolute right-2 lg:right-0 top-1/2 -translate-y-1/2 max-md:relative max-md:inset-auto max-md:translate-y-0 max-md:before:absolute max-md:before:-inset-0.5 max-md:before:rounded-full z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 bg-white text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-30 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            >
+              <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+            </button>
+          </div>
 
         </div>
       </div>
