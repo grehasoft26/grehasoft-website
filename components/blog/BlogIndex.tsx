@@ -10,6 +10,7 @@ import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import Footer from '@/components/Footer';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import gradientStyles from '@/components/KochiIntroSection.module.css';
 
 /** Featured image alt text from the WordPress Media Library; '' (decorative) when unset. */
 const featuredImageAlt = (post: any): string =>
@@ -80,10 +81,10 @@ export default function BlogIndex({ posts, categories }: { posts: any[]; categor
 }));
 
   const insiderTips = [
-    { title: "Efficiency Enhancements", description: "Automation tips", icon: Settings },
-    { title: "Inventory Management", description: "Better decisions", icon: Box },
-    { title: "Enterprise Security", description: "Security tips", icon: Zap },
-    { title: "Cloud Performance", description: "Cloud optimization", icon: Cloud }
+    { title: "Efficiency Enhancements", icon: Settings },
+    { title: "Inventory Management", icon: Box },
+    { title: "Enterprise Security", icon: Zap },
+    { title: "Cloud Performance", icon: Cloud }
   ];
 const featuredCategory =
   featuredPost?._embedded?.["wp:term"]?.[0]
@@ -114,10 +115,14 @@ technology trends from our team in Kochi"
             />
 
             <div>
-              <h2
-                className="text-4xl font-bold mb-6"
-                dangerouslySetInnerHTML={{ __html: featuredPost.title?.rendered || "" }}
-              />
+              {/* Featured title in the homepage brand gradient (.gradientText): an inline span, so every wrapped line
+                  gets the full navy -> blue -> green gradient. */}
+              <h2 className="text-4xl font-bold mb-6">
+                <span
+                  className={gradientStyles.gradientText}
+                  dangerouslySetInnerHTML={{ __html: featuredPost.title?.rendered || "" }}
+                />
+              </h2>
               {/* div, not p: WordPress excerpts contain their own <p>. */}
               <div dangerouslySetInnerHTML={{ __html: featuredPost.excerpt?.rendered || "" }} />
 
@@ -135,7 +140,9 @@ technology trends from our team in Kochi"
         <div className="container-custom">
 
           <div className="mb-12">
-            <h2 className="text-4xl font-bold mb-4">Our Recent Articles</h2>
+            <h2 className="text-4xl font-bold mb-4">
+              <span className={gradientStyles.gradientText}>Our Recent Articles</span>
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -171,7 +178,7 @@ technology trends from our team in Kochi"
               <div className="lg:col-span-5 lg:sticky lg:top-32">
                 <span className="text-[#1AB728] font-bold uppercase tracking-widest text-xs mb-4 block"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Trending</span></span>
                 <h2 className="text-5xl font-bold text-dark mb-8 leading-tight">
-                  Trending Articles You Need To Read
+                  <span className={gradientStyles.gradientText}>Trending Articles You Need To Read</span>
                 </h2>
                 <p className="text-text-gray font-medium mb-12 leading-relaxed">
                   Stay Ahead of the Curve and Dive Deep into the Must-Read Trending Articles that Keep You Informed and Inspired.
@@ -198,7 +205,8 @@ technology trends from our team in Kochi"
           </div>
 
           {/* INSIDER */}
-          <div className="grid md:grid-cols-4 gap-6 pb-2 md:pb-0">
+          {/* Stacked on phones, two columns on tablets, four from 1024px. */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 pb-2 md:pb-0">
             {insiderTips.map((tip, i) => (
               <TipCard key={i} tip={tip} />
             ))}
@@ -244,7 +252,7 @@ function ArticleCard({ post, index }: any) {
 
         <Link
           href={`/blogs/${post.categorySlug}/${post.slug}`}
-          className="mt-auto text-primary font-bold flex items-center gap-2"
+          className="mt-auto text-accent hover:text-primary transition-colors font-bold flex items-center gap-2"
         >
           Read More <ArrowRight size={16} />
         </Link>
@@ -278,7 +286,7 @@ function TrendingArticleCard({ post, index }: { post: any; index: number }) {
         <p className="text-text-gray text-sm mb-6 line-clamp-2 leading-relaxed">
           {post.description}
         </p>
-        <Link   href={`/blogs/${post.categorySlug}/${post.slug}`} className="inline-flex items-center gap-2 text-primary font-bold group-hover:gap-3 transition-all">
+        <Link   href={`/blogs/${post.categorySlug}/${post.slug}`} className="inline-flex items-center gap-2 text-accent hover:text-primary font-bold group-hover:gap-3 transition-all">
           Read More <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
@@ -288,10 +296,12 @@ function TrendingArticleCard({ post, index }: { post: any; index: number }) {
 function TipCard({ tip }: any) {
   const Icon = tip.icon;
   return (
-    <div className="p-6 border rounded-box-lg hover:shadow-lg transition">
-      <Icon className="mb-3" />
-      <h3 className="font-bold mb-2">{tip.title}</h3>
-      <p>{tip.description}</p>
+    // Dark navy card warming into green at the corner: the same gradient and border as the dark service-page cards
+    // (CardGrid). Green icon beside a white heading, centred vertically so cards in a row stay balanced when a
+    // heading wraps.
+    <div className="flex h-full items-center gap-3.5 px-5 py-4 rounded-box-lg border border-white/10 bg-[linear-gradient(150deg,#05044A_0%,#05044A_72%,#08115A_88%,#0F4A4A_96%,#1AB728_118%)]">
+      <Icon className="w-6 h-6 shrink-0 text-accent" />
+      <h3 className="min-w-0 font-bold text-white">{tip.title}</h3>
     </div>
   );
 }
