@@ -182,7 +182,7 @@ export default function ServicesPage() {
         <div className="container-custom">
           
           <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
-            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-mono"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Focused Sectors</span></span>
+            <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-sans"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Focused Sectors</span></span>
             <h2 className="text-[1.75rem] font-black mb-3 max-sm:leading-[1.15] md:text-4xl lg:text-[2.5rem]">
               <span className={styles.gradientText}>Industries We Drive Innovation In</span>
             </h2>
@@ -195,9 +195,11 @@ export default function ServicesPage() {
             {targetIndustries.map((ind, i) => (
               <div
                 key={i}
-                className="bg-white px-4 py-5 min-h-[76px] sm:min-h-[84px] rounded-box-lg border border-gray-100 shadow-sm flex items-center justify-center text-center hover:border-primary/30 hover:shadow-md transition-all group"
+                // White card with a 1px brand-gradient border (navy -> blue -> green, the .gradientText stops): white fill on the
+                // padding box, gradient on the border box, transparent border, so the edge follows the rounded corners.
+                className="[background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#05044A_0%,#0753F6_48%,#1AB728_100%)_border-box] px-4 py-5 min-h-[76px] sm:min-h-[84px] rounded-box-lg border border-transparent shadow-sm flex items-center justify-center text-center hover:shadow-md transition-all group"
               >
-                <h3 className="font-extrabold text-dark text-xs sm:text-sm leading-snug text-balance">
+                <h3 className="font-extrabold text-accent text-xs sm:text-sm leading-snug text-balance">
                   {ind.name}
                 </h3>
               </div>
@@ -207,20 +209,20 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Frequently Asked Questions Accordion */}
-      <section className="py-24 bg-white border-b border-gray-100">
+      {/* Frequently Asked Questions Accordion (phones: 56px top, matching the page's other py-14 sections; 96px from 768px) */}
+      <section className="py-24 max-md:pt-14 bg-white border-b border-gray-100">
         <div className="container-custom">
           <div className="grid lg:grid-cols-3 gap-16">
             
             <div className="lg:col-span-1 text-center md:text-left">
-              <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block font-mono"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Faq Desk</span></span>
+              <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block font-sans"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Faq Desk</span></span>
               <h2 className="text-[1.75rem] font-black text-dark mb-6 leading-tight md:text-4xl lg:text-[2.5rem]"><span className={styles.gradientText}>Frequently Asked Questions</span></h2>
               <p className="text-gray-500 mb-8 text-sm">
                 Get answers regarding platform staging, support packages, SEO timelines, and visual asset delivery workflows.
               </p>
               
               <div className="p-8 bg-primary rounded-box-lg text-white shadow-xl">
-                <span className="text-[12px] sm:text-[10px] uppercase font-bold tracking-widest opacity-60 block mb-3 font-mono">Consultant Tip</span>
+                <span className="text-[12px] sm:text-[10px] uppercase font-bold tracking-widest opacity-60 block mb-3 font-sans">Consultant Tip</span>
                 <p className="text-base italic leading-relaxed font-normal">
                   "Establishing custom design systems inside Figma prior to developers typing any code saves over 50% in development loop delays."
                 </p>
@@ -251,15 +253,20 @@ export default function ServicesPage() {
                 }
               ].map((faq, idx) => {
                 const isOpen = expandedFaq === idx;
+                // Alternating brand colours on hover and keyboard focus: green for the 1st, 3rd, 5th... question, blue for the
+                // 2nd, 4th...; question text and chevron change together, then return to their default styling.
+                const hoverTone = idx % 2 === 0
+                  ? { text: 'group-hover/faq:text-accent group-focus-visible/faq:text-accent', ring: 'focus-visible:outline-accent' }
+                  : { text: 'group-hover/faq:text-primary group-focus-visible/faq:text-primary', ring: 'focus-visible:outline-primary' };
                 return (
                   <div key={idx} className="border border-gray-100 rounded-box-lg bg-gray-50/50 overflow-hidden shadow-sm">
                     <button
                       onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                      className="w-full text-left py-5 px-6 md:px-8 flex items-center justify-between gap-4 font-bold text-dark text-base"
+                      className={`group/faq w-full text-left py-5 px-6 md:px-8 flex items-center justify-between gap-4 font-bold text-dark text-base focus-visible:outline-2 focus-visible:-outline-offset-2 ${hoverTone.ring}`}
                     >
-                      <span className="leading-snug text-dark">{faq.q}</span>
+                      <span className={`leading-snug text-dark transition-colors duration-200 ${hoverTone.text}`}>{faq.q}</span>
                       <ChevronDown
-                        className={`w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0 ${
+                        className={`w-5 h-5 text-gray-400 transition-[transform,color] duration-300 flex-shrink-0 ${hoverTone.text} ${
                           isOpen ? 'rotate-180 text-primary' : ''
                         }`}
                       />
