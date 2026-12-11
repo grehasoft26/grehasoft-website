@@ -430,7 +430,7 @@ export default function Awards({
                         </span>
                       </div>
 
-                      <h3 className="text-xl md:text-2xl font-bold text-dark leading-tight group-hover:text-primary transition-colors">
+                      <h3 className="text-xl md:text-2xl font-bold text-accent leading-tight group-hover:text-primary transition-colors">
                         {award.title}
                       </h3>
 

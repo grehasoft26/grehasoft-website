@@ -4,16 +4,7 @@ import CTABottomSection from '@/components/CTABottomSection';
 import Footer from '@/components/Footer';
 import { getHome, getPage } from '@/lib/backend-api';
 import { Shield, Zap, Heart, Globe } from 'lucide-react';
-
-// Section H2s: brand gradient (navy -> blue -> green) with the /services H2 typography (28 / 36 / 40px, weight 900,
-// line height 1.12, letter spacing -0.02em).
-const BRAND_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  color: 'transparent',
-  WebkitTextFillColor: 'transparent',
-} as const;
+import gradientStyles from '@/components/KochiIntroSection.module.css';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   shield: Shield,
@@ -58,7 +49,8 @@ export default async function AwardsPage() {
         <div className="container-custom">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-3">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+              {/* Brand gradient (navy -> blue -> green): the homepage .gradientText utility. */}
+              <span className={gradientStyles.gradientText}>
                 {data.other_title}{' '}{data.other_highlight}
               </span>
             </h2>
@@ -99,13 +91,16 @@ export default async function AwardsPage() {
                   key={index}
                   className="p-6 md:p-7 rounded-box-lg border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-xl transition-all duration-500"
                 >
-                  <div className="w-12 h-12 bg-primary/10 rounded-box-sm flex items-center justify-center text-primary mb-4">
-                    <Icon className="w-6 h-6" />
-                  </div>
+                  {/* Icon left, heading beside it (vertically centred; long titles wrap beside the icon), description below. */}
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-12 h-12 shrink-0 bg-primary/10 rounded-box-sm flex items-center justify-center text-primary">
+                      <Icon className="w-6 h-6" />
+                    </div>
 
-                  <h3 className="text-xl font-bold text-dark mb-3">
-                    {item.title}
-                  </h3>
+                    <h3 className="min-w-0 text-xl font-bold text-accent">
+                      {item.title}
+                    </h3>
+                  </div>
 
                   <p className="text-text-gray text-sm leading-relaxed">
                     {item.desc}
