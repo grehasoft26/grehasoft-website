@@ -21,7 +21,7 @@ interface PageHeaderProps {
    * 'hub': the /services hero H1 typography (ServicesHero): 36 / 48 / 52px, line height 1.06 (1.05 from 1024px),
    * letter spacing -0.035em.
    */
-  titleSize?: 'default' | 'service' | 'hub';
+  titleSize?: 'default' | 'service' | 'hub' | 'product';
   /** Shorter hero padding (128 / 56px instead of 160 / 80px) and a smaller title-to-description gap. Off by default. */
   compact?: boolean;
 }
@@ -31,6 +31,17 @@ const TITLE_SIZE = {
   default: 'text-5xl md:text-6xl lg:text-[3.5rem] leading-tight',
   service: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]',
   hub: 'text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.06] lg:leading-[1.05] tracking-[-0.035em]',
+  // 'product' (Grehasoft PMS): the service scale (36 / 48 / 52px), then 48px on one line from 1280px, where the
+  // 1216px content width fits the title (about 1155px wide at 48px); below that it wraps, balanced.
+  product: 'text-4xl md:text-5xl lg:text-[3.25rem] xl:text-5xl leading-[1.06] lg:leading-[1.05] tracking-[-0.035em] xl:whitespace-nowrap',
+} as const;
+
+// Description width and size per title variant: the product hero uses more of the content width (about 1024px).
+const DESCRIPTION_CLASS = {
+  default: 'max-w-3xl text-xl',
+  service: 'max-w-3xl text-xl',
+  hub: 'max-w-3xl text-xl',
+  product: 'max-w-5xl text-lg md:text-xl',
 } as const;
 
 export default function PageHeader({
@@ -91,7 +102,7 @@ export default function PageHeader({
           <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white ${compact ? 'mb-4' : 'mb-6'} text-balance`}>
             {title}
           </TitleTag>
-          <p className="max-w-3xl text-xl text-white/70 leading-relaxed">
+          <p className={`${DESCRIPTION_CLASS[titleSize]} text-white/70 leading-relaxed`}>
             {description}
           </p>
         </motion.div>
