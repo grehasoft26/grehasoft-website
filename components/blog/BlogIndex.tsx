@@ -101,6 +101,11 @@ const featuredCategory =
         description="Stay updated with the latest SEO, web development, and 
 technology trends from our team in Kochi"
         breadcrumb={[{ name: 'Blogs', href: '/blogs' }]}
+        // Homepage H1 scale (36 / 48 / 52px at <768 / 768 / 1024px), the hub hero typography also used on About,
+        // Awards, Brand Story, Careers and Products. Compact hero spacing; the description uses the full content width.
+        titleSize="hub"
+        compact
+        descriptionFullWidth
       />
 
       {/* FEATURED */}
@@ -264,8 +269,8 @@ function ArticleCard({ post, index }: any) {
 function TrendingArticleCard({ post, index }: { post: any; index: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center group cursor-pointer"
     >

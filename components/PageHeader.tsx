@@ -29,6 +29,8 @@ interface PageHeaderProps {
    * second row; on tablets the trail wraps only when it does not fit; from 1024px the single row is unchanged.
    */
   breadcrumbWrapLast?: boolean;
+  /** Let the description use the full content width (no max-width cap) instead of max-w-3xl/5xl. Off by default. */
+  descriptionFullWidth?: boolean;
 }
 
 // Size, line height and tracking per variant (the line height lives here so 'hub' can differ without affecting the others).
@@ -58,6 +60,7 @@ export default function PageHeader({
   titleSize = 'default',
   compact = false,
   breadcrumbWrapLast = false,
+  descriptionFullWidth = false,
 }: PageHeaderProps) {
   const pathname = usePathname();
 
@@ -114,7 +117,9 @@ export default function PageHeader({
           <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white ${compact ? 'mb-4' : 'mb-6'} text-balance`}>
             {title}
           </TitleTag>
-          <p className={`${DESCRIPTION_CLASS[titleSize]} text-white/70 leading-relaxed`}>
+          <p
+            className={`${descriptionFullWidth ? DESCRIPTION_CLASS[titleSize].replace(/\bmax-w-\S+/, 'max-w-none') : DESCRIPTION_CLASS[titleSize]} text-white/70 leading-relaxed`}
+          >
             {description}
           </p>
         </motion.div>
