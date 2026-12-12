@@ -116,3 +116,34 @@ test('shopify-solutions: copy beside a full-column image card in row 1; badge an
   assert.equal(cards.length, section.items.length);
   for (const item of section.items) assert.ok(r2.includes(item.title), item.title);
 });
+
+test('google ads / sem intro: copy beside a copy-height image card; the four feature points (green titles) in a 2-column grid below', () => {
+  const section = load('search-engine-marketing', 'sem-intro');
+  assert.equal(section.variant, 'visual-right');
+  assert.equal(section.items.length, 4);
+  const html = render(section);
+  // Row 1: IntroSplit column ratio; the card spans the image column at the copy's height with the whole image contained.
+  assert.ok(html.includes('grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-10 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-12 items-start lg:items-stretch"'));
+  assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end max-lg:mx-auto max-lg:max-w-[520px]"'));
+  assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+  assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
+  // The copy column holds no feature list; the only list is the full-width 2-column grid after the row.
+  // (The stand-in illustration renders its own <ul>, so the check is on the feature lists themselves.)
+  assert.ok(!html.includes('<ul class="mt-6 border-t') && !html.includes('<ul class="mt-5 border-t') && !html.includes('<ul class="mt-5 space-y-4">'));
+  const gridAt = html.indexOf('<ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 lg:gap-x-12">');
+  assert.ok(gridAt > html.indexOf('!object-contain'), 'feature grid follows the copy + image row');
+  assert.ok(!html.includes('xl:flex xl:flex-wrap'));
+  assert.ok(!html.includes('border-b'));
+  const rows = html.match(/<li class="flex gap-4">/g) ?? [];
+  assert.equal(rows.length, 4);
+  for (const item of section.items) {
+    assert.ok(html.includes(`<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`), item.title);
+    assert.ok(html.includes(item.text), item.title);
+  }
+  // Digital Marketing keeps its own grid: three centred columns from xl and green titles.
+  const dm = render(load('digital-marketing', 'dm-strategy'));
+  assert.ok(dm.includes('md:grid-cols-2 xl:flex xl:flex-wrap xl:justify-center xl:gap-x-10'));
+  assert.ok(dm.includes('<li class="flex gap-4 xl:w-[calc((100%-5rem)/3)]">'));
+  assert.ok(dm.includes('font-bold leading-snug text-accent'));
+});
