@@ -130,12 +130,45 @@ const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
 /** Split intros whose feature rows (title + description) are compact, without divider lines (see `isCompactDescribedList`). */
 const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
-const FEATURE_GRID_BELOW_IDS = new Set(['dm-strategy', 'sem-intro', 'smm-growth-partner', 'linkedin-b2b-advertising']);
+const FEATURE_GRID_BELOW_IDS = new Set([
+  'dm-strategy',
+  'sem-intro',
+  'smm-growth-partner',
+  'linkedin-b2b-advertising',
+  'swdev-intro',
+  'erp-intro',
+  'inventory-intro',
+  'cbs-intro',
+]);
 /** Feature-grid-below intros whose grid stays two columns from 768px (see `isTwoColumnFeatureGrid`). */
-const TWO_COLUMN_FEATURE_GRID_IDS = new Set(['sem-intro', 'smm-growth-partner', 'linkedin-b2b-advertising']);
+const TWO_COLUMN_FEATURE_GRID_IDS = new Set([
+  'sem-intro',
+  'smm-growth-partner',
+  'linkedin-b2b-advertising',
+  'swdev-intro',
+  'erp-intro',
+  'inventory-intro',
+  'cbs-intro',
+]);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
 const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
-const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro', 'dm-strategy', 'sem-intro', 'smm-growth-partner', 'linkedin-b2b-advertising']);
+const TEXT_HEIGHT_VISUAL_IDS = new Set([
+  'frontend-intro',
+  'cloud-intro',
+  'workflow-intro',
+  'backend-intro',
+  'crm-intro',
+  'shopify-solutions',
+  'redesign-intro',
+  'dm-strategy',
+  'sem-intro',
+  'smm-growth-partner',
+  'linkedin-b2b-advertising',
+  'swdev-intro',
+  'erp-intro',
+  'inventory-intro',
+  'cbs-intro',
+]);
 
 /** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
@@ -167,9 +200,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // never cropped or stretched, as on Shopify); row 2 is every feature point (icon, green title and description) without
   // divider lines: 1 column, 2 from 768px, and from 1280px three equal columns with an incomplete last row centred.
   const isFeatureGridBelow = FEATURE_GRID_BELOW_IDS.has(settings.id ?? '');
-  // Google Ads / SEM, Social Media Marketing and LinkedIn intros: the same two rows as Digital Marketing, but their four
-  // feature points form a 2 x 2 grid from 768px (1 column below), with the same green (#1AB728) titles; icons,
-  // descriptions and type sizes are unchanged.
+  // Google Ads / SEM, Social Media Marketing, LinkedIn, Software Programming, ERP, Inventory Management and Custom
+  // Business Software intros: the same two rows as Digital Marketing, but their feature points form a 2-column grid from
+  // 768px (1 column below), with the same green (#1AB728) titles; icons, descriptions and type sizes are unchanged.
   const isTwoColumnFeatureGrid = isFeatureGridBelow && TWO_COLUMN_FEATURE_GRID_IDS.has(settings.id ?? '');
   const isIntroSplitRatio = INTRO_SPLIT_RATIO_IDS.has(settings.id ?? '') || isFeatureGridBelow;
 
@@ -227,20 +260,7 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             </p>
           )}
           <RichTextBlock text={body} tone={tone} className={isSwdevIntro ? '!space-y-3' : ''} />
-          {isStackedFeatures || isFeatureGridBelow ? null : isSwdevIntro ? (
-            // Software Development intro: the four experience stats as a compact 2 x 2 grid of cards.
-            <ul className="mt-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-              {items.map((item) => (
-                <li key={item.title} className="flex gap-3 rounded-[14px] border border-dark/[0.08] bg-[#F6F8FD] px-4 py-3.5">
-                  <ItemIcon name={item.icon} tone={tone} plain />
-                  <div className="min-w-0">
-                    <h3 className="text-[17px] font-bold leading-snug text-dark">{item.title}</h3>
-                    <p className="mt-1 text-[15px] leading-snug text-text-gray">{item.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
+          {isStackedFeatures || isFeatureGridBelow ? null : (
           <ul
             className={
               isCompactDescribedList
@@ -314,28 +334,6 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
                 <Visual
                   visual={visual}
                   className="lg:!h-full lg:!w-auto lg:max-w-full !object-contain"
-                />
-              </div>
-            </div>
-          ) : isSwdevIntro ? (
-            // Software Development intro: media 5770's content spans ~10-81% of its height; a 1024:1200 frame
-            // positioned at 27% keeps the laptop and cards fully visible and drops the empty band below them.
-            // Frame classes match the Graphic Design intro's layered visual card (IntroSplit, light tone): tinted gradient
-            // outer card with border, ring, shadow and soft glows, and an 18px inner frame holding the image.
-            <div className="relative overflow-hidden rounded-[24px] border border-[#0753F6]/12 bg-[linear-gradient(150deg,#F6FAFF_0%,#FFFFFF_55%,#F2FCF5_100%)] p-3 shadow-[0_22px_50px_-26px_rgba(5,4,74,0.24)] ring-1 ring-[#1AB728]/12 sm:p-4">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(26,183,40,0.16)_0%,rgba(7,83,246,0.1)_55%,transparent_75%)] blur-2xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(7,83,246,0.14)_0%,transparent_72%)] blur-2xl"
-              />
-              <div className="relative aspect-[1024/1200] overflow-hidden rounded-[18px]">
-                <Visual
-                  visual={visual}
-                  sizes="(max-width: 1023px) 92vw, 520px"
-                  className="block !h-full !w-full !rounded-[18px] object-cover object-[50%_27%]"
                 />
               </div>
             </div>

@@ -12,7 +12,7 @@ import { parseServiceSectionsJson } from '../lib/service-sections/adapters';
 import type { MediaFeaturesSection } from '../lib/service-sections/types';
 
 const load = (page: string, id: string) => {
-  const raw = fs.readFileSync(path.resolve(process.cwd(), `wordpress/content/${page}${['shopify-development', 'landing-page-design', 'website-redesign-services', 'linkedin'].includes(page) ? '-sections-import.json' : '-service-sections-import.json'}`), 'utf8');
+  const raw = fs.readFileSync(path.resolve(process.cwd(), `wordpress/content/${page}${['shopify-development', 'landing-page-design', 'website-redesign-services', 'linkedin', 'pinterest'].includes(page) ? '-sections-import.json' : '-service-sections-import.json'}`), 'utf8');
   const section = parseServiceSectionsJson(raw).sections.find((s) => s.settings.id === id) as MediaFeaturesSection;
   assert.ok(section, `${page} ${id}`);
   return section;
@@ -49,7 +49,7 @@ for (const [page, id] of SCOPED.filter(([, x]) => x !== 'redesign-intro' && x !=
 }
 
 test('other visual-right intros keep the sticky full-width visual card', () => {
-  for (const [page, id] of [['inventory-management-software', 'inventory-intro'], ['erp-software-development', 'erp-intro']] as const) {
+  for (const [page, id] of [['website-design', 'seo-friendly-website-design'], ['pinterest', 'pinterest-strategic-marketing']] as const) {
     const html = render(load(page, id));
     assert.ok(html.includes('lg:sticky lg:top-28 lg:self-start'), id);
     assert.ok(html.includes('grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14 items-start"'), id);
@@ -195,3 +195,35 @@ test('linkedin intro: copy beside a copy-height image card; all four feature poi
     assert.ok(html.includes(item.text), item.title);
   }
 });
+
+for (const [page, id] of [
+  ['software-web-apps', 'swdev-intro'],
+  ['erp-software-development', 'erp-intro'],
+  ['inventory-management-software', 'inventory-intro'],
+  ['custom-business-software-development', 'cbs-intro'],
+] as const) {
+  test(`${id}: copy beside a copy-height image card; every feature point (green titles, in order) in a 2-column grid below`, () => {
+    const section = load(page, id);
+    assert.equal(section.variant, 'visual-right');
+    assert.ok(section.items.length > 0);
+    const html = render(section);
+    assert.ok(html.includes('grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-10 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] xl:gap-12 items-start lg:items-stretch"'));
+    assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end max-lg:mx-auto max-lg:max-w-[520px]"'));
+    assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+    assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+    assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
+    assert.ok(!html.includes('aspect-[1024/1200]') && !html.includes('min-[420px]:grid-cols-2'));
+    assert.ok(!html.includes('<ul class="mt-6 border-t') && !html.includes('<ul class="mt-5 border-t') && !html.includes('<ul class="mt-5 space-y-4">'));
+    const gridAt = html.indexOf('<ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 lg:gap-x-12">');
+    assert.ok(gridAt > html.indexOf('!object-contain'), 'feature grid follows the copy + image row');
+    assert.ok(!html.includes('border-b'));
+    assert.equal((html.match(/<li class="flex gap-4">/g) ?? []).length, section.items.length);
+    let last = gridAt;
+    for (const item of section.items) {
+      const at = html.indexOf(`<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`);
+      assert.ok(at > last, `${item.title} in order`);
+      last = at;
+      assert.ok(html.includes(item.text), item.title);
+    }
+  });
+}
