@@ -128,7 +128,7 @@ const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
 /** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
 const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
 /** Split intros whose feature points sit inside the left column with compact spacing, no dividers and green (#1AB728) titles. */
-const COMPACT_GREEN_INLINE_LIST_IDS = new Set(['cloud-intro', 'crm-intro', 'backend-intro']);
+const COMPACT_GREEN_INLINE_LIST_IDS = new Set(['cloud-intro', 'crm-intro', 'backend-intro', 'workflow-intro']);
 /** Split intros whose feature rows (title + description) are compact, without divider lines (see `isCompactDescribedList`). */
 const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
@@ -194,8 +194,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // Landing Page Design intro: no divider lines; the four points sit 16px apart (instead of 20px padding above and below
   // each row) with the description 4px under its title. Icons, titles, descriptions and type sizes are unchanged.
   const isCompactDescribedList = COMPACT_DESCRIBED_LIST_IDS.has(settings.id ?? '');
-  // Server & Cloud, CRM and Backend Development intros: feature lists stay in the left column with no divider lines,
-  // compact spacing, green (#1AB728) titles and blue (#0753F6) icons; image cards fill their full-column text-height framing.
+  // Server & Cloud, CRM, Backend Development and Workflow Automation intros: feature lists stay in the left column
+  // with no divider lines, compact spacing, green (#1AB728) titles and blue (#0753F6) icons; image cards fill their
+  // full-column text-height framing.
   const isCompactGreenInlineList = COMPACT_GREEN_INLINE_LIST_IDS.has(settings.id ?? '');
   // Shopify Development intro: two rows. Row 1 keeps only the body copy beside the image card (IntroSplit ratio, card at
   // the copy's height); row 2 spans the full width with the experience badge (settings.intro) and the feature points as

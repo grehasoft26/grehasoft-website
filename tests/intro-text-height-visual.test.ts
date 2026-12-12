@@ -34,7 +34,7 @@ const SCOPED = [
   ['website-redesign-services', 'redesign-intro'],
 ] as const;
 
-for (const [page, id] of SCOPED.filter(([, x]) => x !== 'cloud-intro' && x !== 'frontend-intro' && x !== 'redesign-intro' && x !== 'shopify-solutions')) {
+for (const [page, id] of SCOPED.filter(([, x]) => x !== 'cloud-intro' && x !== 'frontend-intro' && x !== 'redesign-intro' && x !== 'shopify-solutions' && x !== 'workflow-intro')) {
   test(`${id}: visual card stretches to the copy column and fits the whole image`, () => {
     const section = load(page, id);
     assert.equal(section.variant, 'visual-right');
@@ -179,6 +179,49 @@ test('cloud-intro: compact divider-free green feature list stays in the left col
     assert.ok(!item.text || html.includes(item.text), `${item.title} description is preserved`);
     lastHeading = headingAt;
   }
+});
+
+test('workflow-intro: compact divider-free green feature list stays below the paragraphs in the left column', () => {
+  const section = load('workflow-automation', 'workflow-intro');
+  assert.equal(section.variant, 'visual-right');
+  assert.equal(section.items.length, 2);
+  const html = render(section);
+  assert.ok(html.includes('items-start lg:items-stretch'));
+  assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end"'));
+  assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+  assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
+
+  const listStart = html.indexOf('<ul class="mt-5 space-y-3">');
+  const visualStart = html.indexOf('class="lg:absolute lg:inset-0 lg:flex lg:justify-end"');
+  const featureMarkup = html.slice(listStart, visualStart);
+  assert.ok(listStart > -1 && visualStart > listStart, 'feature list stays in the left column');
+  assert.ok(!featureMarkup.includes('border-t') && !featureMarkup.includes('border-b'));
+  assert.ok(!featureMarkup.includes('<p class="mt-1 text-[15px] leading-relaxed text-text-gray"></p>'));
+  assert.equal((featureMarkup.match(/text-primary/g) ?? []).length, 2, 'both feature icons remain blue');
+
+  const body = section.body;
+  assert.ok(body && body.kind === 'paragraphs', 'intro copy remains paragraph content');
+  let lastContent = -1;
+  for (const paragraph of body.paragraphs) {
+    const position = html.indexOf(paragraph);
+    assert.ok(position > lastContent && position < listStart, 'intro paragraphs remain in order before features');
+    lastContent = position;
+  }
+  for (const item of section.items) {
+    const heading = `<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`;
+    const headingAt = html.indexOf(heading);
+    const descriptionAt = html.indexOf(item.text, headingAt);
+    assert.ok(headingAt > lastContent && headingAt < visualStart, `${item.title} remains green and ordered in the left column`);
+    assert.ok(descriptionAt > headingAt && descriptionAt < visualStart, `${item.title} description follows its heading`);
+    lastContent = descriptionAt;
+  }
+
+  const withoutDescription = render({
+    ...section,
+    items: section.items.map((item, index) => index === 0 ? { ...item, text: '' } : item),
+  });
+  assert.ok(!withoutDescription.includes('<p class="mt-1 text-[15px] leading-relaxed text-text-gray"></p>'));
 });
 
 test('shopify-solutions: copy beside a full-column image card in row 1; badge and six feature cards in a full-width row 2', () => {
