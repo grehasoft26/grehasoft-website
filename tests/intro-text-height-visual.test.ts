@@ -34,7 +34,7 @@ const SCOPED = [
   ['website-redesign-services', 'redesign-intro'],
 ] as const;
 
-for (const [page, id] of SCOPED.filter(([, x]) => x !== 'frontend-intro' && x !== 'redesign-intro' && x !== 'shopify-solutions')) {
+for (const [page, id] of SCOPED.filter(([, x]) => x !== 'cloud-intro' && x !== 'frontend-intro' && x !== 'redesign-intro' && x !== 'shopify-solutions')) {
   test(`${id}: visual card stretches to the copy column and fits the whole image`, () => {
     const section = load(page, id);
     assert.equal(section.variant, 'visual-right');
@@ -145,6 +145,39 @@ test('crm-intro: compact divider-free green feature list in left column beside f
     const at = html.indexOf(`<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`);
     assert.ok(at > last && at < rightColAt, `${item.title} green in left column order`);
     last = at;
+  }
+});
+
+test('cloud-intro: compact divider-free green feature list stays in the left column beside a full-height image card', () => {
+  const section = load('server-cloud-solutions', 'cloud-intro');
+  assert.equal(section.variant, 'visual-right');
+  assert.equal(section.items.length, 3);
+  const html = render(section);
+  assert.ok(html.includes('lg:grid-cols-12 lg:gap-12 xl:gap-14 items-start lg:items-stretch"'));
+  assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end"'));
+  assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+  assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
+
+  const listStart = html.indexOf('<ul class="mt-5 space-y-3">');
+  const visualStart = html.indexOf('class="lg:absolute lg:inset-0 lg:flex lg:justify-end"');
+  const featureMarkup = html.slice(listStart, visualStart);
+  assert.ok(listStart > -1 && visualStart > listStart, 'feature list stays in the left column');
+  assert.ok(!featureMarkup.includes('border-t') && !featureMarkup.includes('border-b'));
+  assert.ok(!featureMarkup.includes('<p class="mt-1 text-[15px] leading-relaxed text-text-gray"></p>'));
+  assert.equal((featureMarkup.match(/text-primary/g) ?? []).length, 3, 'all feature icons remain blue');
+
+  const body = section.body;
+  assert.ok(body && body.kind === 'paragraphs', 'intro copy remains paragraph content');
+  for (const paragraph of body.paragraphs) assert.ok(html.includes(paragraph), 'intro paragraph is preserved');
+
+  let lastHeading = listStart;
+  for (const item of section.items) {
+    const heading = `<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title.replace(/&/g, '&amp;')}</h3>`;
+    const headingAt = html.indexOf(heading);
+    assert.ok(headingAt > lastHeading && headingAt < visualStart, `${item.title} remains green, ordered and in the left column`);
+    assert.ok(!item.text || html.includes(item.text), `${item.title} description is preserved`);
+    lastHeading = headingAt;
   }
 });
 
