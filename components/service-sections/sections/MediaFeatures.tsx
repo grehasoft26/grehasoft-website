@@ -127,9 +127,11 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
 const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
 /** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
 const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
+/** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
+const FEATURE_GRID_BELOW_IDS = new Set(['dm-strategy']);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
 const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
-const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro']);
+const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro', 'dm-strategy']);
 
 /** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
@@ -153,7 +155,12 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // Shopify Development, Landing Page Design and Website Redesign intros: the same desktop column ratio and gaps as the
   // IntroSplit intros (e.g. E-commerce): text 1.25fr : image 0.85fr with a 40px gap at lg, 1.3fr : 0.9fr with a 48px
   // gap from xl (~59% : 41%) instead of 6 + 6 columns. Each keeps its own image treatment.
-  const isIntroSplitRatio = INTRO_SPLIT_RATIO_IDS.has(settings.id ?? '');
+  // Digital Marketing intro: row 1 is the body copy beside the image card (IntroSplit column ratio; from 1024px the card
+  // spans the image column at exactly the copy's height, top and bottom aligned, with the whole image centred in it,
+  // never cropped or stretched, as on Shopify); row 2 is every feature point (icon, green title and description) without
+  // divider lines: 1 column, 2 from 768px, and from 1280px three equal columns with an incomplete last row centred.
+  const isFeatureGridBelow = FEATURE_GRID_BELOW_IDS.has(settings.id ?? '');
+  const isIntroSplitRatio = INTRO_SPLIT_RATIO_IDS.has(settings.id ?? '') || isFeatureGridBelow;
 
   if (!visual) {
     return (
@@ -209,7 +216,7 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             </p>
           )}
           <RichTextBlock text={body} tone={tone} className={isSwdevIntro ? '!space-y-3' : ''} />
-          {isStackedFeatures ? null : isSwdevIntro ? (
+          {isStackedFeatures || isFeatureGridBelow ? null : isSwdevIntro ? (
             // Software Development intro: the four experience stats as a compact 2 x 2 grid of cards.
             <ul className="mt-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
               {items.map((item) => (
@@ -272,12 +279,12 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             // Out of flow from 1024px so the copy alone sets the row height; the card fills that height and shrinks to
             // the width of the image scaled to fit it (aspect ratio kept, nothing cropped), hugging the column's outer
             // edge. Below 1024px it stacks under the copy at full width, as before.
-            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}`}>
+            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}${isFeatureGridBelow ? ' max-lg:mx-auto max-lg:max-w-[520px]' : ''}`}>
               <div
                 className={`rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8 lg:h-full lg:max-w-full ${
                   // Shopify (copy only in row 1): the card spans the whole column with the image centred in it, so no gap
                   // opens between the copy and a narrow image-width card.
-                  isStackedFeatures ? 'lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4' : 'lg:p-6 xl:p-7'
+                  isStackedFeatures || isFeatureGridBelow ? 'lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4' : 'lg:p-6 xl:p-7'
                 }`}
               >
                 <Visual
@@ -315,6 +322,20 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           )}
         </div>
       </div>
+
+      {isFeatureGridBelow && (
+        <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 xl:flex xl:flex-wrap xl:justify-center xl:gap-x-10">
+          {items.map((item) => (
+            <li key={item.title} className="flex gap-4 xl:w-[calc((100%-5rem)/3)]">
+              <ItemIcon name={item.icon} tone={tone} plain />
+              <div className="min-w-0">
+                <h3 className="text-[17px] font-bold leading-snug text-accent">{item.title}</h3>
+                <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {isStackedFeatures && (
         <div className="mt-8 md:mt-10">
