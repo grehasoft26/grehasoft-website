@@ -130,12 +130,12 @@ const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
 /** Split intros whose feature rows (title + description) are compact, without divider lines (see `isCompactDescribedList`). */
 const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
-const FEATURE_GRID_BELOW_IDS = new Set(['dm-strategy', 'sem-intro']);
+const FEATURE_GRID_BELOW_IDS = new Set(['dm-strategy', 'sem-intro', 'smm-growth-partner']);
 /** Feature-grid-below intros whose grid stays two columns from 768px (see `isTwoColumnFeatureGrid`). */
-const TWO_COLUMN_FEATURE_GRID_IDS = new Set(['sem-intro']);
+const TWO_COLUMN_FEATURE_GRID_IDS = new Set(['sem-intro', 'smm-growth-partner']);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
 const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
-const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro', 'dm-strategy', 'sem-intro']);
+const TEXT_HEIGHT_VISUAL_IDS = new Set(['frontend-intro', 'cloud-intro', 'workflow-intro', 'backend-intro', 'crm-intro', 'shopify-solutions', 'redesign-intro', 'dm-strategy', 'sem-intro', 'smm-growth-partner']);
 
 /** Split: copy, CTA and a hairline feature list on one side; sticky visual on the other. Expands full-width when visual is omitted. */
 function Split({ section, headingId, tone }: { section: MediaFeaturesSection; headingId: string; tone: Tone }) {
@@ -167,8 +167,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // never cropped or stretched, as on Shopify); row 2 is every feature point (icon, green title and description) without
   // divider lines: 1 column, 2 from 768px, and from 1280px three equal columns with an incomplete last row centred.
   const isFeatureGridBelow = FEATURE_GRID_BELOW_IDS.has(settings.id ?? '');
-  // Google Ads / SEM intro: the same two rows as Digital Marketing, but its four feature points form a 2 x 2 grid from
-  // 768px (1 column below), with the same green (#1AB728) titles; icons, descriptions and type sizes are unchanged.
+  // Google Ads / SEM and Social Media Marketing intros: the same two rows as Digital Marketing, but their four feature
+  // points form a 2 x 2 grid from 768px (1 column below), with the same green (#1AB728) titles; icons, descriptions and
+  // type sizes are unchanged.
   const isTwoColumnFeatureGrid = isFeatureGridBelow && TWO_COLUMN_FEATURE_GRID_IDS.has(settings.id ?? '');
   const isIntroSplitRatio = INTRO_SPLIT_RATIO_IDS.has(settings.id ?? '') || isFeatureGridBelow;
 
