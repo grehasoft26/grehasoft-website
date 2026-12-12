@@ -127,6 +127,8 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
 const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
 /** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
 const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
+/** Split intros whose feature rows (title + description) are compact, without divider lines (see `isCompactDescribedList`). */
+const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
 const FEATURE_GRID_BELOW_IDS = new Set(['dm-strategy']);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
@@ -147,6 +149,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // 4px sooner. Text, icons, dividers and type sizes are unchanged; the image card follows the shorter column
   // (isTextHeightVisual).
   const isCompactFeatureList = COMPACT_FEATURE_LIST_IDS.has(settings.id ?? '');
+  // Landing Page Design intro: no divider lines; the four points sit 16px apart (instead of 20px padding above and below
+  // each row) with the description 4px under its title. Icons, titles, descriptions and type sizes are unchanged.
+  const isCompactDescribedList = COMPACT_DESCRIBED_LIST_IDS.has(settings.id ?? '');
   // Shopify Development intro: two rows. Row 1 keeps only the body copy beside the image card (IntroSplit ratio, card at
   // the copy's height); row 2 spans the full width with the experience badge (settings.intro) and the feature points as
   // light cards: icon + title, 3 x 2 from lg, 2 columns from sm, 1 below.
@@ -230,14 +235,27 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
               ))}
             </ul>
           ) : (
-          <ul className={`${isCompactFeatureList ? 'mt-5' : 'mt-6'} border-t ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+          <ul
+            className={
+              isCompactDescribedList
+                ? 'mt-5 space-y-4'
+                : `${isCompactFeatureList ? 'mt-5' : 'mt-6'} border-t ${dark ? 'border-white/10' : 'border-dark/10'}`
+            }
+          >
             {items.map((item) => (
-              <li key={item.title} className={`flex gap-4 border-b ${isCompactFeatureList ? 'items-center py-3' : 'py-5'} ${dark ? 'border-white/10' : 'border-dark/10'}`}>
+              <li
+                key={item.title}
+                className={
+                  isCompactDescribedList
+                    ? 'flex gap-4'
+                    : `flex gap-4 border-b ${isCompactFeatureList ? 'items-center py-3' : 'py-5'} ${dark ? 'border-white/10' : 'border-dark/10'}`
+                }
+              >
                 <ItemIcon name={item.icon} tone={tone} plain />
                 <div className="min-w-0">
                   <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
                   {!(isCompactFeatureList && !item.text) && (
-                    <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                    <p className={`${isCompactDescribedList ? 'mt-1' : 'mt-1.5'} text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
                   )}
                 </div>
               </li>
