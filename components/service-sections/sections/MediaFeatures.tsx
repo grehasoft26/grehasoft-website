@@ -133,6 +133,7 @@ const COMPACT_GREEN_INLINE_LIST_IDS = new Set(['crm-intro', 'backend-intro']);
 const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
 const FEATURE_GRID_BELOW_IDS = new Set([
+  'frontend-intro',
   'dm-strategy',
   'sem-intro',
   'smm-growth-partner',
@@ -154,6 +155,8 @@ const TWO_COLUMN_FEATURE_GRID_IDS = new Set([
 ]);
 /** Two-column feature grids that become one compact row of four from 1280px (see `isFourColumnFeatureGrid`). */
 const FOUR_COLUMN_FEATURE_GRID_IDS = new Set(['swdev-intro']);
+/** Frontend Development's three feature points use 1 / 2 / 3 columns, with the tablet's last point centred. */
+const THREE_COLUMN_FEATURE_GRID_IDS = new Set(['frontend-intro']);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
 const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
 const TEXT_HEIGHT_VISUAL_IDS = new Set([
@@ -206,7 +209,10 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // spans the image column at exactly the copy's height, top and bottom aligned, with the whole image centred in it,
   // never cropped or stretched, as on Shopify); row 2 is every feature point (icon, green title and description) without
   // divider lines: 1 column, 2 from 768px, and from 1280px three equal columns with an incomplete last row centred.
+  // Frontend Development intro: body copy beside the image card at the copy's height from 1024px, with the whole image
+  // contained; its three feature points render in a separate row below.
   const isFeatureGridBelow = FEATURE_GRID_BELOW_IDS.has(settings.id ?? '');
+  const isThreeColumnFeatureGrid = THREE_COLUMN_FEATURE_GRID_IDS.has(settings.id ?? '');
   // Google Ads / SEM, Social Media Marketing, LinkedIn, Software Programming, ERP, Inventory Management and Custom
   // Business Software intros: the same two rows as Digital Marketing, but their feature points form a 2-column grid from
   // 768px (1 column below), with the same green (#1AB728) titles; icons, descriptions and type sizes are unchanged.
@@ -362,7 +368,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
       {isFeatureGridBelow && (
         <ul
           className={
-            isFourColumnFeatureGrid
+            isThreeColumnFeatureGrid
+              ? 'mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:mt-10 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10'
+              : isFourColumnFeatureGrid
               ? 'mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:mt-10 md:grid-cols-2 lg:gap-x-12 xl:grid-cols-4 xl:gap-x-8'
               : isTwoColumnFeatureGrid
               ? 'mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 lg:gap-x-12'
@@ -370,7 +378,18 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           }
         >
           {items.map((item) => (
-            <li key={item.title} className={isTwoColumnFeatureGrid ? 'flex gap-4' : 'flex gap-4 xl:w-[calc((100%-5rem)/3)]'}>
+            <li
+              key={item.title}
+              className={
+                isThreeColumnFeatureGrid
+                  ? item === items[items.length - 1]
+                    ? 'flex gap-4 md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-auto'
+                    : 'flex gap-4'
+                  : isTwoColumnFeatureGrid
+                    ? 'flex gap-4'
+                    : 'flex gap-4 xl:w-[calc((100%-5rem)/3)]'
+              }
+            >
               <ItemIcon name={item.icon} tone={tone} plain />
               <div className="min-w-0">
                 <h3 className="text-[17px] font-bold leading-snug text-accent">{item.title}</h3>

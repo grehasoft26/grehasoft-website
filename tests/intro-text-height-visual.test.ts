@@ -34,7 +34,7 @@ const SCOPED = [
   ['website-redesign-services', 'redesign-intro'],
 ] as const;
 
-for (const [page, id] of SCOPED.filter(([, x]) => x !== 'redesign-intro' && x !== 'shopify-solutions')) {
+for (const [page, id] of SCOPED.filter(([, x]) => x !== 'frontend-intro' && x !== 'redesign-intro' && x !== 'shopify-solutions')) {
   test(`${id}: visual card stretches to the copy column and fits the whole image`, () => {
     const section = load(page, id);
     assert.equal(section.variant, 'visual-right');
@@ -67,7 +67,34 @@ test('redesign intro: compact feature rows (12px padding, centred, no empty desc
   assert.ok(!html.includes('<p class="mt-1.5 text-[15px] leading-relaxed text-text-gray"></p>'), 'no empty description');
   }
   const other = render(load('frontend-development', 'frontend-intro'));
-  assert.ok(other.includes('flex gap-4 border-b py-5') && other.includes('<ul class="mt-6 border-t'));
+  assert.ok(!other.includes('<ul class="mt-6 border-t'));
+});
+
+test('frontend-intro: paragraph-height image row followed by three green feature points in responsive columns', () => {
+  const section = load('frontend-development', 'frontend-intro');
+  assert.equal(section.variant, 'visual-right');
+  assert.equal(section.items.length, 3);
+  const html = render(section);
+  assert.ok(html.includes('items-start lg:items-stretch'));
+  assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end max-lg:mx-auto max-lg:max-w-[520px]"'));
+  assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+  assert.ok(!html.includes('<ul class="mt-6 border-t') && !html.includes('<ul class="mt-5 space-y-3">'));
+
+  const visualAt = html.indexOf('!object-contain');
+  const gridAt = html.indexOf('<ul class="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:mt-10 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">');
+  assert.ok(gridAt > visualAt, 'features follow the paragraph and image row');
+  let last = gridAt;
+  for (const [index, item] of section.items.entries()) {
+    const at = html.indexOf(`<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`);
+    assert.ok(at > last, `${item.title} retains its order and green heading`);
+    assert.ok(html.includes(item.text), `${item.title} description is preserved`);
+    last = at;
+    if (index === section.items.length - 1) {
+      assert.ok(html.includes('<li class="flex gap-4 md:col-span-2 md:mx-auto md:w-1/2 xl:col-span-1 xl:mx-0 xl:w-auto">'));
+    }
+  }
+  assert.equal((html.slice(gridAt).match(/text-primary/g) ?? []).length, 3, 'all feature icons remain blue');
 });
 
 test('shopify, landing and redesign intros: same desktop column ratio and gaps as the IntroSplit intros; others keep 6 + 6 columns', () => {
@@ -92,7 +119,8 @@ test('redesign-intro: E-commerce (IntroSplit) image card at the text height; who
   assert.ok(!html.includes('lg:!object-cover') && !html.includes('lg:sticky lg:top-28 lg:self-start'));
   // The other text-height intros keep their own image-width card.
   const frontend = render(load('frontend-development', 'frontend-intro'));
-  assert.ok(frontend.includes('lg:h-full lg:max-w-full lg:p-6 xl:p-7') && !frontend.includes('ring-[#1AB728]/12 sm:p-4 lg:absolute'));
+  assert.ok(frontend.includes('lg:h-full lg:max-w-full lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(!frontend.includes('ring-[#1AB728]/12 sm:p-4 lg:absolute'));
 });
 
 test('crm-intro: compact divider-free green feature list in left column beside full-column text-height image card', () => {
