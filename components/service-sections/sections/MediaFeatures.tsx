@@ -127,6 +127,8 @@ function Annotated({ section, headingId, tone }: { section: MediaFeaturesSection
 const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
 /** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
 const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
+/** Split intros whose feature points sit inside the left column with compact spacing, no dividers and green (#1AB728) titles. */
+const COMPACT_GREEN_INLINE_LIST_IDS = new Set(['crm-intro']);
 /** Split intros whose feature rows (title + description) are compact, without divider lines (see `isCompactDescribedList`). */
 const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
@@ -189,6 +191,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // Landing Page Design intro: no divider lines; the four points sit 16px apart (instead of 20px padding above and below
   // each row) with the description 4px under its title. Icons, titles, descriptions and type sizes are unchanged.
   const isCompactDescribedList = COMPACT_DESCRIBED_LIST_IDS.has(settings.id ?? '');
+  // CRM Software Development intro: feature list stays in the left column with no divider lines, compact spacing,
+  // green (#1AB728) titles and blue (#0753F6) icons; image card matches DM/SEM/SMM full-column text-height framing.
+  const isCompactGreenInlineList = COMPACT_GREEN_INLINE_LIST_IDS.has(settings.id ?? '');
   // Shopify Development intro: two rows. Row 1 keeps only the body copy beside the image card (IntroSplit ratio, card at
   // the copy's height); row 2 spans the full width with the experience badge (settings.intro) and the feature points as
   // light cards: icon + title, 3 x 2 from lg, 2 columns from sm, 1 below.
@@ -268,25 +273,29 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
           {isStackedFeatures || isFeatureGridBelow ? null : (
           <ul
             className={
-              isCompactDescribedList
-                ? 'mt-5 space-y-4'
-                : `${isCompactFeatureList ? 'mt-5' : 'mt-6'} border-t ${dark ? 'border-white/10' : 'border-dark/10'}`
+              isCompactGreenInlineList
+                ? 'mt-5 space-y-3'
+                : isCompactDescribedList
+                  ? 'mt-5 space-y-4'
+                  : `${isCompactFeatureList ? 'mt-5' : 'mt-6'} border-t ${dark ? 'border-white/10' : 'border-dark/10'}`
             }
           >
             {items.map((item) => (
               <li
                 key={item.title}
                 className={
-                  isCompactDescribedList
-                    ? 'flex gap-4'
-                    : `flex gap-4 border-b ${isCompactFeatureList ? 'items-center py-3' : 'py-5'} ${dark ? 'border-white/10' : 'border-dark/10'}`
+                  isCompactGreenInlineList
+                    ? `flex gap-4 ${item.text ? 'items-start' : 'items-center'}`
+                    : isCompactDescribedList
+                      ? 'flex gap-4'
+                      : `flex gap-4 border-b ${isCompactFeatureList ? 'items-center py-3' : 'py-5'} ${dark ? 'border-white/10' : 'border-dark/10'}`
                 }
               >
                 <ItemIcon name={item.icon} tone={tone} plain />
                 <div className="min-w-0">
-                  <h3 className={`text-[17px] font-bold leading-snug ${dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
-                  {!(isCompactFeatureList && !item.text) && (
-                    <p className={`${isCompactDescribedList ? 'mt-1' : 'mt-1.5'} text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
+                  <h3 className={`text-[17px] font-bold leading-snug ${isCompactGreenInlineList ? 'text-accent' : dark ? 'text-white' : 'text-dark'}`}>{item.title}</h3>
+                  {!((isCompactFeatureList || isCompactGreenInlineList) && !item.text) && (
+                    <p className={`${isCompactDescribedList || isCompactGreenInlineList ? 'mt-1' : 'mt-1.5'} text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-text-gray'}`}>{item.text}</p>
                   )}
                 </div>
               </li>
@@ -328,12 +337,12 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             // Out of flow from 1024px so the copy alone sets the row height; the card fills that height and shrinks to
             // the width of the image scaled to fit it (aspect ratio kept, nothing cropped), hugging the column's outer
             // edge. Below 1024px it stacks under the copy at full width, as before.
-            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}${isFeatureGridBelow ? ' max-lg:mx-auto max-lg:max-w-[520px]' : ''}`}>
+            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}${isFeatureGridBelow || isCompactGreenInlineList ? ' max-lg:mx-auto max-lg:max-w-[520px]' : ''}`}>
               <div
                 className={`rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8 lg:h-full lg:max-w-full ${
-                  // Shopify (copy only in row 1): the card spans the whole column with the image centred in it, so no gap
+                  // Shopify, DM/SEM/SMM and CRM: the card spans the whole column with the image centred in it, so no gap
                   // opens between the copy and a narrow image-width card.
-                  isStackedFeatures || isFeatureGridBelow ? 'lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4' : 'lg:p-6 xl:p-7'
+                  isStackedFeatures || isFeatureGridBelow || isCompactGreenInlineList ? 'lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4' : 'lg:p-6 xl:p-7'
                 }`}
               >
                 <Visual

@@ -30,7 +30,6 @@ const SCOPED = [
   ['frontend-development', 'frontend-intro'],
   ['server-cloud-solutions', 'cloud-intro'],
   ['workflow-automation', 'workflow-intro'],
-  ['crm-software-development', 'crm-intro'],
   ['shopify-development', 'shopify-solutions'],
   ['website-redesign-services', 'redesign-intro'],
 ] as const;
@@ -67,7 +66,7 @@ test('redesign intro: compact feature rows (12px padding, centred, no empty desc
   assert.ok(html.includes('<ul class="mt-5 border-t border-dark/10">'));
   assert.ok(!html.includes('<p class="mt-1.5 text-[15px] leading-relaxed text-text-gray"></p>'), 'no empty description');
   }
-  const other = render(load('crm-software-development', 'crm-intro'));
+  const other = render(load('frontend-development', 'frontend-intro'));
   assert.ok(other.includes('flex gap-4 border-b py-5') && other.includes('<ul class="mt-6 border-t'));
 });
 
@@ -92,8 +91,33 @@ test('redesign-intro: E-commerce (IntroSplit) image card at the text height; who
   assert.ok(html.includes('block h-auto w-full !rounded-[18px] lg:!h-auto lg:!w-auto lg:max-h-full lg:max-w-full lg:!object-contain'));
   assert.ok(!html.includes('lg:!object-cover') && !html.includes('lg:sticky lg:top-28 lg:self-start'));
   // The other text-height intros keep their own image-width card.
-  const crm = render(load('crm-software-development', 'crm-intro'));
-  assert.ok(crm.includes('lg:h-full lg:max-w-full lg:p-6 xl:p-7') && !crm.includes('ring-[#1AB728]/12 sm:p-4 lg:absolute'));
+  const frontend = render(load('frontend-development', 'frontend-intro'));
+  assert.ok(frontend.includes('lg:h-full lg:max-w-full lg:p-6 xl:p-7') && !frontend.includes('ring-[#1AB728]/12 sm:p-4 lg:absolute'));
+});
+
+test('crm-intro: compact divider-free green feature list in left column beside full-column text-height image card', () => {
+  const section = load('crm-software-development', 'crm-intro');
+  assert.equal(section.variant, 'visual-right');
+  assert.equal(section.items.length, 4);
+  const html = render(section);
+  assert.ok(html.includes('lg:grid-cols-12 lg:gap-12 xl:gap-14 items-start lg:items-stretch"'));
+  assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end max-lg:mx-auto max-lg:max-w-[520px]"'));
+  assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
+  assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
+  assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
+  // Left-column feature list: compact, zero divider lines, green headings (#1AB728 / text-accent), blue icons (text-primary), no empty <p>.
+  const ulAt = html.indexOf('<ul class="mt-5 space-y-3">');
+  const rightColAt = html.indexOf('max-lg:mx-auto max-lg:max-w-[520px]');
+  assert.ok(ulAt > -1 && ulAt < rightColAt, 'feature list stays in left column before right visual');
+  assert.ok(!html.includes('border-t') && !html.includes('border-b'));
+  assert.ok(!html.includes('<p class="mt-1 text-[15px] leading-relaxed text-text-gray"></p>'));
+  assert.equal((html.slice(ulAt, rightColAt).match(/text-primary/g) ?? []).length, 4);
+  let last = ulAt;
+  for (const item of section.items) {
+    const at = html.indexOf(`<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`);
+    assert.ok(at > last && at < rightColAt, `${item.title} green in left column order`);
+    last = at;
+  }
 });
 
 test('shopify-solutions: copy beside a full-column image card in row 1; badge and six feature cards in a full-width row 2', () => {
