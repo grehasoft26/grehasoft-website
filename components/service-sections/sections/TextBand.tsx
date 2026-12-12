@@ -310,6 +310,9 @@ function DesignDevelopmentVisual({ label, compact = false }: { label?: string; c
   );
 }
 
+/** Google Business Profile intro: full-width heading, two paragraphs beside the image from 1280px, third below. */
+const GBP_VISIBILITY_SECTION_ID = 'gbp-visibility';
+
 /**
  * Long-form prose with a CTA. `split` with a visual renders a balanced two-column layout respecting
  * `settings.background` (`navy`, `tint`, or `white`), rendering `<Visual visual={visual} />` for uploaded ACF images
@@ -457,6 +460,73 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
             return all;
           })()
         : null;
+
+    // Google Business Profile intro (`gbp-visibility`): eyebrow and heading across the full width; from 1280px the first
+    // two paragraphs sit left of the WordPress visual (both vertically centred, the 16:9 image filling its column) with
+    // the third paragraph full width below the row. Below 1280px everything stacks: heading, all paragraphs, then the
+    // full-width image. DOM order (lead, rest, visual) gives the stacked order; grid areas place them from xl.
+    if (settings.id === GBP_VISIBILITY_SECTION_ID && combinedParagraphs && combinedParagraphs.length >= 3) {
+      const paragraphClass = `space-y-4 text-[15px] leading-[1.7] md:text-base ${dark ? 'text-white/80' : 'text-text-gray'}`;
+      return (
+        <SectionShell
+          id={settings.id}
+          background={settings.background}
+          labelledBy={headingId}
+          guides={false}
+          // Desktop (1280px+) top padding matches the 56px of the other service-page intro sections; below that unchanged.
+          className={dark ? '!bg-[#040B29] py-14 md:py-20 xl:pt-14' : 'py-14 md:py-20 xl:pt-14'}
+        >
+          <header className="w-full text-left">
+            {settings.eyebrow && (
+              <div className="mb-3 flex items-center gap-3">
+                <Eyebrow tone={tone} className="!mb-0">
+                  {settings.eyebrow}
+                </Eyebrow>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-20 bg-gradient-to-r from-[#02A8FA]/65 to-transparent sm:inline-block"
+                />
+              </div>
+            )}
+            {settings.heading && (
+              <h2
+                id={headingId}
+                className={`${SECTION_H2_CLASS} w-full max-w-none text-left text-[1.875rem] sm:text-[2.125rem] md:text-[2rem] lg:text-[2.375rem] xl:text-[2.5rem]`}
+              >
+                <span
+                  className="box-decoration-slice bg-clip-text text-transparent"
+                  style={dark ? DARK_HEADING_GRADIENT : LOGO_GRADIENT_TEXT}
+                >
+                  {settings.heading}
+                </span>
+              </h2>
+            )}
+          </header>
+
+          <div className="mt-5 grid grid-cols-1 gap-y-4 md:mt-6 xl:grid-cols-2 xl:gap-x-12 xl:gap-y-6 xl:[grid-template-areas:'lead_visual'_'rest_rest']">
+            <div className={`${paragraphClass} xl:self-center xl:[grid-area:lead]`}>
+              {combinedParagraphs.slice(0, 2).map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+            <div className={`${paragraphClass} xl:[grid-area:rest]`}>
+              {combinedParagraphs.slice(2).map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+              {(settings.cta || settings.ctaSecondary) && (
+                <div className="!mt-7 flex flex-col items-start gap-3 sm:flex-row">
+                  <CtaLink link={settings.cta} tone={tone} />
+                  <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+                </div>
+              )}
+            </div>
+            <div className="mt-4 w-full xl:mt-0 xl:self-center xl:[grid-area:visual]">
+              <Visual visual={visual} sizes="(max-width: 1279px) 92vw, 584px" />
+            </div>
+          </div>
+        </SectionShell>
+      );
+    }
 
     return (
       <SectionShell
