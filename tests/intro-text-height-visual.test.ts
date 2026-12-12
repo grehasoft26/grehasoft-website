@@ -214,8 +214,14 @@ for (const [page, id] of [
     assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
     assert.ok(!html.includes('aspect-[1024/1200]') && !html.includes('min-[420px]:grid-cols-2'));
     assert.ok(!html.includes('<ul class="mt-6 border-t') && !html.includes('<ul class="mt-5 border-t') && !html.includes('<ul class="mt-5 space-y-4">'));
-    const gridAt = html.indexOf('<ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 lg:gap-x-12">');
+    // Software Programming: one compact row of four from 1280px (2 columns from 768px); the others stay 2 columns.
+    const gridClass =
+      id === 'swdev-intro'
+        ? 'mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:mt-10 md:grid-cols-2 lg:gap-x-12 xl:grid-cols-4 xl:gap-x-8'
+        : 'mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 lg:gap-x-12';
+    const gridAt = html.indexOf(`<ul class="${gridClass}">`);
     assert.ok(gridAt > html.indexOf('!object-contain'), 'feature grid follows the copy + image row');
+    if (id !== 'swdev-intro') assert.ok(!html.includes('xl:grid-cols-4'));
     assert.ok(!html.includes('border-b'));
     assert.equal((html.match(/<li class="flex gap-4">/g) ?? []).length, section.items.length);
     let last = gridAt;

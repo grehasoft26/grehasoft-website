@@ -150,6 +150,8 @@ const TWO_COLUMN_FEATURE_GRID_IDS = new Set([
   'inventory-intro',
   'cbs-intro',
 ]);
+/** Two-column feature grids that become one compact row of four from 1280px (see `isFourColumnFeatureGrid`). */
+const FOUR_COLUMN_FEATURE_GRID_IDS = new Set(['swdev-intro']);
 /** Split intros that use the IntroSplit desktop column ratio (see `isIntroSplitRatio`). */
 const INTRO_SPLIT_RATIO_IDS = new Set(['shopify-solutions', 'landing-campaign-goals', 'redesign-intro']);
 const TEXT_HEIGHT_VISUAL_IDS = new Set([
@@ -204,6 +206,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // Business Software intros: the same two rows as Digital Marketing, but their feature points form a 2-column grid from
   // 768px (1 column below), with the same green (#1AB728) titles; icons, descriptions and type sizes are unchanged.
   const isTwoColumnFeatureGrid = isFeatureGridBelow && TWO_COLUMN_FEATURE_GRID_IDS.has(settings.id ?? '');
+  // Software Programming intro: its four short stat points sit in one row of four equal columns from 1280px (2 x 2 from
+  // 768px, 1 column below), with tighter gaps (32px above the grid, 20px between rows) so the block is more compact.
+  const isFourColumnFeatureGrid = isTwoColumnFeatureGrid && FOUR_COLUMN_FEATURE_GRID_IDS.has(settings.id ?? '');
   const isIntroSplitRatio = INTRO_SPLIT_RATIO_IDS.has(settings.id ?? '') || isFeatureGridBelow;
 
   if (!visual) {
@@ -348,7 +353,9 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
       {isFeatureGridBelow && (
         <ul
           className={
-            isTwoColumnFeatureGrid
+            isFourColumnFeatureGrid
+              ? 'mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:mt-10 md:grid-cols-2 lg:gap-x-12 xl:grid-cols-4 xl:gap-x-8'
+              : isTwoColumnFeatureGrid
               ? 'mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 lg:gap-x-12'
               : 'mt-10 grid grid-cols-1 gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 xl:flex xl:flex-wrap xl:justify-center xl:gap-x-10'
           }
