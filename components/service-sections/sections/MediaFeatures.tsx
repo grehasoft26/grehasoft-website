@@ -128,7 +128,7 @@ const INTRO_SPLIT_CARD_VISUAL_IDS = new Set(['redesign-intro']);
 /** Split intros whose title-only feature rows are compact (see `isCompactFeatureList`). */
 const COMPACT_FEATURE_LIST_IDS = new Set(['redesign-intro']);
 /** Split intros whose feature points sit inside the left column with compact spacing, no dividers and green (#1AB728) titles. */
-const COMPACT_GREEN_INLINE_LIST_IDS = new Set(['crm-intro']);
+const COMPACT_GREEN_INLINE_LIST_IDS = new Set(['crm-intro', 'backend-intro']);
 /** Split intros whose feature rows (title + description) are compact, without divider lines (see `isCompactDescribedList`). */
 const COMPACT_DESCRIBED_LIST_IDS = new Set(['landing-campaign-goals']);
 /** Split intros whose feature points move below the copy + image row into a full-width grid (see `isFeatureGridBelow`). */
@@ -191,8 +191,8 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
   // Landing Page Design intro: no divider lines; the four points sit 16px apart (instead of 20px padding above and below
   // each row) with the description 4px under its title. Icons, titles, descriptions and type sizes are unchanged.
   const isCompactDescribedList = COMPACT_DESCRIBED_LIST_IDS.has(settings.id ?? '');
-  // CRM Software Development intro: feature list stays in the left column with no divider lines, compact spacing,
-  // green (#1AB728) titles and blue (#0753F6) icons; image card matches DM/SEM/SMM full-column text-height framing.
+  // CRM and Backend Development intros: feature lists stay in the left column with no divider lines, compact spacing,
+  // green (#1AB728) titles and blue (#0753F6) icons; image cards fill their full-column text-height framing.
   const isCompactGreenInlineList = COMPACT_GREEN_INLINE_LIST_IDS.has(settings.id ?? '');
   // Shopify Development intro: two rows. Row 1 keeps only the body copy beside the image card (IntroSplit ratio, card at
   // the copy's height); row 2 spans the full width with the experience badge (settings.intro) and the feature points as
@@ -337,10 +337,10 @@ function Split({ section, headingId, tone }: { section: MediaFeaturesSection; he
             // Out of flow from 1024px so the copy alone sets the row height; the card fills that height and shrinks to
             // the width of the image scaled to fit it (aspect ratio kept, nothing cropped), hugging the column's outer
             // edge. Below 1024px it stacks under the copy at full width, as before.
-            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}${isFeatureGridBelow || isCompactGreenInlineList ? ' max-lg:mx-auto max-lg:max-w-[520px]' : ''}`}>
+            <div className={`lg:absolute lg:inset-0 lg:flex ${variant === 'visual-left' ? 'lg:justify-start' : 'lg:justify-end'}${isFeatureGridBelow || settings.id === 'crm-intro' ? ' max-lg:mx-auto max-lg:max-w-[520px]' : ''}`}>
               <div
                 className={`rounded-[24px] border border-dark/[0.07] bg-[#F6F8FD] p-4 sm:p-6 md:p-8 lg:h-full lg:max-w-full ${
-                  // Shopify, DM/SEM/SMM and CRM: the card spans the whole column with the image centred in it, so no gap
+                  // Shopify, DM/SEM/SMM, CRM and Backend: the card spans the whole column with the image centred in it, so no gap
                   // opens between the copy and a narrow image-width card.
                   isStackedFeatures || isFeatureGridBelow || isCompactGreenInlineList ? 'lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4' : 'lg:p-6 xl:p-7'
                 }`}

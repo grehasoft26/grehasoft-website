@@ -24,6 +24,8 @@ const decode = (html: string) => html.replace(/&#x27;/g, "'").replace(/&amp;/g, 
 
 test('backend-intro: visual card stretches to the copy column and fits the whole image', () => {
   const section = get<MediaFeaturesSection>('backend-intro');
+  assert.equal(section.variant, 'visual-right');
+  assert.equal(section.items.length, 4);
   // next/image cannot render in the Node test runner, so swap the WordPress image for an inline illustration.
   const html = renderToStaticMarkup(
     React.createElement(MediaFeatures, {
@@ -33,8 +35,21 @@ test('backend-intro: visual card stretches to the copy column and fits the whole
   );
   assert.ok(html.includes('items-start lg:items-stretch'));
   assert.ok(html.includes('class="lg:absolute lg:inset-0 lg:flex lg:justify-end"'));
+  assert.ok(html.includes('lg:flex lg:w-full lg:items-center lg:justify-center lg:p-4'));
   assert.ok(html.includes('lg:!h-full lg:!w-auto lg:max-w-full !object-contain'));
   assert.ok(!html.includes('lg:sticky lg:top-28 lg:self-start'));
+  const listStart = html.indexOf('<ul class="mt-5 space-y-3">');
+  const visualStart = html.indexOf('class="lg:absolute lg:inset-0 lg:flex lg:justify-end"');
+  assert.ok(listStart > -1 && listStart < visualStart, 'feature list stays in the left column');
+  assert.ok(!html.includes('border-t') && !html.includes('border-b') && !html.includes('py-5'));
+  assert.equal((html.slice(listStart, visualStart).match(/text-primary/g) ?? []).length, 4);
+  assert.ok(!html.includes('<p class="mt-1 text-[15px] leading-relaxed text-text-gray"></p>'));
+  let previous = listStart;
+  for (const item of section.items) {
+    const heading = html.indexOf(`<h3 class="text-[17px] font-bold leading-snug text-accent">${item.title}</h3>`);
+    assert.ok(heading > previous && heading < visualStart, `${item.title} green and in order`);
+    previous = heading;
+  }
 });
 
 test('backend-focus: heading wraps instead of being forced onto one line', () => {
