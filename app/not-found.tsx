@@ -5,6 +5,8 @@ import EyebrowMark from '@/components/ui/EyebrowMark';
 export const metadata: Metadata = {
   title: 'Page Not Found | Grehasoft',
   description: 'The page you are looking for does not exist or has been moved.',
+  // Next.js adds noindex to not-found responses; add nofollow without duplicating it.
+  robots: { follow: false },
 };
 
 export default function NotFound() {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getCategoriesStrict, getLatestPostsStrict, getPage } from '@/lib/backend-api';
-import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata, getRobotsMetadata } from '@/lib/seo';
 import { trimPostCards } from '@/lib/wp-props';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { prepareAcfJsonLd } from '@/lib/schema';
@@ -29,10 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'Latest insights, technology updates, web development, SEO, digital marketing and business growth articles.',
     }),
 
-    robots: {
-      index: false,
-      follow: false,
-    },
+    robots: getRobotsMetadata(),
   };
 }
 

@@ -35,7 +35,7 @@ const STATIC_PATHS = [
 const gmtDate = (value: unknown) =>
   typeof value === 'string' && value ? new Date(`${value}Z`) : undefined;
 
-const published = (item: any) => !item?.status || item.status === 'publish';
+const published = (item: any) => item?.status === 'publish';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, projects, posts] = await Promise.all([

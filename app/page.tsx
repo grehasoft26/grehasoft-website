@@ -28,7 +28,7 @@ import {
 import KochiIntroSection from '@/components/KochiIntroSection';
 import EndToEndServicesIntro from '@/components/EndToEndServicesIntro';
 import type { Metadata } from "next";
-import { absoluteUrl, buildPageMetadata } from '@/lib/seo';
+import { absoluteUrl, buildPageMetadata, getRobotsMetadata } from '@/lib/seo';
 import { prepareAcfJsonLd, withVisibleFaqs } from '@/lib/schema';
 import { JsonLdList } from '@/components/seo/JsonLd';
 import { HOME_FAQS } from '@/lib/content/home-faqs';
@@ -41,12 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     return {
       ...buildPageMetadata({ path: "/", yoast, fallbackTitle: "Grehasoft" }),
-
-      // Homepage robots still follow Yoast (see the Phase 4 go-live robots plan).
-      robots: {
-        index: yoast?.robots?.index === 'noindex' ? false : true,
-        follow: yoast?.robots?.follow === 'nofollow' ? false : true,
-      },
+      robots: getRobotsMetadata(),
     };
   } catch (error) {
     console.error("Home metadata error:", error);

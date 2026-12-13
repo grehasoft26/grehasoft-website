@@ -1,23 +1,33 @@
 import type { Metadata } from 'next';
 
 const DEFAULT_SITE_URL = 'https://grehasoft.com';
+const PRODUCTION_SITE_HOSTS = new Set(['grehasoft.com', 'www.grehasoft.com']);
+
+/** Robots policy for the public frontend; indexing is enabled only by an exact build-time opt-in. */
+export function getRobotsMetadata(
+  options: { noindex?: boolean } = {},
+): NonNullable<Metadata['robots']> {
+  const index = !options.noindex && process.env.SEO_INDEXING === 'on';
+  return { index, follow: index };
+}
 
 // Hosts that must never become canonical or social-sharing URLs: the WordPress
 // CMS and the temporary Hostinger staging/preview domains.
 const BLOCKED_SITE_HOSTS = [/^cms\./i, /\.hostingersite\.com$/i];
 
-/** Origin from NEXT_PUBLIC_SITE_URL, falling back to production for missing, invalid or blocked values. */
+/** Accepts only the confirmed production hosts and always returns the canonical apex origin. */
 export function resolveSiteUrl(value: string | undefined = process.env.NEXT_PUBLIC_SITE_URL): string {
   const configured = value?.trim();
   if (!configured) return DEFAULT_SITE_URL;
 
   try {
     const url = new URL(configured);
-    if (url.protocol !== 'https:' || BLOCKED_SITE_HOSTS.some((host) => host.test(url.hostname))) {
+    const hostname = url.hostname.toLowerCase().replace(/\.$/, '');
+    if (url.protocol !== 'https:' || !PRODUCTION_SITE_HOSTS.has(hostname)) {
       console.warn(`[SEO] Ignoring NEXT_PUBLIC_SITE_URL "${configured}"; using ${DEFAULT_SITE_URL}.`);
       return DEFAULT_SITE_URL;
     }
-    return url.origin;
+    return DEFAULT_SITE_URL;
   } catch {
     console.warn(`[SEO] Invalid NEXT_PUBLIC_SITE_URL "${configured}"; using ${DEFAULT_SITE_URL}.`);
     return DEFAULT_SITE_URL;

@@ -9,6 +9,7 @@ import {
   buildPageMetadata,
   canonicalPath,
   decodeEntities,
+  getRobotsMetadata,
   plainTextExcerpt,
   resolveSiteUrl,
 } from '../lib/seo';
@@ -20,10 +21,38 @@ test('site URL defaults to production and rejects CMS / staging / non-https host
   assert.equal(resolveSiteUrl(undefined), 'https://grehasoft.com');
   assert.equal(resolveSiteUrl('  '), 'https://grehasoft.com');
   assert.equal(resolveSiteUrl('https://grehasoft.com/'), 'https://grehasoft.com');
+  assert.equal(resolveSiteUrl('https://www.grehasoft.com'), 'https://grehasoft.com');
   assert.equal(resolveSiteUrl('https://cms.grehasoft.com'), 'https://grehasoft.com');
   assert.equal(resolveSiteUrl('https://aquamarine-herring-959948.hostingersite.com'), 'https://grehasoft.com');
+  assert.equal(resolveSiteUrl('https://preview.grehasoft.dev'), 'https://grehasoft.com');
+  assert.equal(resolveSiteUrl('https://example.com'), 'https://grehasoft.com');
   assert.equal(resolveSiteUrl('http://grehasoft.com'), 'https://grehasoft.com');
   assert.equal(resolveSiteUrl('not a url'), 'https://grehasoft.com');
+});
+
+test('robots metadata enables indexing only for the exact SEO_INDEXING=on value', () => {
+  const original = process.env.SEO_INDEXING;
+  try {
+    for (const value of ['off', undefined, '', 'true', 'ON']) {
+      if (value === undefined) {
+        delete process.env.SEO_INDEXING;
+      } else {
+        process.env.SEO_INDEXING = value;
+      }
+
+      assert.deepEqual(getRobotsMetadata(), { index: false, follow: false }, String(value));
+    }
+
+    process.env.SEO_INDEXING = 'on';
+    assert.deepEqual(getRobotsMetadata(), { index: true, follow: true });
+    assert.deepEqual(getRobotsMetadata({ noindex: true }), { index: false, follow: false });
+  } finally {
+    if (original === undefined) {
+      delete process.env.SEO_INDEXING;
+    } else {
+      process.env.SEO_INDEXING = original;
+    }
+  }
 });
 
 test('canonical paths are lowercase, query-free and without trailing slashes', () => {

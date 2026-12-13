@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import React from 'react';
 import { getAllPostsStrict, getCategoriesStrict } from '@/lib/backend-api';
-import { buildPageMetadata, decodeEntities } from '@/lib/seo';
+import { buildPageMetadata, decodeEntities, getRobotsMetadata } from '@/lib/seo';
 import { blogCategoryJsonLd, postsInCategory } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -27,11 +27,14 @@ export async function generateMetadata({
 
   if (!category) return {};
 
-  return buildPageMetadata({
-    path: `/blogs/category/${category.slug}`,
-    yoast: category.yoast_head_json,
-    fallbackTitle: decodeEntities(category.name || ''),
-  });
+  return {
+    ...buildPageMetadata({
+      path: `/blogs/category/${category.slug}`,
+      yoast: category.yoast_head_json,
+      fallbackTitle: decodeEntities(category.name || ''),
+    }),
+    robots: getRobotsMetadata({ noindex: true }),
+  };
 }
 
 export default async function Layout({

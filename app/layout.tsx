@@ -51,7 +51,7 @@ import Navbar from '@/components/Navbar';
 import { getMenu } from '@/lib/backend-api';
 import { getCtaData } from '@/lib/cta-data';
 import { CtaDataProvider } from '@/components/CtaDataProvider';
-import { SITE_URL } from '@/lib/seo';
+import { getRobotsMetadata, SITE_URL } from '@/lib/seo';
 import { sitewideJsonLd } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -74,10 +74,7 @@ export const metadata: Metadata = {
     icon: '/images/icon.png',
   },
 
-  robots: {
-    index: false,
-    follow: false,
-  },
+  robots: getRobotsMetadata(),
 };
 
 

@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getPage } from '@/lib/backend-api';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { DEFAULT_CAREERS_BREADCRUMB, resolveCareersBreadcrumbLabel } from '@/lib/careers-breadcrumb';
 
 // Grehasoft brand gradient text (navy -> blue -> green), as on the /products section H2s. Section H2s use the /services
 // typography: 28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em.
@@ -18,7 +19,7 @@ const BRAND_GRADIENT_TEXT = {
 const DEFAULT_CAREERS = {
   career_title: "Careers",
   career_desc: "Join our team of passionate professionals and build the future of software.",
-  breadcrumb: "Careers",
+  breadcrumb: DEFAULT_CAREERS_BREADCRUMB,
   why_tag: "WHY JOIN US",
   why_title: "We offer a work environment that inspires",
   why_highlight: "growth and innovation",
@@ -62,7 +63,7 @@ export default async function CareersPage() {
       <PageHeader
         title={data.career_title}
         description={data.career_desc}
-        breadcrumb={[{ name: data.breadcrumb, href: '/careers' }]}
+        breadcrumb={[{ name: resolveCareersBreadcrumbLabel(data.breadcrumb), href: '/careers' }]}
         titleSize="hub"
       />
 
