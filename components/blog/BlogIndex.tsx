@@ -120,11 +120,11 @@ technology trends from our team in Kochi"
             />
 
             <div>
-              {/* Featured title in the homepage brand gradient (.gradientText): an inline span, so every wrapped line
+              {/* Featured title in the H2 brand gradient (.h2GradientText): an inline span, so every wrapped line
                   gets the full navy -> blue -> green gradient. */}
               <h2 className="text-4xl font-bold mb-6">
                 <span
-                  className={gradientStyles.gradientText}
+                  className={gradientStyles.h2GradientText}
                   dangerouslySetInnerHTML={{ __html: featuredPost.title?.rendered || "" }}
                 />
               </h2>
@@ -146,7 +146,7 @@ technology trends from our team in Kochi"
 
           <div className="mb-12">
             <h2 className="text-4xl font-bold mb-4">
-              <span className={gradientStyles.gradientText}>Our Recent Articles</span>
+              <span className={gradientStyles.h2GradientText}>Our Recent Articles</span>
             </h2>
           </div>
 
@@ -183,7 +183,7 @@ technology trends from our team in Kochi"
               <div className="lg:col-span-5 lg:sticky lg:top-32">
                 <span className="text-[#1AB728] font-bold uppercase tracking-widest text-xs mb-4 block"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Trending</span></span>
                 <h2 className="text-5xl font-bold text-dark mb-8 leading-tight">
-                  <span className={gradientStyles.gradientText}>Trending Articles You Need To Read</span>
+                  <span className={gradientStyles.h2GradientText}>Trending Articles You Need To Read</span>
                 </h2>
                 <p className="text-text-gray font-medium mb-12 leading-relaxed">
                   Stay Ahead of the Curve and Dive Deep into the Must-Read Trending Articles that Keep You Informed and Inspired.

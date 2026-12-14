@@ -1,6 +1,7 @@
 'use client';
 
 import PageHeader from '@/components/PageHeader';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { 
@@ -39,19 +40,6 @@ import CTABottomSection from '@/components/CTABottomSection';
 import JourneyTimeline, { type JourneyMilestone } from '@/components/about/JourneyTimeline';
 import Footer from '@/components/Footer';
 import EyebrowMark from '@/components/ui/EyebrowMark';
-
-// Section H2s: the /products and /services typography (28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em)
-// with the brand gradient. BRAND_GRADIENT_TEXT is the /products gradient (navy -> blue -> green) for light sections;
-// BRAND_GRADIENT_TEXT_ON_DARK is the variant /services uses on its dark Methodology section (light blue -> blue -> green),
-// because the navy start would vanish on the navy section.
-const BRAND_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  color: 'transparent',
-  WebkitTextFillColor: 'transparent',
-} as const;
-const BRAND_GRADIENT_TEXT_ON_DARK = { ...BRAND_GRADIENT_TEXT, backgroundImage: 'linear-gradient(90deg, #5B9BFF 0%, #0753F6 50%, #1AB728 100%)' } as const;
 
 // "Our Journey" milestones, in order (the same text the timeline markup previously contained inline).
 const journeyMilestones: JourneyMilestone[] = [
@@ -204,7 +192,7 @@ export default function AboutPage() {
                 className="space-y-4"
               >
                 <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-                  <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>A Trusted IT Solutions Company</span>
+                  <span className={h2GradientStyles.h2GradientText}>A Trusted IT Solutions Company</span>
                 </h2>
                 <p className="text-lg text-gray-600 font-medium leading-relaxed">
                   Grehasoft is one of the best IT solutions company committed to helping businesses grow through meaningful digital experiences. What began as a small web application development initiative in Kochi, Kerala has grown into a reliable IT solutions provider serving clients across India, the Middle East, Europe, and beyond.
@@ -343,7 +331,7 @@ export default function AboutPage() {
               Multi-Service IT Solutions Provider
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>What We Do</span>
+              <span className={h2GradientStyles.h2GradientText}>What We Do</span>
             </h2>
             {/* No width limit from 1024px so the sentence sits on one line; wraps naturally below that. */}
             <p className="text-gray-500 font-medium">
@@ -412,7 +400,7 @@ export default function AboutPage() {
               Milestones of Growth
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Our Journey</span>
+              <span className={h2GradientStyles.h2GradientText}>Our Journey</span>
             </h2>
             {/* One line wherever it fits (from about 1100px wide); wraps naturally and evenly below that. */}
             <p className="text-gray-500 font-medium max-w-xl lg:max-w-none mx-auto text-balance">
@@ -444,7 +432,7 @@ export default function AboutPage() {
                 </div>
                 
                 <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-                  <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT_ON_DARK}>Our Dedication to Long-Term Success</span>
+                  <span className={h2GradientStyles.h2GradientText}>Our Dedication to Long-Term Success</span>
                 </h2>
                 
                 <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl font-medium">
@@ -551,7 +539,7 @@ export default function AboutPage() {
               Why We Stand Out
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-3">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Why Businesses Choose Grehasoft</span>
+              <span className={h2GradientStyles.h2GradientText}>Why Businesses Choose Grehasoft</span>
             </h2>
             <p className="text-gray-500 font-medium leading-relaxed">
               We are chosen not because we are big, but because we stay focused, transparent, and entirely dedicated to actual results.

@@ -3,6 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import ProductsSection from '@/components/Products';
 import CTABottomSection from '@/components/CTABottomSection';
 import Footer from '@/components/Footer';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 import {
   Smartphone, Globe, Cpu, Settings,
@@ -20,15 +21,6 @@ import { prepareAcfJsonLd } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/seo';
 
 export const revalidate = 60;
-
-// Grehasoft brand gradient text (navy -> blue -> green), used by the Product Philosophy H2.
-const BRAND_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  color: 'transparent',
-  WebkitTextFillColor: 'transparent',
-} as const;
 
 export default async function ProductsPage() {
   const page = await getPage('products');
@@ -193,18 +185,7 @@ export default async function ProductsPage() {
         </span>
       </span>
 
-      {/* Brand gradient (navy -> blue -> green) across the whole heading. w-fit + mx-auto sizes the gradient to the
-          text itself so all three colours show while centred; it wraps naturally on narrow screens. */}
-      <h2
-        className="w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black mb-5 leading-[1.12] tracking-[-0.02em] text-balance bg-clip-text text-transparent"
-        style={{
-          backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-          backgroundClip: 'text',
-          WebkitBackgroundClip: 'text',
-          color: 'transparent',
-          WebkitTextFillColor: 'transparent',
-        }}
-      >
+      <h2 className={`w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black mb-5 leading-[1.12] tracking-[-0.02em] text-balance ${h2GradientStyles.h2GradientText}`}>
         {software?.title}{" "}{software?.highlight_text}
       </h2>
 
@@ -286,9 +267,8 @@ export default async function ProductsPage() {
 
       {/* LEFT: PRODUCT PHILOSOPHY (xl:pt-7 matches the navy panel padding so both headings sit on the same line) */}
       <div className="flex flex-col xl:pt-7">
-        {/* Brand gradient; box-decoration-clone repeats it on each wrapped line. */}
         <h2 className="mb-5 text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-          <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+          <span className={h2GradientStyles.h2GradientText}>
             {adv?.title}{" "}{adv?.highlight_text}
           </span>
         </h2>

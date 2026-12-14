@@ -13,6 +13,7 @@ import {
   } from "lucide-react";
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 const DEFAULT_CONTACT = {
   subtitle: "GET IN TOUCH",
@@ -223,15 +224,7 @@ export default function Contact({
               </div>
 
               <h2
-                className={`w-fit max-w-full ${headingSize === 'home' ? 'text-[1.75rem] md:text-4xl lg:text-[2.5rem]' : 'text-3xl sm:text-4xl lg:text-[42px]'} font-extrabold leading-[1.15] pb-1.5 mb-4 tracking-tight text-balance bg-clip-text text-transparent`}
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)",
-                  backgroundClip: "text",
-                  WebkitBackgroundClip: "text",
-                  color: "transparent",
-                  WebkitTextFillColor: "transparent",
-                }}
+                className={`w-fit max-w-full ${headingSize === 'home' ? 'text-[1.75rem] md:text-4xl lg:text-[2.5rem]' : 'text-3xl sm:text-4xl lg:text-[42px]'} font-extrabold leading-[1.15] pb-1.5 mb-4 tracking-tight text-balance ${h2GradientStyles.h2GradientText}`}
               >
                 {fullHeading}
               </h2>

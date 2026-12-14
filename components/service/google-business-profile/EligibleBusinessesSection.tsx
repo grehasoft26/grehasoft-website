@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react';
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
-import { BRAND_HEADING_GRADIENT, CENTRED_HEADING_CLASS, EYEBROW_CLASS } from './headingStyles';
+import { CENTRED_HEADING_CLASS, EYEBROW_CLASS } from './headingStyles';
 import RevealOnView from './RevealOnView';
 import styles from './EligibleBusinesses.module.css';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 
 interface Props {
@@ -149,7 +150,7 @@ export default function EligibleBusinessesSection({ eligible }: Props) {
               {eligible.eyebrow}
               <span aria-hidden="true" className="hidden h-px w-12 bg-current opacity-60 sm:block" />
             </p>
-            <h2 id="gbp-eligible-title" className={CENTRED_HEADING_CLASS} style={BRAND_HEADING_GRADIENT}>
+            <h2 id="gbp-eligible-title" className={`${CENTRED_HEADING_CLASS} ${h2GradientStyles.h2GradientText}`}>
               {eligible.title}
             </h2>
             <p className="mx-auto mt-3 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">{eligible.intro}</p>

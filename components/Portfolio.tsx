@@ -21,6 +21,7 @@ import "swiper/css/grid";
 import { getPortfolio, getPortfolioCategories } from "@/lib/backend-api";
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 export default function Portfolio({
   isFullPage = false,
@@ -159,14 +160,7 @@ export default function Portfolio({
 
               {/* Homepage H2 scale (28 / 36 / 40px) with the brand gradient. */}
               <h2
-                className="w-fit max-w-full text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.15] pb-1 text-balance bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  color: 'transparent',
-                  WebkitTextFillColor: 'transparent',
-                }}
+                className={`w-fit max-w-full text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.15] pb-1 text-balance ${h2GradientStyles.h2GradientText}`}
               >
                 Featured Case Studies
               </h2>
@@ -187,14 +181,7 @@ export default function Portfolio({
               </div>
 
               <h2
-                className="w-fit max-w-full text-4xl md:text-5xl font-bold leading-[1.15] pb-1.5 text-balance bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  color: 'transparent',
-                  WebkitTextFillColor: 'transparent',
-                }}
+                className={`w-fit max-w-full text-4xl md:text-5xl font-bold leading-[1.15] pb-1.5 text-balance ${h2GradientStyles.h2GradientText}`}
               >
                 Case Studies of Our Successful Projects
               </h2>

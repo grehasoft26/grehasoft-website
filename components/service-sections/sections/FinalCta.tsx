@@ -4,8 +4,8 @@ import SectionShell from '../SectionShell';
 import { Eyebrow, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 
-const CTA_HIGHLIGHT_GRADIENT = {
-  backgroundImage: 'linear-gradient(90deg, #02A8FA 0%, #0753F6 42%, #1AB728 100%)',
+const H2_GRADIENT_TEXT = {
+  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #5B9BFF 100%)',
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',
   color: 'transparent',
@@ -14,7 +14,7 @@ const CTA_HIGHLIGHT_GRADIENT = {
 
 /**
  * Closing call to action. On navy it renders a clean, content-focused floating deep-navy conversion card
- * (badge, white + blue-to-green gradient heading, supporting copy, and primary/secondary CTAs) without
+ * (badge, white + blue gradient heading, supporting copy, and primary/secondary CTAs) without
  * any hardcoded illustration, transitioning cleanly into the site footer.
  */
 export default function FinalCta({ section, headingId }: { section: FinalCtaSection; headingId: string }) {
@@ -119,7 +119,7 @@ export default function FinalCta({ section, headingId }: { section: FinalCtaSect
                     <span className="text-white">{headingMatch[1]}</span>{' '}
                     <span
                       className="bg-clip-text text-transparent"
-                      style={CTA_HIGHLIGHT_GRADIENT}
+                      style={H2_GRADIENT_TEXT}
                     >
                       {headingMatch[2]}
                     </span>

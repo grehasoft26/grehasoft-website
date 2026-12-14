@@ -25,16 +25,7 @@ import {
 import Footer from '@/components/Footer';
 import CTABottomSection from '@/components/CTABottomSection';
 import EyebrowMark from '@/components/ui/EyebrowMark';
-
-// Section H2s: the brand gradient (navy -> blue -> green, as on About / Products / Careers) with the site H2 typography
-// (28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em). The H1 stays white (PageHeader).
-const BRAND_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  color: 'transparent',
-  WebkitTextFillColor: 'transparent',
-} as const;
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 export default function BrandStoryPage() {
   const trustPoints = [
@@ -88,7 +79,7 @@ export default function BrandStoryPage() {
               </span>
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Our Journey Through Time</span>
+              <span className={h2GradientStyles.h2GradientText}>Our Journey Through Time</span>
             </h2>
             <p className="text-gray-500 text-sm mt-2">
               How a solo freelance initiative evolved organically into a global operations team.
@@ -213,7 +204,7 @@ export default function BrandStoryPage() {
                 No Sales Gimmicks
               </span>
               <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-                <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Grehasoft - A Brand That Earned Trust</span>
+                <span className={h2GradientStyles.h2GradientText}>Grehasoft - A Brand That Earned Trust</span>
               </h2>
               <p className="text-gray-600 text-base md:text-lg leading-relaxed font-medium">
                 We didn’t grow through ads or aggressive sales. We grew through trust, referrals, consistent quality and support. Over time, Grehasoft built a strong, undeniable foundation of reliability.
@@ -274,7 +265,7 @@ export default function BrandStoryPage() {
               Modern Evolution
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Presenting the NEW Grehasoft: The 2025 Rebrand</span>
+              <span className={h2GradientStyles.h2GradientText}>Presenting the NEW Grehasoft: The 2025 Rebrand</span>
             </h2>
             <p className="text-gray-500 font-medium">
               Explore how we refined our brand identity to represent a cleaner, faster, globally expansive operational scope while preserving our founding values.
@@ -419,7 +410,7 @@ export default function BrandStoryPage() {
               Absolute Constants
             </span>
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-2">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>What Will Never Change</span>
+              <span className={h2GradientStyles.h2GradientText}>What Will Never Change</span>
             </h2>
             <p className="text-gray-500 font-medium">
               While our visual look transitions gracefully to match forward-looking benchmarks, our basic service values remain completely unaltered.
@@ -460,7 +451,7 @@ export default function BrandStoryPage() {
                   A Message of Gratitude
                 </span>
                 <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-                  <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Thank You</span>
+                  <span className={h2GradientStyles.h2GradientText}>Thank You</span>
                 </h2>
                 <p className="text-gray-500 text-sm leading-relaxed font-normal">
                   Our growth from a solo freelancer in January 2007 to a trusted IT solutions team serving international clients is a journey we share entirely with you. Your trust is our strongest code.

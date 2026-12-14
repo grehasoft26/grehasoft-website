@@ -13,6 +13,7 @@ import {
 import styles from './Testimonials.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 const testimonials = [
   {
@@ -161,14 +162,7 @@ export default function Testimonials() {
           </p>
 
           <h2
-            className="w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.15] pb-1.5 mb-3 text-balance bg-clip-text text-transparent"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              color: 'transparent',
-              WebkitTextFillColor: 'transparent',
-            }}
+            className={`w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.15] pb-1.5 mb-3 text-balance ${h2GradientStyles.h2GradientText}`}
           >
             What Our Clients Say
           </h2>

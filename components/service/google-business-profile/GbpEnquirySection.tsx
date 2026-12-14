@@ -2,10 +2,11 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
-import { BRAND_HEADING_GRADIENT, EYEBROW_CLASS } from './headingStyles';
+import { EYEBROW_CLASS } from './headingStyles';
 import RevealOnView from './RevealOnView';
 import styles from './GbpCta.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 interface Props {
   enquiry: GoogleBusinessProfileContent['enquiry'];
@@ -73,8 +74,8 @@ export default function GbpEnquirySection({ enquiry }: Props) {
           </p>
           <h2
             id="gbp-enquiry-title"
-            className={`${styles.fadeUp} mx-auto w-fit max-w-full pb-1 text-balance text-[1.5rem] font-black leading-[1.2] min-[375px]:text-[1.625rem] sm:text-4xl sm:leading-[1.15] md:text-[2.5rem]`}
-            style={{ ...BRAND_HEADING_GRADIENT, '--i': 1 } as CSSProperties}
+            className={`${styles.fadeUp} ${h2GradientStyles.h2GradientText} mx-auto w-fit max-w-full pb-1 text-balance text-[1.5rem] font-black leading-[1.2] min-[375px]:text-[1.625rem] sm:text-4xl sm:leading-[1.15] md:text-[2.5rem]`}
+            style={{ '--i': 1 } as CSSProperties}
           >
             <Heading title={enquiry.title} />
           </h2>

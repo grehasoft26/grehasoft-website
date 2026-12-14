@@ -138,7 +138,7 @@ export default function ClientsCarouselSection({ initialClients = [] }: Props) {
             id="clients-carousel-title"
             className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold leading-[1.15] tracking-tight text-balance text-center"
           >
-            <span className={styles.gradientText}>Businesses We&apos;ve Worked With</span>
+            <span className={styles.h2GradientText}>Businesses We&apos;ve Worked With</span>
           </h2>
           <p className="mt-3 sm:mt-3.5 text-base md:text-lg font-normal leading-relaxed text-balance text-text-gray max-w-3xl lg:max-w-[52rem] text-center mx-auto">
             Businesses across different industries have worked with Grehasoft for websites, <span className="whitespace-nowrap">e-commerce</span>, software, SEO, digital marketing, branding and other digital requirements.

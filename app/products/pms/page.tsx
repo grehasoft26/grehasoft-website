@@ -141,7 +141,7 @@ export default function PMSPage() {
             >
               <Eyebrow>Intelligent Business Hub</Eyebrow>
               <h2 className={`${SECTION_H2_CLASS} mb-4`}>
-                <span className={introStyles.gradientText}>Empower Your Business with Next-Gen PMS</span>
+                <span className={introStyles.h2GradientText}>Empower Your Business with Next-Gen PMS</span>
               </h2>
               <p className={`${BODY} mb-7`}>
                 Grehasoft PMS empowers businesses with intelligent project management, employee activity tracking, live workforce monitoring, CRM operations, HR documentation, financial workflows, and operational control tools. The platform helps organizations improve productivity, transparency, accountability, and team collaboration through real-time monitoring and automation.
@@ -198,7 +198,7 @@ export default function PMSPage() {
           <div className="text-center max-w-4xl mx-auto mb-8 md:mb-10">
             <Eyebrow>Platform Features</Eyebrow>
             <h2 className={`${SECTION_H2_CLASS} mb-3`}>
-              <span className={introStyles.gradientText}>Comprehensive Enterprise Key Features</span>
+              <span className={introStyles.h2GradientText}>Comprehensive Enterprise Key Features</span>
             </h2>
             <p className={`${BODY} max-w-[55rem] mx-auto`}>
               Achieve absolute visibility over projects and operational activities through powerful integrated features.
@@ -272,7 +272,7 @@ export default function PMSPage() {
             >
               <Eyebrow>Why Grehasoft PMS</Eyebrow>
               <h2 className={`${SECTION_H2_CLASS} mb-4`}>
-                <span className={introStyles.gradientText}>Why Businesses Choose Grehasoft PMS</span>
+                <span className={introStyles.h2GradientText}>Why Businesses Choose Grehasoft PMS</span>
               </h2>
               <p className={`${BODY} mb-6`}>
                 Empower your operational control, eliminate modern workplace inefficiencies, and build an accountable culture built on pure clarity and intelligent automation.
@@ -426,7 +426,7 @@ export default function PMSPage() {
           <div className="text-center max-w-4xl mx-auto mb-8 md:mb-10">
             <Eyebrow>Use Cases</Eyebrow>
             <h2 className={`${SECTION_H2_CLASS} mb-3`}>
-              <span className={introStyles.gradientText}>Designed For Every Growing Industry</span>
+              <span className={introStyles.h2GradientText}>Designed For Every Growing Industry</span>
             </h2>
             <p className={`${BODY} max-w-[55rem] mx-auto`}>
               Grehasoft PMS features flexible workflows configurable to support a wide range of specialized use cases.

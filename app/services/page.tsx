@@ -184,7 +184,7 @@ export default function ServicesPage() {
           <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
             <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-2.5 block font-sans"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Focused Sectors</span></span>
             <h2 className="text-[1.75rem] font-black mb-3 max-sm:leading-[1.15] md:text-4xl lg:text-[2.5rem]">
-              <span className={styles.gradientText}>Industries We Drive Innovation In</span>
+              <span className={styles.h2GradientText}>Industries We Drive Innovation In</span>
             </h2>
             <p className="text-gray-600">
               We customize interactive behaviors, server queries, and layout structures according to the distinct habits and regulatory metrics of each industry.
@@ -216,7 +216,7 @@ export default function ServicesPage() {
             
             <div className="lg:col-span-1 text-center md:text-left">
               <span className="text-accent font-bold uppercase tracking-[0.2em] text-xs mb-4 block font-sans"><span className="inline-flex items-center gap-2.5"><EyebrowMark />Faq Desk</span></span>
-              <h2 className="text-[1.75rem] font-black text-dark mb-6 leading-tight md:text-4xl lg:text-[2.5rem]"><span className={styles.gradientText}>Frequently Asked Questions</span></h2>
+              <h2 className="text-[1.75rem] font-black text-dark mb-6 leading-tight md:text-4xl lg:text-[2.5rem]"><span className={styles.h2GradientText}>Frequently Asked Questions</span></h2>
               <p className="text-gray-500 mb-8 text-sm">
                 Get answers regarding platform staging, support packages, SEO timelines, and visual asset delivery workflows.
               </p>

@@ -1,7 +1,8 @@
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
-import { BRAND_HEADING_GRADIENT, CENTRED_HEADING_CLASS, EYEBROW_CLASS } from './headingStyles';
+import { CENTRED_HEADING_CLASS, EYEBROW_CLASS } from './headingStyles';
 import ServicesCarousel from './ServicesCarousel';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 interface Props {
   services: GoogleBusinessProfileContent['services'];
@@ -22,7 +23,7 @@ export default function ProfileServicesSection({ services }: Props) {
       <div className="container-custom">
         <div className="mx-auto mb-6 max-w-4xl text-center md:mb-7">
           <p className={`mb-3 ${EYEBROW_CLASS}`}><span className="inline-flex items-center gap-2.5"><EyebrowMark />{services.eyebrow}</span></p>
-          <h2 id="gbp-services-title" className={CENTRED_HEADING_CLASS} style={BRAND_HEADING_GRADIENT}>
+          <h2 id="gbp-services-title" className={`${CENTRED_HEADING_CLASS} ${h2GradientStyles.h2GradientText}`}>
             {services.title}
           </h2>
           <p className="mx-auto mt-3 max-w-[56rem] text-base leading-relaxed text-gray-600 md:text-lg">

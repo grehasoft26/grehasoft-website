@@ -10,6 +10,7 @@ import type { Swiper as SwiperClass } from 'swiper';
 import { ProjectGalleryItem } from '@/types/wordpress';
 import { commonSwiperConfig } from '@/lib/swiperConfig';
 import { getProjectGallery } from '@/lib/backend-api';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 // Swiper Styles
 import 'swiper/css';
@@ -144,17 +145,8 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
             </span>
           </div>
 
-          {/* Brand gradient (navy -> blue -> green) across the whole heading. w-fit + mx-auto sizes the gradient to the
-              text itself, so all three colours show even though the heading is centred. */}
           <h2
-            className="w-fit max-w-full mx-auto text-4xl md:text-5xl font-bold mb-3 bg-clip-text text-transparent"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              color: 'transparent',
-              WebkitTextFillColor: 'transparent',
-            }}
+            className={`w-fit max-w-full mx-auto text-4xl md:text-5xl font-bold mb-3 ${h2GradientStyles.h2GradientText}`}
           >
             Our Custom Client Solutions
           </h2>

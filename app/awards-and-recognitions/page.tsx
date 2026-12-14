@@ -49,8 +49,7 @@ export default async function AwardsPage() {
         <div className="container-custom">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance mb-3">
-              {/* Brand gradient (navy -> blue -> green): the homepage .gradientText utility. */}
-              <span className={gradientStyles.gradientText}>
+              <span className={gradientStyles.h2GradientText}>
                 {data.other_title}{' '}{data.other_highlight}
               </span>
             </h2>

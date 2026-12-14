@@ -1,7 +1,8 @@
 import type { GoogleBusinessProfileContent } from '@/types/google-business-profile';
 import { Eyebrow } from '@/components/service-sections/SectionHeader';
-import { BRAND_HEADING_GRADIENT, CENTRED_HEADING_CLASS } from './headingStyles';
+import { CENTRED_HEADING_CLASS } from './headingStyles';
 import GbpFaqAccordion from './GbpFaqAccordion';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 interface Props {
   faq: GoogleBusinessProfileContent['faq'];
@@ -23,7 +24,7 @@ export default function GbpFaqSection({ faq }: Props) {
         <Eyebrow tone="light" className="mb-3 justify-center">
           COMMON QUESTIONS
         </Eyebrow>
-        <h2 id="gbp-faq-title" className={`${CENTRED_HEADING_CLASS} text-center`} style={BRAND_HEADING_GRADIENT}>
+        <h2 id="gbp-faq-title" className={`${CENTRED_HEADING_CLASS} ${h2GradientStyles.h2GradientText} text-center`}>
           {faq.title}
         </h2>
 

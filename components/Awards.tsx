@@ -19,15 +19,6 @@ import styles from './KochiIntroSection.module.css';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 
-// Awards page H2s: brand gradient (navy -> blue -> green), as on the other updated pages.
-const BRAND_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  color: 'transparent',
-  WebkitTextFillColor: 'transparent',
-} as const;
-
 interface AwardsProps {
   data?: AwardsData | null;
   variant?: 'home' | 'page';
@@ -115,7 +106,7 @@ export default function Awards({
                 viewport={{ once: true }}
                 className="w-full text-center text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-bold tracking-[-0.032em] leading-tight text-balance text-dark"
               >
-                <span className={styles.gradientText}>Awards &amp; Recognition</span>
+                <span className={styles.h2GradientText}>Awards &amp; Recognition</span>
               </motion.h2>
 
               <motion.p
@@ -240,7 +231,7 @@ export default function Awards({
 
             {/* Centred intro: brand gradient H2 (the /services H2 typography) and the description below it. */}
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+              <span className={styles.h2GradientText}>
                 {data.section_title}{' '}{data.highlight_text}
               </span>
             </h2>
@@ -357,7 +348,7 @@ export default function Awards({
                 </p>
 
                 <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-                  <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>Awards that mark our journey</span>
+                  <span className={styles.h2GradientText}>Awards that mark our journey</span>
                 </h2>
               </div>
 

@@ -60,7 +60,7 @@ export default function TrustedITSection() {
 
               {/* Homepage H2 scale (28 / 36 / 40px; 36px at lg where the columns are narrowest) with the brand gradient. */}
               <h2 className="text-[1.75rem] md:text-4xl xl:text-[2.5rem] font-extrabold mb-5 leading-[1.15] tracking-tight text-balance">
-                <span className={styles.gradientText}>
+                <span className={styles.h2GradientText}>
                   IT &amp; Digital Solutions Company in Kochi, Kerala
                 </span>
               </h2>

@@ -5,16 +5,7 @@ import CTABottomSection from '@/components/CTABottomSection';
 import { getPage } from '@/lib/backend-api';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { DEFAULT_CAREERS_BREADCRUMB, resolveCareersBreadcrumbLabel } from '@/lib/careers-breadcrumb';
-
-// Grehasoft brand gradient text (navy -> blue -> green), as on the /products section H2s. Section H2s use the /services
-// typography: 28 / 36 / 40px, weight 900, line height 1.12, letter spacing -0.02em.
-const BRAND_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  color: 'transparent',
-  WebkitTextFillColor: 'transparent',
-} as const;
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 const DEFAULT_CAREERS = {
   career_title: "Careers",
@@ -80,7 +71,7 @@ export default async function CareersPage() {
             </span>
 
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+              <span className={h2GradientStyles.h2GradientText}>
                 {data.why_title}{' '}{data.why_highlight}
               </span>
             </h2>
@@ -130,7 +121,7 @@ export default async function CareersPage() {
             </span>
 
             <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-              <span className="box-decoration-clone bg-clip-text text-transparent" style={BRAND_GRADIENT_TEXT}>
+              <span className={h2GradientStyles.h2GradientText}>
                 {data.jobs_title}{' '}{data.jobs_highlight}
               </span>
             </h2>

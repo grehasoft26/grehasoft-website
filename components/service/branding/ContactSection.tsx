@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SERVICE_NARROW_H2_CLASS } from '@/components/service/headingStyles';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 interface Props {
   acf: any;
@@ -62,7 +63,7 @@ export default function ContactSection({ acf }: Props) {
                 <>
                   <br />
 
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-accent">
+                  <span className={h2GradientStyles.h2GradientText}>
                     {contact.contact_highlight}
                   </span>
 

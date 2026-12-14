@@ -8,6 +8,7 @@ import { toInternalHref } from '@/lib/internal-href';
 import { CTAData } from '@/types/wordpress';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 /** 'home': both buttons use the homepage button gradient (HOME_BUTTON_GRADIENT). Other pages keep 'default'. */
 type CTAVariant = 'default' | 'home';
@@ -153,14 +154,7 @@ export default function CTABottomSection({ data, variant = 'default' }: CTABotto
             </p>
 
             <h2
-              className="relative isolate w-fit max-w-full mb-4 pb-1.5 text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.5rem] lg:text-[2.125rem] xl:text-[2.75rem] text-balance bg-clip-text text-transparent"
-              style={{
-                backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                color: 'transparent',
-                WebkitTextFillColor: 'transparent',
-              }}
+              className={`relative isolate w-fit max-w-full mb-4 pb-1.5 text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.5rem] lg:text-[2.125rem] xl:text-[2.75rem] text-balance ${h2GradientStyles.h2GradientText}`}
             >
               {/* From lg exactly two lines (each kept on one line); below lg the heading wraps naturally. The
                   underlined brand name stays on the second line. */}

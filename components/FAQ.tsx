@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 import { HOME_FAQS } from '@/lib/content/home-faqs';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 const categories = [
   { id: 'all', name: 'All Questions', icon: HelpCircle },
@@ -102,14 +103,7 @@ export default function FAQ() {
           </p>
           {/* Homepage H2 scale (28 / 36 / 40px) with the brand gradient, as in the other homepage sections. */}
           <h2
-            className="w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.15] pb-1 mb-2.5 text-balance bg-clip-text text-transparent"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              color: 'transparent',
-              WebkitTextFillColor: 'transparent',
-            }}
+            className={`w-fit max-w-full mx-auto text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.15] pb-1 mb-2.5 text-balance ${h2GradientStyles.h2GradientText}`}
           >
             Frequently Asked Questions About Grehasoft
           </h2>

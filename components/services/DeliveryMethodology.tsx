@@ -3,6 +3,7 @@
 import { Code2, LifeBuoy, PenTool, Rocket, Search, ShieldCheck, Target } from 'lucide-react';
 import RadialOrbitalTimeline, { type OrbitalStage } from '@/components/ui/radial-orbital-timeline';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 /** Services page: "Our End-to-End Delivery Methodology" as a radial orbital timeline. */
 
@@ -82,14 +83,7 @@ export default function DeliveryMethodology() {
           </span>
           <h2
             id="delivery-methodology-title"
-            className="mx-auto w-fit max-w-full bg-clip-text pb-1 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.02em] text-transparent md:text-4xl lg:whitespace-nowrap lg:text-[2.5rem]"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #5B9BFF 0%, #0753F6 45%, #1AB728 100%)',
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              color: 'transparent',
-              WebkitTextFillColor: 'transparent',
-            }}
+            className={`mx-auto w-fit max-w-full pb-1 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.02em] md:text-4xl lg:whitespace-nowrap lg:text-[2.5rem] ${h2GradientStyles.h2GradientText}`}
           >
             Our End-to-End Delivery Methodology
           </h2>

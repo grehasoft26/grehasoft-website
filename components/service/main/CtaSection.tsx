@@ -6,6 +6,7 @@ import { toInternalHref } from '@/lib/internal-href';
 import { MessageSquare, Rocket } from 'lucide-react';
 import { SERVICE_NARROW_H2_CLASS } from '@/components/service/headingStyles';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 interface Props {
   acf: any;
@@ -57,7 +58,7 @@ export default function CtaSection({ acf }: Props) {
                   <>
                     <br />
 
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent italic font-serif font-light">
+                    <span className={`${h2GradientStyles.h2GradientText} italic font-serif font-light`}>
                       {cta.highlight_heading}
                     </span>
                   </>

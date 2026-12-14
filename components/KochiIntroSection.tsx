@@ -44,7 +44,7 @@ export default function KochiIntroSection() {
 
           <h1 id="kochi-it-leader-title" className={`${styles.title} mt-5 font-bold text-dark lg:mt-6`}>
             {/* "End-to-End" is kept on one line: browsers otherwise break it at its hyphens on phones. */}
-            <span className={styles.gradientText}>
+            <span className={styles.heroH1GradientText}>
               Best IT Company in Kochi for <span className="whitespace-nowrap">End-to-End</span> IT &amp; Digital Solutions
             </span>
           </h1>

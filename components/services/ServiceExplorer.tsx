@@ -6,6 +6,7 @@ import { Search, X } from 'lucide-react';
 import ServiceDeck from './ServiceDeck';
 import { TONE_CLASSES, themeFor, toDeckServices, type DeckService, type ServiceCategory } from './serviceTheme';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
 /**
  * Services directory: search, six category tabs and a 3D flick-card deck of the active
@@ -126,14 +127,7 @@ export default function ServiceExplorer({ id, categories }: ServiceExplorerProps
               </span>
               <h2
                 id={`${baseId}-title`}
-                className="mx-auto w-fit max-w-full bg-clip-text pb-1 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.02em] text-transparent md:text-4xl lg:text-[2.5rem] xl:whitespace-nowrap"
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #1AB728 100%)',
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  color: 'transparent',
-                  WebkitTextFillColor: 'transparent',
-                }}
+                className={`mx-auto w-fit max-w-full pb-1 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.02em] md:text-4xl lg:text-[2.5rem] xl:whitespace-nowrap ${h2GradientStyles.h2GradientText}`}
               >
                 Explore Our Absolute Service Landscape
               </h2>
