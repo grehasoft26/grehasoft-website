@@ -10,6 +10,8 @@ export default function SitemapLoading() {
           { name: 'Home', href: '/' },
           { name: 'Sitemap', href: '/sitemap' },
         ]}
+        titleTag="p"
+        breadcrumbSchema={false}
       />
       <section className="section-padding bg-gray-50/50">
         <div className="container-custom">
