@@ -131,12 +131,20 @@ test('a page redefinition of the LocalBusiness keeps only what the sitewide node
   assert.match(warnings[0], /telephone/);
 });
 
-test('the sitewide business details carry the confirmed hours, email and X profile', () => {
+test('the sitewide business details carry the confirmed hours, email, address and X profile', () => {
   const business = localBusinessNode();
   assert.deepEqual(business.openingHoursSpecification, [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
   ]);
   assert.equal(business.email, 'info@grehasoft.com');
+  assert.deepEqual(business.address, {
+    '@type': 'PostalAddress',
+    streetAddress: '#28, TBC-1, 4th Floor, Thapasya Building, Thapasya Road, Infopark Phase 1',
+    addressLocality: 'Kakkanad',
+    addressRegion: 'Kerala',
+    postalCode: '682042',
+    addressCountry: 'IN',
+  });
   const org = graphNodes(sitewideJsonLd())[0];
   assert.equal(org.email, 'info@grehasoft.com');
   assert.ok((org.sameAs as string[]).includes('https://x.com/grehasoft'));

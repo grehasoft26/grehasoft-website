@@ -62,7 +62,7 @@ export function localBusinessNode(): JsonLdNode {
     priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '8th Floor, Infopark TBC (TBC2), Vismaya, 14, Infopark Phase 1, Infopark Campus',
+      streetAddress: '#28, TBC-1, 4th Floor, Thapasya Building, Thapasya Road, Infopark Phase 1',
       addressLocality: 'Kakkanad',
       addressRegion: 'Kerala',
       postalCode: '682042',
