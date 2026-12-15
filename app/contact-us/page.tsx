@@ -2,8 +2,14 @@ import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import Footer from '@/components/Footer';
 import ContactSection from '@/components/Contact';
+import { getContact } from '@/lib/backend-api';
 
-export default function ContactPage() {
+export const revalidate = 300;
+
+export default async function ContactPage() {
+  const contactRes = await getContact();
+  const initialData = Array.isArray(contactRes) ? contactRes[0]?.acf ?? null : null;
+
   return (
     <main className="min-h-screen">
       {/* <Navbar /> */}
@@ -12,7 +18,7 @@ export default function ContactPage() {
         description="Have a question or want to discuss a project? Our team is here to help you navigate your digital transformation journey."
         breadcrumb={[{ name: 'Contact', href: '/contact-us' }]}
       />
-      <ContactSection />
+      <ContactSection initialData={initialData} />
       
       {/* Map Section */}
       <section className="h-[400px] w-full bg-gray-200">
