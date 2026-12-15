@@ -13,8 +13,6 @@ import {
   Phone,
   MapPin,
   ArrowRight,
-  Heart,
- 
 } from "lucide-react";
 import { FaPinterest, FaTumblr } from "react-icons/fa";
 import { formatPhoneDisplay, mailtoHref, telHref } from '@/lib/contact-links';
@@ -362,8 +360,8 @@ menuArray.forEach((item) => {
             <Link href="/sitemap">Sitemap</Link>
           </div>
 
-          <p className="text-white/40 text-sm flex items-center gap-2">
-            Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> by Grehasoft Team
+          <p className="text-white/40 text-sm">
+            Designed &amp; Developed by Grehasoft Team
           </p>
         </div>
 
