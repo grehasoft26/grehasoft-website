@@ -120,8 +120,10 @@ export default function EndToEndServicesIntro() {
               </div>
 
               {/* Card heading and introduction (a card-level H2, sized below the section H2 on the left) */}
-              <h2 className="text-xl sm:text-[1.375rem] lg:text-2xl font-bold leading-snug tracking-tight text-dark text-balance">
-                From Strategy to Development, Marketing and Support
+              <h2 className="text-xl sm:text-[1.375rem] lg:text-2xl font-bold leading-snug tracking-tight text-balance">
+                <span className={styles.h2GradientText}>
+                  From Strategy to Development, Marketing and Support
+                </span>
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-500">
                 A successful digital project involves more than development alone. Grehasoft connects strategy, product design, engineering, digital marketing and ongoing support to create a structured approach from planning through post-launch growth.

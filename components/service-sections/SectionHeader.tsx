@@ -11,13 +11,13 @@ export const BRAND_GRADIENT_TEXT = {
 } as const;
 
 /**
- * The Grehasoft logo wordmark gradient, sampled from /images/logo.png: the "Grehasoft" lettering is solid brand blue
- * #0753F6 from the G to about 54% of its width (to the "a"), then blends linearly to sky blue #02A8FA at the final
- * "t" (mid-ramp samples #057CF8 / #0480F8). Use with `box-decoration-slice` on an inline element so the colour runs
- * once across all lines of a heading instead of restarting on each line.
+ * The Grehasoft logo wordmark gradient, sampled from /images/logo.png across G through t: solid brand blue #0753F6
+ * from G through the left half of "a" (53.7% of the wordmark width), then blending linearly to #02A9FA at the final
+ * "t". Use with `box-decoration-slice` on an inline element so the colour runs once across all lines of a heading
+ * instead of restarting on each line.
  */
 export const LOGO_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #0753F6 0%, #0753F6 54%, #02A8FA 100%)',
+  backgroundImage: 'linear-gradient(90deg, #0753F6 0%, #0753F6 53.7%, #02A9FA 100%)',
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',
   color: 'transparent',

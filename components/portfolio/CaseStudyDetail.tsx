@@ -87,7 +87,7 @@ export default function CaseStudyDetail({
 
               <h1 className="mt-3 text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-bold leading-[1.12] tracking-[-0.02em] text-dark break-words">
 
-                <span className={introStyles.gradientText}>{data.title?.rendered || "No Title"}</span>
+                <span className={introStyles.detailH1GradientText}>{data.title?.rendered || "No Title"}</span>
 
               </h1>
 

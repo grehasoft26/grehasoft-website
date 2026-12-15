@@ -5,7 +5,7 @@ import { Eyebrow, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
 
 const H2_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #05044A 0%, #0753F6 50%, #5B9BFF 100%)',
+  backgroundImage: 'linear-gradient(90deg, #0753F6 0%, #0753F6 53.7%, #02A9FA 100%)',
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',
   color: 'transparent',

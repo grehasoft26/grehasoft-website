@@ -130,11 +130,11 @@ export default async function BlogDetails({ params }: PageProps) {
       <section className="section-padding">
         <div className="container-custom">
 
-          {/* Title in the homepage brand gradient (.gradientText): an inline span, so every wrapped line gets the full
-              navy -> blue -> green gradient. Phones use the site's mobile section-H2 scale (SECTION_H2_CLASS: 28px, weight
+          {/* Title in the Grehasoft logo blue gradient (.detailH1GradientText): an inline span, so every wrapped line gets
+              the full gradient. Phones use the site's mobile section-H2 scale (SECTION_H2_CLASS: 28px, weight
               900, line height 1.12, tracking -0.02em, balanced); from 768px the 48px title is unchanged. */}
           <h1 className="text-5xl font-bold text-dark mb-6 max-md:text-[1.75rem] max-md:font-black max-md:leading-[1.12] max-md:tracking-[-0.02em] text-balance">
-            <span className={gradientStyles.gradientText} dangerouslySetInnerHTML={{ __html: postData.title }} />
+            <span className={gradientStyles.detailH1GradientText} dangerouslySetInnerHTML={{ __html: postData.title }} />
           </h1>
            <span className="px-3 py-1 bg-primary/10 text-primary rounded-full font-medium capitalize">
     {category.replace(/-/g, ' ')}
