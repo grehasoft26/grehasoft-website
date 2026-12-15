@@ -37,6 +37,20 @@ const nextConfig = {
 
   async redirects() {
     return [
+
+
+      // Permanent canonical host redirect: www -> apex (preserves path and query string).
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.grehasoft.com',
+          },
+        ],
+        destination: 'https://grehasoft.com/:path*',
+        permanent: true,
+      },
       // Legacy page URLs that were linked from the site but never existed.
       // Keep in sync with LEGACY_PATHS in lib/internal-href.ts.
       { source: '/contact', destination: '/contact-us', permanent: true },
