@@ -122,12 +122,14 @@ export default function Contact({
       value: data.address,
       icon: MapPin,
       color: "bg-primary/10 text-primary border border-primary/15",
+      fullWidth: true,
     },
     {
       title: "WORKING HOURS",
       value: data.working_hours,
       icon: Clock,
       color: "bg-accent/10 text-accent border border-accent/15",
+      fullWidth: true,
     },
   ];
 
@@ -206,7 +208,29 @@ export default function Contact({
       className="section-padding !py-12 md:!py-16 bg-gray-50 relative overflow-hidden"
     >
       <div className="container-custom relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 xl:gap-12 items-stretch">
+        {/* SECTION HEADER */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="text-left md:text-center flex flex-col items-start md:items-center mb-8 lg:mb-10"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full mb-3.5">
+            <EyebrowMark />
+            <span className="text-xs font-bold text-accent uppercase tracking-widest">
+              {data.subtitle}
+            </span>
+          </div>
+
+          <h2
+            className={`w-fit max-w-full md:mx-auto text-left md:text-center ${headingSize === 'home' ? 'text-[1.75rem] md:text-4xl lg:text-[2.5rem]' : 'text-3xl sm:text-4xl lg:text-[42px]'} font-extrabold leading-[1.15] pb-1 tracking-tight text-balance ${h2GradientStyles.h2GradientText}`}
+          >
+            {fullHeading}
+          </h2>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-7 lg:gap-8 xl:gap-12 items-stretch">
           {/* LEFT COLUMN */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -216,32 +240,21 @@ export default function Contact({
             className="flex flex-col h-full"
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full mb-4">
-                <EyebrowMark />
-                <span className="text-xs font-bold text-accent uppercase tracking-widest">
-                  {data.subtitle}
-                </span>
-              </div>
-
-              <h2
-                className={`w-fit max-w-full ${headingSize === 'home' ? 'text-[1.75rem] md:text-4xl lg:text-[2.5rem]' : 'text-3xl sm:text-4xl lg:text-[42px]'} font-extrabold leading-[1.15] pb-1.5 mb-4 tracking-tight text-balance ${h2GradientStyles.h2GradientText}`}
-              >
-                {fullHeading}
-              </h2>
-
-              <p className="text-gray-600 text-base leading-relaxed mb-6 max-w-xl">
+              <p className="text-gray-600 text-base leading-relaxed mb-5">
                 {data.description}
               </p>
 
-              {/* COMPACT 2x2 CONTACT CARDS */}
-              <div className="grid sm:grid-cols-2 gap-3.5 sm:gap-4">
+              {/* CONTACT CARDS: Email & Call side by side, then full-width Visit Us and Working Hours */}
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 {contactInfo.map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-3.5 p-4 bg-white rounded-box-lg border border-gray-100 shadow-xs hover:shadow-md hover:border-primary/20 transition-all"
+                    className={`flex items-start gap-3 lg:gap-2.5 xl:gap-3.5 p-3.5 lg:p-3 xl:p-4 bg-white rounded-box-lg border border-gray-100 shadow-xs hover:shadow-md hover:border-primary/20 transition-all ${
+                      item.fullWidth ? "sm:col-span-2" : ""
+                    }`}
                   >
                     <div
-                      className={`w-10 h-10 flex items-center justify-center rounded-box-sm flex-shrink-0 ${item.color}`}
+                      className={`w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-box-sm flex-shrink-0 ${item.color}`}
                     >
                       <item.icon className="w-4.5 h-4.5" />
                     </div>
@@ -259,7 +272,9 @@ export default function Contact({
                           {item.value}
                         </a>
                       ) : (
-                        <p className="text-dark text-sm font-semibold leading-snug break-words whitespace-pre-line">
+                        <p className={`text-dark text-sm font-semibold break-words whitespace-pre-line ${
+                          item.fullWidth ? "leading-relaxed" : "leading-snug"
+                        }`}>
                           {item.value}
                         </p>
                       )}
@@ -270,7 +285,7 @@ export default function Contact({
             </div>
 
             {/* QUICK SUPPORT NAVY/BLUE GRADIENT CARD */}
-            <div className="mt-5 lg:mt-auto lg:pt-5">
+            <div className="mt-4 lg:mt-auto lg:pt-4">
               <div
                 className="text-white p-4 sm:p-5 rounded-box-lg flex items-start sm:items-center gap-4 shadow-lg border border-white/10 relative overflow-hidden"
                 style={{
@@ -302,9 +317,9 @@ export default function Contact({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="bg-white px-6 pt-5 pb-6 sm:px-7 sm:pt-6 sm:pb-7 lg:px-8 lg:pt-12 lg:pb-8 rounded-box-lg shadow-[0_15px_45px_-25px_rgba(5,4,74,0.14)] border border-gray-100 flex flex-col h-full"
+            className="bg-white p-5 sm:p-6 lg:p-7 rounded-box-lg shadow-[0_15px_45px_-25px_rgba(5,4,74,0.14)] border border-gray-100 flex flex-col h-full"
           >
-            <h3 className="text-xl sm:text-2xl font-extrabold text-dark mb-4 tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-dark mb-3.5 tracking-tight">
               {data?.form_title || "Send Us a Message"}
             </h3>
 
@@ -312,7 +327,7 @@ export default function Contact({
             {success && (
               <p
                 role="status"
-                className="mb-4 px-4 py-2.5 rounded-box-sm bg-accent/10 border border-accent/20 text-accent text-sm font-semibold"
+                className="mb-3.5 px-4 py-2.5 rounded-box-sm bg-accent/10 border border-accent/20 text-accent text-sm font-semibold"
               >
                 Message sent successfully!
               </p>
@@ -320,14 +335,14 @@ export default function Contact({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col flex-1 gap-5 sm:gap-6"
+              className="flex flex-col flex-1 gap-3.5 sm:gap-4"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 sm:gap-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 {/* NAME */}
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="text-xs font-semibold text-gray-600 mb-1.5 block"
+                    className="text-xs font-semibold text-gray-600 mb-1 block"
                   >
                     Full Name
                   </label>
@@ -339,7 +354,7 @@ export default function Contact({
                     value={form.name}
                     onChange={handleChange}
                     placeholder="John Doe"
-                    className={`w-full px-3.5 py-3 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
+                    className={`w-full px-3.5 py-2.5 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
                       errors.name ? "border-red-500" : "border-gray-200"
                     } bg-gray-50/80 focus:bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all`}
                   />
@@ -353,7 +368,7 @@ export default function Contact({
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="text-xs font-semibold text-gray-600 mb-1.5 block"
+                    className="text-xs font-semibold text-gray-600 mb-1 block"
                   >
                     Email
                   </label>
@@ -365,7 +380,7 @@ export default function Contact({
                     value={form.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
-                    className={`w-full px-3.5 py-3 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
+                    className={`w-full px-3.5 py-2.5 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
                       errors.email ? "border-red-500" : "border-gray-200"
                     } bg-gray-50/80 focus:bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all`}
                   />
@@ -379,7 +394,7 @@ export default function Contact({
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="text-xs font-semibold text-gray-600 mb-1.5 block"
+                    className="text-xs font-semibold text-gray-600 mb-1 block"
                   >
                     Phone
                   </label>
@@ -391,7 +406,7 @@ export default function Contact({
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+91 9876543210"
-                    className={`w-full px-3.5 py-3 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
+                    className={`w-full px-3.5 py-2.5 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
                       errors.phone ? "border-red-500" : "border-gray-200"
                     } bg-gray-50/80 focus:bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all`}
                   />
@@ -405,7 +420,7 @@ export default function Contact({
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="text-xs font-semibold text-gray-600 mb-1.5 block"
+                    className="text-xs font-semibold text-gray-600 mb-1 block"
                   >
                     Subject
                   </label>
@@ -417,7 +432,7 @@ export default function Contact({
                     value={form.subject}
                     onChange={handleChange}
                     placeholder="Project Inquiry"
-                    className={`w-full px-3.5 py-3 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
+                    className={`w-full px-3.5 py-2.5 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
                       errors.subject ? "border-red-500" : "border-gray-200"
                     } bg-gray-50/80 focus:bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all`}
                   />
@@ -432,7 +447,7 @@ export default function Contact({
               <div className="flex flex-col flex-1">
                 <label
                   htmlFor="contact-message"
-                  className="text-xs font-semibold text-gray-600 mb-1.5 block"
+                  className="text-xs font-semibold text-gray-600 mb-1 block"
                 >
                   Your Message
                 </label>
@@ -442,9 +457,9 @@ export default function Contact({
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  rows={4}
+                  rows={3}
                   placeholder="Tell us about your project..."
-                  className={`w-full flex-1 min-h-[120px] px-3.5 py-3 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
+                  className={`w-full flex-1 min-h-[96px] px-3.5 py-2.5 rounded-box-sm border text-sm text-dark placeholder:text-gray-400 ${
                     errors.message ? "border-red-500" : "border-gray-200"
                   } bg-gray-50/80 focus:bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none`}
                 />
@@ -459,7 +474,7 @@ export default function Contact({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full py-3.5 rounded-full text-sm sm:text-base font-semibold flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${HOME_BUTTON_GRADIENT}`}
+                  className={`w-full py-3 rounded-full text-sm sm:text-base font-semibold flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${HOME_BUTTON_GRADIENT}`}
                 >
                   {isSubmitting
                     ? "Sending..."
