@@ -1,30 +1,25 @@
-'use client';
-
 import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
-import { motion } from 'motion/react';
-import Link from 'next/link';
-import { 
-  ChevronRight, 
-  Map, 
-  Globe, 
-  Layers, 
-  Smartphone, 
-  Palette, 
-  Megaphone, 
-  Cpu, 
-  Shield, 
-  DollarSign, 
-  Code,
-  Building2
-} from 'lucide-react';
-import Footer from '@/components/Footer';
+import SitemapSectionCard from '@/components/sitemap/SitemapSectionCard';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import {
+  createPublishedBlogLinks,
+  createPublishedPortfolioLinks,
+  createPublishedServiceLinks,
+  deduplicateSitemapSections,
+  type SitemapSection,
+} from '@/lib/sitemap-directory';
+import {
+  getAllPostsStrict,
+  getPortfolioStrict,
+  getServicesListStrict,
+} from '@/lib/backend-api';
 
-const sitemapData = [
+const sitemapData: SitemapSection[] = [
   {
     title: 'Core Corporate Pages',
-    icon: <Building2 className="w-5 h-5 text-primary" />,
+    icon: 'building',
+    iconClassName: 'w-5 h-5 text-primary',
     description: 'Our primary corporate pages detailing who we are, our professional crew, case histories, and active roles.',
     links: [
       { name: 'Home Screen', href: '/' },
@@ -32,7 +27,7 @@ const sitemapData = [
       { name: 'Our Brand Story', href: '/brand-story' },
       { name: 'Awards & Recognitions', href: '/awards-and-recognitions' },
       { name: 'Case Studies & Portfolio', href: '/portfolio' },
-      { name: 'Proprietary Products & Labs', href: '/products' },
+      { name: 'Product Catalog', href: '/products' },
       { name: 'Grehasoft PMS', href: '/products/pms' },
       { name: 'Careers & Active Openings', href: '/careers' },
       { name: 'Blog & Technical Insights', href: '/blogs' },
@@ -41,118 +36,200 @@ const sitemapData = [
   },
   {
     title: 'Web Design & Creative Media',
-    icon: <Globe className="w-5 h-5 text-blue-500" />,
+    icon: 'globe',
+    iconClassName: 'w-5 h-5 text-blue-500',
     description: 'High-fidelity interface wireframes, content hubs, and dynamic loading portals built to gain audience traffic.',
     links: [
       { name: 'Services Directory Hub', href: '/services' },
       { name: 'Website Design', href: '/website-design' },
       { name: 'Website Development', href: '/website-development' },
-      { name: 'Static HTML Websites', href: '/static-html-websites' },
-      { name: 'Custom WordPress Dev', href: '/wordpress-development' },
-      { name: 'Landing Page Optimization', href: '/landing-page-design' },
-      { name: 'Website Redesign Services', href: '/website-redesign-services' },
+      { name: 'Static Website Development', href: '/static-html-websites' },
+      { name: 'WordPress Website Development', href: '/wordpress-development' },
+      { name: 'Landing Page Design', href: '/landing-page-design' },
+      { name: 'Website Redesign', href: '/website-redesign-services' },
     ],
   },
   {
     title: 'eCommerce Solution Engines',
-    icon: <DollarSign className="w-5 h-5 text-emerald-500" />,
+    icon: 'dollar',
+    iconClassName: 'w-5 h-5 text-emerald-500',
     description: 'Scale physical product delivery systems using hardened payment pathways, shopping cart triggers, and clean inventory.',
     links: [
       { name: 'eCommerce Development', href: '/ecommerce-development' },
-      { name: 'Shopify Store Building', href: '/shopify-development' },
-      { name: 'WooCommerce Integrations', href: '/woocommerce-development' },
+      { name: 'Shopify Store Development', href: '/shopify-development' },
+      { name: 'WooCommerce Store Development', href: '/woocommerce-development' },
     ],
   },
   {
     title: 'Branding & Visual Artistry',
-    icon: <Palette className="w-5 h-5 text-indigo-500" />,
+    icon: 'palette',
+    iconClassName: 'w-5 h-5 text-indigo-500',
     description: 'Establish distinctive, timeless corporate signatures and high-fidelity screen templates that drive customer engagement.',
     links: [
-      { name: 'Branding Solutions', href: '/branding-and-graphic-design' },
-      { name: 'Vector Logo Design', href: '/logo-design' },
-      { name: 'Complete Corporate Packages', href: '/branding-packages' },
+      { name: 'Branding and Graphic Design', href: '/branding-and-graphic-design' },
+      { name: 'Logo Design', href: '/logo-design' },
+      { name: 'Branding Packages', href: '/branding-packages' },
       { name: 'Graphic Design', href: '/graphic-design' },
-      { name: 'Brochure & Flyer Layouts', href: '/brochure-flyer-design' },
-      { name: 'Business Cards & Stationery', href: '/visiting-card-letter-head' },
-      { name: 'Elite UI/UX Experience Design', href: '/ui-ux-design' },
+      { name: 'Brochure & Flyer Design', href: '/brochure-flyer-design' },
+      { name: 'Business Card Design', href: '/visiting-card-letter-head' },
+      { name: 'UI/UX Design', href: '/ui-ux-design' },
     ],
   },
   {
     title: 'Enterprise Software Solutions',
-    icon: <Code className="w-5 h-5 text-pink-500" />,
+    icon: 'code',
+    iconClassName: 'w-5 h-5 text-pink-500',
     description: 'Custom cloud modules, interactive admin panels, calendar booking systems, and workflow automation databases.',
     links: [
-      { name: 'Software Overview', href: '/software-programming' },
-      { name: 'SaaS Client Web Apps', href: '/custom-web-app-development' },
-      { name: 'ERP Core Platforms', href: '/erp-software-development' },
-      { name: 'CRM Contact Class Systems', href: '/crm-software-development' },
-      { name: 'LMS Learning Classrooms', href: '/lms-development' },
-      { name: 'Interactive Booking calendars', href: '/booking-system-development' },
-      { name: 'Stock Inventory Tracks', href: '/inventory-management-software' },
-      { name: 'Operational Business Tools', href: '/custom-business-software-development' },
-      { name: 'Clean API Sync Pathways', href: '/api-integration' },
+      { name: 'Software and Web App', href: '/software-programming' },
+      { name: 'Custom Web Application', href: '/custom-web-app-development' },
+      { name: 'ERP Solutions', href: '/erp-software-development' },
+      { name: 'CRM Systems', href: '/crm-software-development' },
+      { name: 'LMS Platforms', href: '/lms-development' },
+      { name: 'Booking System Development', href: '/booking-system-development' },
+      { name: 'Inventory Management Software', href: '/inventory-management-software' },
+      { name: 'Business Tools', href: '/custom-business-software-development' },
+      { name: 'API Integration Services', href: '/api-integration' },
     ],
   },
   {
     title: 'Mobile App Development',
-    icon: <Smartphone className="w-5 h-5 text-orange-500" />,
+    icon: 'smartphone',
+    iconClassName: 'w-5 h-5 text-orange-500',
     description: 'High-performance applications built specifically for Android, iOS, and hybrid operating layers with clean offline storage.',
     links: [
-      { name: 'Mobile Solutions Overview', href: '/mobile-app-development' },
-      { name: 'Native Android Dev (Kotlin)', href: '/android-app-development' },
-      { name: 'Native iOS Dev (Swift)', href: '/ios-app-development' },
-      { name: 'Hybrid Apps (Flutter/React)', href: '/hybrid-app-development' },
-      { name: 'Progressive Web Apps (PWA)', href: '/progressive-web-app-development' },
-      { name: 'Dynamic Service Apps', href: '/business-app-development' },
-      { name: 'Task-Focused Utility Apps', href: '/utility-app-development' },
+      { name: 'Mobile App Development', href: '/mobile-app-development' },
+      { name: 'Android App Development', href: '/android-app-development' },
+      { name: 'iOS App Development', href: '/ios-app-development' },
+      { name: 'Hybrid App Development', href: '/hybrid-app-development' },
+      { name: 'PWA Development', href: '/progressive-web-app-development' },
+      { name: 'Business and Service App', href: '/business-app-development' },
+      { name: 'Utility App Development', href: '/utility-app-development' },
     ],
   },
   {
     title: 'Search Ranking & Marketing',
-    icon: <Megaphone className="w-5 h-5 text-accent" />,
+    icon: 'megaphone',
+    iconClassName: 'w-5 h-5 text-accent',
     description: 'Increase corporate lead generation and organically scale keyword presence across major lookup indexes.',
     links: [
-      { name: 'Comprehensive SEO Services', href: '/seo' },
+      { name: 'SEO', href: '/seo' },
       { name: 'Lead Generation Services', href: '/lead-generation-services' },
       { name: 'AI Marketing Services', href: '/ai-marketing-service-agency' },
-      { name: 'Google Business Profile Optimization', href: '/google-business-profile' },
-      { name: 'SEM & High-ROI Google Ads', href: '/search-engine-marketing' },
-      { name: 'Digital Marketing Hub', href: '/digital-marketing' },
-      { name: 'Social Media Management', href: '/social-media-marketing' },
-      { name: 'Facebook Ad Campaigns', href: '/facebook' },
-      { name: 'Instagram Visual Strategy', href: '/instagram' },
-      { name: 'YouTube Growth & SEO', href: '/youtube-marketing' },
-      { name: 'LinkedIn B2B Lead Funnels', href: '/linkedin' },
-      { name: 'Pinterest Referral Traffic', href: '/pinterest' },
-      { name: 'Twitter (X) Authority building', href: '/twitter' },
+      { name: 'Google Business Profile', href: '/google-business-profile' },
+      { name: 'search-engine-marketing', href: '/search-engine-marketing' },
+      { name: 'Digital Marketing', href: '/digital-marketing' },
+      { name: 'Social Media Marketing', href: '/social-media-marketing' },
+      { name: 'facebook', href: '/facebook' },
+      { name: 'instagram', href: '/instagram' },
+      { name: 'YouTube Marketing', href: '/youtube-marketing' },
+      { name: 'LinkedIn Marketing', href: '/linkedin' },
+      { name: 'Pinterest Marketing', href: '/pinterest' },
+      { name: 'Twitter Marketing', href: '/twitter' },
     ],
   },
   {
     title: 'Technology & Cloud Staging',
-    icon: <Cpu className="w-5 h-5 text-cyan-500" />,
+    icon: 'cpu',
+    iconClassName: 'w-5 h-5 text-cyan-500',
     description: 'Robust server parameters, relational schemas, high-efficiency container deployments, and front-of-house UI components.',
     links: [
-      { name: 'Technology Stack Hub', href: '/technology-services' },
-      { name: 'Backend (Laravel & Node.js)', href: '/backend-development' },
-      { name: 'Frontend (React, Vue, Webpack)', href: '/frontend-development' },
-      { name: 'Databases (MySQL, Mongo, Redis)', href: '/database-development' },
-      { name: 'AWS & Cloud Deployment', href: '/server-cloud-solutions' },
-      { name: 'Workflow RPA Automation', href: '/workflow-automation' },
+      { name: 'Technology Services', href: '/technology-services' },
+      { name: 'Backend Development', href: '/backend-development' },
+      { name: 'Frontend Development', href: '/frontend-development' },
+      { name: 'Database Development', href: '/database-development' },
+      { name: 'Server & Cloud Solutions', href: '/server-cloud-solutions' },
+      { name: 'Workflow Automation', href: '/workflow-automation' },
     ],
   },
   {
     title: 'Operational Support & Legal',
-    icon: <Shield className="w-5 h-5 text-red-500" />,
+    icon: 'shield',
+    iconClassName: 'w-5 h-5 text-red-500',
     description: 'Verify our active user privacy terms, general service parameters, and complete platform location layout guides.',
     links: [
       { name: 'Privacy Policy', href: '/privacy' },
-      { name: 'Terms & Conditions', href: '/terms' },
+      { name: 'Terms of Service', href: '/terms' },
       { name: 'Interactive Site Map', href: '/sitemap' },
     ],
   },
 ];
 
-export default function SitemapPage() {
+function resolveData<T>(
+  source: string,
+  result: PromiseSettledResult<T>,
+  fallback: T,
+): { value: T; failed: boolean } {
+  if (result.status === 'fulfilled') {
+    return { value: result.value, failed: false };
+  }
+
+  console.error(`[Sitemap] Failed to load ${source}`, result.reason);
+  return { value: fallback, failed: true };
+}
+
+export default async function SitemapPage() {
+  const [servicesResult, postsResult, portfolioResult] = await Promise.allSettled([
+    getServicesListStrict().then(createPublishedServiceLinks),
+    getAllPostsStrict().then(createPublishedBlogLinks),
+    getPortfolioStrict().then(createPublishedPortfolioLinks),
+  ]);
+
+  const services = resolveData('published services', servicesResult, []);
+  const posts = resolveData('published blog posts', postsResult, []);
+  const portfolio = resolveData('published portfolio projects', portfolioResult, []);
+  const serviceNameByHref = new Map(services.value.map((service) => [service.href, service.name]));
+
+  const sections: SitemapSection[] = sitemapData.map((section) => ({
+    ...section,
+    links: section.links.map((link) => ({
+      ...link,
+      name: serviceNameByHref.get(link.href) ?? link.name,
+    })),
+  }));
+
+  const existingHrefs = new Set(sections.flatMap((section) => section.links.map((link) => link.href)));
+  const additionalServices = services.value.filter((service) => !existingHrefs.has(service.href));
+  if (additionalServices.length > 0) {
+    sections.push({
+      title: 'Additional Services',
+      icon: 'layers',
+      iconClassName: 'w-5 h-5 text-primary',
+      description: 'Other currently published services from the WordPress service directory.',
+      links: additionalServices,
+    });
+  }
+
+  sections.push(
+    {
+      title: 'Blog Posts',
+      icon: 'map',
+      iconClassName: 'w-5 h-5 text-blue-500',
+      description: 'Published articles and insights.',
+      links: posts.value,
+      linkColumns: 3,
+      fullWidth: true,
+      errorMessage: posts.failed ? 'Blog posts are temporarily unavailable. Please try again later.' : undefined,
+      emptyMessage: 'No published blog posts are currently available.',
+    },
+    {
+      title: 'Portfolio Projects',
+      icon: 'layers',
+      iconClassName: 'w-5 h-5 text-indigo-500',
+      description: 'Published case studies and portfolio projects.',
+      links: portfolio.value,
+      linkColumns: 3,
+      fullWidth: true,
+      errorMessage: portfolio.failed ? 'Portfolio projects are temporarily unavailable. Please try again later.' : undefined,
+      emptyMessage: 'No published portfolio projects are currently available.',
+    },
+  );
+
+  const directory = deduplicateSitemapSections(sections);
+  if (directory.duplicateHrefs.length > 0) {
+    console.error('[Sitemap] Duplicate URLs omitted from the HTML directory', directory.duplicateHrefs);
+  }
+
   return (
     <main className="min-h-screen bg-white">
       <PageHeader
@@ -164,10 +241,9 @@ export default function SitemapPage() {
         ]}
       />
 
-      <section className="section-padding bg-gray-50/50">
+      <section className="py-12 md:py-14 bg-gray-50/50">
         <div className="container-custom">
-          
-          <div className="max-w-3xl mx-auto text-center mb-20">
+          <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
             <span className="text-[#1AB728] font-black uppercase tracking-[0.2em] text-xs px-3.5 py-1.5 bg-primary/10 border border-primary/5 rounded-full inline-flex items-center gap-2 font-mono">
               <EyebrowMark />
               Dynamic Map Router
@@ -180,55 +256,21 @@ export default function SitemapPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {sitemapData.map((section, index) => (
-              <motion.div
-                key={section.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05, duration: 0.5 }}
-                className="bg-white rounded-box-lg p-8 md:p-10 border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-lg transition-all"
-              >
-                <div>
-                  <div className="flex items-center gap-3.5 border-b border-gray-50 pb-5 mb-6">
-                    <div className="w-10 h-10 rounded-box-sm bg-gray-50 border border-gray-100 flex items-center justify-center flex-shrink-0">
-                      {section.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-extrabold text-dark text-base leading-snug">{section.title}</h3>
-                      <span className="text-[12px] sm:text-[9px] text-gray-400 font-bold uppercase tracking-widest font-mono">
-                        {section.links.length} Links
-                      </span>
-                    </div>
-                  </div>
+          {services.failed && (
+            <p role="status" className="max-w-3xl mx-auto mb-8 text-center text-sm text-gray-500">
+              Live service titles are temporarily unavailable; the saved service directory is shown.
+            </p>
+          )}
 
-                  <p className="text-gray-400 text-xs leading-relaxed mb-6">
-                    {section.description}
-                  </p>
-
-                  <ul className="space-y-3">
-                    {section.links.map((link) => (
-                      <li key={link.name}>
-                        <Link
-                          href={link.href}
-                          className="text-gray-500 hover:text-primary text-xs leading-relaxed transition-colors flex items-center gap-2 group py-1"
-                        >
-                          <ChevronRight className="w-4 h-4 text-primary opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all flex-shrink-0" />
-                          <span className="group-hover:translate-x-1 transition-transform">{link.name}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+            {directory.sections.map((section, index) => (
+              <SitemapSectionCard key={section.title} section={section} index={index} />
             ))}
           </div>
         </div>
       </section>
 
       <CTABottomSection />
-      
     </main>
   );
 }
