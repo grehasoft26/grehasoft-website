@@ -285,62 +285,51 @@ menuArray.forEach((item) => {
           })}
         </div>
 
-        {/* Contact Info: stacked on phones; at md Call and Email side by side with the address on its own row (the
-            email cannot break, and three columns are too narrow for it there); three columns from lg. */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 p-4 md:gap-6 md:p-5 bg-white/5 rounded-box-lg border border-white/10 mb-10 md:mb-12">
-          
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 shrink-0 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-              <Phone className="w-6 h-6" />
+        {/* Contact Info Strip: compact icon + detail rows without labels; stacked on mobile, 2+1 on tablet, 3 inline columns on desktop */}
+        <div
+          data-footer-contact-strip
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] items-stretch p-4 sm:px-5 sm:py-4 lg:px-6 lg:py-4 xl:px-7 bg-[#0B1158]/90 rounded-box-lg border border-primary/30 mb-10 md:mb-12"
+        >
+          <div className="flex items-center gap-3 pb-3.5 lg:pb-0 lg:pr-6 xl:pr-8">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-primary/20 border border-primary/25 flex items-center justify-center text-primary">
+              <Phone className="w-4.5 h-4.5" />
             </div>
-            <div className="min-w-0">
-              <p className="text-xs text-white/40 font-bold uppercase tracking-widest mb-1">
-                Call Us
-              </p>
-              <p className="text-lg font-bold">
-                {telHref(footer?.phone) ? (
-                  <a href={telHref(footer?.phone)!} className={CONTACT_LINK_CLASS}>
-                    {formatPhoneDisplay(footer?.phone)}
-                  </a>
-                ) : (
-                  footer?.phone
-                )}
-              </p>
-            </div>
+            <p className="min-w-0 text-[15px] xl:text-base font-bold text-white whitespace-nowrap">
+              {telHref(footer?.phone) ? (
+                <a href={telHref(footer?.phone)!} className={CONTACT_LINK_CLASS}>
+                  {formatPhoneDisplay(footer?.phone)}
+                </a>
+              ) : (
+                footer?.phone
+              )}
+            </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 shrink-0 rounded-full bg-accent/20 flex items-center justify-center text-accent">
-              <Mail className="w-6 h-6" />
+          <div className="flex items-center gap-3 border-t border-white/10 py-3.5 md:border-t-0 md:border-l md:py-0 md:pb-3.5 md:pl-5 lg:pb-0 lg:px-6 xl:px-8">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-accent/20 border border-accent/25 flex items-center justify-center text-accent">
+              <Mail className="w-4.5 h-4.5" />
             </div>
-            <div className="min-w-0">
-              <p className="text-xs text-white/40 font-bold uppercase tracking-widest mb-1">
-                Email Us
-              </p>
-              <p className="text-lg font-bold">
-                {mailtoHref(footer?.email) ? (
-                  <a href={mailtoHref(footer?.email)!} className={CONTACT_LINK_CLASS}>
-                    {footer?.email}
-                  </a>
-                ) : (
-                  footer?.email
-                )}
-              </p>
-            </div>
+            <p className="min-w-0 text-[15px] xl:text-base font-bold text-white whitespace-nowrap">
+              {mailtoHref(footer?.email) ? (
+                <a href={mailtoHref(footer?.email)!} className={CONTACT_LINK_CLASS}>
+                  {footer?.email}
+                </a>
+              ) : (
+                footer?.email
+              )}
+            </p>
           </div>
 
-          <div className="flex items-center gap-4 md:col-span-2 lg:col-span-1">
-            <div className="w-12 h-12 shrink-0 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-500">
-              <MapPin className="w-6 h-6" />
+          <div className="flex items-center gap-3 border-t border-white/10 pt-3.5 md:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 xl:pl-8">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-purple-500/20 border border-purple-400/25 flex items-center justify-center text-purple-400">
+              <MapPin className="w-4.5 h-4.5" />
             </div>
-            <div className="min-w-0">
-              <p className="text-xs text-white/40 font-bold uppercase tracking-widest mb-1">
-                Visit Us
-              </p>
-              <p className="text-sm font-bold">
-                {footer?.address}
-              </p>
-            </div>
+            <p
+              data-footer-address
+              className="min-w-0 text-sm font-semibold text-white/95 leading-snug sm:leading-relaxed whitespace-pre-line break-words"
+            >
+              {footer?.address}
+            </p>
           </div>
         </div>
 
