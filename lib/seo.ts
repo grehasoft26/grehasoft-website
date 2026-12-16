@@ -203,12 +203,17 @@ interface PageSeoOptions {
 
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : undefined);
 
+export const DEFAULT_OG_IMAGE = {
+  url: absoluteUrl('/images/og-default.jpg'),
+  width: 1200,
+  height: 630,
+};
+
 /**
  * Builds page metadata from Yoast fields. Yoast keeps ownership of titles,
- * descriptions and images; the canonical and og:url are always generated from
- * the route on the production domain (Yoast omits the canonical while WordPress
- * is noindex, and its og_url points at the CMS host for some content types).
- * Robots directives are deliberately not set here.
+ * descriptions and images; when Yoast has no valid og_image, falls back to the
+ * branded default OG image. Canonical and og:url are always generated on the
+ * production domain. Robots directives are deliberately not set here.
  */
 export function buildPageMetadata({
   path,
@@ -228,9 +233,10 @@ export function buildPageMetadata({
       : absoluteUrl(path);
   const title = text(yoast?.title) ?? text(fallbackTitle);
   const description = text(yoast?.description) ?? text(fallbackDescription);
-  const images = (Array.isArray(yoast?.og_image) ? (yoast.og_image as YoastImage[]) : [])
+  const yoastImages = (Array.isArray(yoast?.og_image) ? (yoast.og_image as YoastImage[]) : [])
     .filter((img) => text(img?.url))
     .map((img) => ({ url: img.url as string, width: img.width, height: img.height }));
+  const images = yoastImages.length ? yoastImages : [DEFAULT_OG_IMAGE];
 
   const ogTitle = text(yoast?.og_title) ?? text(fallbackOgTitle) ?? title;
   const ogDescription = text(yoast?.og_description) ?? description;
@@ -246,7 +252,7 @@ export function buildPageMetadata({
       url,
       ...(ogTitle ? { title: ogTitle } : {}),
       ...(ogDescription ? { description: ogDescription } : {}),
-      ...(images.length ? { images } : {}),
+      images,
       ...(type === 'article' && publishedTime ? { publishedTime } : {}),
       ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
     },
@@ -254,7 +260,7 @@ export function buildPageMetadata({
       card: 'summary_large_image',
       ...(twitterTitle ? { title: twitterTitle } : {}),
       ...(twitterDescription ? { description: twitterDescription } : {}),
-      ...(images.length ? { images: images.map((img) => img.url) } : {}),
+      images: images.map((img) => img.url),
     },
   };
 }

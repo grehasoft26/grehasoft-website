@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
 import {
+  DEFAULT_OG_IMAGE,
   SITE_URL,
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -105,6 +106,45 @@ test('page metadata falls back without inventing text', () => {
   assert.equal((o.twitter as any).title, 'Privacy Policy');
   const y = buildPageMetadata({ path: '/x', yoast: { og_title: 'Yoast OG' }, fallbackOgTitle: 'Fallback OG' });
   assert.equal((y.openGraph as any).title, 'Yoast OG', 'Yoast wins over the fallback');
+});
+
+test('page metadata uses default OG image only when Yoast og_image is missing or empty', () => {
+  assert.deepEqual(DEFAULT_OG_IMAGE, {
+    url: 'https://grehasoft.com/images/og-default.jpg',
+    width: 1200,
+    height: 630,
+  });
+
+  // 1. Missing Yoast (e.g. static page)
+  const staticMeta = buildPageMetadata({
+    path: '/services',
+    fallbackTitle: 'Our Services | Grehasoft',
+    fallbackDescription: 'Services description',
+  });
+  assert.equal(staticMeta.title, 'Our Services | Grehasoft');
+  assert.equal(staticMeta.description, 'Services description');
+  assert.equal(staticMeta.alternates?.canonical, 'https://grehasoft.com/services');
+  assert.equal('robots' in staticMeta, false);
+  assert.deepEqual((staticMeta.openGraph as any).images, [DEFAULT_OG_IMAGE]);
+  assert.deepEqual((staticMeta.twitter as any).images, [DEFAULT_OG_IMAGE.url]);
+
+  // 2. Empty/invalid Yoast og_image array (e.g. blog/service without social image)
+  const emptyOgMeta = buildPageMetadata({
+    path: '/blogs/seo/best-seo-tools',
+    type: 'article',
+    yoast: { title: 'Best SEO Tools', og_image: [{ url: '   ' }] },
+  });
+  assert.deepEqual((emptyOgMeta.openGraph as any).images, [DEFAULT_OG_IMAGE]);
+  assert.deepEqual((emptyOgMeta.twitter as any).images, [DEFAULT_OG_IMAGE.url]);
+
+  // 3. Existing Yoast og_image is preserved verbatim without modification
+  const yoastImg = { url: 'https://cms.grehasoft.com/wp-content/uploads/hero.webp', width: 1734, height: 907 };
+  const withYoast = buildPageMetadata({
+    path: '/seo',
+    yoast: { title: 'SEO', description: 'SEO desc', og_image: [yoastImg] },
+  });
+  assert.deepEqual((withYoast.openGraph as any).images, [yoastImg]);
+  assert.deepEqual((withYoast.twitter as any).images, [yoastImg.url]);
 });
 
 test('articles carry article Open Graph fields', () => {
