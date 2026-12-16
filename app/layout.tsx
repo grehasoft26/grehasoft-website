@@ -54,6 +54,7 @@ import { CtaDataProvider } from '@/components/CtaDataProvider';
 import { getRobotsMetadata, SITE_URL } from '@/lib/seo';
 import { sitewideJsonLd } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 
 import CustomCursor from '@/components/CustomCursor';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -97,6 +98,7 @@ export default async function RootLayout({
       >
         {/* Sitewide Organization, LocalBusiness and WebSite: defined once here, referenced by page schemas. */}
         <JsonLd data={sitewideJsonLd()} />
+        <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_ID} />
 
         {/* <CustomCursor /> */}
 
