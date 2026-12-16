@@ -13,6 +13,7 @@ import {
   Phone,
   MapPin,
   ArrowRight,
+  Heart,
 } from "lucide-react";
 import { FaPinterest, FaTumblr } from "react-icons/fa";
 import { formatPhoneDisplay, mailtoHref, telHref } from '@/lib/contact-links';
@@ -350,7 +351,12 @@ menuArray.forEach((item) => {
           </div>
 
           <p className="text-white/40 text-sm">
-            Designed &amp; Developed by Grehasoft Team
+            Designed &amp; Developed by{' '}
+            <Heart
+              aria-hidden="true"
+              className="inline-block w-4 h-4 mx-1 -mt-0.5 text-red-500 fill-current"
+            />{' '}
+            Grehasoft Team
           </p>
         </div>
 
