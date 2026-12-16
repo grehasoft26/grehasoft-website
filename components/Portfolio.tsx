@@ -287,7 +287,27 @@ export default function Portfolio({
         )}
 
         {/* SWIPER */}
+        {filteredProjects.length === 0 ? (
+          <div className="rounded-box-lg border border-gray-200 bg-white py-14 px-6 text-center shadow-sm">
+            <p className="text-lg font-semibold text-dark">
+              No case studies available in this category yet.
+            </p>
+            <p className="mt-2 text-sm text-text-gray">
+              Select another category above or view all case studies.
+            </p>
+            {activeCategory !== "All" && (
+              <button
+                type="button"
+                onClick={() => setActiveCategory("All")}
+                className={`mt-5 inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all duration-300 ${HOME_BUTTON_GRADIENT}`}
+              >
+                Show All Case Studies
+              </button>
+            )}
+          </div>
+        ) : (
         <Swiper
+          key={String(activeCategory)}
           modules={isFullPage ? [Navigation, Grid] : [Navigation]}
           grid={isFullPage ? { rows: 2, fill: "row" } : undefined}
           navigation={{
@@ -302,7 +322,7 @@ export default function Portfolio({
           }}
           spaceBetween={30}
           watchOverflow={true}
-          loop={isFullPage ? filteredProjects.length > 6 : filteredProjects.length > 3}
+          loop={isFullPage ? false : filteredProjects.length > 3}
           className={isFullPage ? "h-[550px] sm:h-[630px] lg:h-[710px] w-full" : "w-full"}
           breakpoints={
             isFullPage
@@ -449,6 +469,7 @@ export default function Portfolio({
             );
           })}
         </Swiper>
+        )}
       </div>
     </section>
   );

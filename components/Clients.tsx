@@ -254,7 +254,7 @@ export default function Clients({
     if (initialClients && initialClients.length > 0) {
       const clientsWithImages = initialClients.map((client: any) => ({
         ...client,
-        image: client.featured_image_url || "/images/placeholder.jpg",
+        image: client.featured_image_url || "/images/fallback.jpg",
       }));
       setClients(clientsWithImages);
       return;
@@ -268,7 +268,7 @@ export default function Clients({
           ...client,
           image:
             client.featured_image_url ||
-            "/images/placeholder.jpg",
+            "/images/fallback.jpg",
         }));
 
         setClients(clientsWithImages);
