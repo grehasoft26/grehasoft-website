@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
@@ -85,11 +84,7 @@ export default function PageHeader({
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
       <div className="container-custom relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div>
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -122,7 +117,7 @@ export default function PageHeader({
           >
             {description}
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
