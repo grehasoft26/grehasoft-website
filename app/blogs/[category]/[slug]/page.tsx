@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Clock, Eye } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import { getAllPostsStrict, getPostStrict } from '@/lib/backend-api';
@@ -10,7 +11,15 @@ import { absoluteUrl, buildPageMetadata, decodeEntities, plainTextExcerpt } from
 import { blogPostingJsonLd, prepareAcfJsonLd, type JsonLdDocument } from '@/lib/schema';
 import JsonLd from '@/components/seo/JsonLd';
 import { blogPostBreadcrumb } from '@/lib/breadcrumbs';
+import {
+  RELATED_FALLBACK_IMAGE,
+  calculateReadingTimeMinutes,
+  extractFeaturedImage,
+  formatPublishedDate,
+  selectRelatedPosts,
+} from '@/lib/blog-detail';
 import gradientStyles from '@/components/KochiIntroSection.module.css';
+import articleStyles from '@/components/blog/BlogPostDetail.module.css';
 
 interface PageProps {
   params: Promise<{
@@ -55,17 +64,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-/** Adds section ids to h2/h3 headings and lists them for the Contents box. */
-function prepareContent(html: string) {
-  const contents: { id: string; text: string }[] = [];
-  const contentHtml = html.replace(/<(h[23])\b([^>]*)>([\s\S]*?)<\/\1>/gi, (_match, tag: string, attrs: string, inner: string) => {
-    const id = `section-${contents.length}`;
-    contents.push({ id, text: decodeEntities(inner.replace(/<[^>]*>/g, '')).trim() });
-    return `<${tag}${attrs.replace(/\s+id\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, '')} id="${id}">${inner}</${tag}>`;
-  });
-  return { contentHtml, contents };
-}
-
 /** The post's own ACF schema when it is valid JSON, otherwise BlogPosting built from the post. */
 function postSchema(post: any): JsonLdDocument {
   // A valid ACF schema_json is used as stored; a missing or invalid one (logged by prepareAcfJsonLd) falls back to
@@ -75,8 +73,6 @@ function postSchema(post: any): JsonLdDocument {
 
   return blogPostingJsonLd(post, postPath(post));
 }
-
-const featuredImage = (post: any) => post?._embedded?.['wp:featuredmedia']?.[0]?.source_url;
 
 export default async function BlogDetails({ params }: PageProps) {
   const { category, slug } = await params;
@@ -95,23 +91,21 @@ export default async function BlogDetails({ params }: PageProps) {
     console.warn('Failed to fetch posts for navigation:', error);
   }
 
-  const { contentHtml, contents } = prepareContent(post.content?.rendered || '');
-  const postData = {
-    title: post.title?.rendered || '',
-    contentHtml,
-    contents,
-    author: post._embedded?.author?.[0]?.name || 'Admin',
-    date: post.date ? new Date(post.date).toDateString() : '',
-  };
+  const contentHtml = post.content?.rendered || '';
+  const heroImage = extractFeaturedImage(post);
+  const readingMinutes = calculateReadingTimeMinutes(contentHtml);
+  const formattedDate = formatPublishedDate(post.date);
+  const author = post._embedded?.author?.[0]?.name || 'Grehasoft Team';
+  const categoryObj = postCategories(post).find((c) => c.slug === category.toLowerCase());
+  const categoryLabel = decodeEntities(categoryObj?.name || category.replace(/-/g, ' '));
 
-  // 🔥 PREV / NEXT LOGIC
   const currentIndex = allPosts.findIndex((p: any) => p.slug === post.slug);
   const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
   const nextPost =
     currentIndex !== -1 && currentIndex < allPosts.length - 1
       ? allPosts[currentIndex + 1]
       : null;
-  const relatedPosts = allPosts.slice(0, 3);
+  const relatedPosts = selectRelatedPosts(allPosts, post, 3);
 
   return (
     <main className="min-h-screen bg-white">
@@ -122,138 +116,183 @@ export default async function BlogDetails({ params }: PageProps) {
         title="Blog Details"
         description="Explore insights and updates"
         titleTag="p"
+        compact
         breadcrumb={blogPostBreadcrumb(post, category)}
         breadcrumbWrapLast
       />
 
-      {/* TITLE SECTION */}
-      <section className="section-padding">
+      {/* UNIFIED WHITE BLOG DETAIL CARD WITH BRAND-COLORED AMBIENT SHADOW */}
+      <div className="bg-white py-8 sm:py-10 md:py-14">
         <div className="container-custom">
-
-          {/* Title in the Grehasoft logo blue gradient (.detailH1GradientText): an inline span, so every wrapped line gets
-              the full gradient. Phones use the site's mobile section-H2 scale (SECTION_H2_CLASS: 28px, weight
-              900, line height 1.12, tracking -0.02em, balanced); from 768px the 48px title is unchanged. */}
-          <h1 className="text-5xl font-bold text-dark mb-6 max-md:text-[1.75rem] max-md:font-black max-md:leading-[1.12] max-md:tracking-[-0.02em] text-balance">
-            <span className={gradientStyles.detailH1GradientText} dangerouslySetInnerHTML={{ __html: postData.title }} />
-          </h1>
-           <span className="px-3 py-1 bg-primary/10 text-primary rounded-full font-medium capitalize">
-    {category.replace(/-/g, ' ')}
-  </span>
-          {/* Phones: the author on its own full-width row, then reading time, views and date on a second row. The row
-              wraps instead of overflowing; short values never break mid-phrase. From 768px it stays one row when it fits. */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-text-gray border-b pb-6 mt-3">
-            <span className="min-w-0 break-words max-md:basis-full">{postData.author}</span>
-
-            <div className="flex items-center gap-2 whitespace-nowrap">
-              <Clock className="w-4 h-4 shrink-0" />
-              3 min read
-            </div>
-
-            <div className="flex items-center gap-2 whitespace-nowrap">
-              <Eye className="w-4 h-4 shrink-0" />
-              --
-            </div>
-
-            <span className="ml-auto font-medium whitespace-nowrap">{postData.date}</span>
-          </div>
-
-        </div>
-      </section>
-
-      {/* CONTENT SECTION */}
-      <section className="section-padding pt-0">
-        <div className="container-custom">
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-            {/* LEFT - CONTENTS */}
-            <div className="lg:col-span-3">
-              <div className="sticky top-32 bg-gray-50 p-6 rounded-box-lg">
-                <h3 className="font-bold mb-4">Contents</h3>
-
-                {postData.contents.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className="block text-sm py-2 text-gray-600 hover:text-primary"
-                  >
-                    {item.text}
-                  </a>
-                ))}
+          <article className="max-w-6xl mx-auto bg-white rounded-[22px] shadow-[-6px_14px_38px_rgba(7,83,246,0.075),8px_20px_48px_rgba(26,183,40,0.055),0_2px_14px_rgba(5,4,74,0.045)] p-5 sm:p-8 lg:p-12">
+            {/* Featured image: uses available card width and maintains natural aspect ratio; omitted gracefully if missing. */}
+            {heroImage && (
+              <div className="mb-7 sm:mb-9 lg:mb-10 overflow-hidden rounded-[16px] sm:rounded-[20px] border border-[#E6F0E9] bg-[#F8FCF9]">
+                <Image
+                  src={heroImage.url}
+                  alt={heroImage.alt}
+                  width={heroImage.width}
+                  height={heroImage.height}
+                  priority
+                  sizes="(max-width: 639px) calc(100vw - 72px), (max-width: 1023px) calc(100vw - 112px), 1056px"
+                  className="w-full h-auto block"
+                />
               </div>
-            </div>
+            )}
 
-            {/* CENTER - CONTENT */}
-            <div className="lg:col-span-6">
-              {/* Article section headings (h2-h6 from WordPress) in Grehasoft green, scoped to the article body only. */}
+            {/* Left-Aligned Title & Metadata using full available card width */}
+            <header className="w-full text-left">
+              <Link
+                href={`/blogs/category/${category.toLowerCase()}`}
+                className="inline-flex items-center px-3.5 py-1 bg-[#0753f6]/10 text-[#0753f6] rounded-full text-xs font-semibold uppercase tracking-wide hover:bg-[#0753f6]/15 transition-colors"
+              >
+                {categoryLabel}
+              </Link>
+
+              <h1 className="mt-4 mb-5 text-[1.75rem] md:text-4xl lg:text-[2.625rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#05044a] text-left">
+                <span
+                  className={gradientStyles.detailH1GradientText}
+                  dangerouslySetInnerHTML={{ __html: post.title?.rendered || '' }}
+                />
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-text-gray border-b border-[#E6F0E9] pb-6 text-left">
+                <span className="inline-flex items-center gap-1.5 min-w-0 break-words font-medium text-[#05044a]">
+                  <User className="w-4 h-4 shrink-0 text-[#0753f6]" aria-hidden="true" />
+                  {author}
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <Clock className="w-4 h-4 shrink-0 text-[#1ab728]" aria-hidden="true" />
+                  {readingMinutes} min read
+                </span>
+
+                {formattedDate && (
+                  <time
+                    dateTime={post.date}
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium"
+                  >
+                    <Calendar className="w-4 h-4 shrink-0 text-[#0753f6]" aria-hidden="true" />
+                    {formattedDate}
+                  </time>
+                )}
+              </div>
+            </header>
+
+            {/* Wider Left-Aligned Article Body */}
+            <div className="w-full mt-8 md:mt-10 text-left">
               <div
-                className="prose max-w-none [&_:is(h2,h3,h4,h5,h6)]:text-accent"
-                dangerouslySetInnerHTML={{ __html: postData.contentHtml }}
+                className={articleStyles.articleBody}
+                dangerouslySetInnerHTML={{ __html: contentHtml }}
               />
 
-              {/* 🔥 PREV / NEXT */}
-              <div className="flex justify-between mt-12">
+              {/* Previous / Next Navigation inside unified card */}
+              {(prevPost || nextPost) && (
+                <nav
+                  aria-label="Article navigation"
+                  className="mt-12 pt-8 border-t border-[#E6F0E9] grid grid-cols-1 sm:grid-cols-2 gap-4"
+                >
+                  {prevPost ? (
+                    <Link
+                      href={postPath(prevPost)}
+                      className="group flex flex-col justify-between p-4 rounded-xl border border-[#DCECE0] bg-[#F8FCF9] hover:border-[#0753f6]/40 hover:bg-[#0753f6]/[0.03] transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0753f6]">
+                        <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+                        Prev blog
+                      </span>
+                      <span className="mt-1.5 text-sm font-semibold text-[#05044a] group-hover:text-[#0753f6] line-clamp-2">
+                        {decodeEntities(prevPost.title?.rendered || '')}
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
 
-                {prevPost ? (
-                  <Link
-  href={postPath(prevPost)}
-  className="text-dark font-medium hover:text-primary"
->
-  ← Prev blog
-</Link>
-                ) : (
-                  <div />
-                )}
-
-                {nextPost ? (
-                  <Link
-                    href={postPath(nextPost)}
-                    className="text-dark font-medium hover:text-primary"
-                  >
-                    Next blog →
-                  </Link>
-                ) : (
-                  <div />
-                )}
-
-              </div>
+                  {nextPost ? (
+                    <Link
+                      href={postPath(nextPost)}
+                      className="group flex flex-col justify-between sm:items-end sm:text-right p-4 rounded-xl border border-[#DCECE0] bg-[#F8FCF9] hover:border-[#0753f6]/40 hover:bg-[#0753f6]/[0.03] transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0753f6]">
+                        Next blog
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="mt-1.5 text-sm font-semibold text-[#05044a] group-hover:text-[#0753f6] line-clamp-2">
+                        {decodeEntities(nextPost.title?.rendered || '')}
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
+                </nav>
+              )}
             </div>
+          </article>
 
-            {/* RIGHT - RELATED */}
-            <div className="lg:col-span-3">
-              <h3 className="font-bold mb-6">Related Insights</h3>
-
-              {relatedPosts.map((related) => (
-    <Link
-      key={related.id}
-      href={postPath(related)}
-    >
-                  <div className="mb-6 cursor-pointer group">
-                    <img
-                      src={featuredImage(related) || '/fallback.jpg'}
-                      alt={decodeEntities(related.title?.rendered || '')}
-                      className="rounded-box-sm mb-3"
-                    />
-                    <p
-                      className="font-semibold text-sm group-hover:text-primary"
-                      dangerouslySetInnerHTML={{
-                        __html: related.title?.rendered || '',
-                      }}
-                    />
-                    <span className="text-primary text-sm">Read More →</span>
-                  </div>
+          {/* RELATED INSIGHTS (Outside Unified Card — 3-Column Grid) */}
+          {relatedPosts.length > 0 && (
+            <section aria-labelledby="related-insights-heading" className="mt-12 md:mt-16 max-w-6xl mx-auto">
+              <div className="flex items-center justify-between gap-4 mb-7">
+                <h2 id="related-insights-heading" className="text-2xl md:text-3xl font-bold text-[#05044a]">
+                  <span className={gradientStyles.h2GradientText}>Related Insights</span>
+                </h2>
+                <Link
+                  href="/blogs"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0753f6] hover:text-[#05044a] transition-colors"
+                >
+                  All Articles
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-              ))}
+              </div>
 
-            </div>
-
-          </div>
-
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {relatedPosts.map((related) => {
+                  const relImage = extractFeaturedImage(related);
+                  const relDate = formatPublishedDate(related.date);
+                  const relTitle = decodeEntities(related.title?.rendered || '');
+                  return (
+                    <Link
+                      key={related.id}
+                      href={postPath(related)}
+                      className="group flex flex-col bg-white rounded-[20px] border border-[#DCECE0] overflow-hidden shadow-[0_8px_24px_-12px_rgba(5,4,74,0.06)] hover:shadow-[0_14px_32px_-12px_rgba(7,83,246,0.14)] transition-all"
+                    >
+                      <div className="aspect-[5/3] w-full overflow-hidden bg-[#F8FCF9]">
+                        <Image
+                          src={relImage?.url || RELATED_FALLBACK_IMAGE}
+                          alt={relImage?.alt || relTitle}
+                          width={relImage?.width || 1200}
+                          height={relImage?.height || 630}
+                          sizes="(max-width: 767px) 100vw, 370px"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col justify-between p-5">
+                        <div>
+                          {relDate && (
+                            <p className="text-xs font-medium text-gray-400 mb-2">
+                              {relDate}
+                            </p>
+                          )}
+                          <h3 className="font-bold text-base leading-snug text-[#05044a] group-hover:text-[#0753f6] transition-colors line-clamp-2">
+                            {relTitle}
+                          </h3>
+                        </div>
+                        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0753f6]">
+                          Read More
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
-      </section>
+      </div>
 
       <CTABottomSection />
-
     </main>
   );
 }

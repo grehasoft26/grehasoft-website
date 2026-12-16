@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getCategoriesStrict, getLatestPostsStrict, getPage } from '@/lib/backend-api';
+import { getAllPostsStrict, getCategoriesStrict, getPage } from '@/lib/backend-api';
 import { absoluteUrl, buildPageMetadata, getRobotsMetadata } from '@/lib/seo';
 import { trimPostCards } from '@/lib/wp-props';
 import BlogIndex from '@/components/blog/BlogIndex';
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BlogPage() {
   const [page, posts, categories] = await Promise.all([
     getBlogsPage(),
-    getLatestPostsStrict(10),
+    getAllPostsStrict(),
     getCategoriesStrict(),
   ]);
 

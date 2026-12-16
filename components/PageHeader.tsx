@@ -88,25 +88,43 @@ export default function PageHeader({
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className={`flex items-center gap-2 mb-6 max-w-3xl text-sm font-medium text-white/60 ${breadcrumbWrapLast ? 'max-lg:flex-wrap max-lg:gap-y-2' : ''}`}
+            className={`flex items-center gap-2 mb-6 ${breadcrumbWrapLast ? 'w-full max-lg:flex-wrap max-lg:gap-y-2' : 'max-w-3xl'} text-sm font-medium text-white/60`}
           >
-            <Link href="/" className="hover:text-accent transition-colors">Home</Link>
+            <Link
+              href="/"
+              className={`hover:text-accent transition-colors ${breadcrumbWrapLast ? 'shrink-0 whitespace-nowrap' : ''}`}
+            >
+              Home
+            </Link>
             {breadcrumb
               .filter((item, index) => !(index === 0 && (item.href === '/' || item.name.trim().toLowerCase() === 'home')))
-              .map((item, index, list) => (
-                <div
-                  key={index}
-                  className={`flex items-center gap-2 ${breadcrumbWrapLast && index === list.length - 1 ? 'min-w-0 max-md:basis-full max-md:items-start' : ''}`}
-                >
-                  <ChevronRight className={`w-4 h-4 ${breadcrumbWrapLast && index === list.length - 1 ? 'shrink-0 max-md:mt-0.5' : ''}`} />
-                  <Link
-                    href={item.href}
-                    className={index === list.length - 1 ? 'text-accent' : 'hover:text-accent transition-colors'}
+              .map((item, index, list) => {
+                const isLast = index === list.length - 1;
+                return (
+                  <div
+                    key={index}
+                    className={`flex gap-2 ${
+                      breadcrumbWrapLast
+                        ? isLast
+                          ? 'items-start min-w-0 max-md:basis-full lg:flex-1'
+                          : 'items-center shrink-0 whitespace-nowrap'
+                        : 'items-center'
+                    }`}
                   >
-                    {item.name}
-                  </Link>
-                </div>
-              ))}
+                    <ChevronRight
+                      className={`w-4 h-4 shrink-0 ${
+                        breadcrumbWrapLast && isLast ? 'mt-0.5' : ''
+                      }`}
+                    />
+                    <Link
+                      href={item.href}
+                      className={isLast ? 'text-accent min-w-0' : 'hover:text-accent transition-colors'}
+                    >
+                      {item.name}
+                    </Link>
+                  </div>
+                );
+              })}
           </nav>
 
           <TitleTag className={`${TITLE_SIZE[titleSize]} font-bold text-white ${compact ? 'mb-4' : 'mb-6'} text-balance`}>

@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,8 +7,9 @@ import { ArrowRight, Settings, Box, Zap, Cloud } from 'lucide-react';
 
 import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
-import Footer from '@/components/Footer';
+import RecentArticlesCarousel from '@/components/blog/RecentArticlesCarousel';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import { prepareRecentArticles } from '@/lib/blog-recent';
 import gradientStyles from '@/components/KochiIntroSection.module.css';
 
 /** Featured image alt text from the WordPress Media Library; '' (decorative) when unset. */
@@ -17,53 +17,12 @@ const featuredImageAlt = (post: any): string =>
   post?._embedded?.["wp:featuredmedia"]?.[0]?.alt_text || "";
 
 // Posts are fetched on the server (app/blogs/page.tsx) so they are in the initial HTML.
-export default function BlogIndex({ posts, categories }: { posts: any[]; categories: any[] }) {
-
-  /* 🔥 SCROLL REF */
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  /* 🔥 AUTO SCROLL */
-  useEffect(() => {
-    const container = scrollRef.current;
-    if (!container) return;
-
-    const interval = setInterval(() => {
-      container.scrollBy({ top: 250, behavior: 'smooth' });
-
-      if (container.scrollTop + container.clientHeight >= container.scrollHeight) {
-        container.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
-
+export default function BlogIndex({ posts }: { posts: any[]; categories?: any[] }) {
   const displayPosts = posts;
-  const displayCategories = categories;
 
   const featuredPost = displayPosts[0];
 
-  const industryUpdates = displayPosts.slice(1, 4).map((post: any) => ({
-  title: post.title?.rendered || "Untitled Article",
-  description: (post.excerpt?.rendered || "").replace(/<[^>]+>/g, ''),
-  author: post._embedded?.author?.[0]?.name || "Admin",
-  date: post.date
-    ? new Date(post.date).toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      })
-    : "June 2026",
-  image:
-    post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-    "/images/logo.png",
-  imageAlt: featuredImageAlt(post),
-  slug: post.slug,
-  categorySlug:
-    post._embedded?.["wp:term"]?.[0]
-      ?.find((t: any) => t.taxonomy === "category")
-      ?.slug || "uncategorized",
-}));
+  const recentArticles = prepareRecentArticles(displayPosts);
 
   const catchUpPosts = displayPosts.slice(4, 7).map((post: any) => ({
   title: post.title?.rendered || "Untitled Article",
@@ -140,24 +99,8 @@ technology trends from our team in Kochi"
         </section>
       )}
 
-      {/* RECENT */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-custom">
-
-          <div className="mb-12">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className={gradientStyles.h2GradientText}>Our Recent Articles</span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {industryUpdates.map((post, i) => (
-              <ArticleCard key={i} post={post} index={i} />
-            ))}
-          </div>
-
-        </div>
-      </section>
+      {/* RECENT ARTICLES CAROUSEL */}
+      {recentArticles.length > 0 && <RecentArticlesCarousel articles={recentArticles} />}
 
       {/* CATEGORY */}
       {/* <section className="section-padding">
@@ -226,45 +169,6 @@ technology trends from our team in Kochi"
 }
 
 /* ================= COMPONENTS ================= */
-
-function ArticleCard({ post, index }: any) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
-      className="group flex flex-col bg-white rounded-box-lg shadow-[0_4px_20px_rgba(5,4,74,0.06)] transition-all duration-500 hover:-translate-y-2"
-    >
-      <div className="aspect-[1.4] rounded-box-lg overflow-hidden">
-        <img
-          src={post.image}
-          alt={post.imageAlt}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-      </div>
-
-      <div className="flex flex-col flex-grow p-6">
-        <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 mb-2">
-          <span className="text-primary font-bold text-sm">{post.author}</span>
-          <span className="text-text-gray text-sm whitespace-nowrap">{post.date}</span>
-        </div>
-
-        <h3 className="text-xl font-bold mb-3 group-hover:text-primary">
-          {post.title}
-        </h3>
-
-        <p className="text-text-gray mb-4 line-clamp-3">{post.description}</p>
-
-        <Link
-          href={`/blogs/${post.categorySlug}/${post.slug}`}
-          className="mt-auto text-accent hover:text-primary transition-colors font-bold flex items-center gap-2"
-        >
-          Read More <ArrowRight size={16} />
-        </Link>
-      </div>
-    </motion.div>
-  );
-}
 
 function TrendingArticleCard({ post, index }: { post: any; index: number }) {
   return (

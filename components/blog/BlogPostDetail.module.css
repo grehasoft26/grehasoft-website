@@ -1,0 +1,156 @@
+/* Scoped editorial article typography for WordPress blog post HTML. */
+.articleBody {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #374151;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .articleBody {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+}
+
+.articleBody > *:first-child {
+  margin-top: 0;
+}
+
+.articleBody > *:last-child {
+  margin-bottom: 0;
+}
+
+.articleBody p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.articleBody h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
+  font-size: 1.5rem;
+  line-height: 1.28;
+  font-weight: 700;
+  color: #1ab728;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 768px) {
+  .articleBody h2 {
+    font-size: 1.75rem;
+  }
+}
+
+.articleBody h3 {
+  margin-top: 1.85rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #05044a;
+}
+
+@media (min-width: 768px) {
+  .articleBody h3 {
+    font-size: 1.375rem;
+  }
+}
+
+.articleBody h4,
+.articleBody h5,
+.articleBody h6 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #05044a;
+}
+
+.articleBody strong,
+.articleBody b {
+  font-weight: 600;
+  color: #05044a;
+}
+
+.articleBody a {
+  color: #0753f6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.articleBody a:hover {
+  color: #05044a;
+}
+
+.articleBody ul,
+.articleBody ol {
+  margin-top: 0.75rem;
+  margin-bottom: 1.35rem;
+  padding-left: 1.5rem;
+}
+
+.articleBody ul {
+  list-style-type: disc;
+}
+
+.articleBody ol {
+  list-style-type: decimal;
+}
+
+.articleBody li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.articleBody li::marker {
+  color: #0753f6;
+  font-weight: 600;
+}
+
+.articleBody blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #1ab728;
+  background-color: #f3faf5;
+  border-radius: 0 12px 12px 0;
+  color: #05044a;
+  font-style: italic;
+}
+
+.articleBody blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.articleBody table {
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.9375rem;
+}
+
+.articleBody th,
+.articleBody td {
+  border: 1px solid #dcece0;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.articleBody th {
+  background-color: #f3faf5;
+  color: #05044a;
+  font-weight: 600;
+}
+
+.articleBody img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+}
