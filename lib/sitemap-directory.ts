@@ -3,14 +3,20 @@ import { decodeEntities } from './seo';
 
 export type SitemapIcon =
   | 'building'
+  | 'browser'
+  | 'shopping'
   | 'globe'
   | 'dollar'
   | 'palette'
   | 'code'
   | 'smartphone'
+  | 'growth'
   | 'megaphone'
+  | 'cloud'
   | 'cpu'
   | 'shield'
+  | 'articles'
+  | 'portfolio'
   | 'map'
   | 'layers';
 

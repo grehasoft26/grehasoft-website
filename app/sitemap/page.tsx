@@ -2,6 +2,7 @@ import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import SitemapSectionCard from '@/components/sitemap/SitemapSectionCard';
 import EyebrowMark from '@/components/ui/EyebrowMark';
+import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 import {
   createPublishedBlogLinks,
   createPublishedPortfolioLinks,
@@ -19,7 +20,7 @@ const sitemapData: SitemapSection[] = [
   {
     title: 'Core Corporate Pages',
     icon: 'building',
-    iconClassName: 'w-5 h-5 text-primary',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Our primary corporate pages detailing who we are, our professional crew, case histories, and active roles.',
     links: [
       { name: 'Home Screen', href: '/' },
@@ -36,8 +37,8 @@ const sitemapData: SitemapSection[] = [
   },
   {
     title: 'Web Design & Creative Media',
-    icon: 'globe',
-    iconClassName: 'w-5 h-5 text-blue-500',
+    icon: 'browser',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'High-fidelity interface wireframes, content hubs, and dynamic loading portals built to gain audience traffic.',
     links: [
       { name: 'Services Directory Hub', href: '/services' },
@@ -51,8 +52,8 @@ const sitemapData: SitemapSection[] = [
   },
   {
     title: 'eCommerce Solution Engines',
-    icon: 'dollar',
-    iconClassName: 'w-5 h-5 text-emerald-500',
+    icon: 'shopping',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Scale physical product delivery systems using hardened payment pathways, shopping cart triggers, and clean inventory.',
     links: [
       { name: 'eCommerce Development', href: '/ecommerce-development' },
@@ -63,7 +64,7 @@ const sitemapData: SitemapSection[] = [
   {
     title: 'Branding & Visual Artistry',
     icon: 'palette',
-    iconClassName: 'w-5 h-5 text-indigo-500',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Establish distinctive, timeless corporate signatures and high-fidelity screen templates that drive customer engagement.',
     links: [
       { name: 'Branding and Graphic Design', href: '/branding-and-graphic-design' },
@@ -78,7 +79,7 @@ const sitemapData: SitemapSection[] = [
   {
     title: 'Enterprise Software Solutions',
     icon: 'code',
-    iconClassName: 'w-5 h-5 text-pink-500',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Custom cloud modules, interactive admin panels, calendar booking systems, and workflow automation databases.',
     links: [
       { name: 'Software and Web App', href: '/software-programming' },
@@ -95,7 +96,7 @@ const sitemapData: SitemapSection[] = [
   {
     title: 'Mobile App Development',
     icon: 'smartphone',
-    iconClassName: 'w-5 h-5 text-orange-500',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'High-performance applications built specifically for Android, iOS, and hybrid operating layers with clean offline storage.',
     links: [
       { name: 'Mobile App Development', href: '/mobile-app-development' },
@@ -109,8 +110,8 @@ const sitemapData: SitemapSection[] = [
   },
   {
     title: 'Search Ranking & Marketing',
-    icon: 'megaphone',
-    iconClassName: 'w-5 h-5 text-accent',
+    icon: 'growth',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Increase corporate lead generation and organically scale keyword presence across major lookup indexes.',
     links: [
       { name: 'SEO', href: '/seo' },
@@ -130,8 +131,8 @@ const sitemapData: SitemapSection[] = [
   },
   {
     title: 'Technology & Cloud Staging',
-    icon: 'cpu',
-    iconClassName: 'w-5 h-5 text-cyan-500',
+    icon: 'cloud',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Robust server parameters, relational schemas, high-efficiency container deployments, and front-of-house UI components.',
     links: [
       { name: 'Technology Services', href: '/technology-services' },
@@ -145,7 +146,7 @@ const sitemapData: SitemapSection[] = [
   {
     title: 'Operational Support & Legal',
     icon: 'shield',
-    iconClassName: 'w-5 h-5 text-red-500',
+    iconClassName: 'w-5 h-5 text-[#1ab728]',
     description: 'Verify our active user privacy terms, general service parameters, and complete platform location layout guides.',
     links: [
       { name: 'Privacy Policy', href: '/privacy' },
@@ -194,7 +195,7 @@ export default async function SitemapPage() {
     sections.push({
       title: 'Additional Services',
       icon: 'layers',
-      iconClassName: 'w-5 h-5 text-primary',
+      iconClassName: 'w-5 h-5 text-[#1ab728]',
       description: 'Other currently published services from the WordPress service directory.',
       links: additionalServices,
     });
@@ -203,8 +204,8 @@ export default async function SitemapPage() {
   sections.push(
     {
       title: 'Blog Posts',
-      icon: 'map',
-      iconClassName: 'w-5 h-5 text-blue-500',
+      icon: 'articles',
+      iconClassName: 'w-5 h-5 text-[#1ab728]',
       description: 'Published articles and insights.',
       links: posts.value,
       linkColumns: 3,
@@ -214,8 +215,8 @@ export default async function SitemapPage() {
     },
     {
       title: 'Portfolio Projects',
-      icon: 'layers',
-      iconClassName: 'w-5 h-5 text-indigo-500',
+      icon: 'portfolio',
+      iconClassName: 'w-5 h-5 text-[#1ab728]',
       description: 'Published case studies and portfolio projects.',
       links: portfolio.value,
       linkColumns: 3,
@@ -248,8 +249,10 @@ export default async function SitemapPage() {
               <EyebrowMark />
               Dynamic Map Router
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-dark mt-6 mb-6 leading-tight">
-              Platform Directory Index
+            <h2 className="text-3xl md:text-5xl font-black mt-6 mb-6 leading-tight pb-1">
+              <span className={h2GradientStyles.h2GradientText}>
+                Platform Directory Index
+              </span>
             </h2>
             <p className="text-gray-500 text-sm md:text-base leading-relaxed">
               Navigate seamlessly across our complete service landscape. Our logical hierarchy matches search-engine parsing layouts to maximize overall indexing potential.

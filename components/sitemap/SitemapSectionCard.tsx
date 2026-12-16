@@ -2,36 +2,9 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import {
-  Building2,
-  ChevronRight,
-  Code,
-  Cpu,
-  DollarSign,
-  Globe,
-  Layers,
-  Map as MapIcon,
-  Megaphone,
-  Palette,
-  Shield,
-  Smartphone,
-  type LucideIcon,
-} from 'lucide-react';
-import type { SitemapIcon, SitemapSection } from '@/lib/sitemap-directory';
-
-const sectionIcons: Record<SitemapIcon, LucideIcon> = {
-  building: Building2,
-  globe: Globe,
-  dollar: DollarSign,
-  palette: Palette,
-  code: Code,
-  smartphone: Smartphone,
-  megaphone: Megaphone,
-  cpu: Cpu,
-  shield: Shield,
-  map: MapIcon,
-  layers: Layers,
-};
+import { ChevronRight } from 'lucide-react';
+import type { SitemapSection } from '@/lib/sitemap-directory';
+import { SITEMAP_ICON_COMPONENTS } from './SitemapBrandIcons';
 
 export default function SitemapSectionCard({
   section,
@@ -40,7 +13,7 @@ export default function SitemapSectionCard({
   section: SitemapSection;
   index: number;
 }) {
-  const Icon = sectionIcons[section.icon];
+  const Icon = SITEMAP_ICON_COMPONENTS[section.icon];
   const linkColumns = section.fullWidth
     ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
     : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3';
@@ -56,12 +29,12 @@ export default function SitemapSectionCard({
       }`}
     >
       <div className="flex items-start gap-3 border-b border-gray-100 pb-3">
-        <div className="w-9 h-9 rounded-box-sm bg-gray-50 border border-gray-100 flex items-center justify-center flex-shrink-0">
-          <Icon className={section.iconClassName} />
+        <div className="w-9 h-9 rounded-box-sm bg-[#1ab728]/10 border border-[#1ab728]/20 flex items-center justify-center flex-shrink-0">
+          <Icon className="w-5 h-5" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h3 className="font-extrabold text-[#1ab728] text-base leading-snug">{section.title}</h3>
+            <h3 className="font-extrabold text-[#0753f6] text-base leading-snug">{section.title}</h3>
             <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider font-mono whitespace-nowrap">
               {section.links.length} Links
             </span>
