@@ -91,6 +91,8 @@ const LEGACY_PATHS: Record<string, string> = {
     '/blogs/app/how-to-plan-a-mobile-app',
   '/blogs/app/opportunities-dont-happen-you-create-them':
     '/blogs/seo/lead-generation-strategy-for-kerala-businesses',
+  '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him':
+    '/blogs/logo-design/brand-identity-vs-logo-design',
 };
 
 /**

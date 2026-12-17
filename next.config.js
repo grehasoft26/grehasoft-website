@@ -177,6 +177,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
+        destination: '/blogs/logo-design/brand-identity-vs-logo-design',
+        permanent: true,
+      },
+      {
+        source: '/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
+        destination: '/blogs/logo-design/brand-identity-vs-logo-design',
+        permanent: true,
+      },
+      {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',
         permanent: true,

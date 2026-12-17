@@ -37,11 +37,16 @@ const ACTIVE_BLOG_REDIRECTS = [
     oldRootPath: '/app/opportunities-dont-happen-you-create-them',
     newBlogPath: '/blogs/seo/lead-generation-strategy-for-kerala-businesses',
   },
+  {
+    oldBlogPath:
+      '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
+    oldRootPath:
+      '/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
+    newBlogPath: '/blogs/logo-design/brand-identity-vs-logo-design',
+  },
 ] as const;
 
-const REMAINING_LEGACY_SLUGS = [
-  '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
-];
+const REMAINING_LEGACY_SLUGS: readonly string[] = [];
 
 test('next.config.js redirects active legacy /blogs/app/* and /app/* paths cleanly in a single hop', async () => {
   const rules = await nextConfig.redirects();
