@@ -1,20 +1,22 @@
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleAsyncOptions, TypeOrmModuleOptions } from '@nestjs/typeorm';
+import {
+  buildSharedMysqlOptions,
+  resolveDatabaseSettings,
+  type ResolvedDatabaseSettings,
+} from './database-config';
 
 export const typeOrmAsyncConfig: TypeOrmModuleAsyncOptions = {
   inject: [ConfigService],
   useFactory: (configService: ConfigService): TypeOrmModuleOptions => {
-    const dbConfig = configService.get('database');
+    const dbConfig =
+      configService.get<ResolvedDatabaseSettings>('database') ||
+      resolveDatabaseSettings(process.env);
+
     return {
-      type: 'mysql',
-      host: dbConfig.host,
-      port: dbConfig.port,
-      username: dbConfig.user,
-      password: dbConfig.pass,
-      database: dbConfig.name,
+      ...buildSharedMysqlOptions(dbConfig),
       entities: [__dirname + '/../**/*.entity.{js,ts}'],
-      synchronize: false, // Always false in production; manage via migrations
-      logging: configService.get('nodeEnv') === 'development',
+      logging: configService.get<string>('nodeEnv') === 'development',
       autoLoadEntities: true,
     };
   },

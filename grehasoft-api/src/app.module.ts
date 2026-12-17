@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import configuration from './config/configuration';
 import { typeOrmAsyncConfig } from './config/typeorm.config';
@@ -11,6 +12,7 @@ import { PortfolioModule } from './modules/portfolio/portfolio.module';
 import { BlogsModule } from './modules/blogs/blogs.module';
 import { ServicesModule } from './modules/services/services.module';
 import { PagesModule } from './modules/pages/pages.module';
+import { MailModule } from './modules/mail/mail.module';
 
 const imports: any[] = [
   // Global Configuration
@@ -19,8 +21,17 @@ const imports: any[] = [
     load: [configuration],
   }),
 
+  // Rate limiting for protected mutation endpoints (5 req / 60s / IP)
+  ThrottlerModule.forRoot([
+    {
+      ttl: 60000,
+      limit: 5,
+    },
+  ]),
+
   // Application Feature Modules
   HealthModule,
+  MailModule,
   WordPressClientModule,
   MenusModule,
   HomeModule,
