@@ -26,17 +26,17 @@ const DEFAULT_CAREERS = {
   job1_title: "Frontend Developer",
   job1_type: "Full-time",
   job1_location: "Remote / Bangalore",
-  job1_link: "mailto:careers@grehasoft.com",
+  job1_link: "mailto:hr@grehasoft.com",
   job2_title: "Fullstack Developer",
   job2_type: "Full-time",
   job2_location: "Remote / Bangalore",
-  job2_link: "mailto:careers@grehasoft.com",
+  job2_link: "mailto:hr@grehasoft.com",
 };
 
 // Apply links come from WordPress (jobN_apply_link). Until one is set, send
-// applicants to the contact form instead of rendering a dead link.
+// applicants to the contact form flagged for Careers (routed to hr@grehasoft.com).
 const applyLinkProps = (link?: string) => {
-  const href = link?.trim() || '/contact-us';
+  const href = link?.trim() || '/contact-us?type=careers';
   return /^https?:\/\//.test(href)
     ? { href, target: '_blank', rel: 'noopener noreferrer' }
     : { href };

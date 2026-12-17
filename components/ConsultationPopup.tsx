@@ -4,6 +4,12 @@ import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { CircleCheck, Loader2, X } from "lucide-react";
 import { submitContactForm } from "@/lib/backend-api";
+import {
+  CONTACT_FIELD_LIMITS,
+  validateProposalForm,
+  type ProposalFieldName,
+  type ProposalFormValues,
+} from "@/lib/contact-form";
 
 /**
  * "Build your idea with us." Request Proposal form, shown as a centred modal on the case study detail pages.
@@ -24,27 +30,11 @@ type Props = {
   projectTitle?: string;
 };
 
-type Values = { name: string; email: string; phone: string; requirements: string; nda: boolean };
-type FieldName = "name" | "email" | "phone" | "requirements";
+type Values = ProposalFormValues;
+type FieldName = ProposalFieldName;
 type Status = "idle" | "submitting" | "success" | "error";
 
-const EMPTY: Values = { name: "", email: "", phone: "", requirements: "", nda: false };
-
-// Same rules as the Contact form (components/Contact.tsx), plus the backend's 10-character minimum for the message.
-const EMAIL_RE = /\S+@\S+\.\S+/;
-const PHONE_RE = /^[0-9+\-\s()]{7,15}$/;
-
-function validate(v: Values): Partial<Record<FieldName, string>> {
-  const e: Partial<Record<FieldName, string>> = {};
-  if (!v.name.trim()) e.name = "Full Name is required";
-  if (!v.email.trim()) e.email = "Email is required";
-  else if (!EMAIL_RE.test(v.email.trim())) e.email = "Invalid email format";
-  if (!v.phone.trim()) e.phone = "Phone number is required";
-  else if (!PHONE_RE.test(v.phone.trim())) e.phone = "Invalid phone number";
-  if (!v.requirements.trim()) e.requirements = "Please describe your requirements";
-  else if (v.requirements.trim().length < 10) e.requirements = "Requirements must be at least 10 characters";
-  return e;
-}
+const EMPTY: Values = { name: "", email: "", phone: "", requirements: "", nda: false, website: "" };
 
 /** Decodes WordPress HTML entities (e.g. &#8211;) into plain text. Browser only (used at submit time). */
 function decodeHtml(text: string): string {
@@ -185,7 +175,7 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
     e.preventDefault();
     if (submittingRef.current) return;
 
-    const found = validate(values);
+    const found = validateProposalForm(values);
     setErrors(found);
     const firstInvalid = (Object.keys(found) as FieldName[])[0];
     if (firstInvalid) {
@@ -212,8 +202,11 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
         name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
-        subject: `Request Proposal – ${title}`,
+        subject: `Request Proposal – ${title}`.slice(0, 200),
         message,
+        enquiryType: "proposal",
+        sourceUrl: caseStudyUrl,
+        ...(values.website.trim() ? { website: values.website.trim() } : {}),
       });
       setValues(EMPTY);
       setErrors({});
@@ -294,6 +287,20 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                  {/* Honeypot field: hidden from human visitors */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor={fieldId("website")}>Website</label>
+                    <input
+                      id={fieldId("website")}
+                      type="text"
+                      name="website"
+                      value={values.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+
                   {/* Full Name */}
                   <div className="relative">
                     <label htmlFor={fieldId("name")} className="sr-only">Full Name</label>
@@ -301,6 +308,7 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
                       ref={firstFieldRef}
                       type="text"
                       name="name"
+                      maxLength={CONTACT_FIELD_LIMITS.name}
                       autoComplete="name"
                       value={values.name}
                       onChange={handleChange}
@@ -318,6 +326,7 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
                     <input
                       type="email"
                       name="email"
+                      maxLength={CONTACT_FIELD_LIMITS.email}
                       autoComplete="email"
                       value={values.email}
                       onChange={handleChange}
@@ -335,6 +344,7 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
                     <input
                       type="tel"
                       name="phone"
+                      maxLength={CONTACT_FIELD_LIMITS.phone}
                       autoComplete="tel"
                       value={values.phone}
                       onChange={handleChange}
@@ -351,6 +361,7 @@ export default function ConsultationPopup({ triggerRef, projectTitle = "" }: Pro
                     <label htmlFor={fieldId("requirements")} className="sr-only">Requirements</label>
                     <textarea
                       name="requirements"
+                      maxLength={CONTACT_FIELD_LIMITS.proposalRequirements}
                       value={values.requirements}
                       onChange={handleChange}
                       placeholder="Please specify your requirements, such as website enhancement, software development, product strategy, or other IT solutions*"

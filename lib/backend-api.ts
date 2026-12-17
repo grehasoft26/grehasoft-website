@@ -573,13 +573,18 @@ export async function getOurServices(): Promise<any> {
 /**
  * Submits the contact form to the NestJS middleware backend.
  */
-export async function submitContactForm(payload: {
+export interface SubmitContactFormPayload {
   name: string;
   email: string;
   phone?: string;
   subject?: string;
   message: string;
-}): Promise<any> {
+  enquiryType?: 'general' | 'proposal' | 'careers';
+  sourceUrl?: string;
+  website?: string;
+}
+
+export async function submitContactForm(payload: SubmitContactFormPayload): Promise<any> {
   return await fetchBackend('/contact', {
     method: 'POST',
     headers: {

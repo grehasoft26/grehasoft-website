@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getContact, submitContactForm } from "@/lib/backend-api";
+import {
+  CONTACT_FIELD_LIMITS,
+  resolveContactEnquiryType,
+  validateContactForm,
+} from "@/lib/contact-form";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -51,11 +56,19 @@ export default function Contact({
 
   const [errors, setErrors] = useState<any>({});
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [website, setWebsite] = useState("");
+  const submittingRef = useRef(false);
 
   // HANDLE CHANGE
   const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev: any) => ({ ...prev, [name]: undefined }));
+    }
+    if (submitError) setSubmitError(null);
   };
 
   // AUTO HIDE SUCCESS (with cleanup)
@@ -135,36 +148,8 @@ export default function Contact({
 
   // VALIDATION
   const validate = () => {
-    const newErrors: any = {};
-
-    if (!form.name.trim()) {
-      newErrors.name = "Full Name is required";
-    }
-
-    if (!form.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-      newErrors.email = "Invalid email format";
-    }
-
-    if (!form.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    } else if (!/^[0-9+\-\s()]{7,15}$/.test(form.phone)) {
-      newErrors.phone = "Invalid phone number";
-    }
-
-    if (!form.subject.trim()) {
-      newErrors.subject = "Subject is required";
-    }
-
-    if (!form.message.trim()) {
-      newErrors.message = "Message is required";
-    } else if (form.message.length < 10) {
-      newErrors.message = "Message must be at least 10 characters";
-    }
-
+    const newErrors = validateContactForm(form);
     setErrors(newErrors);
-
     return Object.keys(newErrors).length === 0;
   };
 
@@ -172,30 +157,54 @@ export default function Contact({
   const handleSubmit = async (e: any) => {
     e.preventDefault();
 
-    if (isSubmitting) return;
+    if (submittingRef.current || isSubmitting) return;
     if (!validate()) return;
 
+    submittingRef.current = true;
     setIsSubmitting(true);
+    setSuccess(false);
+    setSubmitError(null);
+
     try {
-      const res = await submitContactForm(form);
+      const enquiryType =
+        typeof window !== "undefined"
+          ? resolveContactEnquiryType(window.location.search)
+          : "general";
+      const sourceUrl =
+        typeof window !== "undefined" ? window.location.href : undefined;
 
-      if (res && res.success) {
-        setSuccess(true);
+      const res = await submitContactForm({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+        enquiryType,
+        sourceUrl,
+        ...(website.trim() ? { website: website.trim() } : {}),
+      });
 
-        setForm({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
-        });
-
-        setErrors({});
+      if (res && typeof res === "object" && "success" in res && res.success === false) {
+        throw new Error(res.message || "Failed to send message");
       }
+
+      setSuccess(true);
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+      setWebsite("");
+      setErrors({});
     } catch (err) {
       console.error("Error sending message:", err);
-      alert("Failed to send message");
+      setSubmitError(
+        "Unable to send your message right now. Please try again later or email info@grehasoft.com.",
+      );
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -327,16 +336,42 @@ export default function Contact({
             {success && (
               <p
                 role="status"
+                aria-live="polite"
                 className="mb-3.5 px-4 py-2.5 rounded-box-sm bg-accent/10 border border-accent/20 text-accent text-sm font-semibold"
               >
                 Message sent successfully!
               </p>
             )}
 
+            {/* ERROR */}
+            {submitError && (
+              <p
+                role="alert"
+                className="mb-3.5 px-4 py-2.5 rounded-box-sm bg-red-50 border border-red-200 text-red-700 text-sm font-medium"
+              >
+                {submitError}
+              </p>
+            )}
+
             <form
               onSubmit={handleSubmit}
+              noValidate
               className="flex flex-col flex-1 gap-3.5 sm:gap-4"
             >
+              {/* Honeypot field: hidden from human visitors */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 {/* NAME */}
                 <div>
@@ -351,6 +386,7 @@ export default function Contact({
                     id="contact-name"
                     type="text"
                     name="name"
+                    maxLength={CONTACT_FIELD_LIMITS.name}
                     value={form.name}
                     onChange={handleChange}
                     placeholder="John Doe"
@@ -375,8 +411,9 @@ export default function Contact({
 
                   <input
                     id="contact-email"
-                    type="text"
+                    type="email"
                     name="email"
+                    maxLength={CONTACT_FIELD_LIMITS.email}
                     value={form.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
@@ -401,8 +438,9 @@ export default function Contact({
 
                   <input
                     id="contact-phone"
-                    type="text"
+                    type="tel"
                     name="phone"
+                    maxLength={CONTACT_FIELD_LIMITS.phone}
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+91 9876543210"
@@ -429,6 +467,7 @@ export default function Contact({
                     id="contact-subject"
                     type="text"
                     name="subject"
+                    maxLength={CONTACT_FIELD_LIMITS.subject}
                     value={form.subject}
                     onChange={handleChange}
                     placeholder="Project Inquiry"
@@ -455,6 +494,7 @@ export default function Contact({
                 <textarea
                   id="contact-message"
                   name="message"
+                  maxLength={CONTACT_FIELD_LIMITS.message}
                   value={form.message}
                   onChange={handleChange}
                   rows={3}
