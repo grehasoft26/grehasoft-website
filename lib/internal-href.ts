@@ -86,6 +86,7 @@ const LEGACY_PATHS: Record<string, string> = {
     '/blogs/news/how-to-choose-an-it-company-in-kochi',
   '/blogs/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out':
     '/blogs/website-development/website-development-cost-in-kerala',
+  '/blogs/app/779-2': '/blogs/seo/what-does-a-complete-seo-strategy-include',
 };
 
 /**

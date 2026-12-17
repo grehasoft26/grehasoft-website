@@ -147,6 +147,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blogs/app/779-2',
+        destination: '/blogs/seo/what-does-a-complete-seo-strategy-include',
+        permanent: true,
+      },
+      {
+        source: '/app/779-2',
+        destination: '/blogs/seo/what-does-a-complete-seo-strategy-include',
+        permanent: true,
+      },
+      {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',
         permanent: true,

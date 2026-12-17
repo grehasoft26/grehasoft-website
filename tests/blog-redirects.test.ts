@@ -20,10 +20,14 @@ const ACTIVE_BLOG_REDIRECTS = [
     newBlogPath:
       '/blogs/website-development/website-development-cost-in-kerala',
   },
+  {
+    oldBlogPath: '/blogs/app/779-2',
+    oldRootPath: '/app/779-2',
+    newBlogPath: '/blogs/seo/what-does-a-complete-seo-strategy-include',
+  },
 ] as const;
 
 const REMAINING_LEGACY_SLUGS = [
-  '/blogs/app/779-2',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
   '/blogs/app/opportunities-dont-happen-you-create-them',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
@@ -77,7 +81,12 @@ test('next.config.js redirects active legacy /blogs/app/* and /app/* paths clean
     }
   }
 
-  // Remaining four legacy blog URLs stay untouched until their replacements are published.
+  // Remaining legacy blog URLs stay untouched until their replacements are published.
+  assert.equal(
+    rules.filter((r) => r.source.startsWith('/blogs/app/')).length,
+    ACTIVE_BLOG_REDIRECTS.length,
+    'Only approved legacy /blogs/app/* URLs may be redirected',
+  );
   for (const pendingUrl of REMAINING_LEGACY_SLUGS) {
     assert.equal(
       rules.some((r) => r.source === pendingUrl),
