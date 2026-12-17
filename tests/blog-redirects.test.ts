@@ -4,52 +4,81 @@ import assert from 'node:assert/strict';
 import nextConfig from '../next.config.js';
 import { toInternalHref } from '../lib/internal-href';
 
-const OLD_BLOG_PATH =
-  '/blogs/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them';
-const OLD_ROOT_PATH =
-  '/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them';
-const NEW_BLOG_PATH = '/blogs/news/how-to-choose-an-it-company-in-kochi';
+const ACTIVE_BLOG_REDIRECTS = [
+  {
+    oldBlogPath:
+      '/blogs/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them',
+    oldRootPath:
+      '/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them',
+    newBlogPath: '/blogs/news/how-to-choose-an-it-company-in-kochi',
+  },
+  {
+    oldBlogPath:
+      '/blogs/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out',
+    oldRootPath:
+      '/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out',
+    newBlogPath:
+      '/blogs/website-development/website-development-cost-in-kerala',
+  },
+] as const;
 
-const OTHER_FIVE_LEGACY_SLUGS = [
-  '/blogs/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out',
+const REMAINING_LEGACY_SLUGS = [
   '/blogs/app/779-2',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
   '/blogs/app/opportunities-dont-happen-you-create-them',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
 ];
 
-test('next.config.js redirects both /blogs/app/* and /app/* legacy paths cleanly in a single hop', async () => {
+test('next.config.js redirects active legacy /blogs/app/* and /app/* paths cleanly in a single hop', async () => {
   const rules = await nextConfig.redirects();
-
-  const blogRuleIndex = rules.findIndex((r) => r.source === OLD_BLOG_PATH);
-  const rootRuleIndex = rules.findIndex((r) => r.source === OLD_ROOT_PATH);
   const genericAppIndex = rules.findIndex((r) => r.source === '/app/:slug');
+  const genericCategoryIndex = rules.findIndex((r) => r.source === '/website-design/:slug');
 
-  assert.notEqual(blogRuleIndex, -1, 'Expected exact /blogs/app/* redirect rule');
-  assert.notEqual(rootRuleIndex, -1, 'Expected exact /app/* redirect rule');
   assert.notEqual(genericAppIndex, -1, 'Expected generic /app/:slug wildcard rule');
+  assert.notEqual(genericCategoryIndex, -1, 'Expected generic category wildcard rule');
 
-  assert.equal(rules[blogRuleIndex].destination, NEW_BLOG_PATH);
-  assert.equal(rules[blogRuleIndex].permanent, true);
-
-  assert.equal(rules[rootRuleIndex].destination, NEW_BLOG_PATH);
-  assert.equal(rules[rootRuleIndex].permanent, true);
-
-  // Exact /app/<slug> rule must appear before /app/:slug to avoid a 2-hop chain through /blogs/app/<slug>.
-  assert.ok(
-    rootRuleIndex < genericAppIndex,
-    'Root legacy /app/* rule must precede generic /app/:slug wildcard',
-  );
-
-  // Single-hop / loop check: destination must not match any redirect source (ignoring host-only www rule).
   const pathOnlyRules = rules.filter((r) => !r.has && r.source !== '/:path*');
-  for (const r of pathOnlyRules) {
-    assert.notEqual(r.source, NEW_BLOG_PATH, 'Destination must not be redirected further');
-    assert.notEqual(r.destination, OLD_BLOG_PATH, 'No redirect may target retired blog URL');
+
+  for (const mapping of ACTIVE_BLOG_REDIRECTS) {
+    const blogRuleIndex = rules.findIndex((r) => r.source === mapping.oldBlogPath);
+    const rootRuleIndex = rules.findIndex((r) => r.source === mapping.oldRootPath);
+
+    assert.notEqual(blogRuleIndex, -1, `Expected exact redirect for ${mapping.oldBlogPath}`);
+    assert.notEqual(rootRuleIndex, -1, `Expected exact redirect for ${mapping.oldRootPath}`);
+
+    assert.equal(rules[blogRuleIndex].destination, mapping.newBlogPath);
+    assert.equal(rules[blogRuleIndex].permanent, true);
+
+    assert.equal(rules[rootRuleIndex].destination, mapping.newBlogPath);
+    assert.equal(rules[rootRuleIndex].permanent, true);
+
+    // Must precede category wildcards and generic /app/:slug to guarantee single-hop redirects.
+    assert.ok(
+      blogRuleIndex < genericCategoryIndex && blogRuleIndex < genericAppIndex,
+      `Exact /blogs/app/* rule must precede wildcard rules: ${mapping.oldBlogPath}`,
+    );
+    assert.ok(
+      rootRuleIndex < genericCategoryIndex && rootRuleIndex < genericAppIndex,
+      `Exact /app/* rule must precede wildcard rules: ${mapping.oldRootPath}`,
+    );
+
+    // Loop / chain protection.
+    for (const r of pathOnlyRules) {
+      assert.notEqual(
+        r.source,
+        mapping.newBlogPath,
+        `Destination must not be redirected further: ${mapping.newBlogPath}`,
+      );
+      assert.notEqual(
+        r.destination,
+        mapping.oldBlogPath,
+        `No redirect may target retired blog URL: ${mapping.oldBlogPath}`,
+      );
+    }
   }
 
-  // The remaining five legacy blog URLs remain untouched until their replacements are published.
-  for (const pendingUrl of OTHER_FIVE_LEGACY_SLUGS) {
+  // Remaining four legacy blog URLs stay untouched until their replacements are published.
+  for (const pendingUrl of REMAINING_LEGACY_SLUGS) {
     assert.equal(
       rules.some((r) => r.source === pendingUrl),
       false,
@@ -58,19 +87,21 @@ test('next.config.js redirects both /blogs/app/* and /app/* legacy paths cleanly
   }
 });
 
-test('toInternalHref normalizes legacy blog URLs and preserves query strings and hashes', () => {
-  assert.equal(toInternalHref(OLD_BLOG_PATH), NEW_BLOG_PATH);
-  assert.equal(toInternalHref(`${OLD_BLOG_PATH}/`), NEW_BLOG_PATH);
-  assert.equal(
-    toInternalHref(`${OLD_BLOG_PATH}?utm_source=google&utm_medium=cpc#checklist`),
-    `${NEW_BLOG_PATH}?utm_source=google&utm_medium=cpc#checklist`,
-  );
-  assert.equal(
-    toInternalHref(`https://grehasoft.com${OLD_BLOG_PATH}/?ref=newsletter`),
-    `${NEW_BLOG_PATH}?ref=newsletter`,
-  );
-  assert.equal(
-    toInternalHref(`https://www.grehasoft.com${OLD_BLOG_PATH}`),
-    NEW_BLOG_PATH,
-  );
+test('toInternalHref normalizes active legacy blog URLs and preserves query strings and hashes', () => {
+  for (const mapping of ACTIVE_BLOG_REDIRECTS) {
+    assert.equal(toInternalHref(mapping.oldBlogPath), mapping.newBlogPath);
+    assert.equal(toInternalHref(`${mapping.oldBlogPath}/`), mapping.newBlogPath);
+    assert.equal(
+      toInternalHref(`${mapping.oldBlogPath}?utm_source=google&utm_medium=cpc#checklist`),
+      `${mapping.newBlogPath}?utm_source=google&utm_medium=cpc#checklist`,
+    );
+    assert.equal(
+      toInternalHref(`https://grehasoft.com${mapping.oldBlogPath}/?ref=newsletter`),
+      `${mapping.newBlogPath}?ref=newsletter`,
+    );
+    assert.equal(
+      toInternalHref(`https://www.grehasoft.com${mapping.oldBlogPath}`),
+      mapping.newBlogPath,
+    );
+  }
 });

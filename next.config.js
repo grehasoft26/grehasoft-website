@@ -137,6 +137,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blogs/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out',
+        destination: '/blogs/website-development/website-development-cost-in-kerala',
+        permanent: true,
+      },
+      {
+        source: '/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out',
+        destination: '/blogs/website-development/website-development-cost-in-kerala',
+        permanent: true,
+      },
+      {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',
         permanent: true,

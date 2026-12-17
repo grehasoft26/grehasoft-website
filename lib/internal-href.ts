@@ -84,6 +84,8 @@ const LEGACY_PATHS: Record<string, string> = {
   '/website-redesign': '/website-redesign-services',
   '/blogs/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them':
     '/blogs/news/how-to-choose-an-it-company-in-kochi',
+  '/blogs/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out':
+    '/blogs/website-development/website-development-cost-in-kerala',
 };
 
 /**
