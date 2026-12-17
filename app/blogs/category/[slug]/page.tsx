@@ -1,14 +1,28 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, use, type SyntheticEvent } from "react";
 import { getPosts, getCategories } from '@/lib/backend-api';
+import { RECENT_ARTICLE_FALLBACK_IMAGE } from "@/lib/blog-recent";
+import { decodeEntities } from "@/lib/seo";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Search, ChevronDown, Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import CTABottomSection from "@/components/CTABottomSection";
 import Footer from "@/components/Footer";
-import { use } from "react";
+
+function handleCategoryImageError(event: SyntheticEvent<HTMLImageElement>) {
+  const img = event.currentTarget;
+  if (
+    img.dataset.fallbackApplied === "true" ||
+    img.getAttribute("src") === RECENT_ARTICLE_FALLBACK_IMAGE
+  ) {
+    img.onerror = null;
+    return;
+  }
+  img.dataset.fallbackApplied = "true";
+  img.src = RECENT_ARTICLE_FALLBACK_IMAGE;
+}
 
 export default function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
 
@@ -193,10 +207,20 @@ export default function CategoryPage({ params }: { params: Promise<{ slug: strin
               )}
 
               {posts.map((post: any, i: number) => {
-
-                const image =
-                  post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-                  "/fallback.jpg";
+                const media = post._embedded?.["wp:featuredmedia"]?.[0];
+                const rawImage =
+                  typeof media?.source_url === "string"
+                    ? media.source_url.trim()
+                    : "";
+                const image = rawImage || RECENT_ARTICLE_FALLBACK_IMAGE;
+                const decodedTitle =
+                  decodeEntities(post?.title?.rendered || "").trim() ||
+                  "Grehasoft blog article";
+                const mediaAlt =
+                  typeof media?.alt_text === "string"
+                    ? decodeEntities(media.alt_text).trim()
+                    : "";
+                const imageAlt = mediaAlt || decodedTitle;
 
                 const postCats =
                   post._embedded?.["wp:term"]?.[0]
@@ -218,6 +242,10 @@ const categorySlug =
                     <div className="md:col-span-4 rounded-box-lg overflow-hidden">
                       <img
                         src={image}
+                        alt={imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        onError={handleCategoryImageError}
                         className="w-full h-full object-cover group-hover:scale-105 transition"
                       />
                     </div>
