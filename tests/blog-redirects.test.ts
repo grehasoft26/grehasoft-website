@@ -25,10 +25,16 @@ const ACTIVE_BLOG_REDIRECTS = [
     oldRootPath: '/app/779-2',
     newBlogPath: '/blogs/seo/what-does-a-complete-seo-strategy-include',
   },
+  {
+    oldBlogPath:
+      '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
+    oldRootPath:
+      '/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
+    newBlogPath: '/blogs/app/how-to-plan-a-mobile-app',
+  },
 ] as const;
 
 const REMAINING_LEGACY_SLUGS = [
-  '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
   '/blogs/app/opportunities-dont-happen-you-create-them',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
 ];

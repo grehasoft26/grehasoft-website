@@ -87,6 +87,8 @@ const LEGACY_PATHS: Record<string, string> = {
   '/blogs/app/success-is-the-sum-of-small-efforts-repeated-day-in-and-day-out':
     '/blogs/website-development/website-development-cost-in-kerala',
   '/blogs/app/779-2': '/blogs/seo/what-does-a-complete-seo-strategy-include',
+  '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2':
+    '/blogs/app/how-to-plan-a-mobile-app',
 };
 
 /**

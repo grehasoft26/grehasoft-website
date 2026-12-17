@@ -157,6 +157,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
+        destination: '/blogs/app/how-to-plan-a-mobile-app',
+        permanent: true,
+      },
+      {
+        source: '/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
+        destination: '/blogs/app/how-to-plan-a-mobile-app',
+        permanent: true,
+      },
+      {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',
         permanent: true,
