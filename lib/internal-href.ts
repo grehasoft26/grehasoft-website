@@ -82,6 +82,8 @@ const LEGACY_PATHS: Record<string, string> = {
   '/technology-services1/server-cloud1': '/server-cloud-solutions',
   '/website-development1/static-website': '/static-html-websites',
   '/website-redesign': '/website-redesign-services',
+  '/blogs/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them':
+    '/blogs/news/how-to-choose-an-it-company-in-kochi',
 };
 
 /**

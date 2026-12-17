@@ -124,6 +124,18 @@ const nextConfig = {
       { source: '/api-development-integration', destination: '/api-integration', permanent: true },
       { source: '/business-card-design', destination: '/visiting-card-letter-head', permanent: true },
       { source: '/software-web-apps', destination: '/software-programming', permanent: true },
+      // Retired legacy blog articles -> replacement articles (keep in sync with LEGACY_PATHS in lib/internal-href.ts).
+      // Placed before the generic /app/:slug wildcard so legacy root URLs resolve in a single permanent redirect hop.
+      {
+        source: '/blogs/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them',
+        destination: '/blogs/news/how-to-choose-an-it-company-in-kochi',
+        permanent: true,
+      },
+      {
+        source: '/app/a-real-entrepreneur-is-somebody-who-has-no-safety-net-underneath-them',
+        destination: '/blogs/news/how-to-choose-an-it-company-in-kochi',
+        permanent: true,
+      },
       {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',
