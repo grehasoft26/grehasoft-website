@@ -76,3 +76,52 @@ export function prepareRecentArticles(posts: readonly any[]): RecentArticleCardI
 
   return items;
 }
+
+/**
+ * Selects the latest `limit` published posts sorted by publication date (descending),
+ * excluding `featuredPost` (when already shown separately) and deduplicating entries.
+ */
+export function selectTrendingPosts(
+  posts: readonly any[],
+  featuredPost?: any,
+  limit: number = 3,
+): any[] {
+  if (!Array.isArray(posts) || limit <= 0) return [];
+
+  const featuredId = featuredPost?.id;
+  const featuredSlug = featuredPost?.slug;
+
+  const published = posts.filter((post) => {
+    if (!post?.slug) return false;
+    if (post.status && post.status !== 'publish') return false;
+    if ((featuredId !== undefined && post.id === featuredId) || (featuredSlug && post.slug === featuredSlug)) {
+      return false;
+    }
+    return true;
+  });
+
+  const toTimestamp = (dateInput?: string | null): number => {
+    if (!dateInput) return 0;
+    const ms = Date.parse(dateInput);
+    return Number.isFinite(ms) ? ms : 0;
+  };
+
+  const sorted = [...published].sort((a, b) => toTimestamp(b?.date) - toTimestamp(a?.date));
+
+  const seenIds = new Set<string | number>();
+  const seenSlugs = new Set<string>();
+  const selected: any[] = [];
+
+  for (const post of sorted) {
+    if (post.id !== undefined && seenIds.has(post.id)) continue;
+    if (seenSlugs.has(post.slug)) continue;
+
+    if (post.id !== undefined) seenIds.add(post.id);
+    seenSlugs.add(post.slug);
+    selected.push(post);
+
+    if (selected.length >= limit) break;
+  }
+
+  return selected;
+}

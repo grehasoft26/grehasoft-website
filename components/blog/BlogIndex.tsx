@@ -1,5 +1,6 @@
 'use client';
 
+import type { SyntheticEvent } from 'react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,35 +10,68 @@ import PageHeader from '@/components/PageHeader';
 import CTABottomSection from '@/components/CTABottomSection';
 import RecentArticlesCarousel from '@/components/blog/RecentArticlesCarousel';
 import EyebrowMark from '@/components/ui/EyebrowMark';
-import { prepareRecentArticles } from '@/lib/blog-recent';
+import {
+  RECENT_ARTICLE_FALLBACK_IMAGE,
+  prepareRecentArticles,
+  selectTrendingPosts,
+} from '@/lib/blog-recent';
+import { postCategories, postPath } from '@/lib/internal-href';
+import { decodeEntities } from '@/lib/seo';
 import gradientStyles from '@/components/KochiIntroSection.module.css';
 
-/** Featured image alt text from the WordPress Media Library; '' (decorative) when unset. */
-const featuredImageAlt = (post: any): string =>
-  post?._embedded?.["wp:featuredmedia"]?.[0]?.alt_text || "";
+const DEFAULT_BLOG_IMAGE_ALT = 'Grehasoft blog article';
+
+function resolveBlogImageAndAlt(post: any): { image: string; imageAlt: string } {
+  const media = post?._embedded?.['wp:featuredmedia']?.[0];
+  const rawImage = typeof media?.source_url === 'string' ? media.source_url.trim() : '';
+  const image = rawImage || RECENT_ARTICLE_FALLBACK_IMAGE;
+
+  const mediaAlt =
+    typeof media?.alt_text === 'string' ? decodeEntities(media.alt_text).trim() : '';
+  const decodedTitle = decodeEntities(post?.title?.rendered || '').replace(/\s+/g, ' ').trim();
+
+  return {
+    image,
+    imageAlt: mediaAlt || decodedTitle || DEFAULT_BLOG_IMAGE_ALT,
+  };
+}
+
+function handleBlogImageError(event: SyntheticEvent<HTMLImageElement>) {
+  const img = event.currentTarget;
+  if (
+    img.dataset.fallbackApplied === 'true' ||
+    img.getAttribute('src') === RECENT_ARTICLE_FALLBACK_IMAGE
+  ) {
+    img.onerror = null;
+    return;
+  }
+  img.dataset.fallbackApplied = 'true';
+  img.src = RECENT_ARTICLE_FALLBACK_IMAGE;
+}
 
 // Posts are fetched on the server (app/blogs/page.tsx) so they are in the initial HTML.
 export default function BlogIndex({ posts }: { posts: any[]; categories?: any[] }) {
   const displayPosts = posts;
 
   const featuredPost = displayPosts[0];
+  const featuredMedia = featuredPost ? resolveBlogImageAndAlt(featuredPost) : null;
 
   const recentArticles = prepareRecentArticles(displayPosts);
 
-  const catchUpPosts = displayPosts.slice(4, 7).map((post: any) => ({
-  title: post.title?.rendered || "Untitled Article",
-  description: (post.excerpt?.rendered || "").replace(/<[^>]+>/g, ''),
-  image:
-    post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-    "/images/logo.png",
-  imageAlt: featuredImageAlt(post),
-  slug: post.slug,
-  category: post._embedded?.["wp:term"]?.[0]?.[0]?.name || "Blog",
-  categorySlug:
-    post._embedded?.["wp:term"]?.[0]
-      ?.find((t: any) => t.taxonomy === "category")
-      ?.slug || "uncategorized",
-}));
+  const catchUpPosts = selectTrendingPosts(displayPosts, featuredPost, 3).map((post: any) => {
+    const { image, imageAlt } = resolveBlogImageAndAlt(post);
+    const categories = postCategories(post);
+    return {
+      title: post.title?.rendered || 'Untitled Article',
+      description: (post.excerpt?.rendered || '').replace(/<[^>]+>/g, ''),
+      image,
+      imageAlt,
+      slug: post.slug,
+      href: postPath(post),
+      category: categories[0]?.name || 'Blog',
+      categorySlug: categories[0]?.slug || 'uncategorized',
+    };
+  });
 
   const insiderTips = [
     { title: "Efficiency Enhancements", icon: Settings },
@@ -45,10 +79,6 @@ export default function BlogIndex({ posts }: { posts: any[]; categories?: any[] 
     { title: "Enterprise Security", icon: Zap },
     { title: "Cloud Performance", icon: Cloud }
   ];
-const featuredCategory =
-  featuredPost?._embedded?.["wp:term"]?.[0]
-    ?.find((t: any) => t.taxonomy === "category")
-    ?.slug || "uncategorized";
 
 
     
@@ -73,24 +103,30 @@ technology trends from our team in Kochi"
           <div className="container-custom grid grid-cols-1 lg:grid-cols-2 gap-12">
 
             <img
-              src={featuredPost._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "/images/logo.png"}
-              alt={featuredImageAlt(featuredPost)}
-              className="rounded-box-lg"
+              src={featuredMedia!.image}
+              alt={featuredMedia!.imageAlt}
+              onError={handleBlogImageError}
+              className="rounded-box-lg self-start"
             />
 
-            <div>
-              {/* Featured title in the H2 brand gradient (.h2GradientText): an inline span, so every wrapped line
-                  gets the full navy -> blue -> green gradient. */}
-              <h2 className="text-4xl font-bold mb-6">
-                <span
-                  className={gradientStyles.h2GradientText}
-                  dangerouslySetInnerHTML={{ __html: featuredPost.title?.rendered || "" }}
-                />
-              </h2>
-              {/* div, not p: WordPress excerpts contain their own <p>. */}
-              <div dangerouslySetInnerHTML={{ __html: featuredPost.excerpt?.rendered || "" }} />
+            <div className="flex flex-col lg:h-full">
+              <div>
+                {/* Featured title in the H2 brand gradient (.h2GradientText): an inline span, so every wrapped line
+                    gets the full navy -> blue -> green gradient. */}
+                <h2 className="text-4xl font-bold mb-6">
+                  <span
+                    className={gradientStyles.h2GradientText}
+                    dangerouslySetInnerHTML={{ __html: featuredPost.title?.rendered || "" }}
+                  />
+                </h2>
+                {/* div, not p: WordPress excerpts contain their own <p>. */}
+                <div dangerouslySetInnerHTML={{ __html: featuredPost.excerpt?.rendered || "" }} />
+              </div>
 
-              <Link href={`/blogs/${featuredCategory}/${featuredPost.slug}`} className="text-primary font-bold">
+              <Link
+                href={postPath(featuredPost)}
+                className="text-accent hover:text-primary transition-colors font-bold self-start inline-block mt-4 lg:mt-auto lg:pt-4"
+              >
                 Read More →
               </Link>
             </div>
@@ -178,11 +214,14 @@ function TrendingArticleCard({ post, index }: { post: any; index: number }) {
       viewport={{ once: true }}
       className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center group cursor-pointer"
     >
-      <div className="md:col-span-5 aspect-[1.4] rounded-box-lg overflow-hidden shadow-md group-hover:shadow-xl transition-all duration-500">
-        <img 
+      <div className="md:col-span-5 aspect-video rounded-box-lg overflow-hidden bg-gray-50 shadow-md group-hover:shadow-xl transition-shadow duration-300 flex items-center justify-center">
+        <img
           src={post.image}
           alt={post.imageAlt}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          loading="lazy"
+          decoding="async"
+          onError={handleBlogImageError}
+          className="w-full h-full object-contain object-center"
         />
       </div>
       <div className="md:col-span-7">
@@ -195,7 +234,7 @@ function TrendingArticleCard({ post, index }: { post: any; index: number }) {
         <p className="text-text-gray text-sm mb-6 line-clamp-2 leading-relaxed">
           {post.description}
         </p>
-        <Link   href={`/blogs/${post.categorySlug}/${post.slug}`} className="inline-flex items-center gap-2 text-accent hover:text-primary font-bold group-hover:gap-3 transition-all">
+        <Link href={post.href} className="inline-flex items-center gap-2 text-accent hover:text-primary font-bold group-hover:gap-3 transition-all">
           Read More <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
