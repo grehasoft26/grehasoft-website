@@ -8,9 +8,10 @@ import { RECENT_ARTICLE_FALLBACK_IMAGE } from '../lib/blog-recent';
 import { decodeEntities } from '../lib/seo';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const CATEGORY_PAGE_PATH = path.join(ROOT, 'app/blogs/category/[slug]/page.tsx');
+const CATEGORY_ARCHIVE_PATH = path.join(ROOT, 'components/blog/CategoryArchive.tsx');
+const CATEGORY_LIB_PATH = path.join(ROOT, 'lib/blog-category.ts');
 
-test('blog category page uses shared /images/og-default.jpg fallback, valid asset on disk, alt text, and loop-safe onError', () => {
+test('blog category archive uses shared /images/og-default.jpg fallback, valid asset on disk, alt text, and loop-safe onError', () => {
   assert.equal(RECENT_ARTICLE_FALLBACK_IMAGE, '/images/og-default.jpg');
   assert.equal(
     fs.existsSync(path.join(ROOT, 'public/images/og-default.jpg')),
@@ -18,16 +19,24 @@ test('blog category page uses shared /images/og-default.jpg fallback, valid asse
     'Shared blog fallback image must exist in public/images/og-default.jpg',
   );
 
-  const src = fs.readFileSync(CATEGORY_PAGE_PATH, 'utf8');
-  assert.doesNotMatch(src, /["']\/fallback\.jpg["']/);
-  assert.match(src, /from ["']@\/lib\/blog-recent["']/);
-  assert.match(src, /RECENT_ARTICLE_FALLBACK_IMAGE/);
-  assert.match(src, /decodeEntities/);
-  assert.match(src, /alt=\{imageAlt\}/);
-  assert.match(src, /onError=\{handleCategoryImageError\}/);
-  assert.match(src, /fallbackApplied === ["']true["']/);
-  assert.match(src, /getAttribute\(["']src["']\) === RECENT_ARTICLE_FALLBACK_IMAGE/);
-  assert.match(src, /img\.onerror = null/);
+  const componentSrc = fs.readFileSync(CATEGORY_ARCHIVE_PATH, 'utf8');
+  const libSrc = fs.readFileSync(CATEGORY_LIB_PATH, 'utf8');
+
+  assert.doesNotMatch(componentSrc, /["']\/fallback\.jpg["']/);
+  assert.doesNotMatch(libSrc, /["']\/fallback\.jpg["']/);
+  assert.doesNotMatch(componentSrc, /\bobject-cover\b/);
+  assert.doesNotMatch(componentSrc, /group-hover:scale-/);
+  assert.match(componentSrc, /w-full overflow-hidden rounded-t-\[18px\] border-b border-gray-100/);
+  assert.match(componentSrc, /block w-full h-auto/);
+  assert.match(libSrc, /from ['"]\.\/blog-recent['"]/);
+  assert.match(libSrc, /RECENT_ARTICLE_FALLBACK_IMAGE/);
+  assert.match(libSrc, /decodeEntities/);
+  assert.match(componentSrc, /from ['"]@\/lib\/blog-recent['"]/);
+  assert.match(componentSrc, /alt=\{card\.imageAlt\}/);
+  assert.match(componentSrc, /onError=\{handleCategoryImageError\}/);
+  assert.match(componentSrc, /fallbackApplied === ["']true["']/);
+  assert.match(componentSrc, /getAttribute\(["']src["']\) === RECENT_ARTICLE_FALLBACK_IMAGE/);
+  assert.match(componentSrc, /img\.onerror = null/);
 });
 
 test('category card image resolution & onError handler keep valid URLs, replace missing/broken ones, and avoid loops', () => {
