@@ -89,6 +89,8 @@ const LEGACY_PATHS: Record<string, string> = {
   '/blogs/app/779-2': '/blogs/seo/what-does-a-complete-seo-strategy-include',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2':
     '/blogs/app/how-to-plan-a-mobile-app',
+  '/blogs/app/opportunities-dont-happen-you-create-them':
+    '/blogs/seo/lead-generation-strategy-for-kerala-businesses',
 };
 
 /**

@@ -167,6 +167,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blogs/app/opportunities-dont-happen-you-create-them',
+        destination: '/blogs/seo/lead-generation-strategy-for-kerala-businesses',
+        permanent: true,
+      },
+      {
+        source: '/app/opportunities-dont-happen-you-create-them',
+        destination: '/blogs/seo/lead-generation-strategy-for-kerala-businesses',
+        permanent: true,
+      },
+      {
         source: '/website-design/:slug',
         destination: '/blogs/website-design/:slug',
         permanent: true,

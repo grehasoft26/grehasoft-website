@@ -32,10 +32,14 @@ const ACTIVE_BLOG_REDIRECTS = [
       '/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him-2',
     newBlogPath: '/blogs/app/how-to-plan-a-mobile-app',
   },
+  {
+    oldBlogPath: '/blogs/app/opportunities-dont-happen-you-create-them',
+    oldRootPath: '/app/opportunities-dont-happen-you-create-them',
+    newBlogPath: '/blogs/seo/lead-generation-strategy-for-kerala-businesses',
+  },
 ] as const;
 
 const REMAINING_LEGACY_SLUGS = [
-  '/blogs/app/opportunities-dont-happen-you-create-them',
   '/blogs/app/a-successful-man-is-one-who-can-lay-a-firm-foundation-with-the-bricks-others-have-thrown-at-him',
 ];
 
