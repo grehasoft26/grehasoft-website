@@ -384,8 +384,15 @@ border-primary"
                 </Link>
 
                 {subMenu.length > 0 && (
-                  <button onClick={() => toggleMenu(item.id)}>
+                  <button
+                    type="button"
+                    aria-label={openMenu[item.id] ? `Collapse ${item.title} submenu` : `Expand ${item.title} submenu`}
+                    aria-expanded={Boolean(openMenu[item.id])}
+                    aria-controls={`mobile-submenu-${item.id}`}
+                    onClick={() => toggleMenu(item.id)}
+                  >
                     <ChevronDown
+                      aria-hidden="true"
                       className={`w-5 h-5 transition ${
                         openMenu[item.id] ? "rotate-180" : ""
                       }`}
@@ -396,7 +403,7 @@ border-primary"
 
               {/* Submenu */}
               {openMenu[item.id] && (
-                <div className="pl-4 mt-3 flex flex-col gap-3">
+                <div id={`mobile-submenu-${item.id}`} className="pl-4 mt-3 flex flex-col gap-3">
                   {subMenu.map((sub) => {
                     const Icon = iconMap[sub.icon];
                     const nested = getSubMenu(sub.id);
@@ -416,8 +423,15 @@ border-primary"
                           </Link>
 
                           {nested.length > 0 && (
-                            <button onClick={() => toggleSubMenu(sub.id)}>
+                            <button
+                              type="button"
+                              aria-label={openSubMenu[sub.id] ? `Collapse ${sub.title} submenu` : `Expand ${sub.title} submenu`}
+                              aria-expanded={Boolean(openSubMenu[sub.id])}
+                              aria-controls={`mobile-sub-submenu-${sub.id}`}
+                              onClick={() => toggleSubMenu(sub.id)}
+                            >
                               <ChevronDown
+                                aria-hidden="true"
                                 className={`w-4 h-4 transition ${
                                   openSubMenu[sub.id] ? "rotate-180" : ""
                                 }`}
@@ -428,7 +442,7 @@ border-primary"
 
                         {/* Nested submenu */}
                         {openSubMenu[sub.id] && (
-                          <div className="pl-6 mt-2 flex flex-col gap-2">
+                          <div id={`mobile-sub-submenu-${sub.id}`} className="pl-6 mt-2 flex flex-col gap-2">
                             {nested.map((child) => {
                               const ChildIcon = iconMap[child.icon];
                               return (

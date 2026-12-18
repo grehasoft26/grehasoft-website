@@ -249,6 +249,8 @@ export default function Portfolio({
       <div className="flex items-center gap-2 md:gap-3">
   <button
     ref={setPrevEl}
+    type="button"
+    aria-label="Previous portfolio projects"
     className="
       portfolio-prev
       w-10 h-10
@@ -262,11 +264,13 @@ export default function Portfolio({
       bg-white
     "
   >
-    <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
+    <ArrowLeft aria-hidden="true" className="w-4 h-4 md:w-5 md:h-5" />
   </button>
 
   <button
     ref={setNextEl}
+    type="button"
+    aria-label="Next portfolio projects"
     className="
       portfolio-next
       w-10 h-10
@@ -280,7 +284,7 @@ export default function Portfolio({
       bg-white
     "
   >
-    <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+    <ArrowRight aria-hidden="true" className="w-4 h-4 md:w-5 md:h-5" />
   </button>
 </div>
           </div>
