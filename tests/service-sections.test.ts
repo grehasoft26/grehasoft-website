@@ -5205,28 +5205,39 @@ test('iOS App Development Service Page: 12-section JSON parses cleanly with Opti
     assert.ok(html.includes('lg:grid-cols-3'));
   }
 
-  // Section 06: Business Value (text_band split with 3 paragraphs + 6 verbatim bullets)
+  // Section 06: Business Value (6 horizontal icon cards in 3-col desktop grid + preserved intro & closing callout)
   const value = sections[5];
   assert.equal(value.layout, 'text_band');
   if (value.layout === 'text_band') {
     assert.equal(value.variant, 'split');
-    const html = renderToStaticMarkup(
-      React.createElement(TextBand, {
-        headingId: 'ios-bv-h',
-        section: { ...value, settings: { ...value.settings, eyebrow: undefined } },
-      }),
-    );
-    for (const bullet of [
+    const expectedBenefits = [
       'Easier access to products and services',
       'More convenient customer interactions',
       'Support for selected business workflows',
       'Integration with existing business systems',
       'Dedicated experiences for Apple device users',
       'Relevant product usage insights',
-    ]) {
-      assert.ok(html.includes(`<li>${bullet}</li>`), `Missing bullet: ${bullet}`);
-    }
-    assert.ok(html.includes('[&amp;_ul]:list-disc') || html.includes('[&_ul]:list-disc'));
+    ];
+    const html = renderToStaticMarkup(
+      React.createElement(TextBand, {
+        headingId: 'ios-bv-h',
+        section: value,
+      }),
+    );
+    assert.ok(html.includes('grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'));
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    const cards = [...html.matchAll(/<li class="group flex h-full items-center[^"]*">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 6);
+    expectedBenefits.forEach((benefit, i) => {
+      assert.ok(cards[i].includes(`>${benefit}</p>`), `Missing benefit card ${i}: ${benefit}`);
+      assert.ok(cards[i].includes('h-9 w-9') && cards[i].includes('h-5 w-5'));
+      assert.ok(cards[i].includes(i % 2 === 1 ? 'text-[#1AB728]' : 'text-[#0753F6]'));
+    });
+    assert.ok(html.includes('border-l-4') && html.includes('border-l-[#0753F6] bg-white'));
+    assert.ok(
+      html.includes('Before development begins, we help define the application&#x27;s essential requirements') ||
+        html.includes("Before development begins, we help define the application's essential requirements"),
+    );
   }
 
   // Section 07: 7 Project Strategy cards (dark compact 4+3)
@@ -6522,11 +6533,33 @@ test('Frontend Development Service Page: 13-section JSON parses cleanly with ver
     assert.equal(bizSolutions.items.length, 4);
   }
 
-  // Section 8: Strategy (5 bold-lead bullets + closing sentence + scoped bullet styling)
+  // Section 8: Strategy (5 light feature cards in balanced 3+2 desktop grid + preserved intro & closing sentence)
   const strategy = sections[7];
   assert.equal(strategy.layout, 'text_band');
   if (strategy.layout === 'text_band') {
     assert.equal(strategy.body.kind, 'html');
+    const expectedItems = [
+      [
+        'Requirements before framework selection',
+        'Understand the intended users, business goals, functionality and existing technical environment.',
+      ],
+      [
+        'Structure before components',
+        'Plan pages, navigation, content hierarchy and reusable interface patterns.',
+      ],
+      [
+        'Performance throughout development',
+        'Consider rendering, asset sizes and JavaScript usage during implementation.',
+      ],
+      [
+        'Accessibility during implementation',
+        'Consider semantic structure, keyboard navigation, labels and interface states.',
+      ],
+      [
+        'Testing before release',
+        'Review functionality, responsive behaviour, browser compatibility and identified performance issues.',
+      ],
+    ];
     if (strategy.body.kind === 'html') {
       assert.equal((strategy.body.html.match(/<li>/g) || []).length, 5);
       assert.ok(
@@ -6538,10 +6571,26 @@ test('Frontend Development Service Page: 13-section JSON parses cleanly with ver
     const html = renderToStaticMarkup(
       React.createElement(TextBand, {
         headingId: 'fe-strat-h',
-        section: { ...strategy, settings: { ...strategy.settings, eyebrow: undefined } },
+        section: strategy,
       }),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc'));
+    assert.ok(html.includes('lg:grid-cols-6'));
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    const cards = [...html.matchAll(/<li class="flex h-full flex-col rounded-\[16px\][^"]*">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 5);
+    expectedItems.forEach(([title, desc], i) => {
+      assert.ok(cards[i].includes(`>${title}</h3>`), `Missing title ${i}: ${title}`);
+      assert.ok(cards[i].includes(`>${desc}</p>`), `Missing desc ${i}: ${desc}`);
+      assert.ok(cards[i].includes('<svg') && cards[i].includes('aria-hidden="true"'));
+      assert.ok(cards[i].includes(i % 2 === 1 ? 'text-[#1AB728]' : 'text-[#0753F6]'));
+    });
+    assert.ok(cards[3].includes('lg:col-start-2') && cards[4].includes('lg:col-start-4'));
+    assert.ok(html.includes('border-l-4') && html.includes('border-l-[#0753F6] bg-white'));
+    assert.ok(
+      html.includes(
+        'This approach helps align the implementation with the agreed requirements while supporting future maintenance.',
+      ),
+    );
   }
 
   // Section 9: 7 Process stages (Stage 01 - Stage 07, 4+3 stepper, no duplicate badges)
@@ -7939,13 +7988,30 @@ test('CRM Software Development Service Page: 12-section JSON parses cleanly with
         ),
       );
     }
+    const expectedFactors = [
+      'Business-Specific Workflows',
+      'Connected Customer Information',
+      'Required Integrations',
+      'Relevant Reporting and Dashboards',
+      'Configurable User Permissions',
+      'Phased Feature Development',
+    ];
     const html = renderToStaticMarkup(
       React.createElement(TextBand, {
         headingId: 'crm-suit-h',
-        section: { ...suitability, settings: { ...suitability.settings, eyebrow: undefined } },
+        section: suitability,
       }),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc'));
+    assert.ok(html.includes('grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'));
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    const cards = [...html.matchAll(/<li class="group flex h-full items-center[^"]*">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 6);
+    expectedFactors.forEach((factor, i) => {
+      assert.ok(cards[i].includes(`>${factor}</p>`), `Missing CRM factor card ${i}: ${factor}`);
+      assert.ok(cards[i].includes('h-9 w-9') && cards[i].includes('h-5 w-5'));
+      assert.ok(cards[i].includes(i % 2 === 1 ? 'text-[#1AB728]' : 'text-[#0753F6]'));
+    });
+    assert.ok(!html.includes('border-l-4'));
   }
 
   // Section 7: Planning Methodology (6 cards, default 3x2)
@@ -8878,13 +8944,32 @@ test('API Integration Services Page: 13-section JSON parses cleanly with Media I
       assert.equal((efficiency.body.html.match(/<p>/g) || []).length, 3);
       assert.equal((efficiency.body.html.match(/<li>/g) || []).length, 6);
     }
+    const expectedOutcomes = [
+      'Reduce repeated manual data entry.',
+      'Improve consistency across connected records.',
+      'Automate selected operational workflows.',
+      'Connect customer, sales and operational information.',
+      'Improve visibility into information held across different applications.',
+      'Extend existing software through compatible integrations.',
+    ];
     const html = renderToStaticMarkup(
       React.createElement(TextBand, {
         headingId: 'api-eff-h',
-        section: { ...efficiency, settings: { ...efficiency.settings, eyebrow: undefined } },
+        section: efficiency,
       }),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc'));
+    assert.ok(html.includes('grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'));
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    const cards = [...html.matchAll(/<li class="group flex h-full items-center[^"]*">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 6);
+    expectedOutcomes.forEach((outcome, i) => {
+      assert.ok(cards[i].includes(`>${outcome}</p>`), `Missing API outcome card ${i}: ${outcome}`);
+      assert.ok(cards[i].includes('bg-white/[0.06]') && cards[i].includes('text-white'));
+      assert.ok(cards[i].includes('h-9 w-9') && cards[i].includes('h-5 w-5'));
+      assert.ok(cards[i].includes(i % 2 === 1 ? 'text-[#1AB728]' : 'text-[#5B9BFF]'));
+    });
+    assert.ok(html.includes('border-l-[#1AB728] bg-white/[0.05]'));
+    assert.ok(html.includes('Actual results depend on API availability'));
   }
 
   // Section 7: Service Coverage (6 cards, 3-col 3x2)
@@ -8901,12 +8986,20 @@ test('API Integration Services Page: 13-section JSON parses cleanly with Media I
     assert.ok(html.includes('lg:grid-cols-3'));
   }
 
-  // Section 8: Requirements & Architecture (text_band split, intro + lead-in + 6 bullets + concluding)
+  // Section 8: Requirements & Architecture (6 light feature cards in 3-col desktop grid + preserved intro & closing)
   const requirements = sections[7];
   assert.equal(requirements.layout, 'text_band');
   if (requirements.layout === 'text_band') {
     assert.equal(requirements.variant, 'split');
     assert.equal(requirements.body.kind, 'html');
+    const expectedItems = [
+      ['Business requirements', 'The intended workflow, users, information and desired outcome.'],
+      ['API availability', 'Documentation, endpoints, permissions, rate limits and provider restrictions.'],
+      ['Data mapping', 'How information and fields correspond between connected systems.'],
+      ['Authentication and access', 'Suitable authentication methods, authorization and permission requirements.'],
+      ['Error handling', 'How failed requests, unavailable services and incomplete responses should be handled.'],
+      ['Testing and maintenance', 'How the integration will be validated, monitored and updated as connected applications evolve.'],
+    ];
     if (requirements.body.kind === 'html') {
       assert.equal((requirements.body.html.match(/<p>/g) || []).length, 3);
       assert.equal((requirements.body.html.match(/<li>/g) || []).length, 6);
@@ -8914,10 +9007,24 @@ test('API Integration Services Page: 13-section JSON parses cleanly with Media I
     const html = renderToStaticMarkup(
       React.createElement(TextBand, {
         headingId: 'api-req-h',
-        section: { ...requirements, settings: { ...requirements.settings, eyebrow: undefined } },
+        section: requirements,
       }),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc'));
+    assert.ok(html.includes('grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-3'));
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    const cards = [...html.matchAll(/<li class="flex h-full flex-col rounded-\[16px\][^"]*">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 6);
+    expectedItems.forEach(([title, desc], i) => {
+      assert.ok(cards[i].includes(`>${title}</h3>`), `Missing title ${i}: ${title}`);
+      assert.ok(cards[i].includes(`>${desc}</p>`), `Missing desc ${i}: ${desc}`);
+      assert.ok(cards[i].includes('<svg') && cards[i].includes('aria-hidden="true"'));
+      assert.ok(cards[i].includes(i % 2 === 1 ? 'text-[#1AB728]' : 'text-[#0753F6]'));
+    });
+    assert.ok(html.includes('<p>Our assessment considers:</p>'));
+    assert.ok(html.includes('border-l-4') && html.includes('border-l-[#0753F6] bg-white'));
+    assert.ok(
+      html.includes('This assessment helps identify dependencies and clarify project scope before development begins.'),
+    );
   }
 
   // Section 9: Technologies (5 groups; Group 5 keeps exact 3 chips AND full verbatim prose sentence)
@@ -9445,21 +9552,65 @@ test('SEM / Google Ads & PPC Service Page: 17-section JSON parses cleanly in exa
     );
   }
 
-  // Section 13: Cost (10 bullets + scoped bullet list styling)
+  // Section 13: Cost (10 factor cards in original order + preserved intro/closing paragraphs)
   const cost = sections[12];
   assert.equal(cost.layout, 'text_band');
   if (cost.layout === 'text_band') {
     assert.equal(cost.body.kind, 'html');
+    const expectedFactors = [
+      'Industry competition',
+      'Keyword demand',
+      'Target market',
+      'Geographic targeting',
+      'Products or services promoted',
+      'Campaign type',
+      'Conversion objectives',
+      'Available advertising budget',
+      'Landing-page relevance',
+      'Existing account performance',
+    ];
     if (cost.body.kind === 'html') {
-      assert.equal((cost.body.html.match(/<li>/g) || []).length, 10);
+      const bullets = [...cost.body.html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+      assert.deepEqual(bullets, expectedFactors);
     }
     const html = renderToStaticMarkup(
       React.createElement(TextBand, {
         headingId: 'sem-cost-h',
-        section: { ...cost, settings: { ...cost.settings, eyebrow: undefined } },
+        section: cost,
       }),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc'));
+    assert.ok(html.includes('PPC COST'));
+    assert.ok(html.includes('How Much Does Google Ads &amp; PPC Advertising Cost?'));
+    assert.ok(html.includes('<p>There is no single PPC budget that applies to every business.</p>'));
+    assert.ok(html.includes('<p>Advertising costs can vary according to:</p>'));
+    assert.ok(html.includes('grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5'));
+    assert.ok(!html.includes('xl:flex-col'));
+    assert.ok(!html.includes('[&amp;_ul]:list-disc'));
+    const cards = [...html.matchAll(/<li class="group flex h-full items-center[^"]*">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 10);
+    expectedFactors.forEach((factor, i) => {
+      assert.ok(cards[i].includes(`>${factor}</p>`), `card ${i} must preserve "${factor}"`);
+      assert.ok(cards[i].includes('h-9 w-9') && cards[i].includes('h-5 w-5'), `card ${i} compact icon`);
+      assert.ok(cards[i].includes('text-left text-[16px] font-semibold'), `card ${i} compact text`);
+      assert.ok(cards[i].includes('<svg') && cards[i].includes('aria-hidden="true"'), `card ${i} icon`);
+      assert.ok(
+        cards[i].includes(i % 2 === 1 ? 'text-[#1AB728]' : 'text-[#0753F6]'),
+        `card ${i} alternating brand color`,
+      );
+    });
+    assert.ok(
+      html.includes('<p>The Google Ads advertising budget and PPC management fee are separate costs.</p>'),
+    );
+    assert.ok(
+      html.includes(
+        '<p>A suitable budget should be considered in relation to available search demand, market competition, expected conversion value and the overall customer-acquisition objective.</p>',
+      ),
+    );
+    assert.ok(
+      html.includes(
+        '<p>The goal is not simply to spend more. It is to create a campaign that can be measured, reviewed and improved using reliable data.</p>',
+      ),
+    );
   }
 
   // Section 14: Results & Expectations (4 paragraphs + no-guarantee disclaimer)

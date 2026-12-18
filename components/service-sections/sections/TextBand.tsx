@@ -21,7 +21,7 @@ import type { TextBandSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
 import SectionHeader, { Eyebrow, LOGO_GRADIENT_TEXT, SECTION_H2_CLASS, SectionHeading } from '../SectionHeader';
 import CtaLink from '../CtaLink';
-import { RichTextBlock, Visual } from '../parts';
+import { getIcon, RichTextBlock, Visual } from '../parts';
 import { sanitizeRichTextHtml } from '@/lib/service-sections/sanitize';
 
 const CARD_LIST_IDS = new Set(['cloud-local-expertise', 'cloud-consulting', 'backend-integrations']);
@@ -30,12 +30,22 @@ const WHITE_CARD_LIST_IDS = new Set(['backend-integrations']);
 const WHITE_CARD_TEXT = ['text-[#1AB728]', 'text-[#0753F6]'];
 
 /**
- * Dark sections whose "<strong>Title:</strong> description" bullet list becomes feature cards: one outline icon per
- * point (in list order), the bold lead-in as a green title (trailing colon dropped) and the rest as the description.
+ * Sections whose "<strong>Title:</strong> description" bullet list becomes feature cards: one outline icon per
+ * point (in list order), the bold lead-in as the card title (trailing colon dropped) and the rest as the description.
+ * Dark (`navy`) sections keep the `#0B0A5C` cards; light (`white` / `tint`) sections use compact white feature cards.
  */
-const FEATURE_CARD_ICONS: Record<string, LucideIcon[]> = {
+const FEATURE_CARD_ICONS: Record<string, readonly (LucideIcon | string)[]> = {
   'cloud-business-value': [SlidersHorizontal, TrendingUp, Activity, ShieldCheck, DatabaseBackup, Wallet],
+  'api-requirements': ['ClipboardList', 'Plug', 'ArrowRightLeft', 'ShieldCheck', 'RefreshCw', 'Wrench'],
+  'frontend-strategy': ['Compass', 'LayoutGrid', 'Gauge', 'Accessibility', 'CheckCircle2'],
 };
+const FEATURE_CARD_SLOTS_5 = [
+  'lg:col-span-2 lg:col-start-1',
+  'lg:col-span-2 lg:col-start-3',
+  'lg:col-span-2 lg:col-start-5',
+  'lg:col-span-2 lg:col-start-2',
+  'lg:col-span-2 lg:col-start-4',
+] as const;
 /** Blue and green accents in turn: card border and icon tile. */
 const FEATURE_CARD_ACCENTS = [
   { border: 'border-[#0753F6]/30', tile: 'bg-[#0753F6]/15 text-[#5B9BFF]' },
@@ -339,6 +349,173 @@ const BRAND_IMPRESSION_ICONS: readonly LucideIcon[] = [
   Layers,
   FileText,
 ];
+
+interface HorizontalIconListConfig {
+  icons: readonly string[];
+  gridClassName: string;
+}
+
+const HORIZONTAL_ICON_LIST_CONFIGS: Record<string, HorizontalIconListConfig> = {
+  'sem-cost': {
+    icons: [
+      'BarChart3',
+      'Search',
+      'Users',
+      'MapPin',
+      'Package',
+      'Layers',
+      'Target',
+      'Wallet',
+      'LayoutTemplate',
+      'LineChart',
+    ],
+    gridClassName: 'xl:grid-cols-5',
+  },
+  'crm-suitability': {
+    icons: ['Workflow', 'Database', 'Plug', 'BarChart3', 'ShieldCheck', 'Layers'],
+    gridClassName: 'lg:grid-cols-3',
+  },
+  'ios-business-value': {
+    icons: ['Smartphone', 'Users', 'Workflow', 'Link2', 'Award', 'LineChart'],
+    gridClassName: 'lg:grid-cols-3',
+  },
+  'api-efficiency': {
+    icons: ['RefreshCw', 'CheckCircle2', 'Workflow', 'Database', 'Eye', 'Plug'],
+    gridClassName: 'lg:grid-cols-3',
+  },
+};
+
+function HorizontalIconListSection({
+  section,
+  headingId,
+  config,
+  leadHtml,
+  conclusionHtml,
+  cards,
+}: {
+  section: TextBandSection;
+  headingId: string;
+  config: HorizontalIconListConfig;
+  leadHtml: string;
+  conclusionHtml: string;
+  cards: { Icon: LucideIcon; bulletHtml: string }[];
+}) {
+  const { settings } = section;
+  const dark = settings.background === 'navy';
+  const tone = dark ? 'dark' : 'light';
+
+  return (
+    <SectionShell
+      id={settings.id}
+      background={settings.background}
+      labelledBy={headingId}
+      guides={false}
+      className="!py-10 md:!py-14"
+    >
+      <header className="w-full max-w-none text-left">
+        {settings.eyebrow && (
+          <div className="mb-3 flex items-center gap-3">
+            <Eyebrow tone={tone} className="!mb-0">
+              {settings.eyebrow}
+            </Eyebrow>
+            <span
+              aria-hidden="true"
+              className="hidden h-px w-16 bg-gradient-to-r from-[#1AB728]/55 to-transparent sm:inline-block"
+            />
+          </div>
+        )}
+        <SectionHeading
+          id={headingId}
+          tone={tone}
+          className="w-full max-w-none text-left !text-[1.75rem] sm:!text-[2rem] md:!text-[2.125rem] lg:!text-[2.25rem]"
+        >
+          {settings.heading}
+        </SectionHeading>
+        {settings.intro && (
+          <p
+            className={`mt-4 w-full max-w-none text-left text-base font-medium leading-relaxed md:text-lg ${
+              dark ? 'text-white/90' : 'text-[#05044A]'
+            }`}
+          >
+            {settings.intro}
+          </p>
+        )}
+        {leadHtml && (
+          <div
+            className={`mt-4 w-full max-w-none space-y-2 text-left text-[15.5px] leading-[1.68] md:text-base ${
+              dark
+                ? 'text-white/80 [&_a]:font-semibold [&_a]:text-[#7DD3FC] [&_a]:underline [&_a]:decoration-[#7DD3FC]/50 [&_a]:underline-offset-4 [&_a:hover]:text-white [&_p:first-child]:font-medium [&_p:first-child]:text-white [&_p:last-child]:font-semibold [&_p:last-child]:text-white'
+                : 'text-[#444444] [&_a]:font-semibold [&_a]:text-[#0753F6] [&_a]:underline [&_a]:decoration-[#0753F6]/40 [&_a]:underline-offset-4 [&_a:hover]:text-[#05044A] [&_p:first-child]:font-medium [&_p:first-child]:text-[#05044A] [&_p:last-child]:font-semibold [&_p:last-child]:text-[#05044A]'
+            }`}
+            dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(leadHtml) }}
+          />
+        )}
+      </header>
+
+      <ul className={`mt-5 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 ${config.gridClassName}`}>
+        {cards.map(({ Icon, bulletHtml }, i) => {
+          const isGreen = i % 2 === 1;
+          const tileClass = dark
+            ? isGreen
+              ? 'border-[#1AB728]/35 bg-[#1AB728]/18 text-[#1AB728]'
+              : 'border-[#0753F6]/40 bg-[#0753F6]/20 text-[#5B9BFF]'
+            : isGreen
+              ? 'border-[#1AB728]/20 bg-[#1AB728]/[0.10] text-[#1AB728]'
+              : 'border-[#0753F6]/15 bg-[#0753F6]/[0.08] text-[#0753F6]';
+          return (
+            <li
+              key={i}
+              className={`group flex h-full items-center gap-2.5 rounded-[14px] border px-3.5 py-3 transition-[border-color,box-shadow,transform,background-color] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-3 sm:px-4 sm:py-3.5 ${
+                dark
+                  ? 'border-white/12 bg-white/[0.06] shadow-[0_10px_24px_-18px_rgba(0,0,0,0.45)] hover:border-[#02A8FA]/45 hover:bg-white/[0.09]'
+                  : 'border-[#05044A]/[0.09] bg-white shadow-[0_6px_18px_-14px_rgba(5,4,74,0.16)] hover:border-[#0753F6]/35 hover:shadow-[0_12px_24px_-16px_rgba(7,83,246,0.2)]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border ${tileClass}`}
+              >
+                <Icon className="h-5 w-5" strokeWidth={1.85} />
+              </span>
+              <p
+                className={`min-w-0 flex-1 text-left text-[16px] font-semibold leading-[1.35] ${
+                  dark ? 'text-white' : 'text-[#05044A]'
+                }`}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(bulletHtml) }}
+              />
+            </li>
+          );
+        })}
+      </ul>
+
+      {conclusionHtml && (
+        <div
+          className={`mt-6 rounded-[16px] border border-l-4 px-5 py-4 md:mt-7 md:px-6 md:py-5 ${
+            dark
+              ? 'border-white/12 border-l-[#1AB728] bg-white/[0.05]'
+              : 'border-[#0753F6]/15 border-l-[#0753F6] bg-white shadow-[0_8px_24px_-20px_rgba(5,4,74,0.16)]'
+          }`}
+        >
+          <div
+            className={`space-y-2.5 text-left text-[15px] leading-[1.7] md:text-[15.5px] ${
+              dark
+                ? 'text-white/85 [&_a]:font-semibold [&_a]:text-[#7DD3FC] [&_a]:underline [&_a]:decoration-[#7DD3FC]/50 [&_a]:underline-offset-4 [&_a:hover]:text-white [&_p:first-child]:font-medium [&_p:first-child]:text-white'
+                : 'text-[#444444] [&_a]:font-semibold [&_a]:text-[#0753F6] [&_a]:underline [&_a]:decoration-[#0753F6]/40 [&_a]:underline-offset-4 [&_a:hover]:text-[#05044A] [&_p:first-child]:font-semibold [&_p:first-child]:text-[#05044A] [&_p:last-child]:font-medium [&_p:last-child]:text-[#05044A]'
+            }`}
+            dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(conclusionHtml) }}
+          />
+        </div>
+      )}
+
+      {(settings.cta || settings.ctaSecondary) && (
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <CtaLink link={settings.cta} tone={tone} />
+          <CtaLink link={settings.ctaSecondary} variant="secondary" tone={tone} />
+        </div>
+      )}
+    </SectionShell>
+  );
+}
 
 /**
  * Long-form prose with a CTA. `split` with a visual renders a balanced two-column layout respecting
@@ -1014,20 +1191,27 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
   // Server & Cloud "What Well-Planned Cloud Infrastructure…": the six "Title: description" points as feature cards.
   const featureCards = (() => {
     const icons = FEATURE_CARD_ICONS[settings.id ?? ''];
-    if (!icons || resolvedBody?.kind !== 'html') return null;
-    const lists = resolvedBody.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
+    const source = dark ? resolvedBody : body;
+    if (!icons || source?.kind !== 'html') return null;
+    const lists = source.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
     if (!lists || lists.length !== 1) return null;
     const items = [...lists[0].matchAll(/<li[^>]*>\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/li>/gi)].map((m) => ({
       title: m[1].trim().replace(/:\s*$/, ''),
       text: m[2].trim(),
     }));
     if (items.length !== (lists[0].match(/<li/gi) ?? []).length || items.length > icons.length) return null;
-    const [before, ...rest] = resolvedBody.html.split(lists[0]);
+    const [before, ...rest] = source.html.split(lists[0]);
     const after = rest.join('').trim();
     return {
-      intro: { kind: 'html' as const, html: before },
+      intro: { kind: 'html' as const, html: before.trim() },
       outro: after ? { kind: 'html' as const, html: after } : null,
-      items: items.map((item, i) => ({ ...item, Icon: icons[i] })),
+      items: items.map((item, i) => {
+        const iconEntry = icons[i];
+        return {
+          ...item,
+          Icon: typeof iconEntry === 'string' ? getIcon(iconEntry) : iconEntry,
+        };
+      }),
     };
   })();
 
@@ -1138,6 +1322,40 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
     );
   }
 
+  const horizontalIconList = (() => {
+    const config = HORIZONTAL_ICON_LIST_CONFIGS[settings.id ?? ''];
+    if (!config || body?.kind !== 'html') return null;
+    const lists = body.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
+    if (!lists || lists.length !== 1) return null;
+    const bullets = [...lists[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => m[1].trim()).filter(Boolean);
+    if (bullets.length !== config.icons.length) return null;
+    const [before, ...rest] = body.html.split(lists[0]);
+    const leadHtml = before.trim();
+    const conclusionHtml = rest.join('').trim();
+    return {
+      config,
+      leadHtml,
+      conclusionHtml,
+      cards: bullets.map((bulletHtml, i) => ({
+        Icon: getIcon(config.icons[i]),
+        bulletHtml,
+      })),
+    };
+  })();
+
+  if (horizontalIconList) {
+    return (
+      <HorizontalIconListSection
+        section={section}
+        headingId={headingId}
+        config={horizontalIconList.config}
+        leadHtml={horizontalIconList.leadHtml}
+        conclusionHtml={horizontalIconList.conclusionHtml}
+        cards={horizontalIconList.cards}
+      />
+    );
+  }
+
   return (
     <SectionShell
       id={settings.id}
@@ -1166,35 +1384,94 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
         )}
       </header>
       {featureCards ? (
-        <>
-          <RichTextBlock
-            text={featureCards.intro}
-            tone={tone}
-            className="mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base"
-          />
-          <ul className="mt-6 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {featureCards.items.map(({ title, text, Icon }, i) => {
-              const accent = FEATURE_CARD_ACCENTS[i % FEATURE_CARD_ACCENTS.length];
-              return (
-                <li key={title} className={`flex h-full flex-col rounded-2xl border bg-[#0B0A5C] p-5 md:p-6 ${accent.border}`}>
-                  <div className="flex items-center gap-3">
-                    <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${accent.tile}`}>
-                      <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
-                    </span>
-                    <h3 className="text-[17px] font-bold leading-snug text-[#1AB728]" dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(title) }} />
-                  </div>
-                  <p
-                    className="mt-3 text-[15px] leading-[1.65] text-white/75"
-                    dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(text) }}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-          {featureCards.outro && (
-            <RichTextBlock text={featureCards.outro} tone={tone} className="mt-6 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base" />
-          )}
-        </>
+        dark ? (
+          <>
+            <RichTextBlock
+              text={featureCards.intro}
+              tone={tone}
+              className="mt-4 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base"
+            />
+            <ul className="mt-6 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+              {featureCards.items.map(({ title, text, Icon }, i) => {
+                const accent = FEATURE_CARD_ACCENTS[i % FEATURE_CARD_ACCENTS.length];
+                return (
+                  <li key={title} className={`flex h-full flex-col rounded-2xl border bg-[#0B0A5C] p-5 md:p-6 ${accent.border}`}>
+                    <div className="flex items-center gap-3">
+                      <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${accent.tile}`}>
+                        <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                      </span>
+                      <h3 className="text-[17px] font-bold leading-snug text-[#1AB728]" dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(title) }} />
+                    </div>
+                    <p
+                      className="mt-3 text-[15px] leading-[1.65] text-white/75"
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(text) }}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            {featureCards.outro && (
+              <RichTextBlock text={featureCards.outro} tone={tone} className="mt-6 w-full max-w-none text-left text-[15.5px] leading-[1.72] md:text-base" />
+            )}
+          </>
+        ) : (
+          <>
+            <RichTextBlock
+              text={featureCards.intro}
+              tone={tone}
+              className="mt-4 w-full max-w-none !space-y-2 text-left text-[15.5px] leading-[1.68] md:text-base [&_p:first-child]:font-medium [&_p:first-child]:text-[#05044A] [&_p:not(:first-child)]:font-semibold [&_p:not(:first-child)]:text-[#05044A]"
+            />
+            <ul
+              className={`mt-5 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 ${
+                featureCards.items.length === 5 ? 'lg:grid-cols-6' : 'lg:grid-cols-3'
+              }`}
+            >
+              {featureCards.items.map(({ title, text, Icon }, i) => {
+                const isGreen = i % 2 === 1;
+                const fiveCardLayout = featureCards.items.length === 5;
+                const tabletOddLast =
+                  fiveCardLayout && i === 4 ? 'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.5rem)] lg:mx-0 lg:w-full' : '';
+                const desktopSlot = fiveCardLayout ? FEATURE_CARD_SLOTS_5[i] : '';
+                return (
+                  <li
+                    key={title}
+                    className={`flex h-full flex-col rounded-[16px] border border-[#05044A]/[0.09] bg-white p-5 shadow-[0_8px_22px_-16px_rgba(5,4,74,0.16)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#0753F6]/35 hover:shadow-[0_14px_28px_-18px_rgba(7,83,246,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${tabletOddLast} ${desktopSlot}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border ${
+                          isGreen
+                            ? 'border-[#1AB728]/20 bg-[#1AB728]/[0.10] text-[#1AB728]'
+                            : 'border-[#0753F6]/15 bg-[#0753F6]/[0.08] text-[#0753F6]'
+                        }`}
+                      >
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                      </span>
+                      <h3
+                        className="min-w-0 flex-1 text-[16.5px] font-bold leading-snug text-[#05044A]"
+                        dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(title) }}
+                      />
+                    </div>
+                    <p
+                      className="mt-2.5 text-[14.5px] leading-[1.62] text-[#444444]"
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(text) }}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            {featureCards.outro && (
+              <div className="mt-6 rounded-[16px] border border-[#0753F6]/15 border-l-4 border-l-[#0753F6] bg-white px-5 py-4 shadow-[0_8px_24px_-20px_rgba(5,4,74,0.16)] md:px-6">
+                <RichTextBlock
+                  text={featureCards.outro}
+                  tone={tone}
+                  className="w-full max-w-none !space-y-2 text-left text-[15px] font-medium leading-[1.68] !text-[#05044A] md:text-[15.5px]"
+                />
+              </div>
+            )}
+          </>
+        )
       ) : cardList ? (
         <>
           <RichTextBlock
