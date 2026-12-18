@@ -47,6 +47,14 @@ const DEFAULT_MENU = [
   { id: "8", title: "Contact", url: "/contact-us", parent: "0" }
 ];
 
+export function isLightNavbarRoute(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  const isBlogRoute = pathname === '/blogs' || pathname.startsWith('/blogs/');
+  const isBlogCategoryRoute =
+    pathname === '/blogs/category' || pathname.startsWith('/blogs/category/');
+  return isBlogRoute && !isBlogCategoryRoute;
+}
+
 export default function Navbar({
   initialMenu,
 }: {
@@ -151,7 +159,7 @@ const getSubMenu = (id: any) =>
     if (url.startsWith("http")) return new URL(url).pathname;
     return url;
   };
- const isLightPage = pathname.includes('/blog/') && !pathname.includes('/blog/category/');
+  const isLightPage = isLightNavbarRoute(pathname);
 
  
   return (
@@ -334,7 +342,7 @@ border-primary"
     aria-expanded={isMobileMenuOpen}
     aria-controls="mobile-menu"
   >
-    <Menu className={isScrolled ? "text-dark w-7 h-7" : "text-white w-7 h-7"} />
+    <Menu className={(isScrolled || isLightPage) ? "text-dark w-7 h-7" : "text-white w-7 h-7"} />
   </button>
 )}
       </div>
