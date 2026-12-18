@@ -226,7 +226,7 @@ export const websiteDesignSections: unknown[] = [
       { icon: 'Wrench', title: 'Design and Development Understanding', text: 'Design decisions are considered alongside implementation requirements so the final website remains practical to build and maintain.' },
       { icon: 'SearchCheck', title: 'SEO-Aware Structure', text: 'Search considerations can be incorporated into information architecture, page hierarchy, content structure and internal linking.' },
       { icon: 'MonitorSmartphone', title: 'Responsive User Experience', text: 'The interface is planned for different screen sizes so users can interact with the website across commonly used devices.' },
-      { icon: 'Sparkles', title: 'Broader Digital Expertise', text: 'Website design can connect with related digital capabilities such as web development, SEO and digital marketing where the project requires them.' },
+      { icon: 'Network', title: 'Broader Digital Expertise', text: 'Website design can connect with related digital capabilities such as web development, SEO and digital marketing where the project requires them.' },
     ],
   },
 

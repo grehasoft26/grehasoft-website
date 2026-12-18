@@ -76,7 +76,7 @@
         "text": "Structure application components and dependencies to support future improvements, integrations and maintenance."
       },
       {
-        "icon": "Sparkles",
+        "icon": "Palette",
         "title": "Consistent User Experience",
         "text": "Create clear navigation, accessible interfaces and predictable user flows across supported platforms."
       },
@@ -147,7 +147,7 @@
     },
     "items": [
       {
-        "icon": "Sparkles",
+        "icon": "Layers",
         "title": "Custom Hybrid App Development",
         "text": "Our custom hybrid app development approach focuses on the features, workflows and user journeys a business needs. The scope is defined according to your product goals, required integrations and intended platforms."
       },

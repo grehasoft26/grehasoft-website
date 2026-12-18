@@ -39,7 +39,7 @@
     'LayoutDashboard', 'LayoutGrid', 'LayoutTemplate', 'Link2', 'ListTree', 'MapPin', 'Menu',
     'Monitor', 'MonitorSmartphone', 'MousePointerClick', 'Network', 'Palette', 'PenTool', 'Plane',
     'RefreshCw', 'Rocket', 'Route', 'Search', 'SearchCheck', 'ShieldCheck', 'ShoppingCart',
-    'Smartphone', 'Sparkles', 'Sprout', 'Stethoscope', 'Tag', 'Target', 'TrendingUp', 'Type',
+    'Smartphone', 'Sprout', 'Stethoscope', 'Tag', 'Target', 'TrendingUp', 'Type',
     'Users', 'Wallet', 'Wrench', 'Zap',
   ];
 

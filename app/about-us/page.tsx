@@ -5,7 +5,6 @@ import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { 
-  Sparkles, 
   Users, 
   Compass, 
   Target, 
@@ -480,7 +479,7 @@ export default function AboutPage() {
                   <div className="relative z-10 space-y-6">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-box-sm bg-accent/10 flex items-center justify-center text-accent border border-accent/20">
-                        <Sparkles className="w-5 h-5" />
+                        <Rocket className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="text-[12px] sm:text-[10px] text-white/40 uppercase tracking-widest font-black">Ready To Scale?</p>

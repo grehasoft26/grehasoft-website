@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Grehasoft Service Sections Builder
  * Description: Visual section builder for the Services custom post type backed by the ACF Free `service_sections_json` textarea field.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Grehasoft
  * Requires at least: 6.2
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GS_SSB_VERSION', '1.0.3' );
+define( 'GS_SSB_VERSION', '1.0.4' );
 define( 'GS_SSB_META_KEY', 'service_sections_json' );
 define( 'GS_SSB_POST_TYPE', 'services' );
 define( 'GS_SSB_NONCE_ACTION', 'gs_ssb_save_sections' );

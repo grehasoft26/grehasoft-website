@@ -197,7 +197,8 @@ test('CardGrid dark variant uses ACF icons, safe fallback, and no hardcoded lapt
   assert.ok(html.includes('Fast Rollout'));
   assert.ok(html.includes('Fallback Icon Item'));
   assert.ok(html.includes('lucide-rocket'));
-  assert.ok(html.includes('lucide-sparkles'));
+  assert.ok(html.includes('lucide-circle-check'));
+  assert.ok(!html.includes('lucide-sparkles'));
   assert.ok(!html.includes('Modern laptop displaying website interface'));
 });
 
@@ -3017,6 +3018,18 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
         'Digital Business Card Design',
       ],
     );
+    assert.deepEqual(
+      stationery.items.map((it) => it.icon),
+      [
+        'Palette',
+        'Building2',
+        'Briefcase',
+        'LayoutTemplate',
+        'Layers',
+        'Link2',
+        'MonitorSmartphone',
+      ],
+    );
     const html = renderToStaticMarkup(
       React.createElement(CardGrid, {
         headingId: 'bcd-bs-h',
@@ -3026,6 +3039,11 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
     assert.ok(html.includes('lg:grid-cols-8'));
     assert.ok(html.includes('text-[#1AB728]'));
     assert.ok(html.includes('organised'));
+    assert.ok(html.includes('lucide-palette'));
+    assert.ok(!html.includes('lucide-sparkles'));
+    assert.ok(html.includes('from-[#0753F6] to-[#0336A8]'));
+    assert.ok(html.includes('h-[18px] w-[18px]'));
+    assert.ok(html.includes('stroke-width="2"'));
   }
 
   // Section 05: 6 Service Deliverables (3x2 compact AnimatedFeatureGrid)
@@ -3650,6 +3668,10 @@ test('YouTube Marketing Service Page: 15-section import JSON parses cleanly with
   if (growth.layout === 'card_grid') {
     assert.equal(growth.variant, 'dark');
     assert.equal(growth.items.length, 5);
+    assert.deepEqual(
+      growth.items.map((it) => it.icon),
+      ['Target', 'Users', 'Globe', 'Headset', 'TrendingUp'],
+    );
     const html = renderToStaticMarkup(
       React.createElement(CardGrid, {
         headingId: 'yt-grw-h',
@@ -3658,6 +3680,11 @@ test('YouTube Marketing Service Page: 15-section import JSON parses cleanly with
     );
     assert.ok(html.includes('lg:grid-cols-6'));
     assert.ok(html.includes('text-[#1AB728]'));
+    assert.ok(html.includes('lucide-target'));
+    assert.ok(!html.includes('lucide-sparkles'));
+    assert.ok(html.includes('from-[#0753F6] to-[#0336A8]'));
+    assert.ok(html.includes('h-[18px] w-[18px]'));
+    assert.ok(html.includes('stroke-width="2"'));
   }
 
   // Section 06: 8 YouTube Solutions (panel)

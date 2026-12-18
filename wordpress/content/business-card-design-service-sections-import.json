@@ -101,7 +101,7 @@
     },
     "items": [
       {
-        "icon": "Sparkles",
+        "icon": "Palette",
         "title": "Custom Business Card Design",
         "text": "Business card layouts created around the logo, brand identity, contact information, business type and intended audience."
       },
@@ -294,7 +294,7 @@
     },
     "items": [
       {
-        "icon": "Sparkles",
+        "icon": "PenTool",
         "title": "Logo Design",
         "text": "The logo provides the primary visual identifier and establishes the foundation for other brand materials."
       },

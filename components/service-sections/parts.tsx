@@ -3,15 +3,18 @@ import Image from 'next/image';
 import {
   Accessibility, ArrowRightLeft, BadgeCheck, Banknote, Briefcase, Building, Building2, Check, CheckSquare,
   ClipboardList, Clock, Code2, Factory, FolderTree, Gauge, Globe, GraduationCap, Handshake, Heading, Headset,
-  Home, Landmark, Layers, LayoutDashboard, LayoutGrid, LayoutTemplate, Link2, ListTree, MapPin, Menu, Monitor,
+  Home, IdCard, Landmark, Layers, LayoutDashboard, LayoutGrid, LayoutTemplate, Link2, ListTree, MapPin, Menu, Monitor,
   MonitorSmartphone, MousePointerClick, Network, Palette, PenTool, Plane, RefreshCw, Rocket, Route, Search,
-  SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Sprout, Stethoscope, Tag, Target, TrendingUp,
+  SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sprout, Stethoscope, Tag, Target, TrendingUp,
   Type, Users, Wallet, Wrench, Zap,
   // Branding and Graphic Design page icons (names as stored in its WordPress data).
   Badge, BookOpenCheck, BriefcaseBusiness, ChartColumnIncreasing, ChartLine, CreditCard, FileText, Fingerprint,
   HeartPulse, Hotel, Lightbulb, Package, ShoppingBag,
   // Branding Packages page icons (names as stored in WordPress post 5224).
   BadgeHelp, Compass, Cpu, Download, Eye, Heart, Layers3, Shield, Shirt, SlidersHorizontal, UtensilsCrossed,
+  // Additional WordPress dark-card & capability icons.
+  Award, BarChart3, CheckCircle2, Clapperboard, Cloud, Database, Film, GitBranch, LineChart, ListChecks, Megaphone,
+  Plug, Puzzle, ScrollText, UserCheck, UserPlus, Workflow,
   type LucideIcon,
 } from 'lucide-react';
 import type { RichText, SectionVisual } from '@/lib/service-sections/types';
@@ -22,13 +25,15 @@ import { ILLUSTRATIONS } from './illustrations';
 export const ICONS: Record<string, LucideIcon> = {
   Accessibility, ArrowRightLeft, BadgeCheck, Banknote, Briefcase, Building, Building2, Check, CheckSquare,
   ClipboardList, Clock, Code2, Factory, FolderTree, Gauge, Globe, GraduationCap, Handshake, Heading, Headset,
-  Home, Landmark, Layers, LayoutDashboard, LayoutGrid, LayoutTemplate, Link2, ListTree, MapPin, Menu, Monitor,
+  Home, IdCard, Landmark, Layers, LayoutDashboard, LayoutGrid, LayoutTemplate, Link2, ListTree, MapPin, Menu, Monitor,
   MonitorSmartphone, MousePointerClick, Network, Palette, PenTool, Plane, RefreshCw, Rocket, Route, Search,
-  SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Sprout, Stethoscope, Tag, Target, TrendingUp,
+  SearchCheck, ShieldCheck, ShoppingCart, Smartphone, Sprout, Stethoscope, Tag, Target, TrendingUp,
   Type, Users, Wallet, Wrench, Zap,
   Badge, BookOpenCheck, BriefcaseBusiness, ChartColumnIncreasing, ChartLine, CreditCard, FileText, Fingerprint,
   HeartPulse, Hotel, Lightbulb, Package, ShoppingBag,
   BadgeHelp, Compass, Cpu, Download, Eye, Heart, Layers3, Shield, Shirt, SlidersHorizontal, UtensilsCrossed,
+  Award, BarChart3, CheckCircle2, Clapperboard, Cloud, Database, Film, GitBranch, LineChart, ListChecks, Megaphone,
+  Plug, Puzzle, ScrollText, UserCheck, UserPlus, Workflow,
 };
 
 /** Resolve an ACF icon name to a Lucide component with a safe fallback when missing or unknown. */

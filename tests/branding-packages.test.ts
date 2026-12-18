@@ -64,7 +64,7 @@ const EXPECTED_PACKAGE_ICONS = [
   'Layers3',
 ];
 
-const EXPECTED_WHY_ICONS = ['Sparkles', 'Shield', 'Layers', 'TrendingUp', 'Users', 'BadgeHelp'];
+const EXPECTED_WHY_ICONS = ['BadgeCheck', 'Shield', 'Layers', 'TrendingUp', 'Users', 'BadgeHelp'];
 
 const EXPECTED_PROCESS_ICONS = [
   'Eye',

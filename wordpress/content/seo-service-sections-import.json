@@ -264,7 +264,7 @@
         "text": "Address crawling, indexing, website architecture, mobile usability, performance and other technical priorities that influence search visibility."
       },
       {
-        "icon": "Sparkles",
+        "icon": "Network",
         "title": "Semantic & Entity Optimization",
         "text": "Make the relationships between Grehasoft, its services, locations, industries and related concepts clearer through natural, contextually relevant content."
       },
@@ -354,7 +354,7 @@
       { "icon": "HeartPulse", "title": "Healthcare & Medical Services", "text": "" },
       { "icon": "Home", "title": "Real Estate & Construction", "text": "" },
       { "icon": "GraduationCap", "title": "Education & Training", "text": "" },
-      { "icon": "Sparkles", "title": "Restaurants, Cafés & Hospitality", "text": "" },
+      { "icon": "Building", "title": "Restaurants, Cafés & Hospitality", "text": "" },
       { "icon": "Globe", "title": "Travel & Tourism", "text": "" },
       { "icon": "ShoppingBag", "title": "E-Commerce & Online Retail", "text": "" },
       { "icon": "Briefcase", "title": "Professional Services", "text": "" },

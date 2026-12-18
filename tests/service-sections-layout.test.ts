@@ -811,6 +811,12 @@ test('Why Businesses Work With Grehasoft for Website Design (why-grehasoft-websi
     for (const item of whySection.items) {
       assert.ok(html.includes(item.title), `missing card title: ${item.title}`);
     }
+    assert.deepEqual(
+      whySection.items.map((item) => item.icon),
+      ['Briefcase', 'Wrench', 'SearchCheck', 'MonitorSmartphone', 'Network'],
+    );
+    assert.ok(html.includes('lucide-network'));
+    assert.ok(!html.includes('lucide-sparkles'));
   }
 
   // Other non-compact dark CardGrid sections keep their 2-col header + vertical divider unchanged

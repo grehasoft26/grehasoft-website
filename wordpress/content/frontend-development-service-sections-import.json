@@ -195,7 +195,7 @@
       {
         "title": "Progressive Web App Development",
         "text": "We develop frontend interfaces for progressive web applications (PWAs) when browser-based access, installability or selected offline capabilities are appropriate. Available features depend on the implementation and browser support.",
-        "icon": "Sparkles"
+        "icon": "Rocket"
       },
       {
         "title": "Frontend Performance Optimization",

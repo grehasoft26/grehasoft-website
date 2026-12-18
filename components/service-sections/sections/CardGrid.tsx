@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { toInternalHref } from '@/lib/internal-href';
 import type { CardGridSection, SectionLink, TitledItem } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
@@ -124,7 +124,7 @@ function DarkGlassCards({
     <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-4 ${xlCols}`}>
       {items.map((item, i) => {
         const isGreen = i % 2 === 1;
-        const Icon = getIcon(item.icon, Sparkles);
+        const Icon = getIcon(item.icon, CheckCircle2);
         const isCenteredLastTablet = odd && i === items.length - 1;
         const denseSlot = useBalanced4Plus3 ? DARK_SLOTS_7[i] : useBalanced3Plus2 ? DARK_DENSE_SLOTS_5[i] : '';
         return (

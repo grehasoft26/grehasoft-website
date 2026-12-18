@@ -146,7 +146,7 @@
     },
     "items": [
       {
-        "icon": "Sparkles",
+        "icon": "Globe",
         "title": "Custom PWA Development",
         "text": "Build a Progressive Web App around your product idea, customer journeys and operational requirements. The scope can cover interface development, application logic, backend integration, testing and deployment."
       },

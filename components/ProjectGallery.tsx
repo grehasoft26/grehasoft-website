@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import { FolderOpen, ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay, Keyboard } from 'swiper/modules';
 import type { Swiper as SwiperClass } from 'swiper';
@@ -114,7 +114,7 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
       <section className="section-padding bg-white border-t border-b border-gray-100">
         <div className="container-custom text-center py-16">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6 text-primary">
-            <Sparkles className="w-8 h-8" />
+            <FolderOpen className="w-8 h-8" />
           </div>
           <h3 className="text-2xl font-bold text-dark mb-2">No Projects Found</h3>
           <p className="text-gray-500 max-w-md mx-auto">

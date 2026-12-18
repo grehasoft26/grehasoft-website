@@ -59,7 +59,7 @@
     },
     "items": [
       {
-        "icon": "Sparkles",
+        "icon": "PenTool",
         "title": "Custom-Created Concepts",
         "text": "Logo concepts are developed around the business, audience and visual direction to create a more relevant brand identity."
       },
@@ -117,7 +117,7 @@
         "text": "The logo should integrate naturally with typography, colours and the broader visual identity."
       },
       {
-        "icon": "Sparkles",
+        "icon": "SearchCheck",
         "title": "Distinctiveness",
         "text": "The design should establish a recognizable visual character instead of simply following common industry patterns."
       }
@@ -255,7 +255,7 @@
         "text": "The amount of research, creative development and brand work required can influence the overall project scope."
       },
       {
-        "icon": "Sparkles",
+        "icon": "LayoutGrid",
         "title": "Number of Concepts",
         "text": "Different projects may require different creative directions before a final concept is selected."
       },
@@ -392,7 +392,7 @@
         "text": "Prepare the final artwork in suitable digital and print formats for practical use."
       },
       {
-        "icon": "Sparkles",
+        "icon": "Headset",
         "title": "Stage 07 — Ongoing Design Support",
         "text": "Additional brand assets and future visual requirements can be developed as the business grows."
       }
