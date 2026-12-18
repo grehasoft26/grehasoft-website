@@ -3056,7 +3056,7 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
     assert.ok(html.includes('organise'));
   }
 
-  // Section 06: Brand Impression (text_band split with opening prose, lead-in, 7 verbatim bullets, closing prose)
+  // Section 06: Brand Impression (redesigned 7 cards preserving 100% verbatim source content, no invented titles)
   const impression = sections[5];
   assert.equal(impression.layout, 'text_band');
   if (impression.layout === 'text_band') {
@@ -3073,7 +3073,9 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
         section: { ...impression, settings: { ...impression.settings, eyebrow: undefined } },
       }),
     );
+    assert.ok(html.includes('Why a Well-Designed Business Card Still Matters'));
     assert.ok(html.includes('A thoughtfully designed card can help a business:'));
+    assert.ok(!html.includes('<h3'), 'Cards must not add invented headings');
     for (const bullet of [
       'present its visual identity consistently',
       'make important contact information easier to locate',
@@ -3083,7 +3085,7 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
       'maintain consistency across branded stationery',
       'provide a convenient reference after a meeting or introduction',
     ]) {
-      assert.ok(html.includes(`<li>${bullet}</li>`), `Missing bullet: ${bullet}`);
+      assert.ok(html.includes(`>${bullet}</p>`), `Missing verbatim bullet text: ${bullet}`);
     }
     assert.ok(
       html.includes(
@@ -3093,7 +3095,22 @@ test('Business Card Design Service Page: 11-section JSON parses cleanly with ver
           "A business card is therefore more than a collection of contact details. It can also function as a compact extension of the business's visual identity.",
         ),
     );
-    assert.ok(html.includes('[&amp;_ul]:list-disc') || html.includes('[&_ul]:list-disc'));
+    assert.ok(html.includes('grid-cols-1') && html.includes('md:grid-cols-2') && html.includes('lg:grid-cols-3'));
+    const greenIconMatches = html.match(/bg-\[#0753F6\]\/10 text-\[#1AB728\]/g) || [];
+    assert.equal(greenIconMatches.length, 7, 'All 7 benefit cards must use #1AB728 icon color with unchanged light background');
+    assert.ok(!html.includes('text-[#0753F6]'), 'Benefit icons must no longer use blue #0753F6');
+    assert.ok(!html.includes('lucide-sparkles'));
+    for (const cls of [
+      'lucide-palette',
+      'lucide-search-check',
+      'lucide-handshake',
+      'lucide-badge-check',
+      'lucide-link-2',
+      'lucide-layers',
+      'lucide-file-text',
+    ]) {
+      assert.ok(html.includes(cls), `Missing expected Lucide icon ${cls}`);
+    }
   }
 
   // Section 07: 6 Experience & Approach stages (compact 2x3 vertical)

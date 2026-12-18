@@ -1,4 +1,21 @@
-import { Activity, Code2, DatabaseBackup, Layers, Monitor, Rocket, ShieldCheck, SlidersHorizontal, TrendingUp, Wallet } from 'lucide-react';
+import {
+  Activity,
+  BadgeCheck,
+  Code2,
+  DatabaseBackup,
+  FileText,
+  Handshake,
+  Layers,
+  Link2,
+  Monitor,
+  Palette,
+  Rocket,
+  SearchCheck,
+  ShieldCheck,
+  SlidersHorizontal,
+  TrendingUp,
+  Wallet,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { TextBandSection } from '@/lib/service-sections/types';
 import SectionShell from '../SectionShell';
@@ -312,6 +329,16 @@ function DesignDevelopmentVisual({ label, compact = false }: { label?: string; c
 
 /** Google Business Profile intro: full-width heading, two paragraphs beside the image from 1280px, third below. */
 const GBP_VISIBILITY_SECTION_ID = 'gbp-visibility';
+
+const BRAND_IMPRESSION_ICONS: readonly LucideIcon[] = [
+  Palette,
+  SearchCheck,
+  Handshake,
+  BadgeCheck,
+  Link2,
+  Layers,
+  FileText,
+];
 
 /**
  * Long-form prose with a CTA. `split` with a visual renders a balanced two-column layout respecting
@@ -1019,6 +1046,97 @@ export default function TextBand({ section, headingId }: { section: TextBandSect
       white: WHITE_CARD_LIST_IDS.has(settings.id ?? ''),
     };
   })();
+
+  const brandImpression = (() => {
+    if (settings.id !== 'brand-impression' || resolvedBody?.kind !== 'html') return null;
+    const lists = resolvedBody.html.match(/<ul[^>]*>[\s\S]*?<\/ul>/gi);
+    if (!lists || lists.length !== 1) return null;
+    const bullets = [...lists[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => m[1].trim()).filter(Boolean);
+    if (bullets.length !== BRAND_IMPRESSION_ICONS.length) return null;
+    const [before, ...rest] = resolvedBody.html.split(lists[0]);
+    const leadHtml = before.trim();
+    const conclusionHtml = rest.join('').trim();
+    return {
+      leadHtml,
+      conclusionHtml,
+      cards: bullets.map((bulletHtml, i) => ({
+        Icon: BRAND_IMPRESSION_ICONS[i],
+        bulletHtml,
+      })),
+    };
+  })();
+
+  if (brandImpression) {
+    return (
+      <SectionShell
+        id={settings.id}
+        background={settings.background}
+        labelledBy={headingId}
+        guides={false}
+        className="!py-12 md:!py-16"
+      >
+        <header className="w-full max-w-none text-left">
+          <Eyebrow tone={tone}>{settings.eyebrow}</Eyebrow>
+          <SectionHeading
+            id={headingId}
+            tone={tone}
+            className="w-full max-w-none text-left !text-[1.75rem] sm:!text-[2rem] md:!text-[2.125rem] lg:!text-[2.25rem]"
+          >
+            {settings.heading}
+          </SectionHeading>
+          {settings.intro && (
+            <p className="mt-3.5 w-full max-w-none text-left text-[15.5px] leading-[1.7] text-[#444444] md:text-base">
+              {settings.intro}
+            </p>
+          )}
+          {brandImpression.leadHtml && (
+            <div
+              className="mt-4 w-full max-w-none text-left text-[15px] font-semibold leading-snug text-[#05044A] md:text-[15.5px] [&_p]:m-0"
+              dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(brandImpression.leadHtml) }}
+            />
+          )}
+        </header>
+
+        <ul className="mt-5 grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+          {brandImpression.cards.map(({ Icon, bulletHtml }, i) => {
+            const isSeventhCard = i === brandImpression.cards.length - 1 && brandImpression.cards.length === 7;
+            return (
+              <li
+                key={i}
+                className={`group flex h-full items-center gap-3.5 rounded-[14px] border border-[#05044A]/[0.09] bg-white p-5 shadow-[0_6px_20px_-16px_rgba(5,4,74,0.16)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#0753F6]/35 hover:shadow-[0_14px_28px_-18px_rgba(7,83,246,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6 ${
+                  isSeventhCard
+                    ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)] lg:col-span-1 lg:col-start-2 lg:mx-0 lg:w-full'
+                    : ''
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#0753F6]/15 bg-[#0753F6]/10 text-[#1AB728]"
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <p
+                  className="min-w-0 flex-1 text-[15px] font-medium leading-[1.55] text-[#05044A] md:text-[15.5px]"
+                  dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(bulletHtml) }}
+                />
+              </li>
+            );
+          })}
+        </ul>
+
+        {brandImpression.conclusionHtml && (
+          <div className="mt-6 rounded-[14px] border border-[#0753F6]/20 border-l-4 border-l-[#0753F6] bg-white px-5 py-4 shadow-[0_8px_24px_-20px_rgba(5,4,74,0.18)] md:mt-7 md:px-6 md:py-5">
+            <div
+              className="text-left text-[15px] font-medium leading-[1.7] text-[#05044A] md:text-[15.5px] [&_p]:m-0"
+              dangerouslySetInnerHTML={{ __html: sanitizeRichTextHtml(brandImpression.conclusionHtml) }}
+            />
+          </div>
+        )}
+
+        {ctas}
+      </SectionShell>
+    );
+  }
 
   return (
     <SectionShell
