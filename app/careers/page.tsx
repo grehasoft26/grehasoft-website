@@ -6,6 +6,7 @@ import { getPage } from '@/lib/backend-api';
 import EyebrowMark from '@/components/ui/EyebrowMark';
 import { DEFAULT_CAREERS_BREADCRUMB, resolveCareersBreadcrumbLabel } from '@/lib/careers-breadcrumb';
 import h2GradientStyles from '@/components/KochiIntroSection.module.css';
+import { FILL_ON_DARK } from '@/components/service-sections/CtaLink';
 
 const DEFAULT_CAREERS = {
   career_title: "Careers",
@@ -97,7 +98,7 @@ export default async function CareersPage() {
                 key={index}
                 className="p-8 bg-gray-50 rounded-box-lg shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-500"
               >
-                <h3 className="text-2xl font-bold mb-3 text-dark">
+                <h3 className="text-2xl font-bold mb-3 text-[#1AB728]">
                   {value.title}
                 </h3>
                 <p className="text-text-gray leading-relaxed">
@@ -174,7 +175,7 @@ export default async function CareersPage() {
                   <a
                     {...applyLinkProps(position.link)}
                     aria-label={`Apply for ${position.title}`}
-                    className="btn-primary"
+                    className={`btn-primary ${FILL_ON_DARK} text-white shadow-[0_10px_24px_-10px_rgb(7_83_246/0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-125 hover:shadow-[0_16px_30px_-12px_rgb(7_83_246/0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                   >
                     Apply Now
                   </a>
