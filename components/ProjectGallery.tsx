@@ -177,7 +177,7 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
               swiper.navigation.init();
               swiper.navigation.update();
             }}
-            className="w-full"
+            className="w-full !py-4 !-my-4"
           >
             {slides.map((project, index) => {
               const imageSrc = getProjectImage(project);
@@ -187,7 +187,7 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
 
               return (
                 <SwiperSlide key={`${project.id}-${index}`} className="!h-auto flex">
-                  <div className="group bg-white border border-gray-100 rounded-box-lg overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full w-full">
+                  <div className="group bg-white border border-gray-200 rounded-box-lg overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full w-full">
                     {/* IMAGE CONTAINER: a consistent 2:1 frame filled with object-cover. Almost all gallery images are
                         wide 2.0-2.27:1 website screenshots (header at the top), so cover only trims a few percent at the
                         sides; the few narrower images (e.g. 1.5:1 device mockups) are centred, trimming top and bottom
@@ -231,33 +231,31 @@ export default function ProjectGallery({ projects = [] }: ProjectGalleryProps) {
                       <p className="text-gray-600 text-sm leading-relaxed flex-grow">
                         {acf.short_description || 'No description available for this project.'}
                       </p>
+                    </div>
 
-                      {/* VIEW SERVICE LINK */}
-                      {(relation || acf.live_website) && (
-                        <div className="mt-4 pt-4 border-t border-gray-150 flex items-center justify-between">
-                          {relation ? (
-                            <Link
-                              href={`/${relation.slug}`}
-                              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-accent transition-colors duration-300 group/link"
-                            >
-                              View Service
-                              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                            </Link>
-                          ) : (
-                            <span />
-                          )}
+                    {/* FOOTER WITH CONSISTENT DIVIDER & LIGHT-BLUE FINISH */}
+                    <div className="mt-auto border-t border-[#0753F6]/10 bg-[linear-gradient(180deg,#F8FAFF_0%,#F2F6FF_100%)] px-6 py-3.5 min-h-[52px] flex items-center justify-between">
+                      {relation ? (
+                        <Link
+                          href={`/${relation.slug}`}
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-accent transition-colors duration-300 group/link"
+                        >
+                          View Service
+                          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        </Link>
+                      ) : (
+                        <span />
+                      )}
 
-                          {acf.live_website && (
-                            <a
-                              href={acf.live_website}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-sm font-semibold text-gray-500 hover:text-primary transition-colors duration-300"
-                            >
-                              Visit Website ↗
-                            </a>
-                          )}
-                        </div>
+                      {acf.live_website && (
+                        <a
+                          href={acf.live_website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-gray-500 hover:text-primary transition-colors duration-300"
+                        >
+                          Visit Website ↗
+                        </a>
                       )}
                     </div>
                   </div>
