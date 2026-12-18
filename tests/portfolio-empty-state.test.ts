@@ -31,7 +31,7 @@ registerHooks({
   },
 });
 
-const { default: Portfolio } = await import('../components/Portfolio');
+const { default: Portfolio, getFullPagePortfolioLayout } = await import('../components/Portfolio');
 
 test('Portfolio disables Swiper loop in full-page Grid mode, keys by category, and handles empty state cleanly', () => {
   const portfolioSrc = fs.readFileSync(path.join(ROOT, 'components/Portfolio.tsx'), 'utf8');
@@ -87,4 +87,66 @@ test('Portfolio renders cards cleanly when populated and empty message when no p
     }),
   );
   assert.doesNotMatch(noProjectsHtml, /swiper-slide/);
+});
+
+test('getFullPagePortfolioLayout adjusts rows and container/card heights dynamically for 1, 2, 3, and 4+ projects', () => {
+  const one = getFullPagePortfolioLayout(1);
+  assert.deepEqual(one.rows, { mobile: 1, tablet: 1, desktop: 1 });
+  assert.equal(one.swiperClassName, 'h-auto !py-3 !-my-3 w-full');
+  assert.equal(one.cardHeightClassName, 'h-[260px] sm:h-[300px] lg:h-[340px]');
+
+  const two = getFullPagePortfolioLayout(2);
+  assert.deepEqual(two.rows, { mobile: 2, tablet: 1, desktop: 1 });
+  assert.equal(two.swiperClassName, 'h-[550px] sm:h-[630px] md:h-auto md:!py-3 md:!-my-3 w-full');
+  assert.equal(two.cardHeightClassName, 'h-full md:h-[300px] lg:h-[340px]');
+
+  const three = getFullPagePortfolioLayout(3);
+  assert.deepEqual(three.rows, { mobile: 2, tablet: 2, desktop: 1 });
+  assert.equal(three.swiperClassName, 'h-[550px] sm:h-[630px] lg:h-[710px] min-[1200px]:!h-auto min-[1200px]:!py-3 min-[1200px]:!-my-3 w-full');
+  assert.equal(three.cardHeightClassName, 'h-full min-[1200px]:h-[340px]');
+
+  for (const count of [4, 7]) {
+    const multi = getFullPagePortfolioLayout(count);
+    assert.deepEqual(multi.rows, { mobile: 2, tablet: 2, desktop: 2 });
+    assert.equal(multi.swiperClassName, 'h-[550px] sm:h-[630px] lg:h-[710px] w-full');
+    assert.equal(multi.cardHeightClassName, 'h-full');
+  }
+});
+
+test('Portfolio SSR uses responsive row heights for 1-3 projects on full page while preserving 7+ and homepage layouts', () => {
+  const makeProjects = (count: number) =>
+    Array.from({ length: count }, (_, i) => ({
+      id: 200 + i,
+      slug: `project-${i + 1}`,
+      title: { rendered: `Project ${i + 1}` },
+      portfolio_category: [44],
+      acf: { subtitle: 'CRM System' },
+      _embedded: { 'wp:featuredmedia': [{ source_url: '/images/fallback.jpg' }] },
+    }));
+
+  const categories = [{ id: 44, name: 'CRM' }];
+
+  const singleHtml = renderToStaticMarkup(
+    React.createElement(Portfolio, { isFullPage: true, initialProjects: makeProjects(1), initialCategories: categories }),
+  );
+  assert.ok(singleHtml.includes('h-auto !py-3 !-my-3 w-full'));
+  assert.ok(singleHtml.includes('h-[260px] sm:h-[300px] lg:h-[340px]'));
+  assert.ok(!singleHtml.includes('h-[550px]'));
+
+  const threeHtml = renderToStaticMarkup(
+    React.createElement(Portfolio, { isFullPage: true, initialProjects: makeProjects(3), initialCategories: categories }),
+  );
+  assert.ok(threeHtml.includes('min-[1200px]:!h-auto'));
+  assert.ok(threeHtml.includes('min-[1200px]:h-[340px]'));
+
+  const sevenHtml = renderToStaticMarkup(
+    React.createElement(Portfolio, { isFullPage: true, initialProjects: makeProjects(7), initialCategories: categories }),
+  );
+  assert.ok(sevenHtml.includes('h-[550px] sm:h-[630px] lg:h-[710px] w-full'));
+
+  const homeHtml = renderToStaticMarkup(
+    React.createElement(Portfolio, { isFullPage: false, showFilters: false, initialProjects: makeProjects(7), initialCategories: categories }),
+  );
+  assert.ok(!homeHtml.includes('h-[550px]'));
+  assert.ok(homeHtml.includes('h-[260px] sm:h-[300px] lg:h-[340px]'));
 });

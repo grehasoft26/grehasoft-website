@@ -23,6 +23,45 @@ import EyebrowMark from '@/components/ui/EyebrowMark';
 import { HOME_BUTTON_GRADIENT } from '@/components/home/buttonStyles';
 import h2GradientStyles from '@/components/KochiIntroSection.module.css';
 
+export interface FullPagePortfolioLayout {
+  rows: { mobile: 1 | 2; tablet: 1 | 2; desktop: 1 | 2 };
+  swiperClassName: string;
+  cardHeightClassName: string;
+}
+
+/**
+ * Computes responsive Swiper Grid row counts, Swiper container height, and card height classes
+ * for the full-page Portfolio so categories with fewer projects collapse unused second-row space.
+ */
+export function getFullPagePortfolioLayout(projectCount: number): FullPagePortfolioLayout {
+  if (projectCount <= 1) {
+    return {
+      rows: { mobile: 1, tablet: 1, desktop: 1 },
+      swiperClassName: "h-auto !py-3 !-my-3 w-full",
+      cardHeightClassName: "h-[260px] sm:h-[300px] lg:h-[340px]",
+    };
+  }
+  if (projectCount === 2) {
+    return {
+      rows: { mobile: 2, tablet: 1, desktop: 1 },
+      swiperClassName: "h-[550px] sm:h-[630px] md:h-auto md:!py-3 md:!-my-3 w-full",
+      cardHeightClassName: "h-full md:h-[300px] lg:h-[340px]",
+    };
+  }
+  if (projectCount === 3) {
+    return {
+      rows: { mobile: 2, tablet: 2, desktop: 1 },
+      swiperClassName: "h-[550px] sm:h-[630px] lg:h-[710px] min-[1200px]:!h-auto min-[1200px]:!py-3 min-[1200px]:!-my-3 w-full",
+      cardHeightClassName: "h-full min-[1200px]:h-[340px]",
+    };
+  }
+  return {
+    rows: { mobile: 2, tablet: 2, desktop: 2 },
+    swiperClassName: "h-[550px] sm:h-[630px] lg:h-[710px] w-full",
+    cardHeightClassName: "h-full",
+  };
+}
+
 export default function Portfolio({
   isFullPage = false,
   showFilters = true,
@@ -131,6 +170,7 @@ export default function Portfolio({
             Number(activeCategory)
           )
         );
+  const fullPageLayout = getFullPagePortfolioLayout(filteredProjects.length);
 
   return (
     <section className={isFullPage ? "py-10 md:py-12 bg-gray-50" : "section-padding bg-gray-50"}>
@@ -309,7 +349,7 @@ export default function Portfolio({
         <Swiper
           key={String(activeCategory)}
           modules={isFullPage ? [Navigation, Grid] : [Navigation]}
-          grid={isFullPage ? { rows: 2, fill: "row" } : undefined}
+          grid={isFullPage ? { rows: fullPageLayout.rows.mobile, fill: "row" } : undefined}
           navigation={{
             prevEl,
             nextEl,
@@ -323,21 +363,21 @@ export default function Portfolio({
           spaceBetween={30}
           watchOverflow={true}
           loop={isFullPage ? false : filteredProjects.length > 3}
-          className={isFullPage ? "h-[550px] sm:h-[630px] lg:h-[710px] w-full" : "w-full"}
+          className={isFullPage ? fullPageLayout.swiperClassName : "w-full"}
           breakpoints={
             isFullPage
               ? {
                   320: {
                     slidesPerView: 1,
-                    grid: { rows: 2, fill: "row" },
+                    grid: { rows: fullPageLayout.rows.mobile, fill: "row" },
                   },
                   768: {
                     slidesPerView: 2,
-                    grid: { rows: 2, fill: "row" },
+                    grid: { rows: fullPageLayout.rows.tablet, fill: "row" },
                   },
                   1200: {
                     slidesPerView: 3,
-                    grid: { rows: 2, fill: "row" },
+                    grid: { rows: fullPageLayout.rows.desktop, fill: "row" },
                   },
                 }
               : {
@@ -385,7 +425,7 @@ export default function Portfolio({
                     rounded-box-lg
                     overflow-hidden
                     shadow-xl
-                    ${isFullPage ? "h-full" : "h-[260px] sm:h-[300px] lg:h-[340px]"}
+                    ${isFullPage ? fullPageLayout.cardHeightClassName : "h-[260px] sm:h-[300px] lg:h-[340px]"}
                     bg-white
                     border border-gray-100
                     hover:-translate-y-2
