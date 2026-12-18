@@ -17,7 +17,7 @@ export const BRAND_GRADIENT_TEXT = {
  * instead of restarting on each line.
  */
 export const LOGO_GRADIENT_TEXT = {
-  backgroundImage: 'linear-gradient(90deg, #0753F6 0%, #0753F6 53.7%, #02A9FA 100%)',
+  backgroundImage: 'linear-gradient(90deg, #0535AC 0%, #0753F6 53.7%, #02A9FA 100%)',
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',
   color: 'transparent',
@@ -45,15 +45,18 @@ export function Eyebrow({ children, className = '' }: { children?: string; tone?
 }
 
 /**
- * Section H2, the single source for every flexible-section heading: the logo wordmark gradient (LOGO_GRADIENT_TEXT),
- * run once across the whole heading (`box-decoration-slice`), on light and navy backgrounds alike. `tone` is kept
- * for API compatibility.
+ * Section H2, the single source for every flexible-section heading: the logo wordmark gradient (LOGO_GRADIENT_TEXT)
+ * on light backgrounds, and solid white (`text-white`) when `tone === 'dark'` (navy backgrounds).
  */
-export function SectionHeading({ id, children, className = '' }: { id?: string; children?: string; tone?: 'light' | 'dark'; className?: string }) {
+export function SectionHeading({ id, children, tone = 'light', className = '' }: { id?: string; children?: string; tone?: 'light' | 'dark'; className?: string }) {
   if (!children) return null;
   return (
     <h2 id={id} className={`${SECTION_H2_CLASS} ${className}`}>
-      <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>{children}</span>
+      {tone === 'dark' ? (
+        <span className="text-white">{children}</span>
+      ) : (
+        <span className="box-decoration-slice bg-clip-text text-transparent" style={LOGO_GRADIENT_TEXT}>{children}</span>
+      )}
     </h2>
   );
 }

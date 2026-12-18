@@ -430,8 +430,8 @@ export default function AboutPage() {
                   </span>
                 </div>
                 
-                <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance">
-                  <span className={h2GradientStyles.h2GradientText}>Our Dedication to Long-Term Success</span>
+                <h2 className="text-[1.75rem] md:text-4xl lg:text-[2.5rem] font-black leading-[1.12] tracking-[-0.02em] text-balance text-white">
+                  Our Dedication to Long-Term Success
                 </h2>
                 
                 <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl font-medium">
