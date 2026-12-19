@@ -239,7 +239,7 @@ export default function Testimonials() {
           </div>
 
           <a
-            href="https://maps.app.goo.gl/CcVcPNMvPcXKQNjH7"
+            href="https://www.google.com/maps/place/Grehasoft/@10.0087501,76.3650234,17z/data=!4m18!1m9!3m8!1s0x3b080d1640844371:0xea19af5b36a868cd!2sGrehasoft!8m2!3d10.0087501!4d76.3650234!9m1!1b1!16s%2Fg%2F11b76tsbxr!3m7!1s0x3b080d1640844371:0xea19af5b36a868cd!8m2!3d10.0087501!4d76.3650234!9m1!1b1!16s%2Fg%2F11b76tsbxr?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
             className={`w-full md:w-auto inline-flex items-center justify-center gap-2 border border-white/15 rounded-box-sm px-4 py-2.5 text-xs sm:text-sm font-semibold flex-shrink-0 whitespace-nowrap ${HOME_BUTTON_GRADIENT}`}
